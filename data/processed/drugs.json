@@ -1,0 +1,903 @@
+[
+  {
+    "drug_id": "paracetamol-500mg",
+    "generic_name": "Paracetamol",
+    "brand_names": ["Panadol", "Sanmol", "Biogesic", "Pamol"],
+    "active_ingredients": [
+      {"name": "Paracetamol", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Analgesik dan Antipiretik",
+    "description": "Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus.",
+    "indications": ["Demam", "Sakit Kepala", "Nyeri Ringan hingga Sedang", "Sakit Gigi"],
+    "dosage": {
+      "adult": "500-1000 mg setiap 4-6 jam bila perlu",
+      "pediatric": "10-15 mg/kgBB setiap 4-6 jam",
+      "max_daily_dose": "4000 mg per hari (dewasa)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mual ringan", "frequency": "Jarang"},
+      {"effect": "Ruam kulit alergi", "frequency": "Jarang"},
+      {"effect": "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)", "frequency": "Sangat jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Warfarin",
+        "severity": "Sedang",
+        "description": "Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan."
+      },
+      {
+        "interacting_drug_or_ingredient": "Etanol (Alkohol)",
+        "severity": "Berat",
+        "description": "Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Paracetamol 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "paracetamol-caffeine-500mg",
+    "generic_name": "Paracetamol + Kafein",
+    "brand_names": ["Panadol Extra", "Bodrex Extra", "Paramex"],
+    "active_ingredients": [
+      {"name": "Paracetamol", "strength": "500 mg"},
+      {"name": "Kafein", "strength": "65 mg"}
+    ],
+    "therapeutic_class": "Analgesik dan Antipiretik",
+    "description": "Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan.",
+    "indications": ["Sakit Kepala", "Migrain Ringan", "Nyeri Ringan hingga Sedang", "Demam"],
+    "dosage": {
+      "adult": "1-2 kaplet setiap 4-6 jam bila perlu",
+      "pediatric": "Tidak dianjurkan untuk anak di bawah 12 tahun",
+      "max_daily_dose": "8 kaplet per hari (4000 mg Paracetamol)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Jantung berdebar atau gelisah", "frequency": "Jarang"},
+      {"effect": "Insomnia bila diminum malam hari", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ciprofloxacin",
+        "severity": "Sedang",
+        "description": "Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Paracetamol + Kafein",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "ibuprofen-400mg",
+    "generic_name": "Ibuprofen",
+    "brand_names": ["Proris", "Farsifen", "Bufect", "Dolofen"],
+    "active_ingredients": [
+      {"name": "Ibuprofen", "strength": "400 mg"}
+    ],
+    "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
+    "description": "Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam.",
+    "indications": ["Nyeri Sendi", "Osteoartritis", "Demam", "Sakit Gigi", "Nyeri Haid"],
+    "dosage": {
+      "adult": "200-400 mg setiap 6-8 jam sesudah makan",
+      "pediatric": "5-10 mg/kgBB setiap 6-8 jam",
+      "max_daily_dose": "2400 mg per hari (dewasa)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Nyeri ulu hati atau iritasi lambung", "frequency": "Umum"},
+      {"effect": "Mual dan dispepsia", "frequency": "Umum"},
+      {"effect": "Peningkatan tekanan darah", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Captopril",
+        "severity": "Sedang",
+        "description": "OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal."
+      },
+      {
+        "interacting_drug_or_ingredient": "Furosemide",
+        "severity": "Sedang",
+        "description": "Ibuprofen dapat mengurangi efek diuretik furosemide."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Ibuprofen 400 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "asam-mefenamat-500mg",
+    "generic_name": "Asam Mefenamat",
+    "brand_names": ["Ponstan", "Mefinal", "Pondex", "Lapistan"],
+    "active_ingredients": [
+      {"name": "Asam Mefenamat", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
+    "description": "OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore.",
+    "indications": ["Sakit Gigi", "Nyeri Haid", "Nyeri Ringan hingga Sedang", "Nyeri Pasca Operasi"],
+    "dosage": {
+      "adult": "500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan",
+      "pediatric": "Tidak dianjurkan untuk anak di bawah 14 tahun",
+      "max_daily_dose": "1500 mg per hari (maksimal 7 hari)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Iritasi lambung dan nyeri epigastrium", "frequency": "Umum"},
+      {"effect": "Diare atau mual", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ibuprofen",
+        "severity": "Berat",
+        "description": "Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Asam Mefenamat 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "natrium-diklofenak-50mg",
+    "generic_name": "Natrium Diklofenak",
+    "brand_names": ["Voltaren", "Cataflam", "Renadinac", "Flamar"],
+    "active_ingredients": [
+      {"name": "Natrium Diklofenak", "strength": "50 mg"}
+    ],
+    "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
+    "description": "Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal.",
+    "indications": ["Nyeri Sendi", "Osteoartritis", "Asam Urat Akut", "Nyeri Pasca Operasi"],
+    "dosage": {
+      "adult": "50 mg 2-3 kali sehari sesudah makan",
+      "pediatric": "1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)",
+      "max_daily_dose": "150 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Nyeri lambung dan refluks asam", "frequency": "Umum"},
+      {"effect": "Pusing ringan", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Valsartan",
+        "severity": "Sedang",
+        "description": "Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Natrium Diklofenak 50 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "amoxicillin-500mg",
+    "generic_name": "Amoxicillin",
+    "brand_names": ["Amoxsan", "Kalmoxillin", "Topcillin", "Yusimox"],
+    "active_ingredients": [
+      {"name": "Amoxicillin Trihydrate", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Antibiotik Penisilin",
+    "description": "Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri.",
+    "indications": ["Infeksi Saluran Pernapasan Atas", "Infeksi Saluran Kemih", "Otitis Media", "Infeksi Gigi"],
+    "dosage": {
+      "adult": "500 mg setiap 8 jam",
+      "pediatric": "25-50 mg/kgBB/hari dibagi setiap 8 jam",
+      "max_daily_dose": "3000 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Diare ringan atau mual", "frequency": "Umum"},
+      {"effect": "Ruam kulit hipersensitivitas", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Allopurinol",
+        "severity": "Sedang",
+        "description": "Pemberian bersamaan meningkatkan insiden ruam kulit alergi."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Amoxicillin 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "amoxicillin-clavulanate-625mg",
+    "generic_name": "Amoxicillin + Asam Klavulanat",
+    "brand_names": ["Augmentin", "Co-Amoxiclav", "Claneksi", "Dexyclav"],
+    "active_ingredients": [
+      {"name": "Amoxicillin Trihydrate", "strength": "500 mg"},
+      {"name": "Asam Klavulanat", "strength": "125 mg"}
+    ],
+    "therapeutic_class": "Antibiotik Penisilin",
+    "description": "Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase.",
+    "indications": ["Sinusitis Bakterial", "Pneumonia Komunitas", "Infeksi Saluran Kemih", "Infeksi Kulit"],
+    "dosage": {
+      "adult": "625 mg setiap 8 jam pada awal makan",
+      "pediatric": "25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam",
+      "max_daily_dose": "1875 mg kombinasi per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Diare dan kram perut", "frequency": "Umum"},
+      {"effect": "Kandidiasis mukokutan", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Metotreksat",
+        "severity": "Sedang",
+        "description": "Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "ciprofloxacin-500mg",
+    "generic_name": "Ciprofloxacin",
+    "brand_names": ["Ciproxin", "Baquinor", "Ciflos", "Teva-Cipro"],
+    "active_ingredients": [
+      {"name": "Ciprofloxacin Hydrochloride", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Antibiotik Fluorokuinolon",
+    "description": "Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu.",
+    "indications": ["Infeksi Saluran Kemih", "Diare Bakterial", "Demam Tifoid", "Prostatitis Bakterial"],
+    "dosage": {
+      "adult": "500 mg setiap 12 jam",
+      "pediatric": "Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)",
+      "max_daily_dose": "1500 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mual dan rasa tidak nyaman di perut", "frequency": "Umum"},
+      {"effect": "Tendinitis atau ruptur tendon", "frequency": "Sangat jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Aluminium Hidroksida (Antasida)",
+        "severity": "Berat",
+        "description": "Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis."
+      },
+      {
+        "interacting_drug_or_ingredient": "Kafein",
+        "severity": "Sedang",
+        "description": "Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Ciprofloxacin 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "azithromycin-500mg",
+    "generic_name": "Azithromycin",
+    "brand_names": ["Zithromax", "Azomax", "Zibramax", "Mezatrin"],
+    "active_ingredients": [
+      {"name": "Azithromycin Dihydrate", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Antibiotik Makrolida",
+    "description": "Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S.",
+    "indications": ["Infeksi Saluran Pernapasan Atas", "Pneumonia Komunitas", "Infeksi Kulit", "Uretritis Non-Gonore"],
+    "dosage": {
+      "adult": "500 mg sekali sehari selama 3 hari",
+      "pediatric": "10 mg/kgBB sekali sehari selama 3 hari",
+      "max_daily_dose": "500 mg per hari (regimen standar)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Diare dan nyeri perut", "frequency": "Umum"},
+      {"effect": "Perpanjangan interval QT", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Aluminium Hidroksida (Antasida)",
+        "severity": "Ringan",
+        "description": "Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Azithromycin 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "cefadroxil-500mg",
+    "generic_name": "Cefadroxil",
+    "brand_names": ["Cefat", "Lapicef", "Staforin", "Longcef"],
+    "active_ingredients": [
+      {"name": "Cefadroxil Monohydrate", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Antibiotik Sefalosporin",
+    "description": "Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih.",
+    "indications": ["Faringitis Bakterial", "Infeksi Kulit", "Infeksi Saluran Kemih"],
+    "dosage": {
+      "adult": "500-1000 mg setiap 12 jam",
+      "pediatric": "30 mg/kgBB/hari dibagi setiap 12 jam",
+      "max_daily_dose": "4000 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mual dan diare ringan", "frequency": "Umum"},
+      {"effect": "Reaksi alergi kulit", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Furosemide",
+        "severity": "Sedang",
+        "description": "Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Cefadroxil 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "amlodipine-5mg",
+    "generic_name": "Amlodipine",
+    "brand_names": ["Norvasc", "Tensivask", "Amdixal", "Intervask"],
+    "active_ingredients": [
+      {"name": "Amlodipine Besylate", "strength": "5 mg"}
+    ],
+    "therapeutic_class": "Antihipertensi Calcium Channel Blocker",
+    "description": "Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina.",
+    "indications": ["Hipertensi", "Angina Pektoris Stabil"],
+    "dosage": {
+      "adult": "5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari",
+      "pediatric": "2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)",
+      "max_daily_dose": "10 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Edema perifer (bengkak pergelangan kaki)", "frequency": "Umum"},
+      {"effect": "Wajah terasa hangat (flushing) dan pusing", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Simvastatin",
+        "severity": "Sedang",
+        "description": "Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Amlodipine 5 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "captopril-25mg",
+    "generic_name": "Captopril",
+    "brand_names": ["Capoten", "Tensicap", "Farmoten", "Dexacap"],
+    "active_ingredients": [
+      {"name": "Captopril", "strength": "25 mg"}
+    ],
+    "therapeutic_class": "Antihipertensi ACE Inhibitor",
+    "description": "Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung.",
+    "indications": ["Hipertensi", "Gagal Jantung Kongestif", "Nefropati Diabetik"],
+    "dosage": {
+      "adult": "12.5-25 mg 2-3 kali sehari 1 jam sebelum makan",
+      "pediatric": "0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)",
+      "max_daily_dose": "150 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Batuk kering persisten", "frequency": "Umum"},
+      {"effect": "Hipotensi ortostatik atau pusing", "frequency": "Umum"},
+      {"effect": "Hiperkalemia", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ibuprofen",
+        "severity": "Sedang",
+        "description": "Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal."
+      },
+      {
+        "interacting_drug_or_ingredient": "Valsartan",
+        "severity": "Berat",
+        "description": "Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Captopril 25 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "valsartan-80mg",
+    "generic_name": "Valsartan",
+    "brand_names": ["Diovan", "Valesco", "Valsartan Novell"],
+    "active_ingredients": [
+      {"name": "Valsartan", "strength": "80 mg"}
+    ],
+    "therapeutic_class": "Antihipertensi Angiotensin II Receptor Blocker",
+    "description": "Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin.",
+    "indications": ["Hipertensi", "Gagal Jantung Kongestif"],
+    "dosage": {
+      "adult": "80 mg sekali sehari",
+      "pediatric": "1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)",
+      "max_daily_dose": "320 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Pusing ringan", "frequency": "Umum"},
+      {"effect": "Hiperkalemia", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Captopril",
+        "severity": "Berat",
+        "description": "Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Valsartan 80 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "bisoprolol-5mg",
+    "generic_name": "Bisoprolol",
+    "brand_names": ["Concor", "Bipro", "Maintate", "Hapsen"],
+    "active_ingredients": [
+      {"name": "Bisoprolol Fumarate", "strength": "5 mg"}
+    ],
+    "therapeutic_class": "Antihipertensi Beta-Blocker Kardioselektif",
+    "description": "Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah.",
+    "indications": ["Hipertensi", "Angina Pektoris Stabil", "Gagal Jantung Kronis"],
+    "dosage": {
+      "adult": "2.5-5 mg sekali sehari pada pagi hari",
+      "pediatric": "Belum ditetapkan keamanan dan efikasinya secara rutin pada anak",
+      "max_daily_dose": "20 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Bradikardia (denyut jantung lambat)", "frequency": "Umum"},
+      {"effect": "Kelelahan dan ekstremitas dingin", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Amlodipine",
+        "severity": "Ringan",
+        "description": "Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Bisoprolol 5 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "furosemide-40mg",
+    "generic_name": "Furosemide",
+    "brand_names": ["Lasix", "Farsix", "Uresix", "Impugan"],
+    "active_ingredients": [
+      {"name": "Furosemide", "strength": "40 mg"}
+    ],
+    "therapeutic_class": "Diuretik Kuat (Loop Diuretic)",
+    "description": "Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi.",
+    "indications": ["Edema Paru atau Perifer", "Gagal Jantung Kongestif", "Hipertensi"],
+    "dosage": {
+      "adult": "20-40 mg sekali sehari pada pagi hari",
+      "pediatric": "1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)",
+      "max_daily_dose": "600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Sering buang air kecil dan dehidrasi", "frequency": "Sangat umum"},
+      {"effect": "Hipokalemia (kadar kalium rendah)", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Metformin",
+        "severity": "Sedang",
+        "description": "Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Furosemide 40 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "metformin-500mg",
+    "generic_name": "Metformin",
+    "brand_names": ["Glucophage", "Forbetes", "Glumin", "Nevox"],
+    "active_ingredients": [
+      {"name": "Metformin Hydrochloride", "strength": "500 mg"}
+    ],
+    "therapeutic_class": "Antidiabetes Biguanide",
+    "description": "Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin.",
+    "indications": ["Diabetes Melitus Tipe 2", "Sindrom Ovarium Polikistik"],
+    "dosage": {
+      "adult": "500 mg 2 kali sehari bersama atau sesudah makan",
+      "pediatric": "500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)",
+      "max_daily_dose": "2550 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mual, kembung, atau diare pada awal terapi", "frequency": "Sangat umum"},
+      {"effect": "Asidosis laktat pada gangguan ginjal berat", "frequency": "Sangat jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Furosemide",
+        "severity": "Sedang",
+        "description": "Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Metformin 500 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "glimepiride-2mg",
+    "generic_name": "Glimepiride",
+    "brand_names": ["Amaryl", "Glucoryl", "Metrix", "Diaglime"],
+    "active_ingredients": [
+      {"name": "Glimepiride", "strength": "2 mg"}
+    ],
+    "therapeutic_class": "Antidiabetes Sulfonilurea",
+    "description": "Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin.",
+    "indications": ["Diabetes Melitus Tipe 2"],
+    "dosage": {
+      "adult": "1-2 mg sekali sehari sebelum atau saat sarapan",
+      "pediatric": "Tidak dianjurkan untuk anak-anak",
+      "max_daily_dose": "8 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Hipoglikemia (gula darah terlalu rendah)", "frequency": "Umum"},
+      {"effect": "Peningkatan berat badan ringan", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ciprofloxacin",
+        "severity": "Sedang",
+        "description": "Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Glimepiride 2 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "glibenclamide-5mg",
+    "generic_name": "Glibenclamide",
+    "brand_names": ["Daonil", "Condiabet", "Prodiabet", "Renabetic"],
+    "active_ingredients": [
+      {"name": "Glibenclamide", "strength": "5 mg"}
+    ],
+    "therapeutic_class": "Antidiabetes Sulfonilurea",
+    "description": "Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2.",
+    "indications": ["Diabetes Melitus Tipe 2"],
+    "dosage": {
+      "adult": "2.5-5 mg sekali sehari bersama sarapan",
+      "pediatric": "Tidak dianjurkan untuk anak-anak",
+      "max_daily_dose": "15 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Hipoglikemia berkepanjangan (terutama pada lansia)", "frequency": "Umum"},
+      {"effect": "Mual ringan", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Bisoprolol",
+        "severity": "Sedang",
+        "description": "Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Glibenclamide 5 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "sitagliptin-100mg",
+    "generic_name": "Sitagliptin",
+    "brand_names": ["Januvia", "Sitagliptin Generik"],
+    "active_ingredients": [
+      {"name": "Sitagliptin Phosphate", "strength": "100 mg"}
+    ],
+    "therapeutic_class": "Antidiabetes DPP-4 Inhibitor",
+    "description": "Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan.",
+    "indications": ["Diabetes Melitus Tipe 2"],
+    "dosage": {
+      "adult": "100 mg sekali sehari dengan atau tanpa makanan",
+      "pediatric": "Belum direkomendasikan untuk pasien di bawah 18 tahun",
+      "max_daily_dose": "100 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Nasofaringitis atau sakit kepala ringan", "frequency": "Jarang"},
+      {"effect": "Pankreatitis akut", "frequency": "Sangat jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Glimepiride",
+        "severity": "Ringan",
+        "description": "Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Sitagliptin 100 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "cetirizine-10mg",
+    "generic_name": "Cetirizine",
+    "brand_names": ["Incidal-OD", "Cerini", "Lerzin", "Ryvel"],
+    "active_ingredients": [
+      {"name": "Cetirizine Dihydrochloride", "strength": "10 mg"}
+    ],
+    "therapeutic_class": "Antihistamin Generasi Kedua",
+    "description": "Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi.",
+    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)", "Gatal Alergi"],
+    "dosage": {
+      "adult": "10 mg sekali sehari",
+      "pediatric": "5 mg sekali sehari (usia 6-11 tahun)",
+      "max_daily_dose": "10 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mengantuk ringan", "frequency": "Umum"},
+      {"effect": "Mulut kering", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Etanol (Alkohol)",
+        "severity": "Sedang",
+        "description": "Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Cetirizine 10 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "loratadine-10mg",
+    "generic_name": "Loratadine",
+    "brand_names": ["Claritin", "Alloris", "Lohistine", "Winatin"],
+    "active_ingredients": [
+      {"name": "Loratadine", "strength": "10 mg"}
+    ],
+    "therapeutic_class": "Antihistamin Generasi Kedua",
+    "description": "Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria.",
+    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)"],
+    "dosage": {
+      "adult": "10 mg sekali sehari",
+      "pediatric": "5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)",
+      "max_daily_dose": "10 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Sakit kepala ringan", "frequency": "Jarang"},
+      {"effect": "Kelelahan", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ketoconazole",
+        "severity": "Ringan",
+        "description": "Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Loratadine 10 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "chlorpheniramine-4mg",
+    "generic_name": "Chlorpheniramine Maleate",
+    "brand_names": ["CTM", "Alleron", "Pehachlor"],
+    "active_ingredients": [
+      {"name": "Chlorpheniramine Maleate", "strength": "4 mg"}
+    ],
+    "therapeutic_class": "Antihistamin Generasi Pertama",
+    "description": "Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat.",
+    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)", "Gatal Alergi"],
+    "dosage": {
+      "adult": "4 mg setiap 4-6 jam",
+      "pediatric": "1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)",
+      "max_daily_dose": "24 mg per hari (dewasa)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Mengantuk berat", "frequency": "Sangat umum"},
+      {"effect": "Mulut kering dan pandangan kabur ringan", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Cetirizine",
+        "severity": "Sedang",
+        "description": "Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Chlorpheniramine Maleate 4 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "omeprazole-20mg",
+    "generic_name": "Omeprazole",
+    "brand_names": ["Losec", "OMZ", "Pumpitor", "Ozid"],
+    "active_ingredients": [
+      {"name": "Omeprazole", "strength": "20 mg"}
+    ],
+    "therapeutic_class": "Obat Lambung Proton Pump Inhibitor (PPI)",
+    "description": "Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal.",
+    "indications": ["GERD", "Tukak Lambung", "Dispepsia Asam"],
+    "dosage": {
+      "adult": "20 mg sekali sehari 30-60 menit sebelum sarapan",
+      "pediatric": "0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)",
+      "max_daily_dose": "40 mg per hari (kondisi hipersekresi tertentu)",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Sakit kepala dan nyeri perut ringan", "frequency": "Umum"},
+      {"effect": "Hipomagnesemia pada penggunaan jangka panjang", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Clopidogrel",
+        "severity": "Berat",
+        "description": "Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Omeprazole 20 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "lansoprazole-30mg",
+    "generic_name": "Lansoprazole",
+    "brand_names": ["Prosogan FD", "Lancid", "Laz", "Betalans"],
+    "active_ingredients": [
+      {"name": "Lansoprazole", "strength": "30 mg"}
+    ],
+    "therapeutic_class": "Obat Lambung Proton Pump Inhibitor (PPI)",
+    "description": "Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik.",
+    "indications": ["GERD", "Tukak Lambung", "Eradikasi Helicobacter pylori"],
+    "dosage": {
+      "adult": "30 mg sekali sehari 30 menit sebelum makan pagi",
+      "pediatric": "15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)",
+      "max_daily_dose": "60 mg per hari",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {"effect": "Diare atau konstipasi ringan", "frequency": "Umum"},
+      {"effect": "Pusing ringan", "frequency": "Jarang"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Sucralfate",
+        "severity": "Sedang",
+        "description": "Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Lansoprazole 30 mg",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  },
+  {
+    "drug_id": "antasida-doen",
+    "generic_name": "Aluminium Hidroksida + Magnesium Hidroksida",
+    "brand_names": ["Promag", "Mylanta", "Polysilane", "Antasida DOEN"],
+    "active_ingredients": [
+      {"name": "Aluminium Hidroksida", "strength": "200 mg"},
+      {"name": "Magnesium Hidroksida", "strength": "200 mg"}
+    ],
+    "therapeutic_class": "Obat Lambung Antasida",
+    "description": "Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat.",
+    "indications": ["Dispepsia Asam", "GERD", "Gastritis Akut"],
+    "dosage": {
+      "adult": "1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur",
+      "pediatric": "0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)",
+      "max_daily_dose": "8 tablet kunyah per hari",
+      "administration_route": "Oral (Dikunyah)"
+    },
+    "side_effects": [
+      {"effect": "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)", "frequency": "Umum"},
+      {"effect": "Rasa berkapur di mulut", "frequency": "Umum"}
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Ciprofloxacin",
+        "severity": "Berat",
+        "description": "Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna."
+      }
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Antasida DOEN",
+      "dc_source": "Informatorium Obat Nasional Indonesia (IONI) BPOM",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-25",
+      "dc_language": "id"
+    }
+  }
+]

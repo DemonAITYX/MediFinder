@@ -1,0 +1,1367 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<drug_catalog total="25">
+  <drug>
+    <drug_id>paracetamol-500mg</drug_id>
+    <generic_name>Paracetamol</generic_name>
+    <brand_names>
+      <brand_name>Panadol</brand_name>
+      <brand_name>Sanmol</brand_name>
+      <brand_name>Biogesic</brand_name>
+      <brand_name>Pamol</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Paracetamol</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Analgesik dan Antipiretik</therapeutic_class>
+    <description>Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus.</description>
+    <indications>
+      <indication>Demam</indication>
+      <indication>Sakit Kepala</indication>
+      <indication>Nyeri Ringan hingga Sedang</indication>
+      <indication>Sakit Gigi</indication>
+    </indications>
+    <dosage>
+      <adult>500-1000 mg setiap 4-6 jam bila perlu</adult>
+      <pediatric>10-15 mg/kgBB setiap 4-6 jam</pediatric>
+      <max_daily_dose>4000 mg per hari (dewasa)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mual ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Ruam kulit alergi</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)</effect>
+        <frequency>Sangat jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Warfarin</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan.</description>
+      </interaction>
+      <interaction>
+        <interacting_drug_or_ingredient>Etanol (Alkohol)</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Paracetamol 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>paracetamol-caffeine-500mg</drug_id>
+    <generic_name>Paracetamol + Kafein</generic_name>
+    <brand_names>
+      <brand_name>Panadol Extra</brand_name>
+      <brand_name>Bodrex Extra</brand_name>
+      <brand_name>Paramex</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Paracetamol</name>
+        <strength>500 mg</strength>
+      </ingredient>
+      <ingredient>
+        <name>Kafein</name>
+        <strength>65 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Analgesik dan Antipiretik</therapeutic_class>
+    <description>Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan.</description>
+    <indications>
+      <indication>Sakit Kepala</indication>
+      <indication>Migrain Ringan</indication>
+      <indication>Nyeri Ringan hingga Sedang</indication>
+      <indication>Demam</indication>
+    </indications>
+    <dosage>
+      <adult>1-2 kaplet setiap 4-6 jam bila perlu</adult>
+      <pediatric>Tidak dianjurkan untuk anak di bawah 12 tahun</pediatric>
+      <max_daily_dose>8 kaplet per hari (4000 mg Paracetamol)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Jantung berdebar atau gelisah</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Insomnia bila diminum malam hari</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ciprofloxacin</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Paracetamol + Kafein</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>ibuprofen-400mg</drug_id>
+    <generic_name>Ibuprofen</generic_name>
+    <brand_names>
+      <brand_name>Proris</brand_name>
+      <brand_name>Farsifen</brand_name>
+      <brand_name>Bufect</brand_name>
+      <brand_name>Dolofen</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Ibuprofen</name>
+        <strength>400 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Analgesik Antiinflamasi Nonsteroid (OAINS)</therapeutic_class>
+    <description>Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam.</description>
+    <indications>
+      <indication>Nyeri Sendi</indication>
+      <indication>Osteoartritis</indication>
+      <indication>Demam</indication>
+      <indication>Sakit Gigi</indication>
+      <indication>Nyeri Haid</indication>
+    </indications>
+    <dosage>
+      <adult>200-400 mg setiap 6-8 jam sesudah makan</adult>
+      <pediatric>5-10 mg/kgBB setiap 6-8 jam</pediatric>
+      <max_daily_dose>2400 mg per hari (dewasa)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Nyeri ulu hati atau iritasi lambung</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Mual dan dispepsia</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Peningkatan tekanan darah</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Captopril</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal.</description>
+      </interaction>
+      <interaction>
+        <interacting_drug_or_ingredient>Furosemide</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Ibuprofen dapat mengurangi efek diuretik furosemide.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Ibuprofen 400 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>asam-mefenamat-500mg</drug_id>
+    <generic_name>Asam Mefenamat</generic_name>
+    <brand_names>
+      <brand_name>Ponstan</brand_name>
+      <brand_name>Mefinal</brand_name>
+      <brand_name>Pondex</brand_name>
+      <brand_name>Lapistan</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Asam Mefenamat</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Analgesik Antiinflamasi Nonsteroid (OAINS)</therapeutic_class>
+    <description>OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore.</description>
+    <indications>
+      <indication>Sakit Gigi</indication>
+      <indication>Nyeri Haid</indication>
+      <indication>Nyeri Ringan hingga Sedang</indication>
+      <indication>Nyeri Pasca Operasi</indication>
+    </indications>
+    <dosage>
+      <adult>500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan</adult>
+      <pediatric>Tidak dianjurkan untuk anak di bawah 14 tahun</pediatric>
+      <max_daily_dose>1500 mg per hari (maksimal 7 hari)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Iritasi lambung dan nyeri epigastrium</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Diare atau mual</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ibuprofen</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Asam Mefenamat 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>natrium-diklofenak-50mg</drug_id>
+    <generic_name>Natrium Diklofenak</generic_name>
+    <brand_names>
+      <brand_name>Voltaren</brand_name>
+      <brand_name>Cataflam</brand_name>
+      <brand_name>Renadinac</brand_name>
+      <brand_name>Flamar</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Natrium Diklofenak</name>
+        <strength>50 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Analgesik Antiinflamasi Nonsteroid (OAINS)</therapeutic_class>
+    <description>Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal.</description>
+    <indications>
+      <indication>Nyeri Sendi</indication>
+      <indication>Osteoartritis</indication>
+      <indication>Asam Urat Akut</indication>
+      <indication>Nyeri Pasca Operasi</indication>
+    </indications>
+    <dosage>
+      <adult>50 mg 2-3 kali sehari sesudah makan</adult>
+      <pediatric>1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)</pediatric>
+      <max_daily_dose>150 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Nyeri lambung dan refluks asam</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Pusing ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Valsartan</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Natrium Diklofenak 50 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>amoxicillin-500mg</drug_id>
+    <generic_name>Amoxicillin</generic_name>
+    <brand_names>
+      <brand_name>Amoxsan</brand_name>
+      <brand_name>Kalmoxillin</brand_name>
+      <brand_name>Topcillin</brand_name>
+      <brand_name>Yusimox</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Amoxicillin Trihydrate</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antibiotik Penisilin</therapeutic_class>
+    <description>Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri.</description>
+    <indications>
+      <indication>Infeksi Saluran Pernapasan Atas</indication>
+      <indication>Infeksi Saluran Kemih</indication>
+      <indication>Otitis Media</indication>
+      <indication>Infeksi Gigi</indication>
+    </indications>
+    <dosage>
+      <adult>500 mg setiap 8 jam</adult>
+      <pediatric>25-50 mg/kgBB/hari dibagi setiap 8 jam</pediatric>
+      <max_daily_dose>3000 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Diare ringan atau mual</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Ruam kulit hipersensitivitas</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Allopurinol</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Pemberian bersamaan meningkatkan insiden ruam kulit alergi.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Amoxicillin 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>amoxicillin-clavulanate-625mg</drug_id>
+    <generic_name>Amoxicillin + Asam Klavulanat</generic_name>
+    <brand_names>
+      <brand_name>Augmentin</brand_name>
+      <brand_name>Co-Amoxiclav</brand_name>
+      <brand_name>Claneksi</brand_name>
+      <brand_name>Dexyclav</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Amoxicillin Trihydrate</name>
+        <strength>500 mg</strength>
+      </ingredient>
+      <ingredient>
+        <name>Asam Klavulanat</name>
+        <strength>125 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antibiotik Penisilin</therapeutic_class>
+    <description>Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase.</description>
+    <indications>
+      <indication>Sinusitis Bakterial</indication>
+      <indication>Pneumonia Komunitas</indication>
+      <indication>Infeksi Saluran Kemih</indication>
+      <indication>Infeksi Kulit</indication>
+    </indications>
+    <dosage>
+      <adult>625 mg setiap 8 jam pada awal makan</adult>
+      <pediatric>25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam</pediatric>
+      <max_daily_dose>1875 mg kombinasi per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Diare dan kram perut</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Kandidiasis mukokutan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Metotreksat</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Amoxicillin + Asam Klavulanat 625 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>ciprofloxacin-500mg</drug_id>
+    <generic_name>Ciprofloxacin</generic_name>
+    <brand_names>
+      <brand_name>Ciproxin</brand_name>
+      <brand_name>Baquinor</brand_name>
+      <brand_name>Ciflos</brand_name>
+      <brand_name>Teva-Cipro</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Ciprofloxacin Hydrochloride</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antibiotik Fluorokuinolon</therapeutic_class>
+    <description>Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu.</description>
+    <indications>
+      <indication>Infeksi Saluran Kemih</indication>
+      <indication>Diare Bakterial</indication>
+      <indication>Demam Tifoid</indication>
+      <indication>Prostatitis Bakterial</indication>
+    </indications>
+    <dosage>
+      <adult>500 mg setiap 12 jam</adult>
+      <pediatric>Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)</pediatric>
+      <max_daily_dose>1500 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mual dan rasa tidak nyaman di perut</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Tendinitis atau ruptur tendon</effect>
+        <frequency>Sangat jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Aluminium Hidroksida (Antasida)</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis.</description>
+      </interaction>
+      <interaction>
+        <interacting_drug_or_ingredient>Kafein</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Ciprofloxacin 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>azithromycin-500mg</drug_id>
+    <generic_name>Azithromycin</generic_name>
+    <brand_names>
+      <brand_name>Zithromax</brand_name>
+      <brand_name>Azomax</brand_name>
+      <brand_name>Zibramax</brand_name>
+      <brand_name>Mezatrin</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Azithromycin Dihydrate</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antibiotik Makrolida</therapeutic_class>
+    <description>Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S.</description>
+    <indications>
+      <indication>Infeksi Saluran Pernapasan Atas</indication>
+      <indication>Pneumonia Komunitas</indication>
+      <indication>Infeksi Kulit</indication>
+      <indication>Uretritis Non-Gonore</indication>
+    </indications>
+    <dosage>
+      <adult>500 mg sekali sehari selama 3 hari</adult>
+      <pediatric>10 mg/kgBB sekali sehari selama 3 hari</pediatric>
+      <max_daily_dose>500 mg per hari (regimen standar)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Diare dan nyeri perut</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Perpanjangan interval QT</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Aluminium Hidroksida (Antasida)</interacting_drug_or_ingredient>
+        <severity>Ringan</severity>
+        <description>Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Azithromycin 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>cefadroxil-500mg</drug_id>
+    <generic_name>Cefadroxil</generic_name>
+    <brand_names>
+      <brand_name>Cefat</brand_name>
+      <brand_name>Lapicef</brand_name>
+      <brand_name>Staforin</brand_name>
+      <brand_name>Longcef</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Cefadroxil Monohydrate</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antibiotik Sefalosporin</therapeutic_class>
+    <description>Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih.</description>
+    <indications>
+      <indication>Faringitis Bakterial</indication>
+      <indication>Infeksi Kulit</indication>
+      <indication>Infeksi Saluran Kemih</indication>
+    </indications>
+    <dosage>
+      <adult>500-1000 mg setiap 12 jam</adult>
+      <pediatric>30 mg/kgBB/hari dibagi setiap 12 jam</pediatric>
+      <max_daily_dose>4000 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mual dan diare ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Reaksi alergi kulit</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Furosemide</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Cefadroxil 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>amlodipine-5mg</drug_id>
+    <generic_name>Amlodipine</generic_name>
+    <brand_names>
+      <brand_name>Norvasc</brand_name>
+      <brand_name>Tensivask</brand_name>
+      <brand_name>Amdixal</brand_name>
+      <brand_name>Intervask</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Amlodipine Besylate</name>
+        <strength>5 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihipertensi Calcium Channel Blocker</therapeutic_class>
+    <description>Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina.</description>
+    <indications>
+      <indication>Hipertensi</indication>
+      <indication>Angina Pektoris Stabil</indication>
+    </indications>
+    <dosage>
+      <adult>5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari</adult>
+      <pediatric>2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)</pediatric>
+      <max_daily_dose>10 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Edema perifer (bengkak pergelangan kaki)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Wajah terasa hangat (flushing) dan pusing</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Simvastatin</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Amlodipine 5 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>captopril-25mg</drug_id>
+    <generic_name>Captopril</generic_name>
+    <brand_names>
+      <brand_name>Capoten</brand_name>
+      <brand_name>Tensicap</brand_name>
+      <brand_name>Farmoten</brand_name>
+      <brand_name>Dexacap</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Captopril</name>
+        <strength>25 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihipertensi ACE Inhibitor</therapeutic_class>
+    <description>Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung.</description>
+    <indications>
+      <indication>Hipertensi</indication>
+      <indication>Gagal Jantung Kongestif</indication>
+      <indication>Nefropati Diabetik</indication>
+    </indications>
+    <dosage>
+      <adult>12.5-25 mg 2-3 kali sehari 1 jam sebelum makan</adult>
+      <pediatric>0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)</pediatric>
+      <max_daily_dose>150 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Batuk kering persisten</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Hipotensi ortostatik atau pusing</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Hiperkalemia</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ibuprofen</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal.</description>
+      </interaction>
+      <interaction>
+        <interacting_drug_or_ingredient>Valsartan</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Captopril 25 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>valsartan-80mg</drug_id>
+    <generic_name>Valsartan</generic_name>
+    <brand_names>
+      <brand_name>Diovan</brand_name>
+      <brand_name>Valesco</brand_name>
+      <brand_name>Valsartan Novell</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Valsartan</name>
+        <strength>80 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihipertensi Angiotensin II Receptor Blocker</therapeutic_class>
+    <description>Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin.</description>
+    <indications>
+      <indication>Hipertensi</indication>
+      <indication>Gagal Jantung Kongestif</indication>
+    </indications>
+    <dosage>
+      <adult>80 mg sekali sehari</adult>
+      <pediatric>1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)</pediatric>
+      <max_daily_dose>320 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Pusing ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Hiperkalemia</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Captopril</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Valsartan 80 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>bisoprolol-5mg</drug_id>
+    <generic_name>Bisoprolol</generic_name>
+    <brand_names>
+      <brand_name>Concor</brand_name>
+      <brand_name>Bipro</brand_name>
+      <brand_name>Maintate</brand_name>
+      <brand_name>Hapsen</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Bisoprolol Fumarate</name>
+        <strength>5 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihipertensi Beta-Blocker Kardioselektif</therapeutic_class>
+    <description>Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah.</description>
+    <indications>
+      <indication>Hipertensi</indication>
+      <indication>Angina Pektoris Stabil</indication>
+      <indication>Gagal Jantung Kronis</indication>
+    </indications>
+    <dosage>
+      <adult>2.5-5 mg sekali sehari pada pagi hari</adult>
+      <pediatric>Belum ditetapkan keamanan dan efikasinya secara rutin pada anak</pediatric>
+      <max_daily_dose>20 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Bradikardia (denyut jantung lambat)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Kelelahan dan ekstremitas dingin</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Amlodipine</interacting_drug_or_ingredient>
+        <severity>Ringan</severity>
+        <description>Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Bisoprolol 5 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>furosemide-40mg</drug_id>
+    <generic_name>Furosemide</generic_name>
+    <brand_names>
+      <brand_name>Lasix</brand_name>
+      <brand_name>Farsix</brand_name>
+      <brand_name>Uresix</brand_name>
+      <brand_name>Impugan</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Furosemide</name>
+        <strength>40 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Diuretik Kuat (Loop Diuretic)</therapeutic_class>
+    <description>Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi.</description>
+    <indications>
+      <indication>Edema Paru atau Perifer</indication>
+      <indication>Gagal Jantung Kongestif</indication>
+      <indication>Hipertensi</indication>
+    </indications>
+    <dosage>
+      <adult>20-40 mg sekali sehari pada pagi hari</adult>
+      <pediatric>1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)</pediatric>
+      <max_daily_dose>600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Sering buang air kecil dan dehidrasi</effect>
+        <frequency>Sangat umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Hipokalemia (kadar kalium rendah)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Metformin</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Furosemide 40 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>metformin-500mg</drug_id>
+    <generic_name>Metformin</generic_name>
+    <brand_names>
+      <brand_name>Glucophage</brand_name>
+      <brand_name>Forbetes</brand_name>
+      <brand_name>Glumin</brand_name>
+      <brand_name>Nevox</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Metformin Hydrochloride</name>
+        <strength>500 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antidiabetes Biguanide</therapeutic_class>
+    <description>Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin.</description>
+    <indications>
+      <indication>Diabetes Melitus Tipe 2</indication>
+      <indication>Sindrom Ovarium Polikistik</indication>
+    </indications>
+    <dosage>
+      <adult>500 mg 2 kali sehari bersama atau sesudah makan</adult>
+      <pediatric>500 mg 2 kali sehari (usia &gt;= 10 tahun sesuai resep dokter)</pediatric>
+      <max_daily_dose>2550 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mual, kembung, atau diare pada awal terapi</effect>
+        <frequency>Sangat umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Asidosis laktat pada gangguan ginjal berat</effect>
+        <frequency>Sangat jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Furosemide</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Metformin 500 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>glimepiride-2mg</drug_id>
+    <generic_name>Glimepiride</generic_name>
+    <brand_names>
+      <brand_name>Amaryl</brand_name>
+      <brand_name>Glucoryl</brand_name>
+      <brand_name>Metrix</brand_name>
+      <brand_name>Diaglime</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Glimepiride</name>
+        <strength>2 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antidiabetes Sulfonilurea</therapeutic_class>
+    <description>Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin.</description>
+    <indications>
+      <indication>Diabetes Melitus Tipe 2</indication>
+    </indications>
+    <dosage>
+      <adult>1-2 mg sekali sehari sebelum atau saat sarapan</adult>
+      <pediatric>Tidak dianjurkan untuk anak-anak</pediatric>
+      <max_daily_dose>8 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Hipoglikemia (gula darah terlalu rendah)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Peningkatan berat badan ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ciprofloxacin</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Glimepiride 2 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>glibenclamide-5mg</drug_id>
+    <generic_name>Glibenclamide</generic_name>
+    <brand_names>
+      <brand_name>Daonil</brand_name>
+      <brand_name>Condiabet</brand_name>
+      <brand_name>Prodiabet</brand_name>
+      <brand_name>Renabetic</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Glibenclamide</name>
+        <strength>5 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antidiabetes Sulfonilurea</therapeutic_class>
+    <description>Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2.</description>
+    <indications>
+      <indication>Diabetes Melitus Tipe 2</indication>
+    </indications>
+    <dosage>
+      <adult>2.5-5 mg sekali sehari bersama sarapan</adult>
+      <pediatric>Tidak dianjurkan untuk anak-anak</pediatric>
+      <max_daily_dose>15 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Hipoglikemia berkepanjangan (terutama pada lansia)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Mual ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Bisoprolol</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Glibenclamide 5 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>sitagliptin-100mg</drug_id>
+    <generic_name>Sitagliptin</generic_name>
+    <brand_names>
+      <brand_name>Januvia</brand_name>
+      <brand_name>Sitagliptin Generik</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Sitagliptin Phosphate</name>
+        <strength>100 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antidiabetes DPP-4 Inhibitor</therapeutic_class>
+    <description>Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan.</description>
+    <indications>
+      <indication>Diabetes Melitus Tipe 2</indication>
+    </indications>
+    <dosage>
+      <adult>100 mg sekali sehari dengan atau tanpa makanan</adult>
+      <pediatric>Belum direkomendasikan untuk pasien di bawah 18 tahun</pediatric>
+      <max_daily_dose>100 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Nasofaringitis atau sakit kepala ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Pankreatitis akut</effect>
+        <frequency>Sangat jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Glimepiride</interacting_drug_or_ingredient>
+        <severity>Ringan</severity>
+        <description>Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Sitagliptin 100 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>cetirizine-10mg</drug_id>
+    <generic_name>Cetirizine</generic_name>
+    <brand_names>
+      <brand_name>Incidal-OD</brand_name>
+      <brand_name>Cerini</brand_name>
+      <brand_name>Lerzin</brand_name>
+      <brand_name>Ryvel</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Cetirizine Dihydrochloride</name>
+        <strength>10 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihistamin Generasi Kedua</therapeutic_class>
+    <description>Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi.</description>
+    <indications>
+      <indication>Rinitis Alergi</indication>
+      <indication>Urtikaria (Biduran)</indication>
+      <indication>Gatal Alergi</indication>
+    </indications>
+    <dosage>
+      <adult>10 mg sekali sehari</adult>
+      <pediatric>5 mg sekali sehari (usia 6-11 tahun)</pediatric>
+      <max_daily_dose>10 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mengantuk ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Mulut kering</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Etanol (Alkohol)</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Cetirizine 10 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>loratadine-10mg</drug_id>
+    <generic_name>Loratadine</generic_name>
+    <brand_names>
+      <brand_name>Claritin</brand_name>
+      <brand_name>Alloris</brand_name>
+      <brand_name>Lohistine</brand_name>
+      <brand_name>Winatin</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Loratadine</name>
+        <strength>10 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihistamin Generasi Kedua</therapeutic_class>
+    <description>Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria.</description>
+    <indications>
+      <indication>Rinitis Alergi</indication>
+      <indication>Urtikaria (Biduran)</indication>
+    </indications>
+    <dosage>
+      <adult>10 mg sekali sehari</adult>
+      <pediatric>5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia &gt;= 6 tahun)</pediatric>
+      <max_daily_dose>10 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Sakit kepala ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Kelelahan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ketoconazole</interacting_drug_or_ingredient>
+        <severity>Ringan</severity>
+        <description>Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Loratadine 10 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>chlorpheniramine-4mg</drug_id>
+    <generic_name>Chlorpheniramine Maleate</generic_name>
+    <brand_names>
+      <brand_name>CTM</brand_name>
+      <brand_name>Alleron</brand_name>
+      <brand_name>Pehachlor</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Chlorpheniramine Maleate</name>
+        <strength>4 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Antihistamin Generasi Pertama</therapeutic_class>
+    <description>Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat.</description>
+    <indications>
+      <indication>Rinitis Alergi</indication>
+      <indication>Urtikaria (Biduran)</indication>
+      <indication>Gatal Alergi</indication>
+    </indications>
+    <dosage>
+      <adult>4 mg setiap 4-6 jam</adult>
+      <pediatric>1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)</pediatric>
+      <max_daily_dose>24 mg per hari (dewasa)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Mengantuk berat</effect>
+        <frequency>Sangat umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Mulut kering dan pandangan kabur ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Cetirizine</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Chlorpheniramine Maleate 4 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>omeprazole-20mg</drug_id>
+    <generic_name>Omeprazole</generic_name>
+    <brand_names>
+      <brand_name>Losec</brand_name>
+      <brand_name>OMZ</brand_name>
+      <brand_name>Pumpitor</brand_name>
+      <brand_name>Ozid</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Omeprazole</name>
+        <strength>20 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Obat Lambung Proton Pump Inhibitor (PPI)</therapeutic_class>
+    <description>Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal.</description>
+    <indications>
+      <indication>GERD</indication>
+      <indication>Tukak Lambung</indication>
+      <indication>Dispepsia Asam</indication>
+    </indications>
+    <dosage>
+      <adult>20 mg sekali sehari 30-60 menit sebelum sarapan</adult>
+      <pediatric>0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)</pediatric>
+      <max_daily_dose>40 mg per hari (kondisi hipersekresi tertentu)</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Sakit kepala dan nyeri perut ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Hipomagnesemia pada penggunaan jangka panjang</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Clopidogrel</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Omeprazole 20 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>lansoprazole-30mg</drug_id>
+    <generic_name>Lansoprazole</generic_name>
+    <brand_names>
+      <brand_name>Prosogan FD</brand_name>
+      <brand_name>Lancid</brand_name>
+      <brand_name>Laz</brand_name>
+      <brand_name>Betalans</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Lansoprazole</name>
+        <strength>30 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Obat Lambung Proton Pump Inhibitor (PPI)</therapeutic_class>
+    <description>Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik.</description>
+    <indications>
+      <indication>GERD</indication>
+      <indication>Tukak Lambung</indication>
+      <indication>Eradikasi Helicobacter pylori</indication>
+    </indications>
+    <dosage>
+      <adult>30 mg sekali sehari 30 menit sebelum makan pagi</adult>
+      <pediatric>15 mg sekali sehari (berat &lt; 30 kg) atau 30 mg (berat &gt;= 30 kg)</pediatric>
+      <max_daily_dose>60 mg per hari</max_daily_dose>
+      <administration_route>Oral</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Diare atau konstipasi ringan</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Pusing ringan</effect>
+        <frequency>Jarang</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Sucralfate</interacting_drug_or_ingredient>
+        <severity>Sedang</severity>
+        <description>Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Lansoprazole 30 mg</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+  <drug>
+    <drug_id>antasida-doen</drug_id>
+    <generic_name>Aluminium Hidroksida + Magnesium Hidroksida</generic_name>
+    <brand_names>
+      <brand_name>Promag</brand_name>
+      <brand_name>Mylanta</brand_name>
+      <brand_name>Polysilane</brand_name>
+      <brand_name>Antasida DOEN</brand_name>
+    </brand_names>
+    <active_ingredients>
+      <ingredient>
+        <name>Aluminium Hidroksida</name>
+        <strength>200 mg</strength>
+      </ingredient>
+      <ingredient>
+        <name>Magnesium Hidroksida</name>
+        <strength>200 mg</strength>
+      </ingredient>
+    </active_ingredients>
+    <therapeutic_class>Obat Lambung Antasida</therapeutic_class>
+    <description>Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat.</description>
+    <indications>
+      <indication>Dispepsia Asam</indication>
+      <indication>GERD</indication>
+      <indication>Gastritis Akut</indication>
+    </indications>
+    <dosage>
+      <adult>1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur</adult>
+      <pediatric>0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)</pediatric>
+      <max_daily_dose>8 tablet kunyah per hari</max_daily_dose>
+      <administration_route>Oral (Dikunyah)</administration_route>
+    </dosage>
+    <side_effects>
+      <side_effect>
+        <effect>Konstipasi (dari aluminium) atau diare ringan (dari magnesium)</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+      <side_effect>
+        <effect>Rasa berkapur di mulut</effect>
+        <frequency>Umum</frequency>
+      </side_effect>
+    </side_effects>
+    <interactions>
+      <interaction>
+        <interacting_drug_or_ingredient>Ciprofloxacin</interacting_drug_or_ingredient>
+        <severity>Berat</severity>
+        <description>Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna.</description>
+      </interaction>
+    </interactions>
+    <dublin_core>
+      <dc_title>Monograf Obat Antasida DOEN</dc_title>
+      <dc_source>Informatorium Obat Nasional Indonesia (IONI) BPOM</dc_source>
+      <dc_publisher>MediFinder Semantic Health Data</dc_publisher>
+      <dc_date>2026-11-25</dc_date>
+      <dc_language>id</dc_language>
+    </dublin_core>
+  </drug>
+</drug_catalog>
