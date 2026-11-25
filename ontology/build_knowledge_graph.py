@@ -683,13 +683,15 @@ def build_graph(
             max_poly_pairs=6,
         )
 
-    for sub in openfda_substances:
+    for idx_sub, sub in enumerate(openfda_substances):
         unii = sub["unii"].strip().upper()
         drug_uri = DATA[sub["drug_id"]]
         zat_uri = zat_by_unii[unii]
         _add_fda_label_fields(
             g, sub.get("fda_label"), drug_uri, zat_uri, zat_by_unii, zat_by_name, seen_inter_pairs
         )
+        # Skala adaptif agar >1.000 obat tetap ringan & cepat di Fuseki dan CI
+        is_top_tier = idx_sub < 200
         _add_faers_profile(
             g,
             sub.get("faers_safety_profile"),
@@ -698,9 +700,9 @@ def build_graph(
             zat_by_unii,
             zat_by_name,
             seen_poly_pairs,
-            max_reactions=5,
-            max_demo_reactions=3,
-            max_poly_pairs=4,
+            max_reactions=5 if is_top_tier else 3,
+            max_demo_reactions=3 if is_top_tier else 1,
+            max_poly_pairs=4 if is_top_tier else 2,
         )
 
     # Relasi kesamaan kelas terapi lokal (tanpa self-loop)
@@ -782,7 +784,7 @@ def main() -> int:
     parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA_PATH)
     parser.add_argument("--input", type=Path, default=DEFAULT_JSON_PATH)
     parser.add_argument("--openfda", type=Path, default=DEFAULT_OPENFDA_PATH)
-    parser.add_argument("--max-openfda", type=int, default=120, help="Jumlah obat OpenFDA yang digabung ke KG (0 = nonaktif, -1 = semua)")
+    parser.add_argument("--max-openfda", type=int, default=-1, help="Jumlah obat OpenFDA yang digabung ke KG (0 = nonaktif, -1 = semua)")
     parser.add_argument("--reasoning", choices=["fast", "owlrl"], default="fast")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     args = parser.parse_args()

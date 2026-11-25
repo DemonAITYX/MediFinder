@@ -172,6 +172,9 @@ def test_search_drugs_response_format_and_sparql_standards() -> None:
     assert body["status"] == "success"
     assert len(body["data"]) == 1
     assert body["data"][0]["name"] == "Paracetamol"
+    assert body["pagination"]["total"] == 1
+    assert body["pagination"]["page"] == 1
+    assert body["pagination"]["total_pages"] == 1
     assert "PREFIX obat:" in body["sparql_query_used"]
     assert "OPTIONAL" in body["sparql_query_used"]
     assert "FILTER(CONTAINS(LCASE(STR(?label))" in body["sparql_query_used"]

@@ -1,6 +1,17 @@
+export interface PaginationMeta {
+  total: number;
+  limit: number;
+  offset: number;
+  page: number;
+  total_pages: number;
+  has_next: boolean;
+  has_prev: boolean;
+}
+
 export interface SparqlAPIResponse<T> {
   status: "success" | "error";
   data: T;
+  pagination?: PaginationMeta | null;
   sparql_query_used: string;
 }
 

@@ -3,11 +3,22 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
+class PaginationMeta(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    page: int
+    total_pages: int
+    has_next: bool
+    has_prev: bool
+
+
 class SparqlAPIResponse(BaseModel):
     """Format response JSON standar untuk seluruh endpoint API MediFinder."""
 
     status: Literal["success", "error"]
     data: Any
+    pagination: PaginationMeta | None = None
     sparql_query_used: str
 
 

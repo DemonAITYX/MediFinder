@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   Activity,
   AlertTriangle,
+  ChevronLeft,
   ChevronRight,
   LayoutGrid,
   Search,
@@ -16,6 +17,7 @@ import {
 import type {
   DrugSearchItem,
   InteractionCheckFinding,
+  PaginationMeta,
   ReactionDrugHit,
 } from "../types/drug";
 
@@ -86,6 +88,9 @@ export function SearchPage({
   const [selectedCategory, setSelectedCategory] = useState("Semua Golongan");
   const [selectedSource, setSelectedSource] = useState("ALL");
   const [sortBy, setSortBy] = useState("source_then_name");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(36);
+  const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -126,7 +131,9 @@ export function SearchPage({
     category: string,
     source: string,
     atc: string,
-    sort: string
+    sort: string,
+    targetPage: number,
+    targetPageSize: number
   ) => {
     setLoading(true);
     setError(null);
@@ -138,9 +145,11 @@ export function SearchPage({
         source: source === "ALL" ? undefined : source,
         atcPrefix: atc || undefined,
         sortBy: sort,
-        limit: 80,
+        limit: targetPageSize,
+        offset: (targetPage - 1) * targetPageSize,
       });
       setDrugs(result.data);
+      setPagination(result.pagination ?? null);
     } catch (err) {
       setError(
         err instanceof Error
@@ -148,10 +157,15 @@ export function SearchPage({
           : "Gagal mengambil data katalog obat dari server."
       );
       setDrugs([]);
+      setPagination(null);
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    setPage(1);
+  }, [indicationFilter, selectedCategory, selectedSource, atcPrefix, sortBy, pageSize]);
 
   useEffect(() => {
     if (mode === "catalog") {
@@ -161,10 +175,12 @@ export function SearchPage({
         selectedCategory,
         selectedSource,
         atcPrefix,
-        sortBy
+        sortBy,
+        page,
+        pageSize
       );
     }
-  }, [mode, indicationFilter, selectedCategory, selectedSource, atcPrefix, sortBy]);
+  }, [mode, indicationFilter, selectedCategory, selectedSource, atcPrefix, sortBy, page, pageSize]);
 
   const runReactionSearch = async (q: string, age: string, sex: string) => {
     if (!q.trim()) return;
@@ -217,13 +233,16 @@ export function SearchPage({
 
   const handleCatalogSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPage(1);
     void fetchCatalog(
       queryText,
       indicationFilter,
       selectedCategory,
       selectedSource,
       atcPrefix,
-      sortBy
+      sortBy,
+      1,
+      pageSize
     );
   };
 
@@ -234,7 +253,27 @@ export function SearchPage({
     setSelectedCategory("Semua Golongan");
     setSelectedSource("ALL");
     setSortBy("source_then_name");
-    void fetchCatalog("", "", "Semua Golongan", "ALL", "", "source_then_name");
+    setPage(1);
+    void fetchCatalog("", "", "Semua Golongan", "ALL", "", "source_then_name", 1, pageSize);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const getPageNumbers = (current: number, totalPages: number): Array<number | "..."> => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const pages: Array<number | "..."> = [1];
+    if (current > 3) pages.push("...");
+    const start = Math.max(2, current - 1);
+    const end = Math.min(totalPages - 1, current + 1);
+    for (let p = start; p <= end; p++) pages.push(p);
+    if (current < totalPages - 2) pages.push("...");
+    pages.push(totalPages);
+    return pages;
   };
 
   const addCheckerDrug = (e: React.FormEvent) => {
@@ -422,34 +461,53 @@ export function SearchPage({
               <div>
                 <h3 className="text-sm font-semibold text-[#0F172A]">Daftar Obat Terindeks</h3>
                 <p className="text-xs text-[#475569]">
-                  {loading ? "Memuat katalog..." : `${drugs.length} obat ditampilkan`}
+                  {loading
+                    ? "Memuat katalog..."
+                    : pagination && pagination.total > 0
+                      ? `Menampilkan ${(pagination.offset + 1).toLocaleString("id-ID")}-${Math.min(
+                          pagination.offset + drugs.length,
+                          pagination.total
+                        ).toLocaleString("id-ID")} dari ${pagination.total.toLocaleString("id-ID")} obat terindeks (Halaman ${pagination.page}/${pagination.total_pages})`
+                      : `${drugs.length} obat ditemukan`}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] p-1">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("cards")}
-                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "cards"
-                      ? "bg-[#0F766E] text-[#FFFFFF]"
-                      : "text-[#475569] hover:text-[#0F172A]"
-                  }`}
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Jumlah obat per halaman"
+                  value={pageSize}
+                  onChange={(e) => setPageSize(Number(e.target.value))}
+                  className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                  Kartu
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("table")}
-                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
-                    viewMode === "table"
-                      ? "bg-[#0F766E] text-[#FFFFFF]"
-                      : "text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <Table2 className="h-3.5 w-3.5" />
-                  Tabel
-                </button>
+                  <option value={24}>24 / halaman</option>
+                  <option value={36}>36 / halaman</option>
+                  <option value={72}>72 / halaman</option>
+                </select>
+                <div className="flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("cards")}
+                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
+                      viewMode === "cards"
+                        ? "bg-[#0F766E] text-[#FFFFFF]"
+                        : "text-[#475569] hover:text-[#0F172A]"
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    Kartu
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("table")}
+                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium ${
+                      viewMode === "table"
+                        ? "bg-[#0F766E] text-[#FFFFFF]"
+                        : "text-[#475569] hover:text-[#0F172A]"
+                    }`}
+                  >
+                    <Table2 className="h-3.5 w-3.5" />
+                    Tabel
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -580,6 +638,60 @@ export function SearchPage({
                   </tbody>
                 </table>
               </div>
+            )}
+
+            {/* Kontrol Pagination Server-Side */}
+            {pagination && pagination.total_pages > 1 && (
+              <nav
+                aria-label="Navigasi halaman katalog"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3"
+              >
+                <p className="text-xs text-[#475569]">
+                  Halaman <span className="font-semibold text-[#0F172A]">{pagination.page}</span> dari{" "}
+                  <span className="font-semibold text-[#0F172A]">{pagination.total_pages}</span> ({pagination.total.toLocaleString("id-ID")} total obat)
+                </p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!pagination.has_prev || loading}
+                    onClick={() => handlePageChange(Math.max(1, page - 1))}
+                    className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Sebelumnya
+                  </button>
+                  {getPageNumbers(pagination.page, pagination.total_pages).map((p, idx) =>
+                    p === "..." ? (
+                      <span key={`ellipsis-${idx}`} className="px-2 text-xs text-[#475569]">
+                        ...
+                      </span>
+                    ) : (
+                      <button
+                        key={p}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => handlePageChange(p)}
+                        className={`min-w-[32px] rounded border px-2.5 py-1.5 text-xs font-medium ${
+                          p === pagination.page
+                            ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
+                            : "border-[#E2E8F0] bg-[#FAFAFA] text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    disabled={!pagination.has_next || loading}
+                    onClick={() => handlePageChange(Math.min(pagination.total_pages, page + 1))}
+                    className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] disabled:opacity-40"
+                  >
+                    Berikutnya
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </nav>
             )}
           </section>
         </>

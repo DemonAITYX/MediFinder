@@ -101,46 +101,34 @@
       <drug_interactions_summary>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g., ritonavir), can increase the plasma concentration of the hydrocodone from hydrocodone bitartrate and acetaminophen tablets, resulting in increased or prolonged opioid effects. These effects could be more pronounced with concomitant use of hydrocodone bitartrate and...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
           <interacting_unii>R9400W927I</interacting_unii>
           <severity>Sedang</severity>
-          <description>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g., ritonavir), can increase the plasma...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
+          <description>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g.,...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Carbamazepine</interacting_substance>
           <interacting_unii>33CM23913M</interacting_unii>
           <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
+          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or...</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
           <severity>Sedang</severity>
-          <description>Benzodiazepines and other CNS Depressants Due to additive pharmacologic effect, the concomitant use of benzodiazepines and other CNS depressants, such as benzodiazepines and other sedative hypnotics, anxiolytics, tranquilizers, muscle relaxants, general anesthetics, antipsychotics, and other opioids, including...</description>
+          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Mirtazapine</interacting_substance>
           <interacting_unii>A051Q2099Q</interacting_unii>
           <severity>Sedang</severity>
-          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans, 5-HT3 receptor antagonists, drugs that...</description>
+          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans,...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Linezolid</interacting_substance>
           <interacting_unii>ISQ9I6J12J</interacting_unii>
           <severity>Sedang</severity>
-          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans, 5-HT3 receptor antagonists, drugs that...</description>
+          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans,...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -194,12 +182,12 @@
           <serious_count>11</serious_count>
         </reaction>
         <reaction>
-          <effect>Infusion related reaction</effect>
+          <effect>Infection</effect>
           <report_count>11</report_count>
           <serious_count>11</serious_count>
         </reaction>
         <reaction>
-          <effect>Infection</effect>
+          <effect>Infusion related reaction</effect>
           <report_count>11</report_count>
           <serious_count>11</serious_count>
         </reaction>
@@ -211,9 +199,9 @@
           <serious_count>10</serious_count>
         </reaction>
         <reaction>
-          <effect>Fatigue</effect>
-          <meddra_code>10016256</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q9690</wikidata_uri>
+          <effect>Hypersensitivity</effect>
+          <meddra_code>10020751</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q688164</wikidata_uri>
           <report_count>10</report_count>
           <serious_count>10</serious_count>
         </reaction>
@@ -414,52 +402,34 @@
       <drug_interactions_summary>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g., ritonavir), can increase the plasma concentration of the hydrocodone from hydrocodone bitartrate and acetaminophen tablets, resulting in increased or prolonged opioid effects. These effects could be more pronounced with concomitant use of hydrocodone bitartrate and...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Paracetamol (Acetaminophen)</interacting_substance>
-          <interacting_unii>362O9ITL9D</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g., ritonavir), can increase the plasma...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
           <interacting_unii>R9400W927I</interacting_unii>
           <severity>Sedang</severity>
-          <description>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g., ritonavir), can increase the plasma...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
+          <description>Drug Interactions Inhibitors of CYP3A4 and CYP2D6 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inhibitors, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole), and protease inhibitors (e.g.,...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Carbamazepine</interacting_substance>
           <interacting_unii>33CM23913M</interacting_unii>
           <severity>Sedang</severity>
-          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or onset of a withdrawal syndrome in...</description>
+          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or...</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
           <severity>Sedang</severity>
-          <description>Benzodiazepines and other CNS Depressants Due to additive pharmacologic effect, the concomitant use of benzodiazepines and other CNS depressants, such as benzodiazepines and other sedative hypnotics, anxiolytics, tranquilizers, muscle relaxants, general anesthetics, antipsychotics, and other opioids, including...</description>
+          <description>Inducers of CYP3A4 The concomitant use of hydrocodone bitartrate and acetaminophen tablets and CYP3A4 inducers, such as rifampin, carbamazepine, and phenytoin, can decrease the plasma concentration of hydrocodone [see CLINICAL PHARMACOLOGY ], resulting in decreased efficacy or...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Mirtazapine</interacting_substance>
           <interacting_unii>A051Q2099Q</interacting_unii>
           <severity>Sedang</severity>
-          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans, 5-HT3 receptor antagonists, drugs that...</description>
+          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans,...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Linezolid</interacting_substance>
           <interacting_unii>ISQ9I6J12J</interacting_unii>
           <severity>Sedang</severity>
-          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans, 5-HT3 receptor antagonists, drugs that...</description>
+          <description>Serotonergic Drugs The concomitant use of opioids with other drugs that affect the serotonergic neurotransmitter system, such as selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs), tricyclic antidepressants (TCAs), triptans,...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -513,12 +483,12 @@
           <serious_count>11</serious_count>
         </reaction>
         <reaction>
-          <effect>Infusion related reaction</effect>
+          <effect>Infection</effect>
           <report_count>11</report_count>
           <serious_count>11</serious_count>
         </reaction>
         <reaction>
-          <effect>Infection</effect>
+          <effect>Infusion related reaction</effect>
           <report_count>11</report_count>
           <serious_count>11</serious_count>
         </reaction>
@@ -530,9 +500,9 @@
           <serious_count>10</serious_count>
         </reaction>
         <reaction>
-          <effect>Fatigue</effect>
-          <meddra_code>10016256</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q9690</wikidata_uri>
+          <effect>Hypersensitivity</effect>
+          <meddra_code>10020751</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q688164</wikidata_uri>
           <report_count>10</report_count>
           <serious_count>10</serious_count>
         </reaction>
@@ -735,14 +705,6 @@
       <contraindications>CONTRAINDICATIONS Ibuprofen tablets are contraindicated in patients with known hypersensitivity to Ibuprofen. Ibuprofen tablets should not be given to patients who have experienced asthma, urticaria, or allergic-type reactions after taking aspirin or other NSAIDs. Severe, rarely fatal, anaphylactic-like reactions to NSAIDs have been reported in such patients (see WARNINGS , Anaphylactoid Reactions , and PRECAUTIONS , Preexisting Asthma ). In the...</contraindications>
       <warnings>Cardiovascular Thrombotic Events Nonsteroidal anti-inflammatory drugs (NSAIDs) cause an increased risk of serious cardiovascular thrombotic events, including myocardial infarction and stroke, which can be fatal. This risk may occur early in treatment and may increase with duration of use [see Warnings and Precautions ]. Ibuprofen tablets are contraindicated in the setting of coronary artery bypass graft (CABG) surgery [see Contraindications and...</warnings>
       <drug_interactions_summary>Preexisting asthma Patients with asthma may have aspirin-sensitive asthma. The use of aspirin in patients with aspirin-sensitive asthma has been associated with severe bronchospasm, which can be fatal. Since cross reactivity, including bronchospasm, between aspirin and NSAIDs has been reported in such aspirin-sensitive patients, ibuprofen tablets should not be administered to patients with this form of aspirin sensitivity and should be used with caution in patients with preexisting asthma.</drug_interactions_summary>
-      <label_interactions>
-        <label_interaction>
-          <interacting_substance>Aspirin</interacting_substance>
-          <interacting_unii>R16CO5Y76E</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Preexisting asthma Patients with asthma may have aspirin-sensitive asthma.</description>
-        </label_interaction>
-      </label_interactions>
     </fda_label>
     <faers_safety_profile>
       <source>OpenFDA FAERS (Post-Marketing Patient Safety Reports)</source>
@@ -813,7 +775,7 @@
           <serious_count>7</serious_count>
         </reaction>
         <reaction>
-          <effect>Sedation</effect>
+          <effect>Nightmare</effect>
           <report_count>7</report_count>
           <serious_count>7</serious_count>
         </reaction>
@@ -988,30 +950,6 @@
           <description>Diuretics Clinical Impact: Clinical studies, as well as post-marketing observations, showed that NSAIDs reduced the natriuretic effect of loop diuretics (e.g., furosemide) and thiazide diuretics in some patients.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Warfarin</interacting_substance>
-          <interacting_unii>5Q7ZVV76EI</interacting_unii>
-          <severity>Berat</severity>
-          <description>$ Table 2: Clinically Significant Drug Interactions with Mefenamic Acid Drugs That Interfere with Hemostasis Clinical Impact: Mefenamic acid and anticoagulants such as warfarin have a synergistic effect on bleeding.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Aspirin</interacting_substance>
-          <interacting_unii>R16CO5Y76E</interacting_unii>
-          <severity>Berat</severity>
-          <description>Intervention: Monitor patients with concomitant use of mefenamic acid with anticoagulants (e.g.,warfarin), antiplatelet agents (e.g., aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding (see Warnings ; Hematologic Toxicity ) .</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Digoxin</interacting_substance>
-          <interacting_unii>73K4184T59</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Digoxin Clinical Impact: The concomitant use of mefenamic acid with digoxin has been reported to increase the serum concentration and prolong the half-life of digoxin.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Lithium</interacting_substance>
-          <interacting_unii>9FN79X2M3F</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Lithium Clinical Impact: NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance .</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Methotrexate</interacting_substance>
           <interacting_unii>YL5FZ2Y5U1</interacting_unii>
           <severity>Berat</severity>
@@ -1043,17 +981,7 @@
       <empirical_safety_score>91.9</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Nephrolithiasis</effect>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
           <effect>Hyperhidrosis</effect>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Sedation</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1066,6 +994,16 @@
         </reaction>
         <reaction>
           <effect>Nightmare</effect>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Sedation</effect>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Nephrolithiasis</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1175,46 +1113,16 @@
           <description>Diuretics Clinical Impact: Clinical studies, as well as post-marketing observations, showed that NSAIDs reduced the natriuretic effect of loop diuretics (e.g., furosemide) and thiazide diuretics in some patients.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Warfarin</interacting_substance>
-          <interacting_unii>5Q7ZVV76EI</interacting_unii>
-          <severity>Berat</severity>
-          <description>Table 3: Clinically Significant Drug Interactions with Diclofenac Drugs That Interfere with Hemostasis Clinical Impact: Diclofenac and anticoagulants such as warfarin have a synergistic effect on bleeding.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Aspirin</interacting_substance>
-          <interacting_unii>R16CO5Y76E</interacting_unii>
-          <severity>Berat</severity>
-          <description>Intervention: Monitor patients with concomitant use of diclofenac sodium topical solution with anticoagulants (e.g., warfarin), antiplatelet agents (e.g., aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [see Warnings and...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Digoxin</interacting_substance>
-          <interacting_unii>73K4184T59</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Digoxin Clinical Impact: The concomitant use of diclofenac with digoxin has been reported to increase the serum concentration and prolong the half-life of digoxin.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Lithium</interacting_substance>
-          <interacting_unii>9FN79X2M3F</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Lithium Clinical Impact: NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Methotrexate</interacting_substance>
           <interacting_unii>YL5FZ2Y5U1</interacting_unii>
           <severity>Berat</severity>
-          <description>Methotrexate Clinical Impact: Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e.g., neutropenia, thrombocytopenia, renal dysfunction) Intervention: During concomitant use of diclofenac sodium topical solution and methotrexate, monitor patients for methotrexate toxicity.</description>
+          <description>Methotrexate Clinical Impact: Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e.g., neutropenia, thrombocytopenia, renal dysfunction) Intervention: During concomitant use of diclofenac sodium topical solution and methotrexate, monitor...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Cyclosporine</interacting_substance>
           <interacting_unii>83HN0GTJ6D</interacting_unii>
           <severity>Sedang</severity>
           <description>Cyclosporine Clinical Impact: Concomitant use of diclofenac sodium topical solution and cyclosporine may increase cyclosporine's nephrotoxicity.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Diclofenac Sodium</interacting_substance>
-          <interacting_unii>QTG126297Q</interacting_unii>
-          <severity>Berat</severity>
-          <description>Intervention: Monitor patients with concomitant use of diclofenac sodium topical solution with anticoagulants (e.g., warfarin), antiplatelet agents (e.g., aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [see Warnings and...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -1269,12 +1177,12 @@
           <serious_count>24</serious_count>
         </reaction>
         <reaction>
-          <effect>Hepatic enzyme increased</effect>
+          <effect>Joint swelling</effect>
           <report_count>24</report_count>
           <serious_count>24</serious_count>
         </reaction>
         <reaction>
-          <effect>Joint swelling</effect>
+          <effect>Hepatic enzyme increased</effect>
           <report_count>24</report_count>
           <serious_count>24</serious_count>
         </reaction>
@@ -1469,16 +1377,16 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Coadministration with probenecid is not recommended. ( 7.1 ) Concomitant use of amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL with oral anticoagulants may increase the prolongation of prothrombin time. ( 7.2 ) Coadministration with allopurinol increases the risk of rash. ( 7.3 ) Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL may reduce efficacy of oral contraceptives. ( 7.4 ) 7.1 Probenecid Probenecid decreases the renal tubular secretion of...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Estradiol</interacting_substance>
-          <interacting_unii>4TI98Z838E</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Following administration of amoxicillin to pregnant women, a transient decrease in plasma concentration of total conjugated estriol, estriol-glucuronide, conjugated estrone, and estradiol has been noted.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Progesterone</interacting_substance>
           <interacting_unii>4G7DS2Q64Y</interacting_unii>
           <severity>Sedang</severity>
           <description>7.4 Oral Contraceptives Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL may affect intestinal flora, leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Estradiol</interacting_substance>
+          <interacting_unii>4TI98Z838E</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Following administration of amoxicillin to pregnant women, a transient decrease in plasma concentration of total conjugated estriol, estriol-glucuronide, conjugated estrone, and estradiol has been noted.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -1525,7 +1433,14 @@
           <serious_count>3</serious_count>
         </reaction>
         <reaction>
-          <effect>Hypothyroidism</effect>
+          <effect>Dyspnoea</effect>
+          <meddra_code>10013968</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Obstructive airways disorder</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1535,19 +1450,12 @@
           <serious_count>2</serious_count>
         </reaction>
         <reaction>
-          <effect>Nodule</effect>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Dyspnoea</effect>
-          <meddra_code>10013968</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
           <effect>Pain in extremity</effect>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Hypothyroidism</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1723,22 +1631,16 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Coadministration with probenecid is not recommended. ( 7.1 ) Concomitant use of amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL with oral anticoagulants may increase the prolongation of prothrombin time. ( 7.2 ) Coadministration with allopurinol increases the risk of rash. ( 7.3 ) Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL may reduce efficacy of oral contraceptives. ( 7.4 ) 7.1 Probenecid Probenecid decreases the renal tubular secretion of...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Amoxicillin</interacting_substance>
-          <interacting_unii>804826J2HU</interacting_unii>
+          <interacting_substance>Progesterone</interacting_substance>
+          <interacting_unii>4G7DS2Q64Y</interacting_unii>
           <severity>Sedang</severity>
-          <description>( 7.1 ) Concomitant use of amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL with oral anticoagulants may increase the prolongation of prothrombin time.</description>
+          <description>7.4 Oral Contraceptives Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL may affect intestinal flora, leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives.</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Estradiol</interacting_substance>
           <interacting_unii>4TI98Z838E</interacting_unii>
           <severity>Sedang</severity>
           <description>Following administration of amoxicillin to pregnant women, a transient decrease in plasma concentration of total conjugated estriol, estriol-glucuronide, conjugated estrone, and estradiol has been noted.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Progesterone</interacting_substance>
-          <interacting_unii>4G7DS2Q64Y</interacting_unii>
-          <severity>Sedang</severity>
-          <description>7.4 Oral Contraceptives Amoxicillin and clavulanate potassium for oral suspension, 600 mg/42.9 mg per 5 mL may affect intestinal flora, leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -1785,7 +1687,14 @@
           <serious_count>3</serious_count>
         </reaction>
         <reaction>
-          <effect>Hypothyroidism</effect>
+          <effect>Dyspnoea</effect>
+          <meddra_code>10013968</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Obstructive airways disorder</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1795,19 +1704,12 @@
           <serious_count>2</serious_count>
         </reaction>
         <reaction>
-          <effect>Nodule</effect>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Dyspnoea</effect>
-          <meddra_code>10013968</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
-          <report_count>2</report_count>
-          <serious_count>2</serious_count>
-        </reaction>
-        <reaction>
           <effect>Pain in extremity</effect>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Hypothyroidism</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -1985,28 +1887,16 @@
       <drug_interactions_summary>Drug Interactions: Specific drug interaction studies have not been conducted with ophthalmic ciprofloxacin. However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with transient elevations in serum creatinine in patients receiving cyclosporine concomitantly.</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Warfarin</interacting_substance>
-          <interacting_unii>5Q7ZVV76EI</interacting_unii>
+          <interacting_substance>Theophylline</interacting_substance>
+          <interacting_unii>0I55128JYK</interacting_unii>
           <severity>Sedang</severity>
-          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with transient elevations in serum creatinine in...</description>
+          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Cyclosporine</interacting_substance>
           <interacting_unii>83HN0GTJ6D</interacting_unii>
           <severity>Sedang</severity>
-          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with transient elevations in serum creatinine in...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Theophylline</interacting_substance>
-          <interacting_unii>0I55128JYK</interacting_unii>
-          <severity>Sedang</severity>
-          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with transient elevations in serum creatinine in...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Kafein (Caffeine)</interacting_substance>
-          <interacting_unii>3G6A5W338E</interacting_unii>
-          <severity>Sedang</severity>
-          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with transient elevations in serum creatinine in...</description>
+          <description>However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, enhance the effects of the oral anticoagulant, warfarin, and its derivatives, and has been associated with...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -2022,31 +1912,12 @@
       <empirical_safety_score>68.6</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Oedema</effect>
-          <report_count>8</report_count>
-          <serious_count>8</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Vomiting</effect>
-          <meddra_code>10047700</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q127076</wikidata_uri>
-          <report_count>8</report_count>
-          <serious_count>8</serious_count>
-        </reaction>
-        <reaction>
           <effect>Wheezing</effect>
           <report_count>8</report_count>
           <serious_count>8</serious_count>
         </reaction>
         <reaction>
-          <effect>Dyspnoea</effect>
-          <meddra_code>10013968</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
-          <report_count>8</report_count>
-          <serious_count>8</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Asthma</effect>
+          <effect>Oedema</effect>
           <report_count>8</report_count>
           <serious_count>8</serious_count>
         </reaction>
@@ -2063,19 +1934,38 @@
           <serious_count>8</serious_count>
         </reaction>
         <reaction>
-          <effect>Cough</effect>
-          <meddra_code>10011224</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q35805</wikidata_uri>
-          <report_count>3</report_count>
-          <serious_count>3</serious_count>
+          <effect>Dyspnoea</effect>
+          <meddra_code>10013968</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
+          <report_count>8</report_count>
+          <serious_count>8</serious_count>
         </reaction>
         <reaction>
-          <effect>Respiratory tract infection</effect>
+          <effect>Asthma</effect>
+          <report_count>8</report_count>
+          <serious_count>8</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Vomiting</effect>
+          <meddra_code>10047700</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q127076</wikidata_uri>
+          <report_count>8</report_count>
+          <serious_count>8</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Chest pain</effect>
           <report_count>3</report_count>
           <serious_count>3</serious_count>
         </reaction>
         <reaction>
           <effect>Nasal oedema</effect>
+          <report_count>3</report_count>
+          <serious_count>3</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Cough</effect>
+          <meddra_code>10011224</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q35805</wikidata_uri>
           <report_count>3</report_count>
           <serious_count>3</serious_count>
         </reaction>
@@ -2211,7 +2101,7 @@
           <serious_count>3</serious_count>
         </reaction>
         <reaction>
-          <effect>Productive cough</effect>
+          <effect>Therapeutic product effect incomplete</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -2226,9 +2116,7 @@
           <serious_count>2</serious_count>
         </reaction>
         <reaction>
-          <effect>Hypertension</effect>
-          <meddra_code>10020772</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q41861</wikidata_uri>
+          <effect>Productive cough</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -2335,22 +2223,17 @@
       <empirical_safety_score>96.8</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Cytokine increased</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Family stress</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Emotional distress</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Deformity</effect>
+          <effect>Therapeutic product effect incomplete</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Family stress</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2362,19 +2245,24 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Renal failure</effect>
-          <meddra_code>10038435</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q476921</wikidata_uri>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Finger amputation</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
+          <effect>Deformity</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
           <effect>Self esteem decreased</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Renal failure</effect>
+          <meddra_code>10038435</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q476921</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2386,7 +2274,7 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Therapeutic product effect incomplete</effect>
+          <effect>Cytokine increased</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2483,6 +2371,12 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Do not exceed doses greater than 20 mg daily of simvastatin. ( 7.2 ) 7.1 Impact of Other Drugs on Amlodipine CYP3A Inhibitors Co-administration with CYP3A inhibitors (moderate and strong) results in increased systemic exposure to amlodipine and may require dose reduction. Monitor for symptoms of hypotension and edema when amlodipine is co-administered with CYP3A inhibitors to determine the need for dose adjustment [see CLINICAL PHARMACOLOGY ( 12.3 )] . CYP3A Inducers No information is available on the quantitative effects...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
+          <interacting_substance>Simvastatin</interacting_substance>
+          <interacting_unii>AGG2FN16EV</interacting_unii>
+          <severity>Sedang</severity>
+          <description>7 DRUG INTERACTIONS Do not exceed doses greater than 20 mg daily of simvastatin.</description>
+        </label_interaction>
+        <label_interaction>
           <interacting_substance>Cyclosporine</interacting_substance>
           <interacting_unii>83HN0GTJ6D</interacting_unii>
           <severity>Sedang</severity>
@@ -2493,12 +2387,6 @@
           <interacting_unii>WM0HAQ4WNM</interacting_unii>
           <severity>Sedang</severity>
           <description>Immunosuppressants Amlodipine may increase the systemic exposure of cyclosporine or tacrolimus when co-administered.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Simvastatin</interacting_substance>
-          <interacting_unii>AGG2FN16EV</interacting_unii>
-          <severity>Sedang</severity>
-          <description>7 DRUG INTERACTIONS Do not exceed doses greater than 20 mg daily of simvastatin.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -2543,14 +2431,14 @@
           <serious_count>15</serious_count>
         </reaction>
         <reaction>
-          <effect>Vomiting</effect>
-          <meddra_code>10047700</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q127076</wikidata_uri>
+          <effect>Drug hypersensitivity</effect>
           <report_count>15</report_count>
           <serious_count>15</serious_count>
         </reaction>
         <reaction>
-          <effect>Drug hypersensitivity</effect>
+          <effect>Vomiting</effect>
+          <meddra_code>10047700</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q127076</wikidata_uri>
           <report_count>15</report_count>
           <serious_count>15</serious_count>
         </reaction>
@@ -2773,34 +2661,34 @@
       <drug_interactions_summary>Drug Interactions: Captopril : Hypotension—Patients On Diuretic Therapy : Patients on diuretics and especially those in whom diuretic therapy was recently instituted, as well as those on severe dietary salt restrictions or dialysis, may occasionally experience a precipitous reduction of blood pressure usually within the first hour after receiving the initial dose of captopril. The possibility of hypotensive effects with captopril can be minimized by either discontinuing the diuretic or increasing the salt intake approximately one week prior to...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Aspirin</interacting_substance>
-          <interacting_unii>R16CO5Y76E</interacting_unii>
+          <interacting_substance>Nitroglycerin</interacting_substance>
+          <interacting_unii>G59M7S0WS3</interacting_unii>
           <severity>Sedang</severity>
-          <description>Other non-steroidal anti-inflammatory agents (e.g., aspirin) may also have this effect.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Lithium</interacting_substance>
-          <interacting_unii>9FN79X2M3F</interacting_unii>
-          <severity>Berat</severity>
-          <description>Lithium : Increased serum lithium levels and symptoms of lithium toxicity have been reported in patients receiving concomitant lithium and ACE inhibitor therapy.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Hydrochlorothiazide : When administered concurrently the following drugs may interact with thiazide diuretics: Alcohol, Barbiturates, or Narcotics : potentiation of orthostatic hypotension may occur.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Corticotropin</interacting_substance>
-          <interacting_unii>K0U68Q2TXA</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Amphotericin B, Corticosteroids, or Corticotropin (ACTH) : may intensify electrolyte imbalance, particularly hypokalemia.</description>
+          <description>Agents Having Vasodilator Activity : Data on the effect of concomitant use of other vasodilators in patients receiving captopril for heart failure are not available; therefore, nitroglycerin or other nitrates (as used for management of angina) or other drugs having vasodilator...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Spironolactone</interacting_substance>
           <interacting_unii>27O7W4T232</interacting_unii>
           <severity>Sedang</severity>
           <description>Potassium-sparing diuretics such as spironolactone, triamterene, or amiloride, or potassium supplements, should be given only for documented hypokalemia, and then with caution, since they may lead to a significant increase of serum potassium.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Hydrochlorothiazide</interacting_substance>
+          <interacting_unii>0J48LPH2TH</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Gold : Nitritoid reactions (symptoms include facial flushing, nausea, vomiting and hypotension) have been reported rarely in patients on therapy with injectable gold (sodium aurothiomalate) and concomitant ACE inhibitor therapy including captopril and hydrochlorothiazide tablets.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Amphotericin B</interacting_substance>
+          <interacting_unii>7XU7A7DROE</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Amphotericin B, Corticosteroids, or Corticotropin (ACTH) : may intensify electrolyte imbalance, particularly hypokalemia.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Corticotropin</interacting_substance>
+          <interacting_unii>K0U68Q2TXA</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Amphotericin B, Corticosteroids, or Corticotropin (ACTH) : may intensify electrolyte imbalance, particularly hypokalemia.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -2816,7 +2704,22 @@
       <empirical_safety_score>61.5</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Loss of personal independence in daily activities</effect>
+          <effect>Fracture</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Prescription drug used without a prescription</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Affect lability</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Restlessness</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2828,36 +2731,7 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Anxiety</effect>
-          <meddra_code>10002855</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q154430</wikidata_uri>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Prescription drug used without a prescription</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Deafness</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Delirium</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Affect lability</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Hypokalaemia</effect>
-          <meddra_code>10021015</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q851153</wikidata_uri>
+          <effect>Poor quality sleep</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2867,7 +2741,17 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Hypoacusis</effect>
+          <effect>Immobile</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Listless</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Loss of personal independence in daily activities</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -2967,16 +2851,10 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Avoid concomitant use with aliskiren in patients with estimated glomerular filtration rate (eGFR) less than 60. ( 7.1 ) Potassium-sparing diuretics: May lead to increased serum potassium. ( 7.2 ) Nonsteroidal Anti-Inflammatory Drugs (NSAIDs): May lead to increased risk of renal impairment. ( 7.3 ) Lithium: Increased risk of lithium toxicity. ( 7.4 ) 7.1 Dual Blockade of the Renin-Angiotensin-Aldosterone System Concomitant use of ENTRESTO with an ACE inhibitor is contraindicated because of the increased risk of angioedema...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Lithium</interacting_substance>
-          <interacting_unii>9FN79X2M3F</interacting_unii>
-          <severity>Berat</severity>
-          <description>( 7.3 ) Lithium: Increased risk of lithium toxicity.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Spironolactone</interacting_substance>
           <interacting_unii>27O7W4T232</interacting_unii>
           <severity>Sedang</severity>
-          <description>7.2 Potassium-Sparing Diuretics As with other drugs that block angiotensin II or its effects, concomitant use of potassium-sparing diuretics (e.g., spironolactone, triamterene, amiloride), potassium supplements, or salt substitutes containing potassium may lead to increases in serum potassium [see Warnings and...</description>
+          <description>7.2 Potassium-Sparing Diuretics As with other drugs that block angiotensin II or its effects, concomitant use of potassium-sparing diuretics (e.g., spironolactone, triamterene, amiloride), potassium supplements, or salt substitutes containing potassium may lead to increases in...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -3032,19 +2910,12 @@
           <serious_count>2</serious_count>
         </reaction>
         <reaction>
-          <effect>Feeling abnormal</effect>
-          <report_count>2</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Influenza</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
         <reaction>
-          <effect>Pain</effect>
-          <meddra_code>10033371</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q81938</wikidata_uri>
+          <effect>Herpes zoster</effect>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -3052,6 +2923,13 @@
           <effect>Pruritus</effect>
           <meddra_code>10037087</meddra_code>
           <wikidata_uri>http://www.wikidata.org/entity/Q199602</wikidata_uri>
+          <report_count>2</report_count>
+          <serious_count>2</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Pain</effect>
+          <meddra_code>10033371</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q81938</wikidata_uri>
           <report_count>2</report_count>
           <serious_count>2</serious_count>
         </reaction>
@@ -3243,6 +3121,20 @@
       <contraindications>CONTRAINDICATIONS Bisoprolol fumarate and hydrochlorothiazide tablets are contraindicated in patients in cardiogenic shock, overt cardiac failure (see WARNINGS ), second or third degree AV block, marked sinus bradycardia, anuria, and hypersensitivity to either component of this product or to other sulfonamide-derived drugs.</contraindications>
       <warnings>WARNINGS Cardiac Failure In general, beta-blocking agents should be avoided in patients with overt congestive failure. However, in some patients with compensated cardiac failure, it may be necessary to utilize these agents. In such situations, they must be used cautiously. Patients Without a History of Cardiac Failure Continued depression of the myocardium with beta-blockers can, in some patients, precipitate cardiac failure. At the first signs...</warnings>
       <drug_interactions_summary>Drug Interactions Bisoprolol fumarate and hydrochlorothiazide tablets may potentiate the action of other antihypertensive agents used concomitantly. Bisoprolol fumarate and hydrochlorothiazide tablets should not be combined with other beta-blocking agents. Patients receiving catecholamine-depleting drugs, such as reserpine or guanethidine, should be closely monitored because the added beta-adrenergic blocking action of bisoprolol fumarate may produce excessive reduction of sympathetic activity. In patients receiving concurrent therapy with...</drug_interactions_summary>
+      <label_interactions>
+        <label_interaction>
+          <interacting_substance>Hydrochlorothiazide</interacting_substance>
+          <interacting_unii>0J48LPH2TH</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Drug Interactions Bisoprolol fumarate and hydrochlorothiazide tablets may potentiate the action of other antihypertensive agents used concomitantly.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Clonidine</interacting_substance>
+          <interacting_unii>MN3L5RMN02</interacting_unii>
+          <severity>Sedang</severity>
+          <description>In patients receiving concurrent therapy with clonidine, if therapy is to be discontinued, it is suggested that bisoprolol fumarate and hydrochlorothiazide tablets be discontinued for several days before the withdrawal of clonidine.</description>
+        </label_interaction>
+      </label_interactions>
     </fda_label>
     <faers_safety_profile>
       <source>OpenFDA FAERS (Post-Marketing Patient Safety Reports)</source>
@@ -3506,10 +3398,16 @@
       <drug_interactions_summary>Drug Interactions Furosemide may increase the ototoxic potential of aminoglycoside antibiotics, especially in the presence of impaired renal function. Except in life-threatening situations, avoid this combination. Furosemide should not be used concomitantly with ethacrynic acid because of the possibility of ototoxicity. Patients receiving high doses of salicylates concomitantly with furosemide, as in rheumatic disease, may experience salicylate toxicity at lower doses because of competitive renal excretory sites. There is a risk of ototoxic...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Lithium</interacting_substance>
-          <interacting_unii>9FN79X2M3F</interacting_unii>
-          <severity>Berat</severity>
-          <description>Lithium generally should not be given with diuretics because they reduce lithium's renal clearance and add a high risk of lithium toxicity.</description>
+          <interacting_substance>Cisplatin</interacting_substance>
+          <interacting_unii>Q20Q21Q62J</interacting_unii>
+          <severity>Sedang</severity>
+          <description>There is a risk of ototoxic effects if cisplatin and furosemide are given concomitantly.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Phenytoin interferes directly with renal action of furosemide.</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Methotrexate</interacting_substance>
@@ -3522,18 +3420,6 @@
           <interacting_unii>83HN0GTJ6D</interacting_unii>
           <severity>Sedang</severity>
           <description>Concomitant use of cyclosporine and furosemide is associated with increased risk of gouty arthritis secondary to furosemide-induced hyperurecemia and cyclosporine impairment of renal urate excretion.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Phenytoin interferes directly with renal action of furosemide.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Cisplatin</interacting_substance>
-          <interacting_unii>Q20Q21Q62J</interacting_unii>
-          <severity>Sedang</severity>
-          <description>There is a risk of ototoxic effects if cisplatin and furosemide are given concomitantly.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -3804,22 +3690,16 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Table 4 presents clinically significant drug interactions with ZITUVIMET: Table 4: Clinically Significant Drug Interactions with ZITUVIMET Carbonic Anhydrase Inhibitors Clinical Impact: Carbonic anhydrase inhibitors frequently cause a decrease in serum bicarbonate and induce non-anion gap, hyperchloremic metabolic acidosis. Concomitant use of these drugs with ZITUVIMET may increase the risk for lactic acidosis. Intervention: Consider more frequent monitoring of these patients. Examples: Topiramate, zonisamide, acetazolamide...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Examples: Thiazides and other diuretics, corticosteroids, phenothiazines, thyroid products, estrogens, oral contraceptives, phenytoin, nicotinic acid, sympathomimetics, calcium channel blockers, and isoniazid.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Alcohol Clinical Impact: Alcohol is known to potentiate the effect of metformin on lactate metabolism.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Topiramate</interacting_substance>
           <interacting_unii>0H73WJJ391</interacting_unii>
           <severity>Sedang</severity>
           <description>Examples: Topiramate, zonisamide, acetazolamide or dichlorphenamide.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Examples: Thiazides and other diuretics, corticosteroids, phenothiazines, thyroid products, estrogens, oral contraceptives, phenytoin, nicotinic acid, sympathomimetics, calcium channel blockers, and isoniazid.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -4086,46 +3966,52 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Certain medications may affect glucose metabolism, requiring glimepiride tablets dose adjustment and close monitoring of blood glucose ( 7.1 ). Miconazole: Severe hypoglycemia can occur when glimepiride and oral miconazole are used concomitantly. ( 7.2 ). Cytochrome P450 2C9 interactions: Inhibitors and inducers of cytochrome P450 2C9 may affect glycemic control by altering glimepiride plasma concentrations ( 7.3 ). Colesevelam: Coadministration may reduce glimepiride absorption. Glimepiride should be administered at least...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and clozapine), barbiturates, diazoxide,...</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Fluconazole</interacting_substance>
           <interacting_unii>8VZV102JFY</interacting_unii>
           <severity>Sedang</severity>
-          <description>The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, angiotensin converting enzyme (ACE) inhibitors, H 2 receptor...</description>
+          <description>The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, angiotensin converting...</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
+          <interacting_substance>Clarithromycin</interacting_substance>
+          <interacting_unii>H1250JIK0A</interacting_unii>
           <severity>Sedang</severity>
-          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and clozapine), barbiturates, diazoxide,...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Both acute and chronic alcohol intake may potentiate or weaken the glucose-lowering action of glimepiride in an unpredictable fashion.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Olanzapine</interacting_substance>
-          <interacting_unii>N7U69T4SZR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and clozapine), barbiturates, diazoxide,...</description>
+          <description>The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, angiotensin converting...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Somatropin</interacting_substance>
           <interacting_unii>NQX9KB6PCL</interacting_unii>
           <severity>Sedang</severity>
-          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and clozapine), barbiturates, diazoxide,...</description>
+          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and...</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Olanzapine</interacting_substance>
+          <interacting_unii>N7U69T4SZR</interacting_unii>
+          <severity>Sedang</severity>
+          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Clozapine</interacting_substance>
           <interacting_unii>J60AR2IKIC</interacting_unii>
           <severity>Sedang</severity>
-          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and clozapine), barbiturates, diazoxide,...</description>
+          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and...</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
+          <severity>Sedang</severity>
+          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and...</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Epinephrine</interacting_substance>
+          <interacting_unii>YKH834O4BH</interacting_unii>
+          <severity>Sedang</severity>
+          <description>The following are examples of medications that may reduce the glucose-lowering effect of sulfonylureas including glimepiride, leading to worsening glycemic control: danazol, glucagon, somatropin, protease inhibitors, atypical antipsychotic medications (e.g., olanzapine and...</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Clonidine</interacting_substance>
+          <interacting_unii>MN3L5RMN02</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Beta-blockers, clonidine, and reserpine may lead to either potentiation or weakening of glimepiride’s glucose-lowering effect.</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -4158,24 +4044,22 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Diplopia</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Blindness</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Abdominal discomfort</effect>
+          <effect>Diplopia</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Drug hypersensitivity</effect>
           <report_count>1</report_count>
           <serious_count>0</serious_count>
         </reaction>
         <reaction>
-          <effect>Dizziness</effect>
-          <meddra_code>10013573</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q135907</wikidata_uri>
+          <effect>Abdominal discomfort</effect>
           <report_count>1</report_count>
           <serious_count>0</serious_count>
         </reaction>
@@ -4187,12 +4071,14 @@
           <serious_count>0</serious_count>
         </reaction>
         <reaction>
-          <effect>Nodule</effect>
+          <effect>Dizziness</effect>
+          <meddra_code>10013573</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q135907</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>0</serious_count>
         </reaction>
         <reaction>
-          <effect>Drug hypersensitivity</effect>
+          <effect>Weight increased</effect>
           <report_count>1</report_count>
           <serious_count>0</serious_count>
         </reaction>
@@ -4303,6 +4189,12 @@
       <drug_interactions_summary>Drug Interactions The hypoglycemic action of sulfonylureas may be potentiated by certain drugs including non-steroidal anti-inflammatory agents and other drugs that are highly protein bound, salicylates, sulfonamides, chloramphenicol, probenecid, coumarins, monoamine oxidase inhibitors, and beta adrenergic blocking agents. When such drugs are administered to a patient receiving glyburide, the patient should be observed closely for hypoglycemia. When such drugs are withdrawn from a patient receiving glyburide, the patient should be observed...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
+          <severity>Sedang</severity>
+          <description>These drugs include the thiazides and other diuretics, corticosteroids, phenothiazines, thyroid products, estrogens, oral contraceptives, phenytoin, nicotinic acid, sympathomimetics, calcium channel blocking drugs, and isoniazid.</description>
+        </label_interaction>
+        <label_interaction>
           <interacting_substance>Ciprofloxacin</interacting_substance>
           <interacting_unii>4BA73M5E37</interacting_unii>
           <severity>Sedang</severity>
@@ -4313,12 +4205,6 @@
           <interacting_unii>786Z46389E</interacting_unii>
           <severity>Sedang</severity>
           <description>Metformin In a single-dose interaction study in NIDDM subjects, decreases in glyburide AUC and C max were observed, but were highly variable.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>These drugs include the thiazides and other diuretics, corticosteroids, phenothiazines, thyroid products, estrogens, oral contraceptives, phenytoin, nicotinic acid, sympathomimetics, calcium channel blocking drugs, and isoniazid.</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Topiramate</interacting_substance>
@@ -4340,13 +4226,6 @@
       <empirical_safety_score>68.9</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Dizziness</effect>
-          <meddra_code>10013573</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q135907</wikidata_uri>
-          <report_count>2</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Headache</effect>
           <meddra_code>10019211</meddra_code>
           <wikidata_uri>http://www.wikidata.org/entity/Q86</wikidata_uri>
@@ -4354,7 +4233,19 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Extensor plantar response</effect>
+          <effect>Dizziness</effect>
+          <meddra_code>10013573</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q135907</wikidata_uri>
+          <report_count>2</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Hypoglycaemic coma</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Hypoglycaemic encephalopathy</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -4366,22 +4257,17 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Loss of consciousness</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Hypoglycaemic coma</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Hyperreflexia</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Hypoglycaemic encephalopathy</effect>
+          <effect>Extensor plantar response</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Loss of consciousness</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -4498,13 +4384,6 @@
       <empirical_safety_score>69.2</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Malaise</effect>
-          <meddra_code>10025482</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q1458247</wikidata_uri>
-          <report_count>2</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
           <effect>Headache</effect>
           <meddra_code>10019211</meddra_code>
           <wikidata_uri>http://www.wikidata.org/entity/Q86</wikidata_uri>
@@ -4512,17 +4391,19 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Loss of personal independence in daily activities</effect>
+          <effect>Malaise</effect>
+          <meddra_code>10025482</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q1458247</wikidata_uri>
+          <report_count>2</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Lung diffusion test abnormal</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Obstructive airways disorder</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Sleep disorder due to a general medical condition</effect>
+          <effect>Wheezing</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -4539,7 +4420,7 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Wheezing</effect>
+          <effect>Sleep disorder due to a general medical condition</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -4549,7 +4430,12 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Lung diffusion test abnormal</effect>
+          <effect>Obstructive airways disorder</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Loss of personal independence in daily activities</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -4657,6 +4543,12 @@
       <drug_interactions_summary>Drug-Drug Interactions: No clinically significant drug interactions have been found with theophylline at a low dose, azithromycin, pseudoephedrine, ketoconazole, or erythromycin. There was a small decrease in the clearance of cetirizine caused by a 400-mg dose of theophylline; it is possible that larger theophylline doses could have a greater effect.</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
+          <interacting_substance>Theophylline</interacting_substance>
+          <interacting_unii>0I55128JYK</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Drug-Drug Interactions: No clinically significant drug interactions have been found with theophylline at a low dose, azithromycin, pseudoephedrine, ketoconazole, or erythromycin.</description>
+        </label_interaction>
+        <label_interaction>
           <interacting_substance>Azithromycin</interacting_substance>
           <severity>Sedang</severity>
           <description>Drug-Drug Interactions: No clinically significant drug interactions have been found with theophylline at a low dose, azithromycin, pseudoephedrine, ketoconazole, or erythromycin.</description>
@@ -4664,12 +4556,6 @@
         <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
           <interacting_unii>R9400W927I</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Drug-Drug Interactions: No clinically significant drug interactions have been found with theophylline at a low dose, azithromycin, pseudoephedrine, ketoconazole, or erythromycin.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Theophylline</interacting_substance>
-          <interacting_unii>0I55128JYK</interacting_unii>
           <severity>Sedang</severity>
           <description>Drug-Drug Interactions: No clinically significant drug interactions have been found with theophylline at a low dose, azithromycin, pseudoephedrine, ketoconazole, or erythromycin.</description>
         </label_interaction>
@@ -4728,17 +4614,17 @@
           <serious_count>17</serious_count>
         </reaction>
         <reaction>
-          <effect>Impaired healing</effect>
-          <report_count>16</report_count>
-          <serious_count>16</serious_count>
-        </reaction>
-        <reaction>
           <effect>Joint swelling</effect>
           <report_count>16</report_count>
           <serious_count>16</serious_count>
         </reaction>
         <reaction>
-          <effect>Rheumatoid arthritis</effect>
+          <effect>Impaired healing</effect>
+          <report_count>16</report_count>
+          <serious_count>16</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Hand deformity</effect>
           <report_count>16</report_count>
           <serious_count>16</serious_count>
         </reaction>
@@ -4969,17 +4855,17 @@
           <serious_count>0</serious_count>
         </reaction>
         <reaction>
-          <effect>Acute respiratory distress syndrome</effect>
+          <effect>Food intolerance</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Subcutaneous emphysema</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
           <effect>Herpes simplex</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Rhinorrhoea</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5105,10 +4991,10 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS No specific drug interaction studies have been conducted with Hydrocodone Polistirex and Chlorpheniramine Polistirex. Phenytoin : Avoid concomitant use; may increase phenytoin levels. ( 7.4 ) Serotonergic drugs : Concomitant use may result in serotonin syndrome. Discontinue if serotonin syndrome is suspected. ( 7.6 ) Monoamine Oxidase Inhibitors (MAOIs): Can potentiate the effects of hydrocodone. Avoid concomitant use in patients receiving MAOIs or within 14 days of stopping an MAOI. ( 7.7 ) Muscle relaxants : Avoid...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>7.3 CYP3A4 Inducers The concomitant use of Hydrocodone Polistirex and Chlorpheniramine Polistirex and CYP3A4 inducers such as rifampin, carbamazepine, or phenytoin, can decrease the plasma concentration of hydrocodone [ see Clinical Pharmacology (12.3) ], resulting in decreased efficacy or onset of a withdrawal...</description>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
+          <severity>Berat</severity>
+          <description>Phenytoin : Avoid concomitant use; may increase phenytoin levels.</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
@@ -5117,22 +5003,10 @@
           <description>ketoconazole), or protease inhibitors (e.g., ritonavir), can increase the plasma concentration of hydrocodone, resulting in increased or prolonged opioid effects.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Berat</severity>
-          <description>Phenytoin : Avoid concomitant use; may increase phenytoin levels.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Carbamazepine</interacting_substance>
           <interacting_unii>33CM23913M</interacting_unii>
           <severity>Sedang</severity>
-          <description>7.3 CYP3A4 Inducers The concomitant use of Hydrocodone Polistirex and Chlorpheniramine Polistirex and CYP3A4 inducers such as rifampin, carbamazepine, or phenytoin, can decrease the plasma concentration of hydrocodone [ see Clinical Pharmacology (12.3) ], resulting in decreased efficacy or onset of a withdrawal...</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Etanol (Alkohol)</interacting_substance>
-          <interacting_unii>3K9958V90M</interacting_unii>
-          <severity>Berat</severity>
-          <description>( 5.9 , 7.10 ) 7.1 Alcohol Concomitant use of alcohol with Hydrocodone Polistirex and Chlorpheniramine Polistirex can result in an increase of hydrocodone plasma levels and potentially fatal overdose of hydrocodone.</description>
+          <description>7.3 CYP3A4 Inducers The concomitant use of Hydrocodone Polistirex and Chlorpheniramine Polistirex and CYP3A4 inducers such as rifampin, carbamazepine, or phenytoin, can decrease the plasma concentration of hydrocodone [ see Clinical Pharmacology (12.3) ], resulting in decreased...</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -5170,12 +5044,17 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
+          <effect>Toxic epidermal necrolysis</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
           <effect>Drug hypersensitivity</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Toxic epidermal necrolysis</effect>
+          <effect>Suspected off label use</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5186,11 +5065,6 @@
         </reaction>
         <reaction>
           <effect>Diffuse large B-cell lymphoma refractory</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Suspected off label use</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5304,52 +5178,22 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Tables 3 and 4 include drugs with clinically important drug interactions and interaction with diagnostics when administered concomitantly with omeprazole and instructions for preventing or managing them. Consult the labeling of concomitantly used drugs to obtain further information about interactions with PPIs. Table 3: Clinically Relevant Interactions Affecting Drugs Co-Administered with Omeprazole and Interaction with Diagnostics Antiretrovirals Clinical Impact: The effect of PPIs on antiretroviral drugs is variable. The...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Amoxicillin</interacting_substance>
-          <interacting_unii>804826J2HU</interacting_unii>
-          <severity>Kontraindikasi</severity>
-          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Warfarin</interacting_substance>
-          <interacting_unii>5Q7ZVV76EI</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Warfarin Clinical Impact: Increased INR and prothrombin time in patients receiving PPIs, including omeprazole, and warfarin concomitantly.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Clopidogrel</interacting_substance>
-          <interacting_unii>A74586SNO7</interacting_unii>
-          <severity>Sedang</severity>
-          <description>CYP2C19 Substrates (e.g., clopidogrel, citalopram, cilostazol, phenytoin, diazepam) Clopidogrel Clinical Impact: Concomitant use of omeprazole 80 mg results in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [ see Clinical Pharmacology (12.3) ].</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Digoxin</interacting_substance>
-          <interacting_unii>73K4184T59</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Digoxin Clinical Impact: Potential for increased exposure of digoxin [see Clinical Pharmacology (12.3) ].</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Methotrexate</interacting_substance>
           <interacting_unii>YL5FZ2Y5U1</interacting_unii>
           <severity>Sedang</severity>
           <description>Methotrexate Clinical Impact: Concomitant use of omeprazole with methotrexate (primarily at high dose) may elevate and prolong serum concentrations of methotrexate and/or its metabolite hydroxymethotrexate, possibly leading to methotrexate toxicities.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Cyclosporine</interacting_substance>
-          <interacting_unii>83HN0GTJ6D</interacting_unii>
+          <interacting_substance>Clopidogrel</interacting_substance>
+          <interacting_unii>A74586SNO7</interacting_unii>
           <severity>Sedang</severity>
-          <description>Other Clinical Impact: There have been clinical reports of interactions with other drugs metabolized via the cytochrome P450 system (e.g., cyclosporine, disulfiram).</description>
+          <description>CYP2C19 Substrates (e.g., clopidogrel, citalopram, cilostazol, phenytoin, diazepam) Clopidogrel Clinical Impact: Concomitant use of omeprazole 80 mg results in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [ see...</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Tacrolimus</interacting_substance>
-          <interacting_unii>WM0HAQ4WNM</interacting_unii>
+          <interacting_substance>Phenytoin</interacting_substance>
+          <interacting_unii>6158TKW0C5</interacting_unii>
           <severity>Sedang</severity>
-          <description>Tacrolimus Clinical Impact: Potential for increased exposure of tacrolimus, especially in transplant patients who are intermediate or poor metabolizers of CYP2C19.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>John’s Wort, rifampin: Avoid</description>
+          <description>CYP2C19 Substrates (e.g., clopidogrel, citalopram, cilostazol, phenytoin, diazepam) Clopidogrel Clinical Impact: Concomitant use of omeprazole 80 mg results in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [ see...</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
@@ -5358,16 +5202,28 @@
           <description>Drugs Dependent on Gastric pH for Absorption (e.g., iron salts, erlotinib, dasatinib, nilotinib, mycophenolate mofetil, ketoconazole/itraconazole) Clinical Impact: Omeprazole can reduce the absorption of other drugs due to its effect on reducing intragastric acidity.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Phenytoin</interacting_substance>
-          <interacting_unii>6158TKW0C5</interacting_unii>
-          <severity>Sedang</severity>
-          <description>CYP2C19 Substrates (e.g., clopidogrel, citalopram, cilostazol, phenytoin, diazepam) Clopidogrel Clinical Impact: Concomitant use of omeprazole 80 mg results in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [ see Clinical Pharmacology (12.3) ].</description>
+          <interacting_substance>Clarithromycin</interacting_substance>
+          <interacting_unii>H1250JIK0A</interacting_unii>
+          <severity>Kontraindikasi</severity>
+          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Diazepam</interacting_substance>
-          <interacting_unii>Q3JTX2Q7TU</interacting_unii>
+          <interacting_substance>Amoxicillin</interacting_substance>
+          <interacting_unii>804826J2HU</interacting_unii>
+          <severity>Kontraindikasi</severity>
+          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Tacrolimus</interacting_substance>
+          <interacting_unii>WM0HAQ4WNM</interacting_unii>
           <severity>Sedang</severity>
-          <description>CYP2C19 Substrates (e.g., clopidogrel, citalopram, cilostazol, phenytoin, diazepam) Clopidogrel Clinical Impact: Concomitant use of omeprazole 80 mg results in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [ see Clinical Pharmacology (12.3) ].</description>
+          <description>Tacrolimus Clinical Impact: Potential for increased exposure of tacrolimus, especially in transplant patients who are intermediate or poor metabolizers of CYP2C19.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Cyclosporine</interacting_substance>
+          <interacting_unii>83HN0GTJ6D</interacting_unii>
+          <severity>Sedang</severity>
+          <description>Other Clinical Impact: There have been clinical reports of interactions with other drugs metabolized via the cytochrome P450 system (e.g., cyclosporine, disulfiram).</description>
         </label_interaction>
       </label_interactions>
     </fda_label>
@@ -5383,9 +5239,17 @@
       <empirical_safety_score>88.8</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Confusional state</effect>
-          <meddra_code>10010305</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q1132993</wikidata_uri>
+          <effect>COVID-19</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Rectal haemorrhage</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Frequent bowel movements</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5395,34 +5259,14 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Parosmia</effect>
+          <effect>Confusional state</effect>
+          <meddra_code>10010305</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q1132993</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Somnolence</effect>
-          <meddra_code>10041349</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q1137326</wikidata_uri>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Haematochezia</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Tubulointerstitial nephritis</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Gingival pain</effect>
-          <report_count>1</report_count>
-          <serious_count>1</serious_count>
-        </reaction>
-        <reaction>
-          <effect>Catarrh</effect>
+          <effect>Bronchiectasis</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5432,7 +5276,17 @@
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Alcohol poisoning</effect>
+          <effect>Pulmonary embolism</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Migraine</effect>
+          <report_count>1</report_count>
+          <serious_count>1</serious_count>
+        </reaction>
+        <reaction>
+          <effect>Deep vein thrombosis</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
@@ -5546,40 +5400,16 @@
       <drug_interactions_summary>7 DRUG INTERACTIONS Tables 2 and 3 include drugs with clinically important drug interactions and interaction with diagnostics when administered concomitantly with lansoprazole delayed release capsules and instructions for preventing or managing them. Consult the labeling of concomitantly used drugs to obtain further information about interactions with PPIs. Table 2. Clinically Relevant Interactions Affecting Drugs Co-Administered with Lansoprazole Delayed Release Capsules and Interactions with Diagnostics Antiretrovirals Clinical Impact: The...</drug_interactions_summary>
       <label_interactions>
         <label_interaction>
-          <interacting_substance>Amoxicillin</interacting_substance>
-          <interacting_unii>804826J2HU</interacting_unii>
-          <severity>Kontraindikasi</severity>
-          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Warfarin</interacting_substance>
-          <interacting_unii>5Q7ZVV76EI</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Warfarin Clinical Impact: Increased INR and prothrombin time in patients receiving PPIs and warfarin concomitantly.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Digoxin</interacting_substance>
-          <interacting_unii>73K4184T59</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Digoxin Clinical Impact: Potential for increased exposure of digoxin Intervention : Monitor digoxin concentrations.</description>
-        </label_interaction>
-        <label_interaction>
           <interacting_substance>Methotrexate</interacting_substance>
           <interacting_unii>YL5FZ2Y5U1</interacting_unii>
           <severity>Sedang</severity>
           <description>Methotrexate Clinical Impact: Concomitant use of PPIs with methotrexate (primarily at high dose) may elevate and prolong serum concentrations of methotrexate and/or its metabolite hydroxymethotrexate, possibly leading to methotrexate toxicities.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Tacrolimus</interacting_substance>
-          <interacting_unii>WM0HAQ4WNM</interacting_unii>
+          <interacting_substance>Theophylline</interacting_substance>
+          <interacting_unii>0I55128JYK</interacting_unii>
           <severity>Sedang</severity>
-          <description>Tacrolimus Clinical Impact: Potentially increased exposure of tacrolimus, especially in transplant patients who are intermediate or poor metabolizers of CYP2C19.</description>
-        </label_interaction>
-        <label_interaction>
-          <interacting_substance>Rifampin</interacting_substance>
-          <interacting_unii>VJT6J7R4TR</interacting_unii>
-          <severity>Sedang</severity>
-          <description>Clinically Relevant Interactions Affecting Lansoprazole Delayed Release Capsules When CoAdministered with Other Drugs CYP2C19 OR CYP3A4 Inducers Clinical Impact: Decreased exposure of lansoprazole when used concomitantly with strong inducers [ see Clinical Pharmacology ( 12.3 )] Intervention : St John’s Wort, rifampin...</description>
+          <description>Theophylline Clinical Impact : Increased clearance of theophylline [ see Clinical Pharmacology ( 12.3 )] .</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Ketoconazole</interacting_substance>
@@ -5588,10 +5418,22 @@
           <description>Drugs Dependent on Gastric pH for Absorption (e.g., iron salts, erlotinib, dasatinib, nilotinib, mycophenolate mofetil, ketoconazole/itraconazole) Clinical Impact: Lansoprazole can reduce the absorption of other drugs due to its effect on reducing intragastric acidity.</description>
         </label_interaction>
         <label_interaction>
-          <interacting_substance>Theophylline</interacting_substance>
-          <interacting_unii>0I55128JYK</interacting_unii>
+          <interacting_substance>Clarithromycin</interacting_substance>
+          <interacting_unii>H1250JIK0A</interacting_unii>
+          <severity>Kontraindikasi</severity>
+          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Amoxicillin</interacting_substance>
+          <interacting_unii>804826J2HU</interacting_unii>
+          <severity>Kontraindikasi</severity>
+          <description>Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated.</description>
+        </label_interaction>
+        <label_interaction>
+          <interacting_substance>Tacrolimus</interacting_substance>
+          <interacting_unii>WM0HAQ4WNM</interacting_unii>
           <severity>Sedang</severity>
-          <description>Theophylline Clinical Impact : Increased clearance of theophylline [ see Clinical Pharmacology ( 12.3 )] .</description>
+          <description>Tacrolimus Clinical Impact: Potentially increased exposure of tacrolimus, especially in transplant patients who are intermediate or poor metabolizers of CYP2C19.</description>
         </label_interaction>
         <label_interaction>
           <interacting_substance>Voriconazole</interacting_substance>
@@ -5630,14 +5472,14 @@
           <serious_count>6</serious_count>
         </reaction>
         <reaction>
-          <effect>Drug hypersensitivity</effect>
+          <effect>Dyspnoea</effect>
+          <meddra_code>10013968</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
           <report_count>5</report_count>
           <serious_count>5</serious_count>
         </reaction>
         <reaction>
-          <effect>Dyspnoea</effect>
-          <meddra_code>10013968</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q188008</wikidata_uri>
+          <effect>Drug hypersensitivity</effect>
           <report_count>5</report_count>
           <serious_count>5</serious_count>
         </reaction>
@@ -5649,24 +5491,24 @@
           <serious_count>5</serious_count>
         </reaction>
         <reaction>
-          <effect>Nausea</effect>
-          <meddra_code>10028813</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q186889</wikidata_uri>
+          <effect>Pneumonia</effect>
+          <meddra_code>10035664</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q12192</wikidata_uri>
           <report_count>4</report_count>
           <serious_count>4</serious_count>
         </reaction>
         <reaction>
-          <effect>Drug intolerance</effect>
+          <effect>Asthma</effect>
           <report_count>4</report_count>
           <serious_count>4</serious_count>
         </reaction>
         <reaction>
-          <effect>Aspiration</effect>
+          <effect>Multiple organ dysfunction syndrome</effect>
           <report_count>4</report_count>
           <serious_count>4</serious_count>
         </reaction>
         <reaction>
-          <effect>General physical health deterioration</effect>
+          <effect>Lower respiratory tract infection</effect>
           <report_count>4</report_count>
           <serious_count>4</serious_count>
         </reaction>
@@ -5870,54 +5712,58 @@
       <empirical_safety_score>50.0</empirical_safety_score>
       <top_reactions>
         <reaction>
-          <effect>Activated partial thromboplastin time prolonged</effect>
+          <effect>Gastrointestinal disorder</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Analgesic therapy</effect>
+          <effect>Malignant melanoma stage 0</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Multiple organ dysfunction syndrome</effect>
+          <effect>Myasthenia gravis</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Liver disorder</effect>
+          <effect>Constipation</effect>
+          <meddra_code>10010774</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q178436</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Somnolence</effect>
-          <meddra_code>10041349</meddra_code>
-          <wikidata_uri>http://www.wikidata.org/entity/Q1137326</wikidata_uri>
+          <effect>Pneumonia</effect>
+          <meddra_code>10035664</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q12192</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Coronary artery disease</effect>
+          <effect>Congenital hiatus hernia</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Bronchopulmonary aspergillosis allergic</effect>
+          <effect>Pulmonary embolism</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Gout</effect>
+          <effect>Musculoskeletal stiffness</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Ulcer</effect>
+          <effect>Neuralgia</effect>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>
         <reaction>
-          <effect>Blood test abnormal</effect>
+          <effect>Anaemia</effect>
+          <meddra_code>10002034</meddra_code>
+          <wikidata_uri>http://www.wikidata.org/entity/Q5445</wikidata_uri>
           <report_count>1</report_count>
           <serious_count>1</serious_count>
         </reaction>

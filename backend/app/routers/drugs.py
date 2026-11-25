@@ -22,6 +22,7 @@ from app.schemas.drug import (
     HealthData,
     InteractionCheckFinding,
     InteractionCheckRequest,
+    PaginationMeta,
     PharmacologicClasses,
     PolypharmacyRiskItem,
     ReactionDrugHit,
@@ -311,8 +312,44 @@ GROUP BY
 {order_clause}
 """
 
+    count_query = f"""{SPARQL_PREFIXES}
+SELECT (COUNT(DISTINCT ?obat) AS ?total)
+WHERE {{
+  ?obat a schema:Drug ;
+        rdfs:label ?label .
+  OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
+  OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
+  OPTIONAL {{
+    ?obat obat:mengandungZatAktif ?ingredient .
+    OPTIONAL {{ ?ingredient rdfs:label ?ingredientLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
+    OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
+    OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
+  }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
+  OPTIONAL {{ ?obat obat:kodeUNII ?unii . }}
+  OPTIONAL {{
+    ?obat obat:tergolongFarmakologi ?pharmNode .
+    OPTIONAL {{ ?pharmNode rdfs:label ?pharmLabel . }}
+  }}
+  {filter_block}
+}}
+"""
+
+    async def _safe_count() -> list[dict[str, str]]:
+        try:
+            return await sparql_client.select(count_query)
+        except Exception:
+            return []
+
     try:
-        rows = await sparql_client.select(query)
+        rows, count_rows = await asyncio.gather(
+            sparql_client.select(query),
+            _safe_count(),
+        )
     except FusekiConnectionError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except FusekiQueryError as exc:
@@ -365,9 +402,27 @@ GROUP BY
         if not item.therapeutic_class and row.get("therapeuticClass"):
             item.therapeutic_class = row["therapeuticClass"]
 
+    parsed_total = (
+        _parse_int(count_rows[0].get("total"))
+        if count_rows and count_rows[0].get("total")
+        else None
+    )
+    total_count = parsed_total if parsed_total is not None else len(grouped)
+    current_page = (offset // limit) + 1
+    total_pages = max(1, (total_count + limit - 1) // limit)
+
     return SparqlAPIResponse(
         status="success",
         data=[item.model_dump() for item in grouped.values()],
+        pagination=PaginationMeta(
+            total=total_count,
+            limit=limit,
+            offset=offset,
+            page=current_page,
+            total_pages=total_pages,
+            has_next=offset + len(grouped) < total_count,
+            has_prev=offset > 0,
+        ),
         sparql_query_used=query,
     )
 
