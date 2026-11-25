@@ -1,15 +1,161 @@
 from __future__ import annotations
 
+import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 import httpx
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from atc_taxonomy import is_valid_atc_code
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 JSON_PATH = BASE_DIR / "data" / "processed" / "drugs.json"
 DBPEDIA_SPARQL_ENDPOINT = "https://dbpedia.org/sparql"
+
+# Nilai waktu paruh (half-life) & interaksi makanan terkurasi (referensi DrugBank / IONI BPOM)
+CURATED_PHARM_METADATA: dict[str, dict[str, Any]] = {
+    "paracetamol-500mg": {
+        "half_life": "1-4 jam",
+        "bioavailability": "63-89%",
+        "food_interactions": ["Hindari konsumsi alkohol karena meningkatkan risiko hepatotoksisitas (kerusakan hati)."],
+    },
+    "paracetamol-caffeine-500mg": {
+        "half_life": "1-4 jam (Paracetamol); 3-7 jam (Kafein)",
+        "bioavailability": "63-89%",
+        "food_interactions": [
+            "Hindari alkohol untuk mencegah kerusakan hati.",
+            "Batasi kopi, teh, atau minuman berkafein lain untuk mencegah jantung berdebar dan insomnia.",
+        ],
+    },
+    "ibuprofen-400mg": {
+        "half_life": "1.8-2 jam",
+        "bioavailability": "80-100%",
+        "food_interactions": ["Minum sesudah makan atau bersama susu untuk mengurangi risiko iritasi lambung."],
+    },
+    "asam-mefenamat-500mg": {
+        "half_life": "2 jam",
+        "bioavailability": "90%",
+        "food_interactions": ["Minum bersama makanan untuk mengurangi nyeri ulu hati dan iritasi saluran cerna."],
+    },
+    "natrium-diklofenak-50mg": {
+        "half_life": "1.5-2 jam",
+        "bioavailability": "50-60%",
+        "food_interactions": ["Minum sesudah makan untuk meminimalkan iritasi lambung; hindari alkohol."],
+    },
+    "amoxicillin-500mg": {
+        "half_life": "1-1.5 jam",
+        "bioavailability": "74-92%",
+        "food_interactions": ["Dapat diminum sebelum atau sesudah makan; minum bersama makanan membantu mengurangi mual."],
+    },
+    "amoxicillin-clavulanate-625mg": {
+        "half_life": "1-1.3 jam",
+        "bioavailability": "74-92% (Amoxicillin)",
+        "food_interactions": ["Minum pada awal waktu makan untuk meningkatkan penyerapan asam klavulanat dan mengurangi diare."],
+    },
+    "ciprofloxacin-500mg": {
+        "half_life": "3.5-4 jam",
+        "bioavailability": "70%",
+        "food_interactions": [
+            "Hindari konsumsi bersamaan dengan susu, yogurt, atau jus yang diperkaya kalsium (beri jeda minimal 2 jam).",
+            "Batasi konsumsi kafein karena ciprofloxacin memperlambat eliminasi kafein.",
+        ],
+    },
+    "azithromycin-500mg": {
+        "half_life": "68 jam",
+        "bioavailability": "38%",
+        "food_interactions": ["Dapat diminum dengan atau tanpa makanan; hindari konsumsi bersamaan dengan antasida berbasis aluminium/magnesium."],
+    },
+    "cefadroxil-500mg": {
+        "half_life": "1.5 jam",
+        "bioavailability": "90%",
+        "food_interactions": ["Dapat diminum bersama makanan untuk mengurangi rasa tidak nyaman pada lambung."],
+    },
+    "amlodipine-5mg": {
+        "half_life": "30-50 jam",
+        "bioavailability": "64-90%",
+        "food_interactions": ["Hindari konsumsi grapefruit (jeruk bali merah) dalam jumlah besar karena dapat meningkatkan kadar obat."],
+    },
+    "captopril-25mg": {
+        "half_life": "1.9 jam",
+        "bioavailability": "70-75%",
+        "food_interactions": ["Minum 1 jam sebelum makan karena makanan mengurangi penyerapan captopril sekitar 30-40%."],
+    },
+    "valsartan-80mg": {
+        "half_life": "6 jam",
+        "bioavailability": "25%",
+        "food_interactions": ["Hindari suplemen kalium atau pengganti garam tinggi kalium tanpa pengawasan dokter."],
+    },
+    "bisoprolol-5mg": {
+        "half_life": "9-12 jam",
+        "bioavailability": ">90%",
+        "food_interactions": ["Dapat diminum sebelum atau sesudah makan secara konsisten setiap pagi."],
+    },
+    "furosemide-40mg": {
+        "half_life": "1.5-2 jam",
+        "bioavailability": "43-69%",
+        "food_interactions": ["Dapat diminum bersama makanan jika terjadi iritasi lambung; perhatikan kecukupan kalium sesuai anjuran dokter."],
+    },
+    "metformin-500mg": {
+        "half_life": "4-8.7 jam",
+        "bioavailability": "50-60%",
+        "food_interactions": [
+            "Wajib diminum bersama atau sesudah makan untuk mengurangi efek samping mual dan diare.",
+            "Hindari konsumsi alkohol berlebihan karena meningkatkan risiko asidosis laktat.",
+        ],
+    },
+    "glimepiride-2mg": {
+        "half_life": "5-9 jam",
+        "bioavailability": "100%",
+        "food_interactions": ["Minum segera sebelum atau saat sarapan pagi untuk mencegah hipoglikemia."],
+    },
+    "glibenclamide-5mg": {
+        "half_life": "10 jam",
+        "bioavailability": "80-90%",
+        "food_interactions": ["Minum segera sebelum makan pagi; hindari melewatkan jadwal makan untuk mencegah hipoglikemia."],
+    },
+    "sitagliptin-100mg": {
+        "half_life": "12.4 jam",
+        "bioavailability": "87%",
+        "food_interactions": ["Dapat diminum sebelum atau sesudah makan."],
+    },
+    "cetirizine-10mg": {
+        "half_life": "8.3 jam",
+        "bioavailability": "70% (diserap baik)",
+        "food_interactions": ["Hindari konsumsi alkohol karena dapat memperberat efek kantuk."],
+    },
+    "loratadine-10mg": {
+        "half_life": "8.4 jam (metabolit aktif 28 jam)",
+        "bioavailability": "Hampir 100%",
+        "food_interactions": ["Dapat diminum sebelum atau sesudah makan."],
+    },
+    "chlorpheniramine-4mg": {
+        "half_life": "14-25 jam",
+        "bioavailability": "25-50%",
+        "food_interactions": ["Hindari alkohol karena meningkatkan efek sedasi dan kantuk berat."],
+    },
+    "omeprazole-20mg": {
+        "half_life": "0.5-1 jam (efek antisekresi 24 jam)",
+        "bioavailability": "35-60%",
+        "food_interactions": ["Minum 30-60 menit sebelum makan (sebaiknya sebelum sarapan) agar aktivasi penghambatan asam optimal."],
+    },
+    "lansoprazole-30mg": {
+        "half_life": "1.5 jam",
+        "bioavailability": "80-85%",
+        "food_interactions": ["Minum 30 menit sebelum makan; telan kapsul utuh tanpa dikunyah."],
+    },
+    "antasida-doen": {
+        "half_life": "Bekerja lokal di saluran cerna (absorpsi sistemik minimal)",
+        "bioavailability": "Minimal (<1%)",
+        "food_interactions": ["Kunyah 1 jam sesudah makan atau saat nyeri ulu hati; beri jeda minimal 2 jam dari obat oral lain."],
+    },
+}
 
 # Pemetaan nama obat lokal -> nama resource DBpedia & DrugBank ID terkurasi sebagai fallback
 DRUG_EXTERNAL_MAP: dict[str, dict[str, Any]] = {
@@ -353,7 +499,44 @@ WHERE {{
     return results
 
 
+def _sanitize_bioavailability(raw: str | None, fallback: str) -> str:
+    if not raw:
+        return fallback
+    val = raw.strip()
+    if re.fullmatch(r"\d+(\.\d+)?", val):
+        num = float(val)
+        if 0 < num <= 100:
+            return f"{int(num) if num.is_integer() else round(num, 1)}%"
+        return fallback
+    if any(tok in val.lower() for tok in ("referensi drugbank", "lihat profil")):
+        return fallback
+    return val
+
+
+def _sanitize_half_life(raw: str | None, fallback: str) -> str:
+    if not raw:
+        return fallback
+    val = raw.strip()
+    # Tolak angka negatif (bug parsing rentang DBpedia seperti "-9000.0")
+    if re.fullmatch(r"-?\d+(\.\d+)?", val):
+        num = float(val)
+        if num <= 0:
+            return fallback
+        # DBpedia menyimpan eliminationHalfLife dalam detik (mis. 7200.0 = 2 jam)
+        hours = num / 3600.0
+        if 0.1 <= hours <= 240:
+            return f"{round(hours, 1)} jam"
+        return fallback
+    if any(tok in val.lower() for tok in ("referensi drugbank", "lihat profil")):
+        return fallback
+    return val
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Pengayaan & pembersihan metadata DBpedia/DrugBank/Farmaplus")
+    parser.add_argument("--offline", action="store_true", help="Gunakan nilai terkurasi tanpa memanggil endpoint DBpedia")
+    args = parser.parse_args()
+
     with JSON_PATH.open("r", encoding="utf-8") as f:
         drugs: list[dict[str, Any]] = json.load(f)
 
@@ -362,7 +545,7 @@ def main() -> int:
         for d in drugs
         if d["drug_id"] in DRUG_EXTERNAL_MAP
     ]
-    dbpedia_data = fetch_dbpedia_batch(resource_names)
+    dbpedia_data = {} if args.offline else fetch_dbpedia_batch(resource_names)
     matched_count = 0
 
     for item in drugs:
@@ -371,22 +554,33 @@ def main() -> int:
         if not meta:
             continue
 
+        curated = CURATED_PHARM_METADATA.get(drug_id, {})
         dbpedia_uri = f"http://dbpedia.org/resource/{meta['dbpedia_resource']}"
         live = dbpedia_data.get(dbpedia_uri, {})
         if live:
             matched_count += 1
 
         drugbank_id = live.get("drugbank") or meta["drugbank_id"]
-        if not drugbank_id.startswith("DB"):
+        if not re.fullmatch(r"DB[0-9]{5}", drugbank_id):
             drugbank_id = meta["drugbank_id"]
 
+        # Prioritaskan kode ATC terkurasi yang sesuai rute oral/formulasi, validasi pola WHO 7-karakter
         live_atc = ""
         if live.get("atcPrefix") and live.get("atcSuffix"):
-            live_atc = f"{live['atcPrefix']}{live['atcSuffix']}"
-        atc_code = live_atc or meta["atc_code"]
+            candidate_atc = f"{live['atcPrefix']}{live['atcSuffix']}".strip().upper()
+            if is_valid_atc_code(candidate_atc):
+                live_atc = candidate_atc
+        atc_code = meta["atc_code"] if is_valid_atc_code(meta["atc_code"]) else (live_atc or meta["atc_code"])
+
         cas_number = live.get("casNumber") or meta["cas_number"]
-        bioavailability = live.get("bioavailability") or "Data farmakokinetik tersedia pada referensi DrugBank"
-        half_life = live.get("halfLife") or "Lihat profil farmakokinetik DrugBank"
+        bioavailability = _sanitize_bioavailability(
+            live.get("bioavailability"),
+            curated.get("bioavailability", "Data farmakokinetik tersedia pada referensi DrugBank"),
+        )
+        half_life = _sanitize_half_life(
+            live.get("halfLife"),
+            curated.get("half_life", "Lihat profil farmakokinetik DrugBank"),
+        )
 
         # Field referensi Farmaplus Kemenkes
         item["farmaplus_profile"] = {
@@ -397,22 +591,31 @@ def main() -> int:
             "requires_prescription": meta["requires_prescription"],
         }
 
-        # Field Linked Open Data (DBpedia & DrugBank)
-        item["external_links"] = {
+        # Pertahankan UNII / RxCUI yang sudah diekstrak dari OpenFDA
+        existing_ext = item.get("external_links") or {}
+        new_ext: dict[str, Any] = {
             "dbpedia_uri": dbpedia_uri,
             "drugbank_id": drugbank_id,
             "drugbank_url": f"https://go.drugbank.com/drugs/{drugbank_id}",
             "atc_code": atc_code,
             "cas_number": cas_number,
-            "bioavailability": bioavailability,
-            "elimination_half_life": half_life,
         }
+        if existing_ext.get("unii"):
+            new_ext["unii"] = existing_ext["unii"]
+        if existing_ext.get("rxcui"):
+            new_ext["rxcui"] = existing_ext["rxcui"]
+        new_ext["bioavailability"] = bioavailability
+        new_ext["elimination_half_life"] = half_life
+        item["external_links"] = new_ext
+
+        if curated.get("food_interactions"):
+            item["food_interactions"] = curated["food_interactions"]
 
     with JSON_PATH.open("w", encoding="utf-8") as f:
         json.dump(drugs, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print(f"ENRICHMENT SELESAI: {len(drugs)} obat diperkaya ({matched_count} terhubung live ke DBpedia SPARQL).")
+    print(f"ENRICHMENT SELESAI: {len(drugs)} obat diperkaya & dibersihkan ({matched_count} terhubung live ke DBpedia SPARQL).")
     return 0
 
 

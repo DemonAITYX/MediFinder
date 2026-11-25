@@ -138,3 +138,94 @@ def test_post_chat_endpoint_returns_expected_schema() -> None:
     assert body["data"]["model_used"] == PRIMARY_MODEL
     assert body["data"]["referenced_drugs"][0]["id"] == "amoxicillin-500mg"
     assert "PREFIX obat:" in body["sparql_query_used"]
+
+
+@pytest.mark.anyio
+async def test_graphrag_recommender_flags_interacting_drug_as_avoided() -> None:
+    cand_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/paracetamol-500mg",
+            "label": "Paracetamol",
+            "requiresPrescription": "false",
+            "safetyScore": "86.0",
+            "indications": "Demam||Sakit Kepala",
+        },
+        {
+            "obat": "http://medifinder.org/resource/obat/ibuprofen-400mg",
+            "label": "Ibuprofen",
+            "requiresPrescription": "false",
+            "safetyScore": "78.0",
+            "indications": "Demam||Nyeri Sendi",
+        },
+    ]
+    warn_rows = [
+        {
+            "candObat": "http://medifinder.org/resource/obat/ibuprofen-400mg",
+            "candLabel": "Ibuprofen",
+            "curZatLabel": "Captopril",
+            "kind": "clinical_interaction",
+            "severity": "Sedang",
+            "desc": "OAINS menurunkan efek antihipertensi ACE inhibitor.",
+            "source": "IONI BPOM",
+        }
+    ]
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(side_effect=[cand_rows, warn_rows])
+    mock_create = AsyncMock(
+        return_value=_make_completion(
+            "Untuk demam saat rutin mengonsumsi Captopril, Paracetamol lebih disarankan dan hindari Ibuprofen."
+        )
+    )
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(gemini_api_key="test-key"),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question(
+            "Saya demam tapi sedang rutin minum Captopril, obat apa yang disarankan?"
+        )
+
+    assert result.intent_detected == "recommend_drug"
+    assert any(d.id == "paracetamol-500mg" for d in result.recommended_drugs)
+    assert any(d.id == "ibuprofen-400mg" for d in result.avoided_drugs)
+
+
+@pytest.mark.anyio
+async def test_graphrag_demographic_safety_query() -> None:
+    demo_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/paracetamol-500mg",
+            "label": "Paracetamol",
+            "ageGroup": "lansia",
+            "strataTotal": "45",
+            "effLabel": "Acute kidney injury",
+            "effAltLabel": "Gangguan Ginjal Akut",
+            "reportCount": "5",
+            "seriousCount": "5",
+        }
+    ]
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(return_value=demo_rows)
+    mock_create = AsyncMock(
+        return_value=_make_completion("Pada pasien lansia, efek samping yang tercatat antara lain Acute kidney injury.")
+    )
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(gemini_api_key="test-key"),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question(
+            "Apa efek samping paracetamol yang paling sering terjadi pada lansia di atas 60 tahun?"
+        )
+
+    assert result.intent_detected == "demographic_safety"
+    assert "obat:ProfilEfekSampingDemografis" in result.sparql_query_used
+    assert result.referenced_drugs[0].id == "paracetamol-500mg"

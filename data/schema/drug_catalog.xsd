@@ -7,6 +7,7 @@
         <xs:element name="drug" type="DrugType" minOccurs="1" maxOccurs="unbounded"/>
       </xs:sequence>
       <xs:attribute name="total" type="xs:nonNegativeInteger" use="required"/>
+      <xs:attribute name="schema_version" type="xs:string" use="optional"/>
     </xs:complexType>
   </xs:element>
 
@@ -22,9 +23,14 @@
       <xs:element name="dosage" type="DosageType"/>
       <xs:element name="side_effects" type="SideEffectsType"/>
       <xs:element name="interactions" type="InteractionsType"/>
+      <xs:element name="food_interactions" type="FoodInteractionsType" minOccurs="0"/>
       <xs:element name="dublin_core" type="DublinCoreType"/>
       <xs:element name="farmaplus_profile" type="FarmaplusProfileType" minOccurs="0"/>
       <xs:element name="external_links" type="ExternalLinksType" minOccurs="0"/>
+      <xs:element name="atc_codes" type="AtcCodeListType" minOccurs="0"/>
+      <xs:element name="pharmacologic_classes" type="PharmacologicClassesType" minOccurs="0"/>
+      <xs:element name="fda_label" type="FdaLabelType" minOccurs="0"/>
+      <xs:element name="faers_safety_profile" type="FaersSafetyProfileType" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 
@@ -32,6 +38,27 @@
     <xs:restriction base="xs:string">
       <xs:minLength value="1"/>
       <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Pola ID DrugBank diadopsi langsung dari drugbank.xsd -->
+  <xs:simpleType name="DrugBankIdType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:whiteSpace value="collapse"/>
+      <xs:pattern value="DB[0-9]{5}"/>
+      <xs:pattern value="DBSALT[0-9]{6}"/>
+      <xs:pattern value="APRD[0-9]{5}"/>
+      <xs:pattern value="BIOD[0-9]{5}"/>
+      <xs:pattern value="BTD[0-9]{5}"/>
+      <xs:pattern value="EXPT[0-9]{5}"/>
+      <xs:pattern value="NUTR[0-9]{5}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AtcCodeValueType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -105,6 +132,13 @@
     </xs:sequence>
   </xs:complexType>
 
+  <!-- Diadopsi dari food-interaction-list-type pada drugbank.xsd -->
+  <xs:complexType name="FoodInteractionsType">
+    <xs:sequence>
+      <xs:element name="food_interaction" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
   <xs:complexType name="DublinCoreType">
     <xs:sequence>
       <xs:element name="dc_title" type="NonEmptyString"/>
@@ -128,12 +162,126 @@
   <xs:complexType name="ExternalLinksType">
     <xs:sequence>
       <xs:element name="dbpedia_uri" type="NonEmptyString"/>
-      <xs:element name="drugbank_id" type="NonEmptyString"/>
+      <xs:element name="drugbank_id" type="DrugBankIdType"/>
       <xs:element name="drugbank_url" type="NonEmptyString"/>
-      <xs:element name="atc_code" type="NonEmptyString"/>
+      <xs:element name="atc_code" type="AtcCodeValueType"/>
       <xs:element name="cas_number" type="NonEmptyString"/>
+      <xs:element name="unii" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="rxcui" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="bioavailability" type="NonEmptyString"/>
       <xs:element name="elimination_half_life" type="NonEmptyString"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Hierarki ATC 4-parent-level diadopsi dari atc-code-type pada drugbank.xsd -->
+  <xs:complexType name="AtcCodeListType">
+    <xs:sequence>
+      <xs:element name="atc_code" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="level" minOccurs="4" maxOccurs="4">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="NonEmptyString">
+                    <xs:attribute name="code" type="NonEmptyString" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="code" type="AtcCodeValueType" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Taksonomi Farmakologi Terstandar FDA dari OpenFDA (EPC, MoA, PE, CS) -->
+  <xs:complexType name="PharmacologicClassesType">
+    <xs:sequence>
+      <xs:element name="epc" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="moa" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="pe" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="cs" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Monograf & Relasi Interaksi Resmi dari OpenFDA Drug Label (SPL) -->
+  <xs:complexType name="FdaLabelType">
+    <xs:sequence>
+      <xs:element name="spl_set_id" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="fda_label_url" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="mechanism_of_action" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="clinical_pharmacology" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="contraindications" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="warnings" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="drug_interactions_summary" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="label_interactions" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="label_interaction" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="interacting_substance" type="NonEmptyString"/>
+                  <xs:element name="interacting_unii" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="severity" type="NonEmptyString"/>
+                  <xs:element name="description" type="NonEmptyString"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Profil Farmakovigilans Dunia Nyata dari OpenFDA FAERS (MedDRA, Skor Keamanan, Polifarmasi) -->
+  <xs:complexType name="FaersSafetyProfileType">
+    <xs:sequence>
+      <xs:element name="source" type="NonEmptyString"/>
+      <xs:element name="meddra_version" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="primary_suspect_reports" type="xs:nonNegativeInteger"/>
+      <xs:element name="serious_reports" type="xs:nonNegativeInteger"/>
+      <xs:element name="death_reports" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="hospitalization_reports" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="life_threatening_reports" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="any_role_reports" type="xs:nonNegativeInteger"/>
+      <xs:element name="empirical_safety_score" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="top_reactions" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="reaction" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="effect" type="NonEmptyString"/>
+                  <xs:element name="meddra_code" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="wikidata_uri" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="report_count" type="xs:nonNegativeInteger"/>
+                  <xs:element name="serious_count" type="xs:nonNegativeInteger"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="polypharmacy_risk_pairs" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="polypharmacy_pair" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="interacting_substance" type="NonEmptyString"/>
+                  <xs:element name="interacting_unii" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="role_pattern" type="NonEmptyString"/>
+                  <xs:element name="co_report_count" type="xs:nonNegativeInteger"/>
+                  <xs:element name="serious_count" type="xs:nonNegativeInteger"/>
+                  <xs:element name="death_count" type="xs:nonNegativeInteger"/>
+                  <xs:element name="hospitalization_count" type="xs:nonNegativeInteger"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
     </xs:sequence>
   </xs:complexType>
 

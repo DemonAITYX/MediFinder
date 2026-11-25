@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from openai import (
@@ -29,9 +30,35 @@ STOPWORDS_ID = {
     "dan", "dari", "dengan", "di", "efek", "fungsi", "guna", "itu", "jika",
     "kapan", "ke", "kegunaan", "kenapa", "mana", "minum", "obat", "untuk",
     "yang", "saya", "anda", "kita", "atau", "pada", "dalam", "ada", "tidak",
-    "sakit", "penyakit", "gejala", "dosis", "interaksi", "samping", "sama",
+    "penyakit", "gejala", "dosis", "interaksi", "samping", "sama", "aman",
     "tolong", "jelaskan", "sebutkan", "cari", "tentang", "ini", "tersebut",
+    "sarankan", "rekomendasi", "rekomendasikan", "cocok", "paling", "sering",
+    "rutin", "sedang", "punya", "alami", "pasien", "orang", "atas", "tahun",
 }
+
+MULTIWORD_PHRASES = [
+    "sakit kepala",
+    "darah tinggi",
+    "tekanan darah tinggi",
+    "asam lambung",
+    "nyeri sendi",
+    "nyeri haid",
+    "sakit gigi",
+    "sakit maag",
+    "nyeri ulu hati",
+    "kencing manis",
+    "gula darah tinggi",
+    "panas tinggi",
+    "susah tidur",
+    "sesak napas",
+    "ruam kulit",
+    "gagal ginjal",
+    "kerusakan hati",
+    "asam mefenamat",
+    "natrium diklofenak",
+    "rinitis alergi",
+    "diabetes melitus",
+]
 
 SPARQL_PREFIXES = """PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -47,6 +74,9 @@ PREFIX obat:   <http://medifinder.org/ontology/obat#>
 class ReferencedDrug:
     id: str
     name: str
+    reason: str | None = None
+    requires_prescription: bool | None = None
+    safety_score: float | None = None
 
 
 @dataclass
@@ -55,6 +85,9 @@ class GraphRAGResult:
     referenced_drugs: list[ReferencedDrug]
     sparql_query_used: str
     model_used: str
+    intent_detected: str = "drug_info"
+    recommended_drugs: list[ReferencedDrug] = field(default_factory=list)
+    avoided_drugs: list[ReferencedDrug] = field(default_factory=list)
 
 
 def _escape_sparql_literal(value: str) -> str:
@@ -76,19 +109,69 @@ def _extract_id(uri: str) -> str:
 
 
 def extract_candidate_entities(question: str) -> list[str]:
-    """Mengekstrak kata kunci entitas obat atau penyakit dari pertanyaan pengguna."""
-    tokens = re.findall(r"[a-zA-Z0-9+-]+", question.lower())
+    """Mengekstrak frasa klinis dan kata kunci entitas obat/penyakit/gejala dari pertanyaan."""
+    low = question.lower()
     candidates: list[str] = []
+    for phrase in MULTIWORD_PHRASES:
+        if phrase in low and phrase not in candidates:
+            candidates.append(phrase)
+
+    tokens = re.findall(r"[a-zA-Z0-9+-]+", low)
     for token in tokens:
         if len(token) >= 3 and token not in STOPWORDS_ID and token not in candidates:
-            candidates.append(token)
+            # Hindari duplikasi kata yang sudah tercakup frasa panjang
+            if not any(token in p for p in candidates):
+                candidates.append(token)
     if not candidates and question.strip():
         candidates.append(question.strip()[:60])
     return candidates[:6]
 
 
+def detect_query_signals(question: str) -> dict[str, Any]:
+    """Deteksi intent, kelompok demografis (usia/jenis kelamin), dan pola interaksi secara deterministik."""
+    low = question.lower()
+    age_group: str | None = None
+    if any(w in low for w in ("lansia", "manula", "di atas 60", "> 60", ">= 60", "usia 60", "tua")):
+        age_group = "lansia"
+    elif any(w in low for w in ("anak", "balita", "pediatri", "di bawah 18")):
+        age_group = "anak"
+    elif "dewasa" in low:
+        age_group = "dewasa"
+
+    sex: str | None = None
+    if any(w in low for w in ("perempuan", "wanita", "ibu")):
+        sex = "perempuan"
+    elif any(w in low for w in ("laki-laki", "pria", "lelaki")):
+        sex = "laki-laki"
+
+    is_reaction_lookup = bool(
+        re.search(r"(obat apa|obat mana|daftar obat).*(memicu|menyebabkan|bikin|efek samping)", low)
+        or re.search(r"(efek samping|gejala).*(memicu|paling sering menyebabkan)", low)
+    )
+    is_demographic = bool((age_group or sex) and any(w in low for w in ("efek samping", "risiko", "reaksi", "keamanan")))
+    is_recommendation = bool(
+        re.search(r"(sarankan|rekomendasi|obat apa yang|obat untuk|cocok untuk|aman untuk|saya mengalami|saya sedang)", low)
+    )
+
+    if is_demographic:
+        intent = "demographic_safety"
+    elif is_reaction_lookup:
+        intent = "reaction_lookup"
+    elif is_recommendation:
+        intent = "recommend_drug"
+    else:
+        intent = "drug_info"
+
+    return {
+        "intent": intent,
+        "age_group": age_group,
+        "sex": sex,
+        "entities": extract_candidate_entities(question),
+    }
+
+
 def build_subgraph_sparql_query(entities: list[str]) -> str:
-    """Menyusun query SPARQL 1.1 untuk mengambil subgraf fakta obat terkait."""
+    """Menyusun query SPARQL 1.1 anti-Cartesian-truncation dengan GROUP_CONCAT per obat."""
     entity_filters: list[str] = []
     for term in entities:
         safe = _escape_sparql_literal(term)
@@ -105,18 +188,45 @@ def build_subgraph_sparql_query(entities: list[str]) -> str:
     filter_clause = f"FILTER({' || '.join(entity_filters)})" if entity_filters else ""
 
     return f"""{SPARQL_PREFIXES}
-SELECT DISTINCT
-  ?obat ?label ?brandName ?description
-  ?ingredientLabel ?adultDose ?childDose ?maxDailyDose ?route
-  ?indicationLabel ?indicationAltLabel
-  ?sideEffect ?secondarySideEffect ?interactionNote
-  ?similarDrugLabel
+SELECT
+  ?obat ?label ?description ?drugCategory ?requiresPrescription ?hetPrice
+  ?adultDose ?childDose ?maxDailyDose ?route ?safetyScore ?faersReports ?faersFatal
+  (GROUP_CONCAT(DISTINCT STR(?brandName); SEPARATOR="||") AS ?brandNames)
+  (GROUP_CONCAT(DISTINCT STR(?ingredientLabel); SEPARATOR="||") AS ?ingredients)
+  (GROUP_CONCAT(DISTINCT STR(?indicationLabel); SEPARATOR="||") AS ?indications)
+  (GROUP_CONCAT(DISTINCT STR(?sideEffect); SEPARATOR="||") AS ?sideEffects)
+  (GROUP_CONCAT(DISTINCT STR(?secondarySideEffect); SEPARATOR="||") AS ?secondarySideEffects)
+  (GROUP_CONCAT(DISTINCT STR(?interactionNote); SEPARATOR="||") AS ?interactionNotes)
+  (GROUP_CONCAT(DISTINCT STR(?similarDrugLabel); SEPARATOR="||") AS ?similarDrugs)
+  (GROUP_CONCAT(DISTINCT STR(?foodInter); SEPARATOR="||") AS ?foodInteractions)
+  (GROUP_CONCAT(DISTINCT STR(?moaLabel); SEPARATOR="||") AS ?moaLabels)
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-
+  {{
+    SELECT DISTINCT ?obat ?label ?safetyScore
+    WHERE {{
+      ?obat a schema:Drug ;
+            rdfs:label ?label .
+      OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
+      OPTIONAL {{
+        ?obat obat:mengandungZatAktif ?ing .
+        OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
+      }}
+      OPTIONAL {{
+        ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
+        OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
+        OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
+      }}
+      OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
+      {filter_clause}
+    }}
+    ORDER BY DESC(COALESCE(?safetyScore, 0)) ?label
+    LIMIT 12
+  }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
   OPTIONAL {{ ?obat schema:description ?description . }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{ ?obat obat:hargaHET ?hetPrice . }}
   OPTIONAL {{
     ?obat obat:mengandungZatAktif ?ing .
     OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
@@ -128,23 +238,142 @@ WHERE {{
   OPTIONAL {{
     ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
     OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
-    OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
   }}
   OPTIONAL {{ ?obat obat:efekSamping ?sideEffect . }}
   OPTIONAL {{ ?obat obat:efekSampingSekunder ?secondarySideEffect . }}
   OPTIONAL {{ ?obat obat:catatanInteraksi ?interactionNote . }}
   OPTIONAL {{
     ?obat obat:memilikiEfekSamaDengan ?similarDrug .
+    FILTER(?similarDrug != ?obat)
     OPTIONAL {{ ?similarDrug rdfs:label ?similarDrugLabel . }}
   }}
-  {filter_clause}
+  OPTIONAL {{
+    ?obat obat:memilikiInteraksiMakanan ?fiNode .
+    ?fiNode rdfs:label ?foodInter .
+  }}
+  OPTIONAL {{
+    ?obat obat:tergolongFarmakologi ?moaNode .
+    ?moaNode a obat:MekanismeKerja ; rdfs:label ?moaLabel .
+  }}
+  OPTIONAL {{ ?obat obat:jumlahLaporanFAERS ?faersReports . }}
+  OPTIONAL {{ ?obat obat:jumlahKasusFatal ?faersFatal . }}
 }}
-LIMIT 60
+GROUP BY
+  ?obat ?label ?description ?drugCategory ?requiresPrescription ?hetPrice
+  ?adultDose ?childDose ?maxDailyDose ?route ?safetyScore ?faersReports ?faersFatal
+ORDER BY DESC(COALESCE(?safetyScore, 0)) ?label
+"""
+
+
+def build_reaction_lookup_query(entities: list[str]) -> str:
+    """Query terbalik FAERS + MedDRA untuk menemukan obat pemicu suatu efek samping."""
+    filters = " || ".join(
+        f'(CONTAINS(LCASE(STR(?effLabel)), LCASE("{_escape_sparql_literal(t)}")) || '
+        f'(BOUND(?effAltLabel) && CONTAINS(LCASE(STR(?effAltLabel)), LCASE("{_escape_sparql_literal(t)}"))))'
+        for t in entities
+    )
+    return f"""{SPARQL_PREFIXES}
+SELECT DISTINCT ?obat ?label ?effLabel ?effAltLabel ?reportCount ?seriousCount ?deathCount ?safetyScore
+WHERE {{
+  ?obat a schema:Drug ;
+        rdfs:label ?label ;
+        obat:memilikiProfilEfekSamping ?prof .
+  ?prof obat:merujukEfekSamping ?eff ;
+        obat:jumlahLaporanFAERS ?reportCount .
+  FILTER NOT EXISTS {{ ?prof a obat:ProfilEfekSampingDemografis . }}
+  ?eff rdfs:label ?effLabel .
+  OPTIONAL {{ ?eff skos:altLabel ?effAltLabel . }}
+  OPTIONAL {{ ?prof obat:jumlahKasusSerius ?seriousCount . }}
+  OPTIONAL {{ ?prof obat:jumlahKasusFatal ?deathCount . }}
+  OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
+  FILTER({filters})
+}}
+ORDER BY DESC(?reportCount)
+LIMIT 15
+"""
+
+
+def build_demographic_query(entities: list[str], age_group: str | None, sex: str | None) -> str:
+    """Query profil efek samping FAERS MedDRA berdasarkan kelompok usia / jenis kelamin."""
+    drug_filter = " || ".join(
+        f'CONTAINS(LCASE(STR(?label)), LCASE("{_escape_sparql_literal(t)}"))'
+        for t in entities
+    )
+    demo_filters: list[str] = []
+    if age_group:
+        demo_filters.append(f'FILTER(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = "{_escape_sparql_literal(age_group)}")')
+    if sex:
+        demo_filters.append(f'FILTER(BOUND(?sexVal) && LCASE(STR(?sexVal)) = "{_escape_sparql_literal(sex)}")')
+    demo_clause = "\n  ".join(demo_filters)
+
+    return f"""{SPARQL_PREFIXES}
+SELECT DISTINCT ?obat ?label ?ageGroup ?sexVal ?strataTotal ?effLabel ?effAltLabel ?reportCount ?seriousCount
+WHERE {{
+  ?obat a schema:Drug ;
+        rdfs:label ?label ;
+        obat:memilikiProfilEfekSamping ?prof .
+  ?prof a obat:ProfilEfekSampingDemografis ;
+        obat:merujukEfekSamping ?eff ;
+        obat:jumlahLaporanFAERS ?reportCount .
+  ?eff rdfs:label ?effLabel .
+  OPTIONAL {{ ?eff skos:altLabel ?effAltLabel . }}
+  OPTIONAL {{ ?prof obat:kelompokUsia ?ageGroup . }}
+  OPTIONAL {{ ?prof obat:jenisKelamin ?sexVal . }}
+  OPTIONAL {{ ?prof obat:totalLaporanStrata ?strataTotal . }}
+  OPTIONAL {{ ?prof obat:jumlahKasusSerius ?seriousCount . }}
+  FILTER({drug_filter})
+  {demo_clause}
+}}
+ORDER BY DESC(?reportCount)
+LIMIT 25
+"""
+
+
+def build_interaction_safety_query(candidate_uris: list[str], current_med_terms: list[str]) -> str:
+    """Mengecek apakah obat kandidat berinteraksi (IONI/FDA Label atau Polifarmasi FAERS) dengan obat yang sedang diminum."""
+    cand_values = " ".join(f"<{u}>" for u in candidate_uris[:15])
+    med_filter = " || ".join(
+        f'CONTAINS(LCASE(STR(?curZatLabel)), LCASE("{_escape_sparql_literal(m)}"))'
+        for m in current_med_terms[:5]
+    )
+    return f"""{SPARQL_PREFIXES}
+SELECT DISTINCT ?candObat ?candLabel ?curZatLabel ?kind ?severity ?desc ?source
+WHERE {{
+  VALUES ?candObat {{ {cand_values} }}
+  ?candObat rdfs:label ?candLabel ;
+            obat:mengandungZatAktif ?candZat .
+  ?curZat a obat:ZatAktif ;
+          rdfs:label ?curZatLabel .
+  FILTER(?candZat != ?curZat)
+  FILTER({med_filter})
+  {{
+    ?node a obat:InteraksiObat ;
+          obat:melibatkanZat ?candZat ;
+          obat:melibatkanZat ?curZat ;
+          obat:tingkatKeparahan ?severity ;
+          obat:deskripsiInteraksi ?desc .
+    OPTIONAL {{ ?node dc:source ?source . }}
+    BIND("clinical_interaction" AS ?kind)
+  }}
+  UNION
+  {{
+    ?node a obat:PolaPolifarmasi ;
+          obat:melibatkanZat ?candZat ;
+          obat:melibatkanZat ?curZat ;
+          obat:polaPeranObat ?rolePattern ;
+          obat:jumlahLaporanPolifarmasi ?coCount .
+    OPTIONAL {{ ?node obat:jumlahKasusFatal ?deathCount . }}
+    OPTIONAL {{ ?node dc:source ?source . }}
+    BIND("faers_polypharmacy" AS ?kind)
+    BIND(IF(COALESCE(?deathCount, 0) > 0, "Berat", "Sedang") AS ?severity)
+    BIND(CONCAT("Sinyal polifarmasi FAERS (", STR(?rolePattern), ", ", STR(?coCount), " laporan serius)") AS ?desc)
+  }}
+}}
 """
 
 
 class GraphRAGService:
-    """Layanan Chatbot GraphRAG Obat menggunakan AsyncOpenAI ke Google AI Studio."""
+    """Layanan Chatbot GraphRAG Rekomendasi & Farmakovigilans Obat berbasis Fuseki + Gemini."""
 
     def __init__(
         self,
@@ -162,8 +391,10 @@ class GraphRAGService:
         )
 
     def _format_subgraph_context(
-        self, rows: list[dict[str, str]]
-    ) -> tuple[str, list[ReferencedDrug]]:
+        self,
+        rows: list[dict[str, str]],
+        safety_warnings_by_uri: dict[str, list[dict[str, str]]] | None = None,
+    ) -> tuple[str, list[ReferencedDrug], list[ReferencedDrug], list[ReferencedDrug]]:
         grouped: dict[str, dict[str, Any]] = {}
         for row in rows:
             uri = row.get("obat", "")
@@ -171,9 +402,24 @@ class GraphRAGService:
                 continue
             drug_id = _extract_id(uri)
             if uri not in grouped:
+                req_rx_raw = (row.get("requiresPrescription") or "").strip().lower()
+                req_rx = True if req_rx_raw in ("true", "1") else (False if req_rx_raw in ("false", "0") else None)
+                score_val = None
+                if row.get("safetyScore"):
+                    try:
+                        score_val = round(float(row["safetyScore"]), 1)
+                    except ValueError:
+                        score_val = None
                 grouped[uri] = {
+                    "uri": uri,
                     "id": drug_id,
                     "name": row.get("label", drug_id),
+                    "drug_category": row.get("drugCategory", ""),
+                    "requires_prescription": req_rx,
+                    "het_price": row.get("hetPrice", ""),
+                    "safety_score": score_val,
+                    "faers_reports": row.get("faersReports", ""),
+                    "faers_fatal": row.get("faersFatal", ""),
                     "brands": set(),
                     "description": row.get("description", ""),
                     "ingredients": set(),
@@ -185,33 +431,83 @@ class GraphRAGService:
                     "side_effects": set(),
                     "interactions": set(),
                     "similar_drugs": set(),
+                    "food_interactions": set(),
+                    "moa_labels": set(),
                 }
             entry = grouped[uri]
-            for field, key in [
-                ("brands", "brandName"),
-                ("ingredients", "ingredientLabel"),
-                ("indications", "indicationLabel"),
-                ("side_effects", "sideEffect"),
-                ("side_effects", "secondarySideEffect"),
-                ("interactions", "interactionNote"),
-                ("similar_drugs", "similarDrugLabel"),
-            ]:
-                val = row.get(key, "").strip()
-                if val:
-                    entry[field].add(val)
 
-        referenced = [
-            ReferencedDrug(id=item["id"], name=item["name"])
-            for item in grouped.values()
-        ]
+            # Dukung hasil GROUP_CONCAT (||) maupun single-row mock (unit test lama)
+            for field_name, concat_key, single_key in [
+                ("brands", "brandNames", "brandName"),
+                ("ingredients", "ingredients", "ingredientLabel"),
+                ("indications", "indications", "indicationLabel"),
+                ("side_effects", "sideEffects", "sideEffect"),
+                ("side_effects", "secondarySideEffects", "secondarySideEffect"),
+                ("interactions", "interactionNotes", "interactionNote"),
+                ("similar_drugs", "similarDrugs", "similarDrugLabel"),
+                ("food_interactions", "foodInteractions", "foodInter"),
+                ("moa_labels", "moaLabels", "moaLabel"),
+            ]:
+                for raw_val in (row.get(concat_key) or "").split("||"):
+                    v = raw_val.strip()
+                    if v:
+                        entry[field_name].add(v)
+                sv = (row.get(single_key) or "").strip()
+                if sv:
+                    entry[field_name].add(sv)
+
+        referenced: list[ReferencedDrug] = []
+        recommended: list[ReferencedDrug] = []
+        avoided: list[ReferencedDrug] = []
+        warnings_map = safety_warnings_by_uri or {}
 
         blocks: list[str] = []
-        for item in grouped.values():
+        for uri, item in grouped.items():
+            ref = ReferencedDrug(
+                id=item["id"],
+                name=item["name"],
+                requires_prescription=item["requires_prescription"],
+                safety_score=item["safety_score"],
+            )
+            referenced.append(ref)
+
+            item_warnings = warnings_map.get(uri, [])
+            if item_warnings:
+                reasons = "; ".join(
+                    f"[{w['severity']}] dengan {w['curZatLabel']} ({w['source']}): {w['desc']}"
+                    for w in item_warnings
+                )
+                avoided.append(
+                    ReferencedDrug(
+                        id=item["id"],
+                        name=item["name"],
+                        reason=reasons,
+                        requires_prescription=item["requires_prescription"],
+                        safety_score=item["safety_score"],
+                    )
+                )
+            else:
+                recommended.append(ref)
+
+            safety_line = (
+                f"Skor Keamanan Empiris FAERS: {item['safety_score']}/100 "
+                f"(Laporan: {item['faers_reports'] or '0'}, Fatal: {item['faers_fatal'] or '0'})"
+                if item["safety_score"] is not None
+                else "Skor Keamanan Empiris FAERS: -"
+            )
+            rx_status = (
+                "Wajib Resep Dokter (Obat Keras)"
+                if item["requires_prescription"] is True
+                else ("Tanpa Resep (Obat Bebas / Bebas Terbatas)" if item["requires_prescription"] is False else "-")
+            )
+
             block = [
                 f"Obat: {item['name']} (ID: {item['id']})",
+                f"Status Resep & Golongan: {rx_status} | {item['drug_category'] or '-'}",
                 f"Merek Dagang: {', '.join(sorted(item['brands'])) or '-'}",
                 f"Deskripsi: {item['description'] or '-'}",
                 f"Zat Aktif: {', '.join(sorted(item['ingredients'])) or '-'}",
+                f"Mekanisme Kerja (MoA FDA): {', '.join(sorted(item['moa_labels'])) or '-'}",
                 f"Dosis Dewasa: {item['adult_dose'] or '-'}",
                 f"Dosis Anak: {item['child_dose'] or '-'}",
                 f"Dosis Maksimal Harian: {item['max_daily'] or '-'}",
@@ -219,22 +515,43 @@ class GraphRAGService:
                 f"Indikasi: {', '.join(sorted(item['indications'])) or '-'}",
                 f"Efek Samping: {', '.join(sorted(item['side_effects'])) or '-'}",
                 f"Interaksi Obat: {' | '.join(sorted(item['interactions'])) or '-'}",
+                f"Interaksi Makanan: {' | '.join(sorted(item['food_interactions'])) or '-'}",
                 f"Obat dengan Efek Sama: {', '.join(sorted(item['similar_drugs'])) or '-'}",
+                safety_line,
             ]
+            if item_warnings:
+                block.append(
+                    "PERINGATAN KESELAMATAN (HINDARI KOMBINASI DENGAN OBAT RUTIN PENGGUNA): "
+                    + " | ".join(f"[{w['severity']}] {w['curZatLabel']} - {w['desc']}" for w in item_warnings)
+                )
             blocks.append("\n".join(block))
 
-        return "\n\n---\n\n".join(blocks), referenced
+        # Urutkan rekomendasi: Obat Bebas (OTC) dulu, lalu skor keamanan empiris tertinggi
+        recommended.sort(
+            key=lambda d: (
+                0 if d.requires_prescription is False else (1 if d.requires_prescription is True else 2),
+                -(d.safety_score or 0.0),
+                d.name,
+            )
+        )
+
+        return "\n\n---\n\n".join(blocks), referenced, recommended, avoided
 
     async def _call_gemini_with_fallback(
         self,
         system_prompt: str,
         user_prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> tuple[str, str]:
         llm = self._create_llm_client()
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ]
+        messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
+        if history:
+            for h in history[-4:]:
+                role = h.get("role")
+                content = (h.get("content") or "").strip()
+                if role in ("user", "assistant") and content:
+                    messages.append({"role": role, "content": content[:600]})
+        messages.append({"role": "user", "content": user_prompt})
 
         for model_name in (PRIMARY_MODEL, FALLBACK_MODEL):
             try:
@@ -258,59 +575,176 @@ class GraphRAGService:
 
         raise RuntimeError("Gagal memanggil layanan LLM.")
 
-    async def answer_question(self, question: str) -> GraphRAGResult:
-        """Menjalankan pipeline GraphRAG lengkap dari ekstraksi entitas hingga jawaban terikat fakta."""
-        entities = extract_candidate_entities(question)
+    async def answer_question(
+        self,
+        question: str,
+        history: list[dict[str, str]] | None = None,
+    ) -> GraphRAGResult:
+        """Menjalankan pipeline GraphRAG v2: Intent -> SPARQL Retrieval & Safety Check -> Grounded LLM."""
+        signals = detect_query_signals(question)
+        intent = signals["intent"]
+        entities = signals["entities"]
+        age_group = signals["age_group"]
+        sex = signals["sex"]
+
         sparql_query = build_subgraph_sparql_query(entities)
+        extra_context_blocks: list[str] = []
+        referenced_drugs: list[ReferencedDrug] = []
+        recommended_drugs: list[ReferencedDrug] = []
+        avoided_drugs: list[ReferencedDrug] = []
 
-        try:
-            rows = await self.sparql.select(sparql_query)
-        except FusekiError:
-            rows = []
+        if intent == "reaction_lookup":
+            sparql_query = build_reaction_lookup_query(entities)
+            try:
+                rxn_rows = await self.sparql.select(sparql_query)
+            except FusekiError:
+                rxn_rows = []
+            seen_u: set[str] = set()
+            for r in rxn_rows:
+                u = r.get("obat", "")
+                if not u:
+                    continue
+                if u not in seen_u:
+                    seen_u.add(u)
+                    referenced_drugs.append(
+                        ReferencedDrug(id=_extract_id(u), name=r.get("label", _extract_id(u)))
+                    )
+                extra_context_blocks.append(
+                    f"- Obat: {r.get('label')} | Reaksi MedDRA: {r.get('effLabel')} "
+                    f"({r.get('effAltLabel') or '-'}) | Laporan FAERS: {r.get('reportCount')} "
+                    f"(Serius: {r.get('seriousCount') or '0'}, Fatal: {r.get('deathCount') or '0'})"
+                )
+            context_text = (
+                "Daftar Obat Pemicu Efek Samping Berdasarkan OpenFDA FAERS (MedDRA):\n"
+                + "\n".join(extra_context_blocks)
+                if extra_context_blocks
+                else ""
+            )
 
-        context_text, referenced_drugs = self._format_subgraph_context(rows)
+        elif intent == "demographic_safety":
+            sparql_query = build_demographic_query(entities, age_group=age_group, sex=sex)
+            try:
+                demo_rows = await self.sparql.select(sparql_query)
+            except FusekiError:
+                demo_rows = []
+            seen_u = set()
+            for r in demo_rows:
+                u = r.get("obat", "")
+                if not u:
+                    continue
+                if u not in seen_u:
+                    seen_u.add(u)
+                    referenced_drugs.append(
+                        ReferencedDrug(id=_extract_id(u), name=r.get("label", _extract_id(u)))
+                    )
+                strata = r.get("ageGroup") or r.get("sexVal") or "-"
+                extra_context_blocks.append(
+                    f"- Obat: {r.get('label')} | Strata Pasien: {strata} (Total Strata: {r.get('strataTotal') or '-'}) "
+                    f"| Reaksi MedDRA: {r.get('effLabel')} ({r.get('effAltLabel') or '-'}) "
+                    f"| Jumlah Laporan: {r.get('reportCount')} (Serius: {r.get('seriousCount') or '0'})"
+                )
+            context_text = (
+                "Profil Efek Samping Demografis Pasien (OpenFDA FAERS):\n"
+                + "\n".join(extra_context_blocks)
+                if extra_context_blocks
+                else ""
+            )
+
+        else:
+            try:
+                rows = await self.sparql.select(sparql_query)
+            except FusekiError:
+                rows = []
+
+            # Safety Check Interaksi: jika pengguna menyebut obat yang sedang diminum bersama keluhan
+            safety_warnings: dict[str, list[dict[str, str]]] = {}
+            candidate_uris = list(dict.fromkeys(r.get("obat", "") for r in rows if r.get("obat")))
+            if intent == "recommend_drug" and len(candidate_uris) >= 1 and len(entities) >= 2:
+                safety_q = build_interaction_safety_query(candidate_uris, entities)
+                try:
+                    warn_rows = await self.sparql.select(safety_q)
+                except FusekiError:
+                    warn_rows = []
+                for wr in warn_rows:
+                    c_uri = wr.get("candObat", "")
+                    if c_uri and wr.get("desc"):
+                        safety_warnings.setdefault(c_uri, []).append(
+                            {
+                                "curZatLabel": wr.get("curZatLabel", ""),
+                                "severity": wr.get("severity", "Sedang"),
+                                "desc": wr.get("desc", ""),
+                                "source": wr.get("source", "MediFinder KG"),
+                            }
+                        )
+
+            context_text, referenced_drugs, recommended_drugs, avoided_drugs = (
+                self._format_subgraph_context(rows, safety_warnings_by_uri=safety_warnings)
+            )
 
         if not context_text:
             return GraphRAGResult(
                 answer=(
-                    "Maaf, informasi mengenai obat atau kondisi yang Anda tanyakan "
+                    "Maaf, informasi mengenai obat, keluhan, atau profil keamanan yang Anda tanyakan "
                     "belum tersedia dalam basis data semantik MediFinder saat ini.\n\n"
                     f"{MEDICAL_DISCLAIMER}"
                 ),
                 referenced_drugs=[],
                 sparql_query_used=sparql_query,
                 model_used="none",
+                intent_detected=intent,
             )
 
         if not self.settings.gemini_api_key:
-            drug_names = ", ".join(d.name for d in referenced_drugs)
+            drug_names = ", ".join(d.name for d in referenced_drugs[:8])
+            summary_parts = [f"Ditemukan data relevan pada graf pengetahuan MediFinder untuk: {drug_names}."]
+            if recommended_drugs:
+                summary_parts.append(
+                    "Opsi kandidat: "
+                    + ", ".join(
+                        f"{d.name} ({'Wajib Resep' if d.requires_prescription else 'Bebas/Bebas Terbatas'})"
+                        for d in recommended_drugs[:4]
+                    )
+                    + "."
+                )
+            if avoided_drugs:
+                summary_parts.append(
+                    "Peringatan interaksi (hindari kombinasi): "
+                    + "; ".join(f"{d.name} ({d.reason})" for d in avoided_drugs[:4])
+                    + "."
+                )
+            summary_parts.append(
+                "GEMINI_API_KEY belum dikonfigurasi pada server untuk menyusun ringkasan naratif lengkap."
+            )
             return GraphRAGResult(
-                answer=(
-                    f"Ditemukan data relevan pada graf pengetahuan untuk: {drug_names}. "
-                    "Namun GEMINI_API_KEY belum dikonfigurasi pada server untuk menyusun ringkasan naratif.\n\n"
-                    f"{MEDICAL_DISCLAIMER}"
-                ),
+                answer="\n\n".join(summary_parts) + f"\n\n{MEDICAL_DISCLAIMER}",
                 referenced_drugs=referenced_drugs,
                 sparql_query_used=sparql_query,
                 model_used="none",
+                intent_detected=intent,
+                recommended_drugs=recommended_drugs,
+                avoided_drugs=avoided_drugs,
             )
 
         system_prompt = (
-            "Anda adalah asisten informasi klinis MediFinder. "
+            "Anda adalah asisten informasi klinis dan farmakovigilans MediFinder. "
             "Jawab pertanyaan pengguna HANYA berdasarkan fakta subgraf RDF di bawah ini. "
-            "DILARANG mengarang fakta di luar subgraf. Jika informasi spesifik tidak tercantum "
-            "pada subgraf, nyatakan secara jujur bahwa data tersebut belum tersedia. "
-            "DILARANG menggunakan emoji. Gunakan bahasa Indonesia yang ringkas, jelas, dan objektif. "
+            "DILARANG mengarang obat, dosis, atau interaksi di luar subgraf. "
+            "Saat menyarankan obat untuk suatu keluhan: "
+            "1) Prioritaskan obat berstatus Tanpa Resep (Obat Bebas / Bebas Terbatas) untuk swamedikasi dan nyatakan tegas jika suatu opsi adalah Obat Keras (Wajib Resep Dokter). "
+            "2) Jika ada bagian 'PERINGATAN KESELAMATAN (HINDARI KOMBINASI)', sebutkan secara eksplisit obat tersebut harus dihindari beserta tingkat keparahan dan alasan interaksinya. "
+            "3) Sertakan skor keamanan empiris FAERS jika relevan dan tersedia pada subgraf. "
+            "DILARANG menggunakan emoji. Gunakan bahasa Indonesia yang ringkas, terstruktur, dan objektif. "
             f"Selalu akhiri jawaban dengan kalimat disclaimer berikut persis: '{MEDICAL_DISCLAIMER}'"
         )
         user_prompt = (
-            f"Fakta Subgraf RDF:\n{context_text}\n\n"
+            f"Fakta Subgraf RDF (Intent: {intent}):\n{context_text}\n\n"
             f"Pertanyaan Pengguna: {question}"
         )
 
         raw_answer, model_used = await self._call_gemini_with_fallback(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
+            history=history,
         )
 
         if MEDICAL_DISCLAIMER not in raw_answer:
@@ -321,6 +755,9 @@ class GraphRAGService:
             referenced_drugs=referenced_drugs,
             sparql_query_used=sparql_query,
             model_used=model_used,
+            intent_detected=intent,
+            recommended_drugs=recommended_drugs,
+            avoided_drugs=avoided_drugs,
         )
 
 

@@ -219,3 +219,109 @@ def test_get_drug_detail_endpoint() -> None:
     assert data["dublin_core"]["publisher"] == "MediFinder Semantic Health Data"
     assert data["dublin_core"]["language"] == "id"
     assert len(data["related_drugs"]["same_active_ingredient"]) == 1
+
+
+def test_reactions_reverse_search_endpoint() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/paracetamol-500mg",
+            "label": "Paracetamol",
+            "catalogSource": "IONI-ID",
+            "safetyScore": "82.5",
+            "effLabel": "Insomnia",
+            "effAltLabel": "Susah Tidur (Insomnia)",
+            "meddraCode": "10022437",
+            "meddraUri": "http://purl.bioontology.org/ontology/MEDDRA/10022437",
+            "wikidataUri": "http://www.wikidata.org/entity/Q176741",
+            "reportCount": "14",
+            "seriousCount": "10",
+            "deathCount": "0",
+            "hospCount": "3",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.get("/api/reactions/search", params={"q": "insomnia"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    assert len(body["data"]) == 1
+    assert body["data"][0]["meddra_code"] == "10022437"
+    assert body["data"][0]["wikidata_uri"].endswith("Q176741")
+    assert body["data"][0]["report_count"] == 14
+
+
+def test_multi_drug_interaction_and_polypharmacy_checker() -> None:
+    mock_rows = [
+        {
+            "obatA": "http://medifinder.org/resource/obat/ibuprofen-400mg",
+            "labelA": "Ibuprofen",
+            "obatB": "http://medifinder.org/resource/obat/captopril-25mg",
+            "labelB": "Captopril",
+            "kind": "clinical_interaction",
+            "severity": "Sedang",
+            "desc": "OAINS menurunkan efek antihipertensi ACE inhibitor.",
+            "source": "IONI BPOM",
+        },
+        {
+            "obatA": "http://medifinder.org/resource/obat/ibuprofen-400mg",
+            "labelA": "Ibuprofen",
+            "obatB": "http://medifinder.org/resource/obat/captopril-25mg",
+            "kind": "faers_polypharmacy",
+            "severity": "Berat",
+            "rolePattern": "Suspect+Concomitant",
+            "desc": "Pola polifarmasi FAERS (Suspect+Concomitant): 5 laporan serius.",
+            "source": "OpenFDA FAERS Polypharmacy",
+            "coCount": "5",
+            "deathCount": "1",
+            "hospCount": "4",
+            "topReactions": "Acute kidney injury, Hypotension",
+        },
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.post(
+            "/api/interactions/check",
+            json={"drug_ids": ["ibuprofen-400mg", "captopril-25mg"]},
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    assert body["data"]["total_findings"] == 2
+    kinds = {f["kind"] for f in body["data"]["findings"]}
+    assert kinds == {"clinical_interaction", "faers_polypharmacy"}
+
+
+def test_drug_safety_demographics_endpoint() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/ibuprofen-400mg",
+            "label": "Ibuprofen",
+            "ageGroup": "lansia",
+            "strataTotal": "32",
+            "effLabel": "Acute kidney injury",
+            "effAltLabel": "Gangguan Ginjal Akut",
+            "reportCount": "6",
+            "seriousCount": "6",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.get(
+            "/api/drugs/ibuprofen-400mg/safety-demographics",
+            params={"age_group": "lansia"},
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    assert body["data"][0]["stratum_value"] == "lansia"
+    assert body["data"][0]["effect"] == "Acute kidney injury"
