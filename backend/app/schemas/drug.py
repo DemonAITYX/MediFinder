@@ -38,8 +38,10 @@ class DosageInfo(BaseModel):
 class DublinCoreMetadata(BaseModel):
     title: str | None = None
     creator: str | None = None
+    publisher: str | None = None
     source: str | None = None
     date: str | None = None
+    language: str | None = None
     description: str | None = None
 
 

@@ -176,3 +176,46 @@ def test_search_drugs_response_format_and_sparql_standards() -> None:
     assert "OPTIONAL" in body["sparql_query_used"]
     assert "FILTER(CONTAINS(LCASE(STR(?label))" in body["sparql_query_used"]
     assert "skos:altLabel" in body["sparql_query_used"]
+
+
+def test_get_drug_detail_endpoint() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/paracetamol-500mg",
+            "label": "Paracetamol",
+            "brandName": "Panadol",
+            "description": "Analgesik dan antipiretik.",
+            "ingredientLabel": "Paracetamol",
+            "therapeuticClass": "Analgesik dan Antipiretik",
+            "adultDose": "500-1000 mg setiap 4-6 jam",
+            "childDose": "10-15 mg/kgBB setiap 4-6 jam",
+            "maxDailyDose": "4000 mg per hari",
+            "route": "Oral",
+            "indicationLabel": "Demam",
+            "sideEffect": "Mual ringan",
+            "secondarySideEffect": "Ruam kulit alergi",
+            "dcTitle": "Monograf Obat Paracetamol 500 mg",
+            "dcPublisher": "MediFinder Semantic Health Data",
+            "dcSource": "IONI BPOM",
+            "dcDate": "2026-11-25",
+            "dcLanguage": "id",
+            "sameIngDrug": "http://medifinder.org/resource/obat/paracetamol-caffeine-500mg",
+            "sameIngLabel": "Paracetamol + Kafein",
+        }
+    ]
+
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.get("/api/drugs/paracetamol-500mg")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    data = body["data"]
+    assert data["name"] == "Paracetamol"
+    assert data["dosage"]["route"] == "Oral"
+    assert data["dublin_core"]["publisher"] == "MediFinder Semantic Health Data"
+    assert data["dublin_core"]["language"] == "id"
+    assert len(data["related_drugs"]["same_active_ingredient"]) == 1
