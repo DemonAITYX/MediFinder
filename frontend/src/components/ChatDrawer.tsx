@@ -11,6 +11,8 @@ import { sendChatMessage } from "../services/api";
 import type { ReferencedDrug } from "../types/drug";
 
 interface ChatDrawerProps {
+  isOpen: boolean;
+  onToggle: () => void;
   onSelectDrug: (drugId: string) => void;
 }
 
@@ -22,8 +24,11 @@ interface ChatMessageItem {
   sparqlQuery?: string;
 }
 
-export function ChatDrawer({ onSelectDrug }: ChatDrawerProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function ChatDrawer({
+  isOpen,
+  onToggle,
+  onSelectDrug,
+}: ChatDrawerProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [expandedSparqlIds, setExpandedSparqlIds] = useState<Record<string, boolean>>({});
@@ -85,7 +90,7 @@ export function ChatDrawer({ onSelectDrug }: ChatDrawerProps) {
       <div className="fixed bottom-5 right-5 z-40">
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          onClick={onToggle}
           className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#0D655E]"
         >
           <MessageSquare className="h-4 w-4" />
@@ -114,7 +119,7 @@ export function ChatDrawer({ onSelectDrug }: ChatDrawerProps) {
         </div>
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
+          onClick={onToggle}
           aria-label="Tutup panel asisten"
           className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-1.5 text-[#475569] hover:border-[#0F766E] hover:text-[#0F172A]"
         >
@@ -155,7 +160,7 @@ export function ChatDrawer({ onSelectDrug }: ChatDrawerProps) {
                         type="button"
                         onClick={() => {
                           onSelectDrug(drug.id);
-                          setIsOpen(false);
+                          onToggle();
                         }}
                         className="rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
                       >

@@ -16,10 +16,8 @@
         reverse_proxy backend:8000
     }
 
-    # Arahkan root (/) ke aplikasi frontend (build statis React + Vite)
+    # Arahkan root (/) ke container frontend (Vite production build)
     handle {
-        root * /srv/frontend
-        try_files {path} /index.html
-        file_server
+        reverse_proxy frontend:80
     }
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pill } from "lucide-react";
+import { MessageSquare, Pill } from "lucide-react";
 import { ChatDrawer } from "./components/ChatDrawer";
 import { DrugDetailPage } from "./pages/DrugDetailPage";
 import { SearchPage } from "./pages/SearchPage";
@@ -7,6 +7,7 @@ import { SearchPage } from "./pages/SearchPage";
 export function App() {
   const [selectedDrugId, setSelectedDrugId] = useState<string | null>(null);
   const [indicationQuery, setIndicationQuery] = useState("");
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleFilterByIndication = (indication: string) => {
     setIndicationQuery(indication);
@@ -37,9 +38,19 @@ export function App() {
               </p>
             </div>
           </button>
-          <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#475569]">
-            OWL 2 RL + SPARQL 1.1
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="hidden rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#475569] sm:inline-block">
+              OWL 2 RL + SPARQL 1.1
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsChatOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 rounded border border-[#0F766E] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+              {isChatOpen ? "Tutup Asisten" : "Asisten Obat"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -59,7 +70,11 @@ export function App() {
         )}
       </main>
 
-      <ChatDrawer onSelectDrug={(id) => setSelectedDrugId(id)} />
+      <ChatDrawer
+        isOpen={isChatOpen}
+        onToggle={() => setIsChatOpen((prev) => !prev)}
+        onSelectDrug={(id) => setSelectedDrugId(id)}
+      />
     </div>
   );
 }
