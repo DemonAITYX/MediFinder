@@ -2,15 +2,21 @@ import type {
   ChatResponseData,
   DrugDetail,
   DrugSearchItem,
+  InteractionCheckResponseData,
+  ReactionDrugHit,
   SchemaOrgDrugJsonLd,
   SparqlAPIResponse,
 } from "../types/drug";
 
 const API_BASE = "/api";
 
-async function requestJson<T>(url: string): Promise<T> {
+async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      ...(init?.headers ?? {}),
+    },
+    ...init,
   });
   if (!response.ok) {
     let message = `HTTP ${response.status}`;
@@ -32,23 +38,56 @@ export async function searchDrugs(params: {
   indication?: string;
   activeIngredient?: string;
   category?: string;
+  source?: string;
+  atcPrefix?: string;
+  pharmClass?: string;
+  sortBy?: string;
+  limit?: number;
+  offset?: number;
 }): Promise<SparqlAPIResponse<DrugSearchItem[]>> {
   const searchParams = new URLSearchParams();
-  if (params.q?.trim()) {
-    searchParams.set("q", params.q.trim());
-  }
-  if (params.indication?.trim()) {
-    searchParams.set("indication", params.indication.trim());
-  }
-  if (params.activeIngredient?.trim()) {
-    searchParams.set("active_ingredient", params.activeIngredient.trim());
-  }
-  if (params.category?.trim()) {
-    searchParams.set("category", params.category.trim());
-  }
+  if (params.q?.trim()) searchParams.set("q", params.q.trim());
+  if (params.indication?.trim()) searchParams.set("indication", params.indication.trim());
+  if (params.activeIngredient?.trim()) searchParams.set("active_ingredient", params.activeIngredient.trim());
+  if (params.category?.trim()) searchParams.set("category", params.category.trim());
+  if (params.source?.trim()) searchParams.set("source", params.source.trim());
+  if (params.atcPrefix?.trim()) searchParams.set("atc_prefix", params.atcPrefix.trim());
+  if (params.pharmClass?.trim()) searchParams.set("pharm_class", params.pharmClass.trim());
+  if (params.sortBy?.trim()) searchParams.set("sort_by", params.sortBy.trim());
+  if (params.limit) searchParams.set("limit", String(params.limit));
+  if (params.offset) searchParams.set("offset", String(params.offset));
   const qs = searchParams.toString();
   const url = `${API_BASE}/drugs/search${qs ? `?${qs}` : ""}`;
   return requestJson<SparqlAPIResponse<DrugSearchItem[]>>(url);
+}
+
+export async function searchByReaction(params: {
+  q: string;
+  ageGroup?: string;
+  sex?: string;
+  limit?: number;
+}): Promise<SparqlAPIResponse<ReactionDrugHit[]>> {
+  const searchParams = new URLSearchParams();
+  searchParams.set("q", params.q.trim());
+  if (params.ageGroup?.trim()) searchParams.set("age_group", params.ageGroup.trim());
+  if (params.sex?.trim()) searchParams.set("sex", params.sex.trim());
+  if (params.limit) searchParams.set("limit", String(params.limit));
+  return requestJson<SparqlAPIResponse<ReactionDrugHit[]>>(
+    `${API_BASE}/reactions/search?${searchParams.toString()}`
+  );
+}
+
+export async function checkMultiDrugInteractions(
+  drugIds: string[]
+): Promise<SparqlAPIResponse<InteractionCheckResponseData>> {
+  return requestJson<SparqlAPIResponse<InteractionCheckResponseData>>(
+    `${API_BASE}/interactions/check`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ drug_ids: drugIds }),
+    }
+  );
 }
 
 export async function getDrugDetail(
@@ -83,27 +122,12 @@ export function getXmlExportUrl(xpath?: string): string {
 }
 
 export async function sendChatMessage(
-  message: string
+  message: string,
+  history?: Array<{ role: "user" | "assistant"; content: string }>
 ): Promise<SparqlAPIResponse<ChatResponseData>> {
-  const response = await fetch(`${API_BASE}/chat`, {
+  return requestJson<SparqlAPIResponse<ChatResponseData>>(`${API_BASE}/chat`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ message }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message, history: history ?? [] }),
   });
-  if (!response.ok) {
-    let errMsg = `HTTP ${response.status}`;
-    try {
-      const body = (await response.json()) as { detail?: string };
-      if (body.detail) {
-        errMsg = body.detail;
-      }
-    } catch {
-      // Abaikan jika bukan JSON
-    }
-    throw new Error(errMsg);
-  }
-  return (await response.json()) as SparqlAPIResponse<ChatResponseData>;
 }

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -9,11 +10,22 @@ import pandas as pd
 import xmlschema
 from lxml import etree
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from atc_taxonomy import drugbank_atc_parent_levels, is_valid_atc_code
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 JSON_PATH = BASE_DIR / "data" / "processed" / "drugs.json"
 CSV_PATH = BASE_DIR / "data" / "processed" / "drugs.csv"
 XML_PATH = BASE_DIR / "data" / "processed" / "drugs.xml"
+DRUGBANK_XML_PATH = BASE_DIR / "data" / "processed" / "drugs_drugbank.xml"
 XSD_PATH = BASE_DIR / "data" / "schema" / "drug_catalog.xsd"
+DRUGBANK_XSD_PATH = BASE_DIR / "data" / "schema" / "drugbank.xsd"
+
+DRUGBANK_NS = "http://www.drugbank.ca"
+DRUGBANK_ID_RE = re.compile(r"^DB[0-9]{5}$")
 
 REQUIRED_TOP_FIELDS = {
     "drug_id",
@@ -93,6 +105,13 @@ def validate_json_structure(drugs: Any) -> list[dict[str, Any]]:
         if not isinstance(dc, dict) or (REQUIRED_DC_FIELDS - set(dc.keys())):
             raise ValueError(f"{drug_id}: dublin_core wajib memiliki {sorted(REQUIRED_DC_FIELDS)}")
 
+        ext = item.get("external_links")
+        if ext:
+            if not is_valid_atc_code(ext.get("atc_code")):
+                raise ValueError(f"{drug_id}: kode ATC tidak valid: {ext.get('atc_code')!r}")
+            if not DRUGBANK_ID_RE.match(str(ext.get("drugbank_id", ""))):
+                raise ValueError(f"{drug_id}: DrugBank ID tidak valid: {ext.get('drugbank_id')!r}")
+
     return drugs
 
 
@@ -110,6 +129,8 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
             f"{inter['interacting_drug_or_ingredient']} [{inter['severity']}]"
             for inter in item["interactions"]
         )
+        pc = item.get("pharmacologic_classes") or {}
+        fa = item.get("faers_safety_profile") or {}
         rows.append(
             {
                 "drug_id": item["drug_id"],
@@ -125,6 +146,7 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
                 "administration_route": item["dosage"]["administration_route"],
                 "side_effects": side_effects_str,
                 "interactions": interactions_str,
+                "food_interactions": "; ".join(item.get("food_interactions", [])),
                 "dc_title": item["dublin_core"]["dc_title"],
                 "dc_source": item["dublin_core"]["dc_source"],
                 "dc_publisher": item["dublin_core"]["dc_publisher"],
@@ -139,6 +161,12 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
                 "drugbank_id": item.get("external_links", {}).get("drugbank_id", ""),
                 "atc_code": item.get("external_links", {}).get("atc_code", ""),
                 "cas_number": item.get("external_links", {}).get("cas_number", ""),
+                "unii": item.get("external_links", {}).get("unii", ""),
+                "rxcui": item.get("external_links", {}).get("rxcui", ""),
+                "fda_epc": "; ".join(pc.get("epc", [])),
+                "fda_moa": "; ".join(pc.get("moa", [])),
+                "faers_primary_reports": fa.get("primary_suspect_reports", ""),
+                "empirical_safety_score": fa.get("empirical_safety_score", ""),
             }
         )
 
@@ -148,8 +176,8 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
 
 
 def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
-    """Mengonversi dataset obat terkurasi ke format XML menggunakan lxml."""
-    root = etree.Element("drug_catalog", total=str(len(drugs)))
+    """Mengonversi dataset obat terkurasi ke XML MediFinder v2 (selaras XSD DrugBank & OpenFDA)."""
+    root = etree.Element("drug_catalog", total=str(len(drugs)), schema_version="2.0")
 
     for item in drugs:
         drug_el = etree.SubElement(root, "drug")
@@ -194,6 +222,12 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
             etree.SubElement(inter_el, "severity").text = inter["severity"]
             etree.SubElement(inter_el, "description").text = inter["description"]
 
+        food_inters = item.get("food_interactions") or []
+        if food_inters:
+            fi_el = etree.SubElement(drug_el, "food_interactions")
+            for fi in food_inters:
+                etree.SubElement(fi_el, "food_interaction").text = fi
+
         dc_el = etree.SubElement(drug_el, "dublin_core")
         etree.SubElement(dc_el, "dc_title").text = item["dublin_core"]["dc_title"]
         etree.SubElement(dc_el, "dc_source").text = item["dublin_core"]["dc_source"]
@@ -220,17 +254,304 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
             etree.SubElement(ext_el, "drugbank_url").text = str(ext["drugbank_url"])
             etree.SubElement(ext_el, "atc_code").text = str(ext["atc_code"])
             etree.SubElement(ext_el, "cas_number").text = str(ext["cas_number"])
+            if ext.get("unii"):
+                etree.SubElement(ext_el, "unii").text = str(ext["unii"])
+            if ext.get("rxcui"):
+                etree.SubElement(ext_el, "rxcui").text = str(ext["rxcui"])
             etree.SubElement(ext_el, "bioavailability").text = str(ext["bioavailability"])
             etree.SubElement(ext_el, "elimination_half_life").text = str(ext["elimination_half_life"])
 
+            atc_parents = drugbank_atc_parent_levels(str(ext["atc_code"]))
+            if len(atc_parents) == 4:
+                atc_list_el = etree.SubElement(drug_el, "atc_codes")
+                atc_el = etree.SubElement(atc_list_el, "atc_code", code=str(ext["atc_code"]))
+                for parent in atc_parents:
+                    lvl_el = etree.SubElement(atc_el, "level", code=parent["code"])
+                    lvl_el.text = parent["label"]
+
+        pc = item.get("pharmacologic_classes")
+        if pc and any(pc.get(k) for k in ("epc", "moa", "pe", "cs")):
+            pc_el = etree.SubElement(drug_el, "pharmacologic_classes")
+            for k in ("epc", "moa", "pe", "cs"):
+                for val in pc.get(k, []):
+                    etree.SubElement(pc_el, k).text = str(val)
+
+        lbl = item.get("fda_label")
+        if lbl and any(lbl.get(k) for k in ("spl_set_id", "mechanism_of_action", "contraindications", "label_interactions")):
+            lbl_el = etree.SubElement(drug_el, "fda_label")
+            for tag in (
+                "spl_set_id",
+                "fda_label_url",
+                "mechanism_of_action",
+                "clinical_pharmacology",
+                "contraindications",
+                "warnings",
+                "drug_interactions_summary",
+            ):
+                if lbl.get(tag):
+                    etree.SubElement(lbl_el, tag).text = str(lbl[tag])
+            li_list = lbl.get("label_interactions") or []
+            if li_list:
+                li_wrap = etree.SubElement(lbl_el, "label_interactions")
+                for li in li_list:
+                    li_el = etree.SubElement(li_wrap, "label_interaction")
+                    etree.SubElement(li_el, "interacting_substance").text = str(li["interacting_substance"])
+                    if li.get("interacting_unii"):
+                        etree.SubElement(li_el, "interacting_unii").text = str(li["interacting_unii"])
+                    etree.SubElement(li_el, "severity").text = str(li["severity"])
+                    etree.SubElement(li_el, "description").text = str(li["description"])
+
+        fa = item.get("faers_safety_profile")
+        if fa:
+            fa_el = etree.SubElement(drug_el, "faers_safety_profile")
+            etree.SubElement(fa_el, "source").text = str(fa.get("source", "OpenFDA FAERS"))
+            if fa.get("meddra_version"):
+                etree.SubElement(fa_el, "meddra_version").text = str(fa["meddra_version"])
+            etree.SubElement(fa_el, "primary_suspect_reports").text = str(
+                int(fa.get("primary_suspect_reports", 0))
+            )
+            etree.SubElement(fa_el, "serious_reports").text = str(int(fa.get("serious_reports", 0)))
+            etree.SubElement(fa_el, "death_reports").text = str(int(fa.get("death_reports", 0)))
+            etree.SubElement(fa_el, "hospitalization_reports").text = str(
+                int(fa.get("hospitalization_reports", 0))
+            )
+            etree.SubElement(fa_el, "life_threatening_reports").text = str(
+                int(fa.get("life_threatening_reports", 0))
+            )
+            etree.SubElement(fa_el, "any_role_reports").text = str(int(fa.get("any_role_reports", 0)))
+            if fa.get("empirical_safety_score") is not None:
+                etree.SubElement(fa_el, "empirical_safety_score").text = str(fa["empirical_safety_score"])
+            rxns = fa.get("top_reactions") or []
+            if rxns:
+                rxns_el = etree.SubElement(fa_el, "top_reactions")
+                for r in rxns:
+                    r_el = etree.SubElement(rxns_el, "reaction")
+                    etree.SubElement(r_el, "effect").text = str(r["effect"])
+                    if r.get("meddra_code"):
+                        etree.SubElement(r_el, "meddra_code").text = str(r["meddra_code"])
+                    if r.get("wikidata_uri"):
+                        etree.SubElement(r_el, "wikidata_uri").text = str(r["wikidata_uri"])
+                    etree.SubElement(r_el, "report_count").text = str(int(r["report_count"]))
+                    etree.SubElement(r_el, "serious_count").text = str(int(r["serious_count"]))
+            poly = fa.get("polypharmacy_risk_pairs") or []
+            if poly:
+                poly_el = etree.SubElement(fa_el, "polypharmacy_risk_pairs")
+                for pp in poly:
+                    item_el = etree.SubElement(poly_el, "polypharmacy_pair")
+                    etree.SubElement(item_el, "interacting_substance").text = str(
+                        pp["interacting_substance"]
+                    )
+                    if pp.get("interacting_unii"):
+                        etree.SubElement(item_el, "interacting_unii").text = str(pp["interacting_unii"])
+                    etree.SubElement(item_el, "role_pattern").text = str(pp.get("role_pattern", "Suspect+Concomitant"))
+                    etree.SubElement(item_el, "co_report_count").text = str(int(pp["co_report_count"]))
+                    etree.SubElement(item_el, "serious_count").text = str(int(pp["serious_count"]))
+                    etree.SubElement(item_el, "death_count").text = str(int(pp.get("death_count", 0)))
+                    etree.SubElement(item_el, "hospitalization_count").text = str(
+                        int(pp.get("hospitalization_count", 0))
+                    )
+
     xml_path.parent.mkdir(parents=True, exist_ok=True)
     tree = etree.ElementTree(root)
-    tree.write(
-        str(xml_path),
-        xml_declaration=True,
-        encoding="UTF-8",
-        pretty_print=True,
+    tree.write(str(xml_path), xml_declaration=True, encoding="UTF-8", pretty_print=True)
+
+
+def export_to_drugbank_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
+    """Mengekspor katalog MediFinder ke format XML resmi DrugBank (targetNamespace http://www.drugbank.ca)."""
+    nsmap = {None: DRUGBANK_NS}
+
+    def db_el(parent: etree._Element, tag: str, text: str | None = None, **attrs: str) -> etree._Element:
+        el = etree.SubElement(parent, f"{{{DRUGBANK_NS}}}{tag}", **attrs)
+        if text is not None:
+            el.text = text
+        return el
+
+    # Bangun peta nama -> DrugBank ID untuk mengisi <drug-interactions> yang valid secara XSD
+    name_to_dbid: dict[str, str] = {}
+    for item in drugs:
+        dbid = (item.get("external_links") or {}).get("drugbank_id", "")
+        if DRUGBANK_ID_RE.match(dbid):
+            name_to_dbid[item["generic_name"].lower()] = dbid
+            for ing in item.get("active_ingredients", []):
+                name_to_dbid.setdefault(ing["name"].lower(), dbid)
+    # Tambahkan ID DrugBank standar untuk zat interaksi eksternal populer
+    name_to_dbid.update(
+        {
+            "warfarin": "DB00682",
+            "etanol (alkohol)": "DB00898",
+            "clopidogrel": "DB00758",
+            "simvastatin": "DB00641",
+            "allopurinol": "DB00437",
+            "metotreksat": "DB00563",
+            "ketoconazole": "DB01026",
+            "sucralfate": "DB00364",
+            "kafein": "DB00201",
+            "aluminium hidroksida (antasida)": "DB06723",
+        }
     )
+
+    export_date = drugs[0]["dublin_core"]["dc_date"]
+    root = etree.Element(
+        f"{{{DRUGBANK_NS}}}drugbank",
+        nsmap=nsmap,
+        version="5.1",
+        attrib={"exported-on": export_date},
+    )
+
+    for item in drugs:
+        ext = item.get("external_links") or {}
+        fp = item.get("farmaplus_profile") or {}
+        pc = item.get("pharmacologic_classes") or {}
+        dc = item["dublin_core"]
+        dbid = ext.get("drugbank_id", "DB00000")
+        date_val = dc["dc_date"]
+
+        drug_node = db_el(root, "drug", type="small molecule", created=date_val, updated=date_val)
+        db_el(drug_node, "drugbank-id", dbid, primary="true")
+        db_el(drug_node, "name", item["generic_name"])
+        db_el(drug_node, "description", item["description"])
+        db_el(drug_node, "cas-number", ext.get("cas_number", ""))
+        db_el(drug_node, "unii", ext.get("unii", ""))
+
+        groups = db_el(drug_node, "groups")
+        db_el(groups, "group", "approved")
+
+        refs = db_el(drug_node, "general-references")
+        db_el(refs, "articles")
+        db_el(refs, "textbooks")
+        links = db_el(refs, "links")
+        if ext.get("drugbank_url"):
+            lnk = db_el(links, "link")
+            db_el(lnk, "title", f"DrugBank Monograph - {item['generic_name']}")
+            db_el(lnk, "url", ext["drugbank_url"])
+        db_el(refs, "attachments")
+
+        db_el(drug_node, "synthesis-reference", dc["dc_source"])
+        db_el(drug_node, "indication", "; ".join(item["indications"]))
+        db_el(drug_node, "pharmacodynamics", item["therapeutic_class"])
+        moa_text = "; ".join(pc.get("moa", [])) or item["description"]
+        db_el(drug_node, "mechanism-of-action", moa_text)
+        db_el(
+            drug_node,
+            "toxicity",
+            "; ".join(f"{se['effect']} ({se['frequency']})" for se in item["side_effects"]),
+        )
+        db_el(drug_node, "metabolism", "")
+        db_el(drug_node, "absorption", ext.get("bioavailability", ""))
+        db_el(drug_node, "half-life", ext.get("elimination_half_life", ""))
+        db_el(drug_node, "protein-binding", "")
+        db_el(drug_node, "route-of-elimination", "")
+        db_el(drug_node, "volume-of-distribution", "")
+        db_el(drug_node, "clearance", "")
+
+        db_el(drug_node, "salts")
+
+        syns = db_el(drug_node, "synonyms")
+        for b in item["brand_names"]:
+            db_el(syns, "synonym", b, language="Indonesian", coder="IONI-BPOM")
+
+        # <products> dibiarkan kosong karena product-country-type pada drugbank.xsd membatasi enum ke US/Canada/EU;
+        # merek dagang lokal Indonesia ditempatkan pada <international-brands> dan <mixtures>.
+        db_el(drug_node, "products")
+
+        intl = db_el(drug_node, "international-brands")
+        for b in item["brand_names"]:
+            ib = db_el(intl, "international-brand")
+            db_el(ib, "name", b)
+            db_el(ib, "company", "Farmaplus Kemenkes RI")
+
+        mixtures = db_el(drug_node, "mixtures")
+        mix = db_el(mixtures, "mixture")
+        db_el(mix, "name", item["generic_name"])
+        db_el(
+            mix,
+            "ingredients",
+            " + ".join(f"{i['name']} {i['strength']}" for i in item["active_ingredients"]),
+        )
+
+        db_el(drug_node, "packagers")
+        db_el(drug_node, "manufacturers")
+
+        prices = db_el(drug_node, "prices")
+        if fp.get("het_price_idr") is not None:
+            pr = db_el(prices, "price")
+            db_el(pr, "description", f"{item['generic_name']} ({fp.get('packaging', 'Kemasan')})")
+            db_el(pr, "cost", str(fp["het_price_idr"]), currency="IDR")
+            db_el(pr, "unit", fp.get("dosage_form", "Unit"))
+
+        cats = db_el(drug_node, "categories")
+        cat_labels = [item["therapeutic_class"]] + pc.get("epc", []) + pc.get("pe", []) + pc.get("cs", [])
+        for clabel in dict.fromkeys(cat_labels):
+            c_el = db_el(cats, "category")
+            db_el(c_el, "category", clabel)
+            db_el(c_el, "mesh-id", "")
+
+        db_el(drug_node, "affected-organisms")
+
+        dosages = db_el(drug_node, "dosages")
+        d_el = db_el(dosages, "dosage")
+        db_el(d_el, "form", fp.get("dosage_form", "Oral"))
+        db_el(d_el, "route", item["dosage"]["administration_route"])
+        db_el(
+            d_el,
+            "strength",
+            ", ".join(f"{i['name']} {i['strength']}" for i in item["active_ingredients"]),
+        )
+
+        atc_codes_el = db_el(drug_node, "atc-codes")
+        atc_code = ext.get("atc_code", "")
+        atc_parents = drugbank_atc_parent_levels(atc_code)
+        if len(atc_parents) == 4:
+            ac_el = db_el(atc_codes_el, "atc-code", code=atc_code)
+            for parent in atc_parents:
+                db_el(ac_el, "level", parent["label"], code=parent["code"])
+
+        db_el(drug_node, "ahfs-codes")
+        db_el(drug_node, "pdb-entries")
+        fda_lbl_url = (item.get("fda_label") or {}).get("fda_label_url")
+        if fda_lbl_url:
+            db_el(drug_node, "fda-label", str(fda_lbl_url))
+        db_el(drug_node, "patents")
+
+        food_el = db_el(drug_node, "food-interactions")
+        for fi in item.get("food_interactions", []):
+            db_el(food_el, "food-interaction", fi)
+
+        di_list = db_el(drug_node, "drug-interactions")
+        for inter in item.get("interactions", []):
+            target_name = inter["interacting_drug_or_ingredient"]
+            target_dbid = name_to_dbid.get(target_name.lower())
+            if target_dbid and DRUGBANK_ID_RE.match(target_dbid):
+                di = db_el(di_list, "drug-interaction")
+                db_el(di, "drugbank-id", target_dbid)
+                db_el(di, "name", target_name)
+                db_el(di, "description", f"[{inter['severity']}] {inter['description']}")
+
+        db_el(drug_node, "experimental-properties")
+
+        ext_ids = db_el(drug_node, "external-identifiers")
+        if ext.get("rxcui"):
+            eid = db_el(ext_ids, "external-identifier")
+            db_el(eid, "resource", "RxCUI")
+            db_el(eid, "identifier", str(ext["rxcui"]))
+        if ext.get("dbpedia_uri"):
+            eid = db_el(ext_ids, "external-identifier")
+            db_el(eid, "resource", "Wikipedia")
+            db_el(eid, "identifier", ext["dbpedia_uri"].rsplit("/", 1)[-1])
+
+        db_el(drug_node, "external-links")
+        db_el(drug_node, "pathways")
+        db_el(drug_node, "reactions")
+        db_el(drug_node, "snp-effects")
+        db_el(drug_node, "snp-adverse-drug-reactions")
+        db_el(drug_node, "targets")
+        db_el(drug_node, "enzymes")
+        db_el(drug_node, "carriers")
+        db_el(drug_node, "transporters")
+
+    xml_path.parent.mkdir(parents=True, exist_ok=True)
+    tree = etree.ElementTree(root)
+    tree.write(str(xml_path), xml_declaration=True, encoding="UTF-8", pretty_print=True)
 
 
 def validate_xml_with_xsd(xml_path: Path, xsd_path: Path) -> None:
@@ -255,10 +576,16 @@ def main() -> int:
     export_to_xml(drugs, XML_PATH)
     validate_xml_with_xsd(XML_PATH, XSD_PATH)
 
+    drugbank_status = "Skipped (drugbank.xsd tidak ditemukan)"
+    if DRUGBANK_XSD_PATH.exists():
+        export_to_drugbank_xml(drugs, DRUGBANK_XML_PATH)
+        validate_xml_with_xsd(DRUGBANK_XML_PATH, DRUGBANK_XSD_PATH)
+        drugbank_status = f"{DRUGBANK_XSD_PATH} (Valid)"
+
     print(f"VALIDASI SUKSES: {len(drugs)} obat divalidasi.")
-    print(f"  - CSV : {CSV_PATH}")
-    print(f"  - XML : {XML_PATH}")
-    print(f"  - XSD : {XSD_PATH} (Valid)")
+    print(f"  - CSV          : {CSV_PATH}")
+    print(f"  - XML Katalog  : {XML_PATH} -> {XSD_PATH} (Valid)")
+    print(f"  - XML DrugBank : {DRUGBANK_XML_PATH} -> {drugbank_status}")
     return 0
 
 

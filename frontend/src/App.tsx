@@ -7,10 +7,18 @@ import { SearchPage } from "./pages/SearchPage";
 export function App() {
   const [selectedDrugId, setSelectedDrugId] = useState<string | null>(null);
   const [indicationQuery, setIndicationQuery] = useState("");
+  const [atcPrefix, setAtcPrefix] = useState("");
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleFilterByIndication = (indication: string) => {
     setIndicationQuery(indication);
+    setAtcPrefix("");
+    setSelectedDrugId(null);
+  };
+
+  const handleFilterByAtc = (prefix: string) => {
+    setAtcPrefix(prefix);
+    setIndicationQuery("");
     setSelectedDrugId(null);
   };
 
@@ -23,6 +31,7 @@ export function App() {
             onClick={() => {
               setSelectedDrugId(null);
               setIndicationQuery("");
+              setAtcPrefix("");
             }}
             className="flex items-center gap-2.5 text-left"
           >
@@ -34,7 +43,7 @@ export function App() {
                 MediFinder
               </h1>
               <p className="text-xs text-[#475569]">
-                Katalog Informasi Obat Indonesia
+                Portal Pengetahuan Obat Semantik & Farmakovigilans
               </p>
             </div>
           </button>
@@ -58,10 +67,12 @@ export function App() {
             onBack={() => setSelectedDrugId(null)}
             onSelectDrug={(id) => setSelectedDrugId(id)}
             onFilterByIndication={handleFilterByIndication}
+            onFilterByAtc={handleFilterByAtc}
           />
         ) : (
           <SearchPage
             initialIndication={indicationQuery}
+            initialAtcPrefix={atcPrefix}
             onSelectDrug={(id) => setSelectedDrugId(id)}
           />
         )}

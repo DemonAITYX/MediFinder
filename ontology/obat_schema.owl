@@ -10,26 +10,27 @@
 
 <http://medifinder.org/ontology/obat>
     a owl:Ontology ;
-    rdfs:label "Ontologi Semantik Obat MediFinder"@id ;
-    dc:title "Ontologi Semantik Obat Indonesia (OWL 2 RL + SKOS)"@id ;
+    owl:versionInfo "2.0.0" ;
+    rdfs:label "Ontologi Semantik Obat MediFinder v2"@id ;
+    dc:title "Ontologi Semantik Obat Indonesia & Farmakovigilans (OWL 2 RL + SKOS + DrugBank + OpenFDA + MedDRA)"@id ;
     dc:creator "Tim MediFinder"@id ;
-    dc:description "Skema ontologi obat berbasis OWL 2 RL dan taksonomi SKOS untuk katalog klinis dan GraphRAG."@id .
+    dc:description "Skema ontologi obat v2 berbasis OWL 2 RL dan taksonomi SKOS yang memisahkan entitas Produk Sediaan (Obat) dari Zat Aktif global (UNII/RxCUI/DrugBank), mendukung hierarki WHO ATC 5-level, taksonomi FDA EPC/MoA/PE/CS, reifikasi Interaksi Obat (IONI & OpenFDA Drug Label), Pola Polifarmasi Serius & Demografi Pasien OpenFDA FAERS, Skor Keamanan Empiris, serta tautan terminologi MedDRA dan Wikidata."@id .
 
 # ==============================================================================
-# 1. CLASSES (OWL 2 RL & Schema.org Alignment)
+# 1. CLASSES (OWL 2 RL, Schema.org, SKOS, DrugBank & Pharmacovigilance)
 # ==============================================================================
 
 obat:Obat
     a owl:Class ;
     rdfs:subClassOf schema:Drug ;
-    rdfs:label "Obat"@id ;
-    rdfs:comment "Entitas sediaan obat jadi dengan nama generik, merek dagang, dosis, dan profil klinis."@id .
+    rdfs:label "Obat / Produk Sediaan"@id ;
+    rdfs:comment "Entitas sediaan obat jadi yang terdaftar dalam katalog (dengan nama generik, merek dagang, dosis, golongan, dan profil klinis)."@id .
 
 obat:ZatAktif
     a owl:Class ;
     rdfs:subClassOf schema:Substance ;
     rdfs:label "Zat Aktif"@id ;
-    rdfs:comment "Senyawa kimia atau bahan aktif farmakologi yang terkandung di dalam obat."@id .
+    rdfs:comment "Entitas senyawa kimia / bahan aktif farmakologi global teridentifikasi oleh FDA UNII, RxCUI, CAS, dan DrugBank ID."@id .
 
 obat:Penyakit
     a owl:Class ;
@@ -39,23 +40,102 @@ obat:Penyakit
 
 obat:EfekSamping
     a owl:Class ;
-    rdfs:label "Efek Samping"@id ;
-    rdfs:comment "Reaksi yang tidak diinginkan yang dapat timbul akibat penggunaan obat."@id .
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Efek Samping (Standar MedDRA)"@id ;
+    rdfs:comment "Reaksi yang tidak diinginkan (Adverse Event) yang ditautkan ke terminologi standar internasional MedDRA dan Wikidata."@id .
 
 obat:KelasTerapi
     a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Kelas Terapi"@id ;
-    rdfs:comment "Klasifikasi farmakologi dan terapeutik obat menggunakan taksonomi SKOS."@id .
+    rdfs:comment "Klasifikasi terapeutik klinis obat menggunakan taksonomi SKOS."@id .
+
+obat:KodeATC
+    a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Kode Klasifikasi WHO ATC"@id ;
+    rdfs:comment "Hierarki 5-level Anatomical Therapeutic Chemical (ATC) WHO dihubungkan melalui skos:broader dan skos:narrower."@id .
+
+obat:KelasFarmakologi
+    a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Kelas Farmakologi FDA (OpenFDA)"@id ;
+    rdfs:comment "Klasifikasi farmakologi terstandar FDA dari OpenFDA (EPC, MoA, PE, CS)."@id .
+
+obat:KelasEPC
+    a owl:Class ;
+    rdfs:subClassOf obat:KelasFarmakologi ;
+    rdfs:label "Established Pharmacologic Class (EPC)"@id .
+
+obat:MekanismeKerja
+    a owl:Class ;
+    rdfs:subClassOf obat:KelasFarmakologi ;
+    rdfs:label "Mechanism of Action (MoA)"@id .
+
+obat:EfekFisiologis
+    a owl:Class ;
+    rdfs:subClassOf obat:KelasFarmakologi ;
+    rdfs:label "Physiologic Effect (PE)"@id .
+
+obat:StrukturKimia
+    a owl:Class ;
+    rdfs:subClassOf obat:KelasFarmakologi ;
+    rdfs:label "Chemical Structure (CS)"@id .
+
+# --- Reified N-ary Relation Classes ---
+
+obat:KomposisiZat
+    a owl:Class ;
+    rdfs:label "Komposisi Zat Aktif"@id ;
+    rdfs:comment "Entitas reifikasi yang menyimpan kekuatan spesifik suatu ZatAktif dalam sebuah sediaan Obat."@id .
+
+obat:InteraksiObat
+    a owl:Class ;
+    rdfs:label "Interaksi Obat Klinis"@id ;
+    rdfs:comment "Entitas reifikasi interaksi klinis antar-zat aktif (sumber IONI BPOM & OpenFDA Drug Label SPL) beserta tingkat keparahan dan mekanisme."@id .
+
+obat:PolaPolifarmasi
+    a owl:Class ;
+    rdfs:label "Pola Polifarmasi Berisiko (FAERS)"@id ;
+    rdfs:comment "Entitas reifikasi pasangan obat yang muncul bersamaan dalam laporan kasus serius OpenFDA FAERS (kematian/rawat inap/mengancam jiwa/interacting)."@id .
+
+obat:InteraksiMakanan
+    a owl:Class ;
+    rdfs:label "Interaksi Makanan & Minuman"@id ;
+    rdfs:comment "Peringatan interaksi obat dengan makanan, minuman, atau alkohol (mengadopsi food-interactions DrugBank)."@id .
+
+obat:ProfilEfekSamping
+    a owl:Class ;
+    rdfs:label "Profil Efek Samping Obat"@id ;
+    rdfs:comment "Entitas reifikasi relasi Obat/ZatAktif dengan EfekSamping MedDRA beserta frekuensi klinis dan bobot jumlah laporan FAERS."@id .
+
+obat:ProfilEfekSampingDemografis
+    a owl:Class ;
+    rdfs:subClassOf obat:ProfilEfekSamping ;
+    rdfs:label "Profil Efek Samping Demografis (FAERS)"@id ;
+    rdfs:comment "Agregasi efek samping MedDRA berdasarkan kelompok usia pasien (anak/dewasa/lansia) atau jenis kelamin (laki-laki/perempuan)."@id .
 
 # ==============================================================================
-# 2. OBJECT PROPERTIES
+# 2. OBJECT PROPERTIES & OWL 2 RL AXIOMS
 # ==============================================================================
+
+obat:memilikiKomposisi
+    a owl:ObjectProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range obat:KomposisiZat ;
+    rdfs:label "memiliki komposisi"@id .
+
+obat:merujukZatAktif
+    a owl:ObjectProperty ;
+    rdfs:domain obat:KomposisiZat ;
+    rdfs:range obat:ZatAktif ;
+    rdfs:label "merujuk zat aktif"@id .
 
 obat:mengandungZatAktif
     a owl:ObjectProperty ;
     rdfs:domain obat:Obat ;
     rdfs:range obat:ZatAktif ;
+    owl:propertyChainAxiom ( obat:memilikiKomposisi obat:merujukZatAktif ) ;
     rdfs:label "mengandung zat aktif"@id .
 
 obat:mengobatiPenyakit
@@ -64,6 +144,13 @@ obat:mengobatiPenyakit
     rdfs:range obat:Penyakit ;
     owl:inverseOf obat:diobatiOleh ;
     rdfs:label "mengobati penyakit"@id .
+
+obat:memilikiIndikasi
+    a owl:ObjectProperty ;
+    owl:equivalentProperty obat:mengobatiPenyakit ;
+    rdfs:domain obat:Obat ;
+    rdfs:range obat:Penyakit ;
+    rdfs:label "memiliki indikasi"@id .
 
 obat:diobatiOleh
     a owl:ObjectProperty ;
@@ -74,9 +161,19 @@ obat:diobatiOleh
 
 obat:memilikiEfekSamping
     a owl:ObjectProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range obat:EfekSamping ;
     rdfs:label "memiliki efek samping"@id .
+
+obat:memilikiProfilEfekSamping
+    a owl:ObjectProperty ;
+    rdfs:range obat:ProfilEfekSamping ;
+    rdfs:label "memiliki profil efek samping"@id .
+
+obat:merujukEfekSamping
+    a owl:ObjectProperty ;
+    rdfs:domain obat:ProfilEfekSamping ;
+    rdfs:range obat:EfekSamping ;
+    rdfs:label "merujuk efek samping"@id .
 
 obat:termasukKelasTerapi
     a owl:ObjectProperty ;
@@ -84,11 +181,49 @@ obat:termasukKelasTerapi
     rdfs:range obat:KelasTerapi ;
     rdfs:label "termasuk kelas terapi"@id .
 
+obat:memilikiKodeATC
+    a owl:ObjectProperty ;
+    rdfs:domain obat:ZatAktif ;
+    rdfs:range obat:KodeATC ;
+    rdfs:label "memiliki kode ATC"@id .
+
+obat:memilikiKelasATC
+    a owl:ObjectProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range obat:KodeATC ;
+    owl:propertyChainAxiom ( obat:mengandungZatAktif obat:memilikiKodeATC ) ;
+    rdfs:label "memiliki kelas ATC (diturunkan dari zat aktif)"@id .
+
+obat:memilikiKelasFarmakologi
+    a owl:ObjectProperty ;
+    rdfs:domain obat:ZatAktif ;
+    rdfs:range obat:KelasFarmakologi ;
+    rdfs:label "memiliki kelas farmakologi FDA"@id .
+
+obat:tergolongFarmakologi
+    a owl:ObjectProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range obat:KelasFarmakologi ;
+    owl:propertyChainAxiom ( obat:mengandungZatAktif obat:memilikiKelasFarmakologi ) ;
+    rdfs:label "tergolong farmakologi (diturunkan dari zat aktif)"@id .
+
+obat:melibatkanZat
+    a owl:ObjectProperty ;
+    rdfs:range obat:ZatAktif ;
+    rdfs:label "melibatkan zat aktif"@id .
+
+# Interaksi simetris berada di level ZatAktif agar tidak pernah menyebabkan kebocoran inferensi obat:Obat/schema:Drug
 obat:berinteraksiDengan
     a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain obat:ZatAktif ;
+    rdfs:range obat:ZatAktif ;
+    rdfs:label "berinteraksi dengan (level zat aktif)"@id .
+
+obat:memilikiInteraksiMakanan
+    a owl:ObjectProperty ;
     rdfs:domain obat:Obat ;
-    rdfs:range obat:Obat ;
-    rdfs:label "berinteraksi dengan"@id .
+    rdfs:range obat:InteraksiMakanan ;
+    rdfs:label "memiliki interaksi makanan"@id .
 
 obat:memilikiEfekSamaDengan
     a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
@@ -106,9 +241,14 @@ obat:namaDagang
     rdfs:range xsd:string ;
     rdfs:label "nama dagang"@id .
 
+obat:sumberKatalog
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "sumber katalog obat (IONI-ID / OpenFDA)"@id .
+
 obat:kekuatanZatAktif
     a owl:DatatypeProperty ;
-    rdfs:domain obat:ZatAktif ;
     rdfs:range xsd:string ;
     rdfs:label "kekuatan zat aktif"@id .
 
@@ -140,7 +280,7 @@ obat:efekSamping
     a owl:DatatypeProperty ;
     rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
-    rdfs:label "efek samping"@id .
+    rdfs:label "efek samping utama"@id .
 
 obat:efekSampingSekunder
     a owl:DatatypeProperty ;
@@ -150,7 +290,6 @@ obat:efekSampingSekunder
 
 obat:frekuensiEfekSamping
     a owl:DatatypeProperty ;
-    rdfs:domain obat:EfekSamping ;
     rdfs:range xsd:string ;
     rdfs:label "frekuensi efek samping"@id .
 
@@ -159,6 +298,27 @@ obat:catatanInteraksi
     rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
     rdfs:label "catatan interaksi"@id .
+
+obat:tingkatKeparahan
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "tingkat keparahan interaksi"@id .
+
+obat:deskripsiInteraksi
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "deskripsi interaksi"@id .
+
+obat:polaPeranObat
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:PolaPolifarmasi ;
+    rdfs:range xsd:string ;
+    rdfs:label "pola peran obat FAERS (Interacting / Suspect+Concomitant / Dual-Suspect)"@id .
+
+obat:reaksiTerkait
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "reaksi MedDRA terkait"@id .
 
 obat:golonganObat
     a owl:DatatypeProperty ;
@@ -190,38 +350,155 @@ obat:wajibResep
     rdfs:range xsd:boolean ;
     rdfs:label "wajib resep dokter"@id .
 
+# --- Identifier Global (DrugBank, WHO ATC, FDA UNII, RxCUI, MedDRA) ---
+
 obat:kodeATC
     a owl:DatatypeProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
-    rdfs:label "kode klasifikasi ATC"@id .
+    rdfs:label "kode klasifikasi WHO ATC"@id .
+
+obat:levelATC
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:KodeATC ;
+    rdfs:range xsd:integer ;
+    rdfs:label "level hierarki ATC (1-5)"@id .
 
 obat:nomorCAS
     a owl:DatatypeProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
     rdfs:label "nomor registrasi CAS"@id .
 
 obat:drugbankId
     a owl:DatatypeProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
     rdfs:label "DrugBank ID"@id .
 
+obat:kodeUNII
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "FDA Unique Ingredient Identifier (UNII)"@id .
+
+obat:kodeRxCUI
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "RxNorm Concept Unique Identifier (RxCUI)"@id .
+
+obat:kodeMedDRA
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:EfekSamping ;
+    rdfs:range xsd:string ;
+    rdfs:label "kode istilah standar MedDRA"@id .
+
+obat:versiMedDRA
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "versi kamus MedDRA"@id .
+
+obat:terminologiStandar
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "terminologi standar medis"@id .
+
+# --- Monograf Farmakologi (DrugBank & OpenFDA Drug Label SPL) ---
+
 obat:bioavailabilitas
     a owl:DatatypeProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
-    rdfs:label "bioavailabilitas (DBpedia)"@id .
+    rdfs:label "bioavailabilitas"@id .
 
 obat:waktuParuhEliminasi
     a owl:DatatypeProperty ;
-    rdfs:domain obat:Obat ;
     rdfs:range xsd:string ;
-    rdfs:label "waktu paruh eliminasi (DBpedia)"@id .
+    rdfs:label "waktu paruh eliminasi"@id .
+
+obat:mekanismeKerjaTeks
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "mekanisme kerja (OpenFDA Drug Label)"@id .
+
+obat:farmakologiKlinis
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "farmakologi klinis (OpenFDA Drug Label)"@id .
+
+obat:kontraindikasi
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "kontraindikasi (OpenFDA Drug Label)"@id .
+
+obat:peringatanKlinis
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "peringatan klinis (OpenFDA Drug Label)"@id .
+
+obat:ringkasanInteraksiFDA
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "ringkasan interaksi obat resmi (OpenFDA Drug Label)"@id .
+
+obat:splSetId
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "FDA Structured Product Labeling (SPL) Set ID"@id .
+
+# --- Bobot Keamanan Empiris & Demografi Pasien (OpenFDA FAERS) ---
+
+obat:skorKeamananEmpiris
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "skor keamanan empiris FAERS (0-100, lebih tinggi lebih aman)"@id .
+
+obat:jumlahLaporanFAERS
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah laporan efek samping FAERS"@id .
+
+obat:jumlahKasusSerius
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah kasus serius FAERS"@id .
+
+obat:jumlahKasusFatal
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah kasus fatal / kematian FAERS"@id .
+
+obat:jumlahKasusRawatInap
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah kasus rawat inap FAERS"@id .
+
+obat:jumlahKasusMengancamJiwa
+    a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah kasus mengancam jiwa FAERS"@id .
+
+obat:jumlahLaporanPolifarmasi
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:PolaPolifarmasi ;
+    rdfs:range xsd:integer ;
+    rdfs:label "jumlah co-report polifarmasi FAERS"@id .
+
+obat:kelompokUsia
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:ProfilEfekSampingDemografis ;
+    rdfs:range xsd:string ;
+    rdfs:label "kelompok usia pasien (anak / dewasa / lansia)"@id .
+
+obat:jenisKelamin
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:ProfilEfekSampingDemografis ;
+    rdfs:range xsd:string ;
+    rdfs:label "jenis kelamin pasien (laki-laki / perempuan)"@id .
+
+obat:totalLaporanStrata
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:ProfilEfekSampingDemografis ;
+    rdfs:range xsd:integer ;
+    rdfs:label "total laporan pada strata demografis"@id .
 
 # ==============================================================================
-# 4. SKOS CONCEPT SCHEME & SINONIM PENYAKIT (skos:altLabel)
+# 4. SKOS CONCEPT SCHEMES & SINONIM PENYAKIT (skos:altLabel)
 # ==============================================================================
 
 data:SkemaTaksonomiMediFinder
@@ -229,58 +506,94 @@ data:SkemaTaksonomiMediFinder
     rdfs:label "Skema Taksonomi Kelas Terapi & Penyakit MediFinder"@id ;
     skos:prefLabel "Taksonomi MediFinder"@id .
 
+data:SkemaATCWHO
+    a skos:ConceptScheme ;
+    rdfs:label "Skema Klasifikasi WHO Anatomical Therapeutic Chemical (ATC)"@id ;
+    skos:prefLabel "WHO ATC Classification"@en .
+
+data:SkemaFarmakologiFDA
+    a skos:ConceptScheme ;
+    rdfs:label "Skema Klasifikasi Farmakologi FDA (EPC, MoA, PE, CS)"@id ;
+    skos:prefLabel "FDA Established Pharmacologic Classification"@en .
+
+data:SkemaMedDRA
+    a skos:ConceptScheme ;
+    rdfs:label "Skema Reaksi Efek Samping MedDRA"@id ;
+    skos:prefLabel "MedDRA Preferred Terms"@en .
+
 data:penyakit_demam
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Demam"@id ;
     skos:prefLabel "Demam"@id ;
-    skos:altLabel "Panas Tinggi"@id, "Pireksia"@id, "Febris"@id, "Badan Panas"@id .
+    skos:altLabel "Panas Tinggi"@id, "Pireksia"@id, "Febris"@id, "Badan Panas"@id, "Fever"@en .
 
 data:penyakit_sakit-kepala
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Sakit Kepala"@id ;
     skos:prefLabel "Sakit Kepala"@id ;
-    skos:altLabel "Pusing"@id, "Sefalgia"@id, "Nyeri Kepala"@id .
+    skos:altLabel "Pusing"@id, "Sefalgia"@id, "Nyeri Kepala"@id, "Headache"@en .
 
 data:penyakit_hipertensi
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Hipertensi"@id ;
     skos:prefLabel "Hipertensi"@id ;
-    skos:altLabel "Darah Tinggi"@id, "Tekanan Darah Tinggi"@id .
+    skos:altLabel "Darah Tinggi"@id, "Tekanan Darah Tinggi"@id, "Hypertension"@en .
 
 data:penyakit_diabetes-melitus-tipe-2
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Diabetes Melitus Tipe 2"@id ;
     skos:prefLabel "Diabetes Melitus Tipe 2"@id ;
-    skos:altLabel "Kencing Manis"@id, "Gula Darah Tinggi"@id, "DM Tipe 2"@id .
+    skos:altLabel "Kencing Manis"@id, "Gula Darah Tinggi"@id, "DM Tipe 2"@id, "Type 2 Diabetes Mellitus"@en .
 
 data:penyakit_rinitis-alergi
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Rinitis Alergi"@id ;
     skos:prefLabel "Rinitis Alergi"@id ;
-    skos:altLabel "Pilek Alergi"@id, "Bersin Alergi"@id .
+    skos:altLabel "Pilek Alergi"@id, "Bersin Alergi"@id, "Allergic Rhinitis"@en .
 
 data:penyakit_gerd
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "GERD"@id ;
     skos:prefLabel "GERD"@id ;
-    skos:altLabel "Asam Lambung Naik"@id, "Refluks Asam Lambung"@id, "Maag Kronis"@id .
+    skos:altLabel "Asam Lambung Naik"@id, "Refluks Asam Lambung"@id, "Maag Kronis"@id, "Gastrooesophageal Reflux Disease"@en .
 
 data:penyakit_dispepsia-asam
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Dispepsia Asam"@id ;
     skos:prefLabel "Dispepsia Asam"@id ;
-    skos:altLabel "Sakit Maag"@id, "Nyeri Ulu Hati"@id, "Perut Perih"@id .
+    skos:altLabel "Sakit Maag"@id, "Nyeri Ulu Hati"@id, "Perut Perih"@id, "Dyspepsia"@en .
 
 data:penyakit_urtikaria-biduran
     a obat:Penyakit, skos:Concept ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     rdfs:label "Urtikaria (Biduran)"@id ;
     skos:prefLabel "Urtikaria (Biduran)"@id ;
-    skos:altLabel "Biduran"@id, "Kaligata"@id, "Gatal Merah"@id .
+    skos:altLabel "Biduran"@id, "Kaligata"@id, "Gatal Merah"@id, "Urticaria"@en .
+
+data:penyakit_nyeri-sendi
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Nyeri Sendi"@id ;
+    skos:prefLabel "Nyeri Sendi"@id ;
+    skos:altLabel "Rematik"@id, "Radang Sendi"@id, "Artralgia"@id, "Arthritis"@en, "Pain"@en .
+
+data:penyakit_nyeri-haid
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Nyeri Haid"@id ;
+    skos:prefLabel "Nyeri Haid"@id ;
+    skos:altLabel "Dismenore"@id, "Sakit Menstruasi"@id, "Kram Haid"@id .
+
+data:penyakit_sakit-gigi
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Sakit Gigi"@id ;
+    skos:prefLabel "Sakit Gigi"@id ;
+    skos:altLabel "Nyeri Gigi"@id, "Gigi Berdenyut"@id, "Toothache"@en .

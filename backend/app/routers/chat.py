@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
@@ -6,18 +8,30 @@ from app.services.graphrag_service import graphrag_service
 router = APIRouter(prefix="/api", tags=["chat"])
 
 
+class ChatHistoryItem(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=1500)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=1000)
+    history: list[ChatHistoryItem] = Field(default_factory=list)
 
 
 class ReferencedDrugSchema(BaseModel):
     id: str
     name: str
+    reason: str | None = None
+    requires_prescription: bool | None = None
+    safety_score: float | None = None
 
 
 class ChatResponseData(BaseModel):
     answer: str
+    intent_detected: str = "drug_info"
     referenced_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
+    recommended_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
+    avoided_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
     model_used: str
 
 
@@ -29,20 +43,35 @@ class ChatAPIResponse(BaseModel):
 
 @router.post("/chat", response_model=ChatAPIResponse)
 async def chat_with_graphrag(payload: ChatRequest) -> ChatAPIResponse:
-    """Menjawab pertanyaan obat berbasis GraphRAG (SPARQL Fuseki + Gemini)."""
+    """Menjawab pertanyaan & menyarankan obat berbasis GraphRAG v2 (SPARQL Fuseki + Safety Check + Gemini)."""
     try:
-        result = await graphrag_service.answer_question(payload.message)
+        result = await graphrag_service.answer_question(
+            payload.message,
+            history=[h.model_dump() for h in payload.history],
+        )
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    def _to_schema(items: list) -> list[ReferencedDrugSchema]:
+        return [
+            ReferencedDrugSchema(
+                id=d.id,
+                name=d.name,
+                reason=getattr(d, "reason", None),
+                requires_prescription=getattr(d, "requires_prescription", None),
+                safety_score=getattr(d, "safety_score", None),
+            )
+            for d in items
+        ]
 
     return ChatAPIResponse(
         status="success",
         data=ChatResponseData(
             answer=result.answer,
-            referenced_drugs=[
-                ReferencedDrugSchema(id=d.id, name=d.name)
-                for d in result.referenced_drugs
-            ],
+            intent_detected=getattr(result, "intent_detected", "drug_info"),
+            referenced_drugs=_to_schema(result.referenced_drugs),
+            recommended_drugs=_to_schema(getattr(result, "recommended_drugs", [])),
+            avoided_drugs=_to_schema(getattr(result, "avoided_drugs", [])),
             model_used=result.model_used,
         ),
         sparql_query_used=result.sparql_query_used,
