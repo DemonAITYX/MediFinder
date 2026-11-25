@@ -1,0 +1,3770 @@
+@prefix data: <http://medifinder.org/resource/obat/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix obat: <http://medifinder.org/ontology/obat#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://medifinder.org/ontology/obat> a owl:Ontology ;
+    rdfs:label "Ontologi Semantik Obat MediFinder"@id ;
+    dc:creator "Tim MediFinder"@id ;
+    dc:description "Skema ontologi obat berbasis OWL 2 RL dan taksonomi SKOS untuk katalog klinis dan GraphRAG."@id ;
+    dc:title "Ontologi Semantik Obat Indonesia (OWL 2 RL + SKOS)"@id ;
+    owl:sameAs <http://medifinder.org/ontology/obat> .
+
+obat:memilikiIndikasi owl:sameAs obat:memilikiIndikasi .
+
+dc:creator owl:sameAs dc:creator .
+
+dc:date owl:sameAs dc:date .
+
+dc:description owl:sameAs dc:description .
+
+dc:language owl:sameAs dc:language .
+
+dc:publisher owl:sameAs dc:publisher .
+
+dc:source owl:sameAs dc:source .
+
+dc:title owl:sameAs dc:title .
+
+rdf:HTML a rdfs:Datatype ;
+    owl:sameAs rdf:HTML .
+
+rdf:PlainLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:PlainLiteral .
+
+rdf:XMLLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:XMLLiteral .
+
+rdf:langString a rdfs:Datatype ;
+    owl:sameAs rdf:langString .
+
+rdf:type owl:sameAs rdf:type .
+
+rdfs:Literal a rdfs:Datatype ;
+    owl:sameAs rdfs:Literal .
+
+rdfs:comment a owl:AnnotationProperty ;
+    owl:sameAs rdfs:comment .
+
+rdfs:domain owl:sameAs rdfs:domain .
+
+rdfs:isDefinedBy a owl:AnnotationProperty ;
+    owl:sameAs rdfs:isDefinedBy .
+
+rdfs:label a owl:AnnotationProperty ;
+    owl:sameAs rdfs:label .
+
+rdfs:range owl:sameAs rdfs:range .
+
+rdfs:seeAlso a owl:AnnotationProperty ;
+    owl:sameAs rdfs:seeAlso .
+
+rdfs:subClassOf owl:sameAs rdfs:subClassOf .
+
+rdfs:subPropertyOf owl:sameAs rdfs:subPropertyOf .
+
+xsd:NCName a rdfs:Datatype ;
+    owl:sameAs xsd:NCName .
+
+xsd:NMTOKEN a rdfs:Datatype ;
+    owl:sameAs xsd:NMTOKEN .
+
+xsd:Name a rdfs:Datatype ;
+    owl:sameAs xsd:Name .
+
+xsd:anyURI a rdfs:Datatype ;
+    owl:sameAs xsd:anyURI .
+
+xsd:base64Binary a rdfs:Datatype ;
+    owl:sameAs xsd:base64Binary .
+
+xsd:boolean a rdfs:Datatype ;
+    owl:sameAs xsd:boolean .
+
+xsd:byte a rdfs:Datatype ;
+    owl:sameAs xsd:byte .
+
+xsd:dateTime a rdfs:Datatype ;
+    owl:sameAs xsd:dateTime .
+
+xsd:dateTimeStamp a rdfs:Datatype ;
+    owl:sameAs xsd:dateTimeStamp .
+
+xsd:decimal a rdfs:Datatype ;
+    owl:sameAs xsd:decimal .
+
+xsd:double a rdfs:Datatype ;
+    owl:sameAs xsd:double .
+
+xsd:float a rdfs:Datatype ;
+    owl:sameAs xsd:float .
+
+xsd:hexBinary a rdfs:Datatype ;
+    owl:sameAs xsd:hexBinary .
+
+xsd:int a rdfs:Datatype ;
+    owl:sameAs xsd:int .
+
+xsd:integer a rdfs:Datatype ;
+    owl:sameAs xsd:integer .
+
+xsd:language a rdfs:Datatype ;
+    owl:sameAs xsd:language .
+
+xsd:long a rdfs:Datatype ;
+    owl:sameAs xsd:long .
+
+xsd:negativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:negativeInteger .
+
+xsd:nonNegativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonNegativeInteger .
+
+xsd:nonPositiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonPositiveInteger .
+
+xsd:normalizedString a rdfs:Datatype ;
+    owl:sameAs xsd:normalizedString .
+
+xsd:positiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:positiveInteger .
+
+xsd:short a rdfs:Datatype ;
+    owl:sameAs xsd:short .
+
+xsd:time a rdfs:Datatype ;
+    owl:sameAs xsd:time .
+
+xsd:token a rdfs:Datatype ;
+    owl:sameAs xsd:token .
+
+xsd:unsignedByte a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedByte .
+
+xsd:unsignedInt a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedInt .
+
+xsd:unsignedLong a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedLong .
+
+xsd:unsignedShort a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedShort .
+
+owl:backwardCompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:backwardCompatibleWith .
+
+owl:deprecated a owl:AnnotationProperty ;
+    owl:sameAs owl:deprecated .
+
+owl:equivalentClass owl:sameAs owl:equivalentClass .
+
+owl:equivalentProperty owl:sameAs owl:equivalentProperty .
+
+owl:incompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:incompatibleWith .
+
+owl:inverseOf owl:sameAs owl:inverseOf .
+
+owl:priorVersion a owl:AnnotationProperty ;
+    owl:sameAs owl:priorVersion .
+
+owl:sameAs owl:sameAs owl:sameAs .
+
+owl:versionInfo a owl:AnnotationProperty ;
+    owl:sameAs owl:versionInfo .
+
+skos:altLabel owl:sameAs skos:altLabel .
+
+skos:inScheme owl:sameAs skos:inScheme .
+
+skos:prefLabel owl:sameAs skos:prefLabel .
+
+schema:description owl:sameAs schema:description .
+
+data:efek_asidosis-laktat-pada-gangguan-ginjal-berat a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Asidosis laktat pada gangguan ginjal berat"@id ;
+    obat:frekuensiEfekSamping "Sangat jarang" ;
+    owl:sameAs data:efek_asidosis-laktat-pada-gangguan-ginjal-berat .
+
+data:efek_batuk-kering-persisten a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Batuk kering persisten"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_batuk-kering-persisten .
+
+data:efek_bradikardia-denyut-jantung-lambat a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Bradikardia (denyut jantung lambat)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_bradikardia-denyut-jantung-lambat .
+
+data:efek_diare-atau-konstipasi-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Diare atau konstipasi ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_diare-atau-konstipasi-ringan .
+
+data:efek_diare-atau-mual a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Diare atau mual"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_diare-atau-mual .
+
+data:efek_diare-dan-kram-perut a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Diare dan kram perut"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_diare-dan-kram-perut .
+
+data:efek_diare-dan-nyeri-perut a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Diare dan nyeri perut"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_diare-dan-nyeri-perut .
+
+data:efek_diare-ringan-atau-mual a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Diare ringan atau mual"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_diare-ringan-atau-mual .
+
+data:efek_edema-perifer-bengkak-pergelangan-kaki a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Edema perifer (bengkak pergelangan kaki)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_edema-perifer-bengkak-pergelangan-kaki .
+
+data:efek_gangguan-fungsi-hati-hepatotoksisitas-pada-dosis-berlebih a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)"@id ;
+    obat:frekuensiEfekSamping "Sangat jarang" ;
+    owl:sameAs data:efek_gangguan-fungsi-hati-hepatotoksisitas-pada-dosis-berlebih .
+
+data:efek_hipoglikemia-berkepanjangan-terutama-pada-lansia a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hipoglikemia berkepanjangan (terutama pada lansia)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_hipoglikemia-berkepanjangan-terutama-pada-lansia .
+
+data:efek_hipoglikemia-gula-darah-terlalu-rendah a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hipoglikemia (gula darah terlalu rendah)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_hipoglikemia-gula-darah-terlalu-rendah .
+
+data:efek_hipokalemia-kadar-kalium-rendah a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hipokalemia (kadar kalium rendah)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_hipokalemia-kadar-kalium-rendah .
+
+data:efek_hipomagnesemia-pada-penggunaan-jangka-panjang a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hipomagnesemia pada penggunaan jangka panjang"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_hipomagnesemia-pada-penggunaan-jangka-panjang .
+
+data:efek_hipotensi-ortostatik-atau-pusing a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hipotensi ortostatik atau pusing"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_hipotensi-ortostatik-atau-pusing .
+
+data:efek_insomnia-bila-diminum-malam-hari a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Insomnia bila diminum malam hari"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_insomnia-bila-diminum-malam-hari .
+
+data:efek_iritasi-lambung-dan-nyeri-epigastrium a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Iritasi lambung dan nyeri epigastrium"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_iritasi-lambung-dan-nyeri-epigastrium .
+
+data:efek_jantung-berdebar-atau-gelisah a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Jantung berdebar atau gelisah"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_jantung-berdebar-atau-gelisah .
+
+data:efek_kandidiasis-mukokutan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Kandidiasis mukokutan"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_kandidiasis-mukokutan .
+
+data:efek_kelelahan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Kelelahan"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_kelelahan .
+
+data:efek_kelelahan-dan-ekstremitas-dingin a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Kelelahan dan ekstremitas dingin"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_kelelahan-dan-ekstremitas-dingin .
+
+data:efek_konstipasi-dari-aluminium-atau-diare-ringan-dari-magnesium a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_konstipasi-dari-aluminium-atau-diare-ringan-dari-magnesium .
+
+data:efek_mengantuk-berat a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mengantuk berat"@id ;
+    obat:frekuensiEfekSamping "Sangat umum" ;
+    owl:sameAs data:efek_mengantuk-berat .
+
+data:efek_mengantuk-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mengantuk ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_mengantuk-ringan .
+
+data:efek_mual-dan-diare-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mual dan diare ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_mual-dan-diare-ringan .
+
+data:efek_mual-dan-dispepsia a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mual dan dispepsia"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_mual-dan-dispepsia .
+
+data:efek_mual-dan-rasa-tidak-nyaman-di-perut a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mual dan rasa tidak nyaman di perut"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_mual-dan-rasa-tidak-nyaman-di-perut .
+
+data:efek_mual-kembung-atau-diare-pada-awal-terapi a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mual, kembung, atau diare pada awal terapi"@id ;
+    obat:frekuensiEfekSamping "Sangat umum" ;
+    owl:sameAs data:efek_mual-kembung-atau-diare-pada-awal-terapi .
+
+data:efek_mulut-kering a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mulut kering"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_mulut-kering .
+
+data:efek_mulut-kering-dan-pandangan-kabur-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mulut kering dan pandangan kabur ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_mulut-kering-dan-pandangan-kabur-ringan .
+
+data:efek_nasofaringitis-atau-sakit-kepala-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Nasofaringitis atau sakit kepala ringan"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_nasofaringitis-atau-sakit-kepala-ringan .
+
+data:efek_nyeri-lambung-dan-refluks-asam a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Nyeri lambung dan refluks asam"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_nyeri-lambung-dan-refluks-asam .
+
+data:efek_nyeri-ulu-hati-atau-iritasi-lambung a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Nyeri ulu hati atau iritasi lambung"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_nyeri-ulu-hati-atau-iritasi-lambung .
+
+data:efek_pankreatitis-akut a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Pankreatitis akut"@id ;
+    obat:frekuensiEfekSamping "Sangat jarang" ;
+    owl:sameAs data:efek_pankreatitis-akut .
+
+data:efek_peningkatan-berat-badan-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Peningkatan berat badan ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_peningkatan-berat-badan-ringan .
+
+data:efek_peningkatan-tekanan-darah a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Peningkatan tekanan darah"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_peningkatan-tekanan-darah .
+
+data:efek_perpanjangan-interval-qt a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Perpanjangan interval QT"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_perpanjangan-interval-qt .
+
+data:efek_rasa-berkapur-di-mulut a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Rasa berkapur di mulut"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_rasa-berkapur-di-mulut .
+
+data:efek_reaksi-alergi-kulit a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Reaksi alergi kulit"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_reaksi-alergi-kulit .
+
+data:efek_ruam-kulit-alergi a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Ruam kulit alergi"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_ruam-kulit-alergi .
+
+data:efek_ruam-kulit-hipersensitivitas a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Ruam kulit hipersensitivitas"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_ruam-kulit-hipersensitivitas .
+
+data:efek_sakit-kepala-dan-nyeri-perut-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Sakit kepala dan nyeri perut ringan"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_sakit-kepala-dan-nyeri-perut-ringan .
+
+data:efek_sakit-kepala-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Sakit kepala ringan"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_sakit-kepala-ringan .
+
+data:efek_sering-buang-air-kecil-dan-dehidrasi a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Sering buang air kecil dan dehidrasi"@id ;
+    obat:frekuensiEfekSamping "Sangat umum" ;
+    owl:sameAs data:efek_sering-buang-air-kecil-dan-dehidrasi .
+
+data:efek_tendinitis-atau-ruptur-tendon a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Tendinitis atau ruptur tendon"@id ;
+    obat:frekuensiEfekSamping "Sangat jarang" ;
+    owl:sameAs data:efek_tendinitis-atau-ruptur-tendon .
+
+data:efek_wajah-terasa-hangat-flushing-dan-pusing a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Wajah terasa hangat (flushing) dan pusing"@id ;
+    obat:frekuensiEfekSamping "Umum" ;
+    owl:sameAs data:efek_wajah-terasa-hangat-flushing-dan-pusing .
+
+data:kelas_antibiotik-fluorokuinolon a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antibiotik Fluorokuinolon"@id ;
+    owl:sameAs data:kelas_antibiotik-fluorokuinolon ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antibiotik Fluorokuinolon"@id .
+
+data:kelas_antibiotik-makrolida a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antibiotik Makrolida"@id ;
+    owl:sameAs data:kelas_antibiotik-makrolida ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antibiotik Makrolida"@id .
+
+data:kelas_antibiotik-sefalosporin a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antibiotik Sefalosporin"@id ;
+    owl:sameAs data:kelas_antibiotik-sefalosporin ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antibiotik Sefalosporin"@id .
+
+data:kelas_antidiabetes-biguanide a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antidiabetes Biguanide"@id ;
+    owl:sameAs data:kelas_antidiabetes-biguanide ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antidiabetes Biguanide"@id .
+
+data:kelas_antidiabetes-dpp-4-inhibitor a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antidiabetes DPP-4 Inhibitor"@id ;
+    owl:sameAs data:kelas_antidiabetes-dpp-4-inhibitor ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antidiabetes DPP-4 Inhibitor"@id .
+
+data:kelas_antihipertensi-ace-inhibitor a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihipertensi ACE Inhibitor"@id ;
+    owl:sameAs data:kelas_antihipertensi-ace-inhibitor ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihipertensi ACE Inhibitor"@id .
+
+data:kelas_antihipertensi-angiotensin-ii-receptor-blocker a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihipertensi Angiotensin II Receptor Blocker"@id ;
+    owl:sameAs data:kelas_antihipertensi-angiotensin-ii-receptor-blocker ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihipertensi Angiotensin II Receptor Blocker"@id .
+
+data:kelas_antihipertensi-beta-blocker-kardioselektif a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihipertensi Beta-Blocker Kardioselektif"@id ;
+    owl:sameAs data:kelas_antihipertensi-beta-blocker-kardioselektif ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihipertensi Beta-Blocker Kardioselektif"@id .
+
+data:kelas_antihipertensi-calcium-channel-blocker a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihipertensi Calcium Channel Blocker"@id ;
+    owl:sameAs data:kelas_antihipertensi-calcium-channel-blocker ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihipertensi Calcium Channel Blocker"@id .
+
+data:kelas_antihistamin-generasi-pertama a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihistamin Generasi Pertama"@id ;
+    owl:sameAs data:kelas_antihistamin-generasi-pertama ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihistamin Generasi Pertama"@id .
+
+data:kelas_diuretik-kuat-loop-diuretic a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Diuretik Kuat (Loop Diuretic)"@id ;
+    owl:sameAs data:kelas_diuretik-kuat-loop-diuretic ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Diuretik Kuat (Loop Diuretic)"@id .
+
+data:kelas_obat-lambung-antasida a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Obat Lambung Antasida"@id ;
+    owl:sameAs data:kelas_obat-lambung-antasida ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Obat Lambung Antasida"@id .
+
+data:zat_allopurinol a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Allopurinol"@id ;
+    obat:berinteraksiDengan data:amoxicillin-500mg ;
+    owl:sameAs data:zat_allopurinol .
+
+data:zat_aluminium-hidroksida a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Aluminium Hidroksida"@id ;
+    obat:kekuatanZatAktif "200 mg" ;
+    owl:sameAs data:zat_aluminium-hidroksida .
+
+data:zat_amlodipine-besylate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Amlodipine Besylate"@id ;
+    obat:kekuatanZatAktif "5 mg" ;
+    owl:sameAs data:zat_amlodipine-besylate .
+
+data:zat_asam-klavulanat a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Asam Klavulanat"@id ;
+    obat:kekuatanZatAktif "125 mg" ;
+    owl:sameAs data:zat_asam-klavulanat .
+
+data:zat_asam-mefenamat a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Asam Mefenamat"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_asam-mefenamat .
+
+data:zat_azithromycin-dihydrate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Azithromycin Dihydrate"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_azithromycin-dihydrate .
+
+data:zat_bisoprolol-fumarate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Bisoprolol Fumarate"@id ;
+    obat:kekuatanZatAktif "5 mg" ;
+    owl:sameAs data:zat_bisoprolol-fumarate .
+
+data:zat_captopril a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Captopril"@id ;
+    obat:kekuatanZatAktif "25 mg" ;
+    owl:sameAs data:zat_captopril .
+
+data:zat_cefadroxil-monohydrate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Cefadroxil Monohydrate"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_cefadroxil-monohydrate .
+
+data:zat_cetirizine-dihydrochloride a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Cetirizine Dihydrochloride"@id ;
+    obat:kekuatanZatAktif "10 mg" ;
+    owl:sameAs data:zat_cetirizine-dihydrochloride .
+
+data:zat_chlorpheniramine-maleate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Chlorpheniramine Maleate"@id ;
+    obat:kekuatanZatAktif "4 mg" ;
+    owl:sameAs data:zat_chlorpheniramine-maleate .
+
+data:zat_ciprofloxacin-hydrochloride a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Ciprofloxacin Hydrochloride"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_ciprofloxacin-hydrochloride .
+
+data:zat_clopidogrel a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Clopidogrel"@id ;
+    obat:berinteraksiDengan data:omeprazole-20mg ;
+    owl:sameAs data:zat_clopidogrel .
+
+data:zat_furosemide a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Furosemide"@id ;
+    obat:kekuatanZatAktif "40 mg" ;
+    owl:sameAs data:zat_furosemide .
+
+data:zat_glibenclamide a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Glibenclamide"@id ;
+    obat:kekuatanZatAktif "5 mg" ;
+    owl:sameAs data:zat_glibenclamide .
+
+data:zat_glimepiride a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Glimepiride"@id ;
+    obat:kekuatanZatAktif "2 mg" ;
+    owl:sameAs data:zat_glimepiride .
+
+data:zat_ibuprofen a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Ibuprofen"@id ;
+    obat:kekuatanZatAktif "400 mg" ;
+    owl:sameAs data:zat_ibuprofen .
+
+data:zat_kafein a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Kafein"@id ;
+    obat:kekuatanZatAktif "65 mg" ;
+    owl:sameAs data:zat_kafein .
+
+data:zat_ketoconazole a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Ketoconazole"@id ;
+    obat:berinteraksiDengan data:loratadine-10mg ;
+    owl:sameAs data:zat_ketoconazole .
+
+data:zat_lansoprazole a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Lansoprazole"@id ;
+    obat:kekuatanZatAktif "30 mg" ;
+    owl:sameAs data:zat_lansoprazole .
+
+data:zat_loratadine a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Loratadine"@id ;
+    obat:kekuatanZatAktif "10 mg" ;
+    owl:sameAs data:zat_loratadine .
+
+data:zat_magnesium-hidroksida a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Magnesium Hidroksida"@id ;
+    obat:kekuatanZatAktif "200 mg" ;
+    owl:sameAs data:zat_magnesium-hidroksida .
+
+data:zat_metformin-hydrochloride a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Metformin Hydrochloride"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_metformin-hydrochloride .
+
+data:zat_metotreksat a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Metotreksat"@id ;
+    obat:berinteraksiDengan data:amoxicillin-clavulanate-625mg ;
+    owl:sameAs data:zat_metotreksat .
+
+data:zat_natrium-diklofenak a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Natrium Diklofenak"@id ;
+    obat:kekuatanZatAktif "50 mg" ;
+    owl:sameAs data:zat_natrium-diklofenak .
+
+data:zat_omeprazole a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Omeprazole"@id ;
+    obat:kekuatanZatAktif "20 mg" ;
+    owl:sameAs data:zat_omeprazole .
+
+data:zat_simvastatin a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Simvastatin"@id ;
+    obat:berinteraksiDengan data:amlodipine-5mg ;
+    owl:sameAs data:zat_simvastatin .
+
+data:zat_sitagliptin-phosphate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Sitagliptin Phosphate"@id ;
+    obat:kekuatanZatAktif "100 mg" ;
+    owl:sameAs data:zat_sitagliptin-phosphate .
+
+data:zat_sucralfate a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Sucralfate"@id ;
+    obat:berinteraksiDengan data:lansoprazole-30mg ;
+    owl:sameAs data:zat_sucralfate .
+
+data:zat_valsartan a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Valsartan"@id ;
+    obat:kekuatanZatAktif "80 mg" ;
+    owl:sameAs data:zat_valsartan .
+
+data:zat_warfarin a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Warfarin"@id ;
+    obat:berinteraksiDengan data:paracetamol-500mg ;
+    owl:sameAs data:zat_warfarin .
+
+xsd:date a rdfs:Datatype ;
+    owl:sameAs xsd:date .
+
+owl:Ontology owl:sameAs owl:Ontology .
+
+owl:TransitiveProperty owl:sameAs owl:TransitiveProperty .
+
+skos:ConceptScheme owl:sameAs skos:ConceptScheme .
+
+"0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)" a xsd:string ;
+    owl:sameAs "0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)" .
+
+"0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)" a xsd:string ;
+    owl:sameAs "0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)" .
+
+"0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)" a xsd:string ;
+    owl:sameAs "0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)" .
+
+"1-2 kaplet setiap 4-6 jam bila perlu" a xsd:string ;
+    owl:sameAs "1-2 kaplet setiap 4-6 jam bila perlu" .
+
+"1-2 mg sekali sehari sebelum atau saat sarapan" a xsd:string ;
+    owl:sameAs "1-2 mg sekali sehari sebelum atau saat sarapan" .
+
+"1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)" a xsd:string ;
+    owl:sameAs "1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)" .
+
+"1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)" a xsd:string ;
+    owl:sameAs "1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)" .
+
+"1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur" a xsd:string ;
+    owl:sameAs "1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur" .
+
+"1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)" a xsd:string ;
+    owl:sameAs "1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)" .
+
+"1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)" a xsd:string ;
+    owl:sameAs "1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)" .
+
+"10 mg/kgBB sekali sehari selama 3 hari" a xsd:string ;
+    owl:sameAs "10 mg/kgBB sekali sehari selama 3 hari" .
+
+"10-15 mg/kgBB setiap 4-6 jam" a xsd:string ;
+    owl:sameAs "10-15 mg/kgBB setiap 4-6 jam" .
+
+"100 mg" a xsd:string ;
+    owl:sameAs "100 mg" .
+
+"100 mg per hari" a xsd:string ;
+    owl:sameAs "100 mg per hari" .
+
+"100 mg sekali sehari dengan atau tanpa makanan" a xsd:string ;
+    owl:sameAs "100 mg sekali sehari dengan atau tanpa makanan" .
+
+"12.5-25 mg 2-3 kali sehari 1 jam sebelum makan" a xsd:string ;
+    owl:sameAs "12.5-25 mg 2-3 kali sehari 1 jam sebelum makan" .
+
+"125 mg" a xsd:string ;
+    owl:sameAs "125 mg" .
+
+"15 mg per hari" a xsd:string ;
+    owl:sameAs "15 mg per hari" .
+
+"15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)" a xsd:string ;
+    owl:sameAs "15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)" .
+
+"1500 mg per hari" a xsd:string ;
+    owl:sameAs "1500 mg per hari" .
+
+"1500 mg per hari (maksimal 7 hari)" a xsd:string ;
+    owl:sameAs "1500 mg per hari (maksimal 7 hari)" .
+
+"1875 mg kombinasi per hari" a xsd:string ;
+    owl:sameAs "1875 mg kombinasi per hari" .
+
+"2 mg" a xsd:string ;
+    owl:sameAs "2 mg" .
+
+"2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)" a xsd:string ;
+    owl:sameAs "2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)" .
+
+"2.5-5 mg sekali sehari bersama sarapan" a xsd:string ;
+    owl:sameAs "2.5-5 mg sekali sehari bersama sarapan" .
+
+"2.5-5 mg sekali sehari pada pagi hari" a xsd:string ;
+    owl:sameAs "2.5-5 mg sekali sehari pada pagi hari" .
+
+"20 mg" a xsd:string ;
+    owl:sameAs "20 mg" .
+
+"20 mg per hari" a xsd:string ;
+    owl:sameAs "20 mg per hari" .
+
+"20 mg sekali sehari 30-60 menit sebelum sarapan" a xsd:string ;
+    owl:sameAs "20 mg sekali sehari 30-60 menit sebelum sarapan" .
+
+"20-40 mg sekali sehari pada pagi hari" a xsd:string ;
+    owl:sameAs "20-40 mg sekali sehari pada pagi hari" .
+
+"200-400 mg setiap 6-8 jam sesudah makan" a xsd:string ;
+    owl:sameAs "200-400 mg setiap 6-8 jam sesudah makan" .
+
+"24 mg per hari (dewasa)" a xsd:string ;
+    owl:sameAs "24 mg per hari (dewasa)" .
+
+"2400 mg per hari (dewasa)" a xsd:string ;
+    owl:sameAs "2400 mg per hari (dewasa)" .
+
+"25 mg" a xsd:string ;
+    owl:sameAs "25 mg" .
+
+"25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam" a xsd:string ;
+    owl:sameAs "25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam" .
+
+"25-50 mg/kgBB/hari dibagi setiap 8 jam" a xsd:string ;
+    owl:sameAs "25-50 mg/kgBB/hari dibagi setiap 8 jam" .
+
+"2550 mg per hari" a xsd:string ;
+    owl:sameAs "2550 mg per hari" .
+
+"30 mg" a xsd:string ;
+    owl:sameAs "30 mg" .
+
+"30 mg sekali sehari 30 menit sebelum makan pagi" a xsd:string ;
+    owl:sameAs "30 mg sekali sehari 30 menit sebelum makan pagi" .
+
+"30 mg/kgBB/hari dibagi setiap 12 jam" a xsd:string ;
+    owl:sameAs "30 mg/kgBB/hari dibagi setiap 12 jam" .
+
+"3000 mg per hari" a xsd:string ;
+    owl:sameAs "3000 mg per hari" .
+
+"320 mg per hari" a xsd:string ;
+    owl:sameAs "320 mg per hari" .
+
+"4 mg" a xsd:string ;
+    owl:sameAs "4 mg" .
+
+"4 mg setiap 4-6 jam" a xsd:string ;
+    owl:sameAs "4 mg setiap 4-6 jam" .
+
+"40 mg" a xsd:string ;
+    owl:sameAs "40 mg" .
+
+"40 mg per hari (kondisi hipersekresi tertentu)" a xsd:string ;
+    owl:sameAs "40 mg per hari (kondisi hipersekresi tertentu)" .
+
+"400 mg" a xsd:string ;
+    owl:sameAs "400 mg" .
+
+"4000 mg per hari" a xsd:string ;
+    owl:sameAs "4000 mg per hari" .
+
+"4000 mg per hari (dewasa)" a xsd:string ;
+    owl:sameAs "4000 mg per hari (dewasa)" .
+
+"5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)" a xsd:string ;
+    owl:sameAs "5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)" .
+
+"5 mg sekali sehari (usia 6-11 tahun)" a xsd:string ;
+    owl:sameAs "5 mg sekali sehari (usia 6-11 tahun)" .
+
+"5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari" a xsd:string ;
+    owl:sameAs "5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari" .
+
+"5-10 mg/kgBB setiap 6-8 jam" a xsd:string ;
+    owl:sameAs "5-10 mg/kgBB setiap 6-8 jam" .
+
+"50 mg" a xsd:string ;
+    owl:sameAs "50 mg" .
+
+"50 mg 2-3 kali sehari sesudah makan" a xsd:string ;
+    owl:sameAs "50 mg 2-3 kali sehari sesudah makan" .
+
+"500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)" a xsd:string ;
+    owl:sameAs "500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)" .
+
+"500 mg 2 kali sehari bersama atau sesudah makan" a xsd:string ;
+    owl:sameAs "500 mg 2 kali sehari bersama atau sesudah makan" .
+
+"500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan" a xsd:string ;
+    owl:sameAs "500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan" .
+
+"500 mg per hari (regimen standar)" a xsd:string ;
+    owl:sameAs "500 mg per hari (regimen standar)" .
+
+"500 mg sekali sehari selama 3 hari" a xsd:string ;
+    owl:sameAs "500 mg sekali sehari selama 3 hari" .
+
+"500 mg setiap 12 jam" a xsd:string ;
+    owl:sameAs "500 mg setiap 12 jam" .
+
+"500 mg setiap 8 jam" a xsd:string ;
+    owl:sameAs "500 mg setiap 8 jam" .
+
+"500-1000 mg setiap 12 jam" a xsd:string ;
+    owl:sameAs "500-1000 mg setiap 12 jam" .
+
+"500-1000 mg setiap 4-6 jam bila perlu" a xsd:string ;
+    owl:sameAs "500-1000 mg setiap 4-6 jam bila perlu" .
+
+"60 mg per hari" a xsd:string ;
+    owl:sameAs "60 mg per hari" .
+
+"600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)" a xsd:string ;
+    owl:sameAs "600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)" .
+
+"625 mg setiap 8 jam pada awal makan" a xsd:string ;
+    owl:sameAs "625 mg setiap 8 jam pada awal makan" .
+
+"65 mg" a xsd:string ;
+    owl:sameAs "65 mg" .
+
+"8 kaplet per hari (4000 mg Paracetamol)" a xsd:string ;
+    owl:sameAs "8 kaplet per hari (4000 mg Paracetamol)" .
+
+"8 mg per hari" a xsd:string ;
+    owl:sameAs "8 mg per hari" .
+
+"8 tablet kunyah per hari" a xsd:string ;
+    owl:sameAs "8 tablet kunyah per hari" .
+
+"80 mg" a xsd:string ;
+    owl:sameAs "80 mg" .
+
+"80 mg sekali sehari" a xsd:string ;
+    owl:sameAs "80 mg sekali sehari" .
+
+"Alleron" a xsd:string ;
+    owl:sameAs "Alleron" .
+
+"Allopurinol (Sedang): Pemberian bersamaan meningkatkan insiden ruam kulit alergi." a xsd:string ;
+    owl:sameAs "Allopurinol (Sedang): Pemberian bersamaan meningkatkan insiden ruam kulit alergi." .
+
+"Alloris" a xsd:string ;
+    owl:sameAs "Alloris" .
+
+"Aluminium Hidroksida (Antasida) (Berat): Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis." a xsd:string ;
+    owl:sameAs "Aluminium Hidroksida (Antasida) (Berat): Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis." .
+
+"Aluminium Hidroksida (Antasida) (Ringan): Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam." a xsd:string ;
+    owl:sameAs "Aluminium Hidroksida (Antasida) (Ringan): Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam." .
+
+"Amaryl" a xsd:string ;
+    owl:sameAs "Amaryl" .
+
+"Amdixal" a xsd:string ;
+    owl:sameAs "Amdixal" .
+
+"Amlodipine (Ringan): Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter." a xsd:string ;
+    owl:sameAs "Amlodipine (Ringan): Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter." .
+
+"Amoxsan" a xsd:string ;
+    owl:sameAs "Amoxsan" .
+
+"Antasida DOEN" a xsd:string ;
+    owl:sameAs "Antasida DOEN" .
+
+"Asidosis laktat pada gangguan ginjal berat" a xsd:string ;
+    owl:sameAs "Asidosis laktat pada gangguan ginjal berat" .
+
+"Augmentin" a xsd:string ;
+    owl:sameAs "Augmentin" .
+
+"Azomax" a xsd:string ;
+    owl:sameAs "Azomax" .
+
+"Baquinor" a xsd:string ;
+    owl:sameAs "Baquinor" .
+
+"Batuk kering persisten" a xsd:string ;
+    owl:sameAs "Batuk kering persisten" .
+
+"Belum direkomendasikan untuk pasien di bawah 18 tahun" a xsd:string ;
+    owl:sameAs "Belum direkomendasikan untuk pasien di bawah 18 tahun" .
+
+"Belum ditetapkan keamanan dan efikasinya secara rutin pada anak" a xsd:string ;
+    owl:sameAs "Belum ditetapkan keamanan dan efikasinya secara rutin pada anak" .
+
+"Betalans" a xsd:string ;
+    owl:sameAs "Betalans" .
+
+"Biogesic" a xsd:string ;
+    owl:sameAs "Biogesic" .
+
+"Bipro" a xsd:string ;
+    owl:sameAs "Bipro" .
+
+"Bisoprolol (Sedang): Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia." a xsd:string ;
+    owl:sameAs "Bisoprolol (Sedang): Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia." .
+
+"Bodrex Extra" a xsd:string ;
+    owl:sameAs "Bodrex Extra" .
+
+"Bradikardia (denyut jantung lambat)" a xsd:string ;
+    owl:sameAs "Bradikardia (denyut jantung lambat)" .
+
+"Bufect" a xsd:string ;
+    owl:sameAs "Bufect" .
+
+"CTM" a xsd:string ;
+    owl:sameAs "CTM" .
+
+"Capoten" a xsd:string ;
+    owl:sameAs "Capoten" .
+
+"Captopril (Berat): Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal." a xsd:string ;
+    owl:sameAs "Captopril (Berat): Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal." .
+
+"Captopril (Sedang): OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal." a xsd:string ;
+    owl:sameAs "Captopril (Sedang): OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal." .
+
+"Cataflam" a xsd:string ;
+    owl:sameAs "Cataflam" .
+
+"Cefat" a xsd:string ;
+    owl:sameAs "Cefat" .
+
+"Cerini" a xsd:string ;
+    owl:sameAs "Cerini" .
+
+"Cetirizine (Sedang): Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan." a xsd:string ;
+    owl:sameAs "Cetirizine (Sedang): Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan." .
+
+"Ciflos" a xsd:string ;
+    owl:sameAs "Ciflos" .
+
+"Ciprofloxacin (Berat): Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna." a xsd:string ;
+    owl:sameAs "Ciprofloxacin (Berat): Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna." .
+
+"Ciprofloxacin (Sedang): Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia." a xsd:string ;
+    owl:sameAs "Ciprofloxacin (Sedang): Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia." .
+
+"Ciprofloxacin (Sedang): Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea." a xsd:string ;
+    owl:sameAs "Ciprofloxacin (Sedang): Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea." .
+
+"Ciproxin" a xsd:string ;
+    owl:sameAs "Ciproxin" .
+
+"Claneksi" a xsd:string ;
+    owl:sameAs "Claneksi" .
+
+"Claritin" a xsd:string ;
+    owl:sameAs "Claritin" .
+
+"Clopidogrel (Berat): Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya." a xsd:string ;
+    owl:sameAs "Clopidogrel (Berat): Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya." .
+
+"Co-Amoxiclav" a xsd:string ;
+    owl:sameAs "Co-Amoxiclav" .
+
+"Concor" a xsd:string ;
+    owl:sameAs "Concor" .
+
+"Condiabet" a xsd:string ;
+    owl:sameAs "Condiabet" .
+
+"Daonil" a xsd:string ;
+    owl:sameAs "Daonil" .
+
+"Dexacap" a xsd:string ;
+    owl:sameAs "Dexacap" .
+
+"Dexyclav" a xsd:string ;
+    owl:sameAs "Dexyclav" .
+
+"Diaglime" a xsd:string ;
+    owl:sameAs "Diaglime" .
+
+"Diare atau konstipasi ringan" a xsd:string ;
+    owl:sameAs "Diare atau konstipasi ringan" .
+
+"Diare atau mual" a xsd:string ;
+    owl:sameAs "Diare atau mual" .
+
+"Diare dan kram perut" a xsd:string ;
+    owl:sameAs "Diare dan kram perut" .
+
+"Diare dan nyeri perut" a xsd:string ;
+    owl:sameAs "Diare dan nyeri perut" .
+
+"Diare ringan atau mual" a xsd:string ;
+    owl:sameAs "Diare ringan atau mual" .
+
+"Diovan" a xsd:string ;
+    owl:sameAs "Diovan" .
+
+"Dolofen" a xsd:string ;
+    owl:sameAs "Dolofen" .
+
+"Edema perifer (bengkak pergelangan kaki)" a xsd:string ;
+    owl:sameAs "Edema perifer (bengkak pergelangan kaki)" .
+
+"Etanol (Alkohol) (Berat): Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol." a xsd:string ;
+    owl:sameAs "Etanol (Alkohol) (Berat): Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol." .
+
+"Etanol (Alkohol) (Sedang): Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk." a xsd:string ;
+    owl:sameAs "Etanol (Alkohol) (Sedang): Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk." .
+
+"Farmoten" a xsd:string ;
+    owl:sameAs "Farmoten" .
+
+"Farsifen" a xsd:string ;
+    owl:sameAs "Farsifen" .
+
+"Farsix" a xsd:string ;
+    owl:sameAs "Farsix" .
+
+"Flamar" a xsd:string ;
+    owl:sameAs "Flamar" .
+
+"Forbetes" a xsd:string ;
+    owl:sameAs "Forbetes" .
+
+"Furosemide (Sedang): Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu." a xsd:string ;
+    owl:sameAs "Furosemide (Sedang): Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu." .
+
+"Furosemide (Sedang): Ibuprofen dapat mengurangi efek diuretik furosemide." a xsd:string ;
+    owl:sameAs "Furosemide (Sedang): Ibuprofen dapat mengurangi efek diuretik furosemide." .
+
+"Furosemide (Sedang): Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas." a xsd:string ;
+    owl:sameAs "Furosemide (Sedang): Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas." .
+
+"Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)" a xsd:string ;
+    owl:sameAs "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)" .
+
+"Glimepiride (Ringan): Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea." a xsd:string ;
+    owl:sameAs "Glimepiride (Ringan): Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea." .
+
+"Glucophage" a xsd:string ;
+    owl:sameAs "Glucophage" .
+
+"Glucoryl" a xsd:string ;
+    owl:sameAs "Glucoryl" .
+
+"Glumin" a xsd:string ;
+    owl:sameAs "Glumin" .
+
+"Hapsen" a xsd:string ;
+    owl:sameAs "Hapsen" .
+
+"Hipoglikemia (gula darah terlalu rendah)" a xsd:string ;
+    owl:sameAs "Hipoglikemia (gula darah terlalu rendah)" .
+
+"Hipoglikemia berkepanjangan (terutama pada lansia)" a xsd:string ;
+    owl:sameAs "Hipoglikemia berkepanjangan (terutama pada lansia)" .
+
+"Hipokalemia (kadar kalium rendah)" a xsd:string ;
+    owl:sameAs "Hipokalemia (kadar kalium rendah)" .
+
+"Hipomagnesemia pada penggunaan jangka panjang" a xsd:string ;
+    owl:sameAs "Hipomagnesemia pada penggunaan jangka panjang" .
+
+"Hipotensi ortostatik atau pusing" a xsd:string ;
+    owl:sameAs "Hipotensi ortostatik atau pusing" .
+
+"Ibuprofen (Berat): Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan." a xsd:string ;
+    owl:sameAs "Ibuprofen (Berat): Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan." .
+
+"Ibuprofen (Sedang): Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal." a xsd:string ;
+    owl:sameAs "Ibuprofen (Sedang): Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal." .
+
+"Impugan" a xsd:string ;
+    owl:sameAs "Impugan" .
+
+"Incidal-OD" a xsd:string ;
+    owl:sameAs "Incidal-OD" .
+
+"Insomnia bila diminum malam hari" a xsd:string ;
+    owl:sameAs "Insomnia bila diminum malam hari" .
+
+"Intervask" a xsd:string ;
+    owl:sameAs "Intervask" .
+
+"Iritasi lambung dan nyeri epigastrium" a xsd:string ;
+    owl:sameAs "Iritasi lambung dan nyeri epigastrium" .
+
+"Jantung berdebar atau gelisah" a xsd:string ;
+    owl:sameAs "Jantung berdebar atau gelisah" .
+
+"Januvia" a xsd:string ;
+    owl:sameAs "Januvia" .
+
+"Kafein (Sedang): Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein." a xsd:string ;
+    owl:sameAs "Kafein (Sedang): Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein." .
+
+"Kalmoxillin" a xsd:string ;
+    owl:sameAs "Kalmoxillin" .
+
+"Kandidiasis mukokutan" a xsd:string ;
+    owl:sameAs "Kandidiasis mukokutan" .
+
+"Kelelahan" a xsd:string ;
+    owl:sameAs "Kelelahan" .
+
+"Kelelahan dan ekstremitas dingin" a xsd:string ;
+    owl:sameAs "Kelelahan dan ekstremitas dingin" .
+
+"Ketoconazole (Ringan): Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah." a xsd:string ;
+    owl:sameAs "Ketoconazole (Ringan): Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah." .
+
+"Konstipasi (dari aluminium) atau diare ringan (dari magnesium)" a xsd:string ;
+    owl:sameAs "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)" .
+
+"Lancid" a xsd:string ;
+    owl:sameAs "Lancid" .
+
+"Lapicef" a xsd:string ;
+    owl:sameAs "Lapicef" .
+
+"Lapistan" a xsd:string ;
+    owl:sameAs "Lapistan" .
+
+"Lasix" a xsd:string ;
+    owl:sameAs "Lasix" .
+
+"Laz" a xsd:string ;
+    owl:sameAs "Laz" .
+
+"Lerzin" a xsd:string ;
+    owl:sameAs "Lerzin" .
+
+"Lohistine" a xsd:string ;
+    owl:sameAs "Lohistine" .
+
+"Longcef" a xsd:string ;
+    owl:sameAs "Longcef" .
+
+"Losec" a xsd:string ;
+    owl:sameAs "Losec" .
+
+"Maintate" a xsd:string ;
+    owl:sameAs "Maintate" .
+
+"Mefinal" a xsd:string ;
+    owl:sameAs "Mefinal" .
+
+"Mengantuk berat" a xsd:string ;
+    owl:sameAs "Mengantuk berat" .
+
+"Mengantuk ringan" a xsd:string ;
+    owl:sameAs "Mengantuk ringan" .
+
+"Metformin (Sedang): Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah." a xsd:string ;
+    owl:sameAs "Metformin (Sedang): Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah." .
+
+"Metotreksat (Sedang): Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya." a xsd:string ;
+    owl:sameAs "Metotreksat (Sedang): Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya." .
+
+"Metrix" a xsd:string ;
+    owl:sameAs "Metrix" .
+
+"Mezatrin" a xsd:string ;
+    owl:sameAs "Mezatrin" .
+
+"Mual dan diare ringan" a xsd:string ;
+    owl:sameAs "Mual dan diare ringan" .
+
+"Mual dan dispepsia" a xsd:string ;
+    owl:sameAs "Mual dan dispepsia" .
+
+"Mual dan rasa tidak nyaman di perut" a xsd:string ;
+    owl:sameAs "Mual dan rasa tidak nyaman di perut" .
+
+"Mual, kembung, atau diare pada awal terapi" a xsd:string ;
+    owl:sameAs "Mual, kembung, atau diare pada awal terapi" .
+
+"Mulut kering" a xsd:string ;
+    owl:sameAs "Mulut kering" .
+
+"Mulut kering dan pandangan kabur ringan" a xsd:string ;
+    owl:sameAs "Mulut kering dan pandangan kabur ringan" .
+
+"Mylanta" a xsd:string ;
+    owl:sameAs "Mylanta" .
+
+"Nasofaringitis atau sakit kepala ringan" a xsd:string ;
+    owl:sameAs "Nasofaringitis atau sakit kepala ringan" .
+
+"Nevox" a xsd:string ;
+    owl:sameAs "Nevox" .
+
+"Norvasc" a xsd:string ;
+    owl:sameAs "Norvasc" .
+
+"Nyeri lambung dan refluks asam" a xsd:string ;
+    owl:sameAs "Nyeri lambung dan refluks asam" .
+
+"Nyeri ulu hati atau iritasi lambung" a xsd:string ;
+    owl:sameAs "Nyeri ulu hati atau iritasi lambung" .
+
+"OMZ" a xsd:string ;
+    owl:sameAs "OMZ" .
+
+"Oral (Dikunyah)" a xsd:string ;
+    owl:sameAs "Oral (Dikunyah)" .
+
+"Ozid" a xsd:string ;
+    owl:sameAs "Ozid" .
+
+"Pamol" a xsd:string ;
+    owl:sameAs "Pamol" .
+
+"Panadol" a xsd:string ;
+    owl:sameAs "Panadol" .
+
+"Panadol Extra" a xsd:string ;
+    owl:sameAs "Panadol Extra" .
+
+"Pankreatitis akut" a xsd:string ;
+    owl:sameAs "Pankreatitis akut" .
+
+"Paramex" a xsd:string ;
+    owl:sameAs "Paramex" .
+
+"Pehachlor" a xsd:string ;
+    owl:sameAs "Pehachlor" .
+
+"Peningkatan berat badan ringan" a xsd:string ;
+    owl:sameAs "Peningkatan berat badan ringan" .
+
+"Peningkatan tekanan darah" a xsd:string ;
+    owl:sameAs "Peningkatan tekanan darah" .
+
+"Perpanjangan interval QT" a xsd:string ;
+    owl:sameAs "Perpanjangan interval QT" .
+
+"Polysilane" a xsd:string ;
+    owl:sameAs "Polysilane" .
+
+"Pondex" a xsd:string ;
+    owl:sameAs "Pondex" .
+
+"Ponstan" a xsd:string ;
+    owl:sameAs "Ponstan" .
+
+"Prodiabet" a xsd:string ;
+    owl:sameAs "Prodiabet" .
+
+"Promag" a xsd:string ;
+    owl:sameAs "Promag" .
+
+"Proris" a xsd:string ;
+    owl:sameAs "Proris" .
+
+"Prosogan FD" a xsd:string ;
+    owl:sameAs "Prosogan FD" .
+
+"Pumpitor" a xsd:string ;
+    owl:sameAs "Pumpitor" .
+
+"Rasa berkapur di mulut" a xsd:string ;
+    owl:sameAs "Rasa berkapur di mulut" .
+
+"Reaksi alergi kulit" a xsd:string ;
+    owl:sameAs "Reaksi alergi kulit" .
+
+"Renabetic" a xsd:string ;
+    owl:sameAs "Renabetic" .
+
+"Renadinac" a xsd:string ;
+    owl:sameAs "Renadinac" .
+
+"Ruam kulit alergi" a xsd:string ;
+    owl:sameAs "Ruam kulit alergi" .
+
+"Ruam kulit hipersensitivitas" a xsd:string ;
+    owl:sameAs "Ruam kulit hipersensitivitas" .
+
+"Ryvel" a xsd:string ;
+    owl:sameAs "Ryvel" .
+
+"Sakit kepala dan nyeri perut ringan" a xsd:string ;
+    owl:sameAs "Sakit kepala dan nyeri perut ringan" .
+
+"Sakit kepala ringan" a xsd:string ;
+    owl:sameAs "Sakit kepala ringan" .
+
+"Sanmol" a xsd:string ;
+    owl:sameAs "Sanmol" .
+
+"Sering buang air kecil dan dehidrasi" a xsd:string ;
+    owl:sameAs "Sering buang air kecil dan dehidrasi" .
+
+"Simvastatin (Sedang): Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari." a xsd:string ;
+    owl:sameAs "Simvastatin (Sedang): Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari." .
+
+"Sitagliptin Generik" a xsd:string ;
+    owl:sameAs "Sitagliptin Generik" .
+
+"Staforin" a xsd:string ;
+    owl:sameAs "Staforin" .
+
+"Sucralfate (Sedang): Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate." a xsd:string ;
+    owl:sameAs "Sucralfate (Sedang): Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate." .
+
+"Tendinitis atau ruptur tendon" a xsd:string ;
+    owl:sameAs "Tendinitis atau ruptur tendon" .
+
+"Tensicap" a xsd:string ;
+    owl:sameAs "Tensicap" .
+
+"Tensivask" a xsd:string ;
+    owl:sameAs "Tensivask" .
+
+"Teva-Cipro" a xsd:string ;
+    owl:sameAs "Teva-Cipro" .
+
+"Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)" a xsd:string ;
+    owl:sameAs "Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)" .
+
+"Tidak dianjurkan untuk anak di bawah 12 tahun" a xsd:string ;
+    owl:sameAs "Tidak dianjurkan untuk anak di bawah 12 tahun" .
+
+"Tidak dianjurkan untuk anak di bawah 14 tahun" a xsd:string ;
+    owl:sameAs "Tidak dianjurkan untuk anak di bawah 14 tahun" .
+
+"Topcillin" a xsd:string ;
+    owl:sameAs "Topcillin" .
+
+"Uresix" a xsd:string ;
+    owl:sameAs "Uresix" .
+
+"Valesco" a xsd:string ;
+    owl:sameAs "Valesco" .
+
+"Valsartan (Berat): Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal." a xsd:string ;
+    owl:sameAs "Valsartan (Berat): Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal." .
+
+"Valsartan (Sedang): Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut." a xsd:string ;
+    owl:sameAs "Valsartan (Sedang): Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut." .
+
+"Valsartan Novell" a xsd:string ;
+    owl:sameAs "Valsartan Novell" .
+
+"Voltaren" a xsd:string ;
+    owl:sameAs "Voltaren" .
+
+"Wajah terasa hangat (flushing) dan pusing" a xsd:string ;
+    owl:sameAs "Wajah terasa hangat (flushing) dan pusing" .
+
+"Warfarin (Sedang): Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan." a xsd:string ;
+    owl:sameAs "Warfarin (Sedang): Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan." .
+
+"Winatin" a xsd:string ;
+    owl:sameAs "Winatin" .
+
+"Yusimox" a xsd:string ;
+    owl:sameAs "Yusimox" .
+
+"Zibramax" a xsd:string ;
+    owl:sameAs "Zibramax" .
+
+"Zithromax" a xsd:string ;
+    owl:sameAs "Zithromax" .
+
+"Allopurinol"@id owl:sameAs "Allopurinol"@id .
+
+"Aluminium Hidroksida"@id owl:sameAs "Aluminium Hidroksida"@id .
+
+"Aluminium Hidroksida (Antasida)"@id owl:sameAs "Aluminium Hidroksida (Antasida)"@id .
+
+"Aluminium Hidroksida + Magnesium Hidroksida"@id owl:sameAs "Aluminium Hidroksida + Magnesium Hidroksida"@id .
+
+"Amlodipine"@id owl:sameAs "Amlodipine"@id .
+
+"Amlodipine Besylate"@id owl:sameAs "Amlodipine Besylate"@id .
+
+"Amoxicillin"@id owl:sameAs "Amoxicillin"@id .
+
+"Amoxicillin + Asam Klavulanat"@id owl:sameAs "Amoxicillin + Asam Klavulanat"@id .
+
+"Amoxicillin Trihydrate"@id owl:sameAs "Amoxicillin Trihydrate"@id .
+
+"Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin."@id owl:sameAs "Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin."@id .
+
+"Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri."@id owl:sameAs "Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri."@id .
+
+"Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu."@id owl:sameAs "Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu."@id .
+
+"Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S."@id owl:sameAs "Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S."@id .
+
+"Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih."@id owl:sameAs "Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih."@id .
+
+"Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria."@id owl:sameAs "Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria."@id .
+
+"Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat."@id owl:sameAs "Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat."@id .
+
+"Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi."@id owl:sameAs "Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi."@id .
+
+"Asam Klavulanat"@id owl:sameAs "Asam Klavulanat"@id .
+
+"Asam Lambung Naik"@id owl:sameAs "Asam Lambung Naik"@id .
+
+"Asidosis laktat pada gangguan ginjal berat"@id owl:sameAs "Asidosis laktat pada gangguan ginjal berat"@id .
+
+"Azithromycin"@id owl:sameAs "Azithromycin"@id .
+
+"Azithromycin Dihydrate"@id owl:sameAs "Azithromycin Dihydrate"@id .
+
+"Badan Panas"@id owl:sameAs "Badan Panas"@id .
+
+"Batuk kering persisten"@id owl:sameAs "Batuk kering persisten"@id .
+
+"Bersin Alergi"@id owl:sameAs "Bersin Alergi"@id .
+
+"Biduran"@id owl:sameAs "Biduran"@id .
+
+"Bisoprolol"@id owl:sameAs "Bisoprolol"@id .
+
+"Bisoprolol Fumarate"@id owl:sameAs "Bisoprolol Fumarate"@id .
+
+"Bradikardia (denyut jantung lambat)"@id owl:sameAs "Bradikardia (denyut jantung lambat)"@id .
+
+"Cefadroxil"@id owl:sameAs "Cefadroxil"@id .
+
+"Cefadroxil Monohydrate"@id owl:sameAs "Cefadroxil Monohydrate"@id .
+
+"Cetirizine"@id owl:sameAs "Cetirizine"@id .
+
+"Cetirizine Dihydrochloride"@id owl:sameAs "Cetirizine Dihydrochloride"@id .
+
+"Ciprofloxacin"@id owl:sameAs "Ciprofloxacin"@id .
+
+"Ciprofloxacin Hydrochloride"@id owl:sameAs "Ciprofloxacin Hydrochloride"@id .
+
+"Clopidogrel"@id owl:sameAs "Clopidogrel"@id .
+
+"DM Tipe 2"@id owl:sameAs "DM Tipe 2"@id .
+
+"Darah Tinggi"@id owl:sameAs "Darah Tinggi"@id .
+
+"Diare atau konstipasi ringan"@id owl:sameAs "Diare atau konstipasi ringan"@id .
+
+"Diare atau mual"@id owl:sameAs "Diare atau mual"@id .
+
+"Diare dan kram perut"@id owl:sameAs "Diare dan kram perut"@id .
+
+"Diare dan nyeri perut"@id owl:sameAs "Diare dan nyeri perut"@id .
+
+"Diare ringan atau mual"@id owl:sameAs "Diare ringan atau mual"@id .
+
+"Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi."@id owl:sameAs "Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi."@id .
+
+"Edema perifer (bengkak pergelangan kaki)"@id owl:sameAs "Edema perifer (bengkak pergelangan kaki)"@id .
+
+"Efek Samping"@id owl:sameAs "Efek Samping"@id .
+
+"Entitas sediaan obat jadi dengan nama generik, merek dagang, dosis, dan profil klinis."@id owl:sameAs "Entitas sediaan obat jadi dengan nama generik, merek dagang, dosis, dan profil klinis."@id .
+
+"Etanol (Alkohol)"@id owl:sameAs "Etanol (Alkohol)"@id .
+
+"Febris"@id owl:sameAs "Febris"@id .
+
+"Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)"@id owl:sameAs "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)"@id .
+
+"Gatal Merah"@id owl:sameAs "Gatal Merah"@id .
+
+"Gula Darah Tinggi"@id owl:sameAs "Gula Darah Tinggi"@id .
+
+"Hiperkalemia"@id owl:sameAs "Hiperkalemia"@id .
+
+"Hipoglikemia (gula darah terlalu rendah)"@id owl:sameAs "Hipoglikemia (gula darah terlalu rendah)"@id .
+
+"Hipoglikemia berkepanjangan (terutama pada lansia)"@id owl:sameAs "Hipoglikemia berkepanjangan (terutama pada lansia)"@id .
+
+"Hipokalemia (kadar kalium rendah)"@id owl:sameAs "Hipokalemia (kadar kalium rendah)"@id .
+
+"Hipomagnesemia pada penggunaan jangka panjang"@id owl:sameAs "Hipomagnesemia pada penggunaan jangka panjang"@id .
+
+"Hipotensi ortostatik atau pusing"@id owl:sameAs "Hipotensi ortostatik atau pusing"@id .
+
+"Insomnia bila diminum malam hari"@id owl:sameAs "Insomnia bila diminum malam hari"@id .
+
+"Iritasi lambung dan nyeri epigastrium"@id owl:sameAs "Iritasi lambung dan nyeri epigastrium"@id .
+
+"Jantung berdebar atau gelisah"@id owl:sameAs "Jantung berdebar atau gelisah"@id .
+
+"Kafein"@id owl:sameAs "Kafein"@id .
+
+"Kaligata"@id owl:sameAs "Kaligata"@id .
+
+"Kandidiasis mukokutan"@id owl:sameAs "Kandidiasis mukokutan"@id .
+
+"Kelas Terapi"@id owl:sameAs "Kelas Terapi"@id .
+
+"Kelelahan"@id owl:sameAs "Kelelahan"@id .
+
+"Kelelahan dan ekstremitas dingin"@id owl:sameAs "Kelelahan dan ekstremitas dingin"@id .
+
+"Kencing Manis"@id owl:sameAs "Kencing Manis"@id .
+
+"Ketoconazole"@id owl:sameAs "Ketoconazole"@id .
+
+"Klasifikasi farmakologi dan terapeutik obat menggunakan taksonomi SKOS."@id owl:sameAs "Klasifikasi farmakologi dan terapeutik obat menggunakan taksonomi SKOS."@id .
+
+"Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase."@id owl:sameAs "Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase."@id .
+
+"Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat."@id owl:sameAs "Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat."@id .
+
+"Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan."@id owl:sameAs "Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan."@id .
+
+"Kondisi medis, gejala, atau penyakit yang menjadi indikasi terapi obat."@id owl:sameAs "Kondisi medis, gejala, atau penyakit yang menjadi indikasi terapi obat."@id .
+
+"Konstipasi (dari aluminium) atau diare ringan (dari magnesium)"@id owl:sameAs "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)"@id .
+
+"Maag Kronis"@id owl:sameAs "Maag Kronis"@id .
+
+"Magnesium Hidroksida"@id owl:sameAs "Magnesium Hidroksida"@id .
+
+"Mengantuk berat"@id owl:sameAs "Mengantuk berat"@id .
+
+"Mengantuk ringan"@id owl:sameAs "Mengantuk ringan"@id .
+
+"Metformin"@id owl:sameAs "Metformin"@id .
+
+"Metformin Hydrochloride"@id owl:sameAs "Metformin Hydrochloride"@id .
+
+"Metotreksat"@id owl:sameAs "Metotreksat"@id .
+
+"Monograf Obat Amlodipine 5 mg"@id owl:sameAs "Monograf Obat Amlodipine 5 mg"@id .
+
+"Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id owl:sameAs "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id .
+
+"Monograf Obat Amoxicillin 500 mg"@id owl:sameAs "Monograf Obat Amoxicillin 500 mg"@id .
+
+"Monograf Obat Antasida DOEN"@id owl:sameAs "Monograf Obat Antasida DOEN"@id .
+
+"Monograf Obat Asam Mefenamat 500 mg"@id owl:sameAs "Monograf Obat Asam Mefenamat 500 mg"@id .
+
+"Monograf Obat Azithromycin 500 mg"@id owl:sameAs "Monograf Obat Azithromycin 500 mg"@id .
+
+"Monograf Obat Bisoprolol 5 mg"@id owl:sameAs "Monograf Obat Bisoprolol 5 mg"@id .
+
+"Monograf Obat Captopril 25 mg"@id owl:sameAs "Monograf Obat Captopril 25 mg"@id .
+
+"Monograf Obat Cefadroxil 500 mg"@id owl:sameAs "Monograf Obat Cefadroxil 500 mg"@id .
+
+"Monograf Obat Cetirizine 10 mg"@id owl:sameAs "Monograf Obat Cetirizine 10 mg"@id .
+
+"Monograf Obat Chlorpheniramine Maleate 4 mg"@id owl:sameAs "Monograf Obat Chlorpheniramine Maleate 4 mg"@id .
+
+"Monograf Obat Ciprofloxacin 500 mg"@id owl:sameAs "Monograf Obat Ciprofloxacin 500 mg"@id .
+
+"Monograf Obat Furosemide 40 mg"@id owl:sameAs "Monograf Obat Furosemide 40 mg"@id .
+
+"Monograf Obat Glibenclamide 5 mg"@id owl:sameAs "Monograf Obat Glibenclamide 5 mg"@id .
+
+"Monograf Obat Glimepiride 2 mg"@id owl:sameAs "Monograf Obat Glimepiride 2 mg"@id .
+
+"Monograf Obat Ibuprofen 400 mg"@id owl:sameAs "Monograf Obat Ibuprofen 400 mg"@id .
+
+"Monograf Obat Lansoprazole 30 mg"@id owl:sameAs "Monograf Obat Lansoprazole 30 mg"@id .
+
+"Monograf Obat Loratadine 10 mg"@id owl:sameAs "Monograf Obat Loratadine 10 mg"@id .
+
+"Monograf Obat Metformin 500 mg"@id owl:sameAs "Monograf Obat Metformin 500 mg"@id .
+
+"Monograf Obat Natrium Diklofenak 50 mg"@id owl:sameAs "Monograf Obat Natrium Diklofenak 50 mg"@id .
+
+"Monograf Obat Omeprazole 20 mg"@id owl:sameAs "Monograf Obat Omeprazole 20 mg"@id .
+
+"Monograf Obat Paracetamol + Kafein"@id owl:sameAs "Monograf Obat Paracetamol + Kafein"@id .
+
+"Monograf Obat Paracetamol 500 mg"@id owl:sameAs "Monograf Obat Paracetamol 500 mg"@id .
+
+"Monograf Obat Sitagliptin 100 mg"@id owl:sameAs "Monograf Obat Sitagliptin 100 mg"@id .
+
+"Monograf Obat Valsartan 80 mg"@id owl:sameAs "Monograf Obat Valsartan 80 mg"@id .
+
+"Mual dan diare ringan"@id owl:sameAs "Mual dan diare ringan"@id .
+
+"Mual dan dispepsia"@id owl:sameAs "Mual dan dispepsia"@id .
+
+"Mual dan rasa tidak nyaman di perut"@id owl:sameAs "Mual dan rasa tidak nyaman di perut"@id .
+
+"Mual ringan"@id owl:sameAs "Mual ringan"@id .
+
+"Mual, kembung, atau diare pada awal terapi"@id owl:sameAs "Mual, kembung, atau diare pada awal terapi"@id .
+
+"Mulut kering"@id owl:sameAs "Mulut kering"@id .
+
+"Mulut kering dan pandangan kabur ringan"@id owl:sameAs "Mulut kering dan pandangan kabur ringan"@id .
+
+"Nasofaringitis atau sakit kepala ringan"@id owl:sameAs "Nasofaringitis atau sakit kepala ringan"@id .
+
+"Nyeri Kepala"@id owl:sameAs "Nyeri Kepala"@id .
+
+"Nyeri Ulu Hati"@id owl:sameAs "Nyeri Ulu Hati"@id .
+
+"Nyeri lambung dan refluks asam"@id owl:sameAs "Nyeri lambung dan refluks asam"@id .
+
+"Nyeri ulu hati atau iritasi lambung"@id owl:sameAs "Nyeri ulu hati atau iritasi lambung"@id .
+
+"OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore."@id owl:sameAs "OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore."@id .
+
+"Obat"@id owl:sameAs "Obat"@id .
+
+"Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin."@id owl:sameAs "Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin."@id .
+
+"Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal."@id owl:sameAs "Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal."@id .
+
+"Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam."@id owl:sameAs "Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam."@id .
+
+"Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin."@id owl:sameAs "Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin."@id .
+
+"Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus."@id owl:sameAs "Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus."@id .
+
+"Ontologi Semantik Obat Indonesia (OWL 2 RL + SKOS)"@id owl:sameAs "Ontologi Semantik Obat Indonesia (OWL 2 RL + SKOS)"@id .
+
+"Ontologi Semantik Obat MediFinder"@id owl:sameAs "Ontologi Semantik Obat MediFinder"@id .
+
+"Panas Tinggi"@id owl:sameAs "Panas Tinggi"@id .
+
+"Pankreatitis akut"@id owl:sameAs "Pankreatitis akut"@id .
+
+"Paracetamol + Kafein"@id owl:sameAs "Paracetamol + Kafein"@id .
+
+"Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung."@id owl:sameAs "Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung."@id .
+
+"Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan."@id owl:sameAs "Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan."@id .
+
+"Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina."@id owl:sameAs "Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina."@id .
+
+"Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal."@id owl:sameAs "Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal."@id .
+
+"Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik."@id owl:sameAs "Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik."@id .
+
+"Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah."@id owl:sameAs "Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah."@id .
+
+"Peningkatan berat badan ringan"@id owl:sameAs "Peningkatan berat badan ringan"@id .
+
+"Peningkatan tekanan darah"@id owl:sameAs "Peningkatan tekanan darah"@id .
+
+"Penyakit / Indikasi"@id owl:sameAs "Penyakit / Indikasi"@id .
+
+"Perpanjangan interval QT"@id owl:sameAs "Perpanjangan interval QT"@id .
+
+"Perut Perih"@id owl:sameAs "Perut Perih"@id .
+
+"Pilek Alergi"@id owl:sameAs "Pilek Alergi"@id .
+
+"Pireksia"@id owl:sameAs "Pireksia"@id .
+
+"Pusing"@id owl:sameAs "Pusing"@id .
+
+"Pusing ringan"@id owl:sameAs "Pusing ringan"@id .
+
+"Rasa berkapur di mulut"@id owl:sameAs "Rasa berkapur di mulut"@id .
+
+"Reaksi alergi kulit"@id owl:sameAs "Reaksi alergi kulit"@id .
+
+"Reaksi yang tidak diinginkan yang dapat timbul akibat penggunaan obat."@id owl:sameAs "Reaksi yang tidak diinginkan yang dapat timbul akibat penggunaan obat."@id .
+
+"Refluks Asam Lambung"@id owl:sameAs "Refluks Asam Lambung"@id .
+
+"Ruam kulit alergi"@id owl:sameAs "Ruam kulit alergi"@id .
+
+"Ruam kulit hipersensitivitas"@id owl:sameAs "Ruam kulit hipersensitivitas"@id .
+
+"Sakit Maag"@id owl:sameAs "Sakit Maag"@id .
+
+"Sakit kepala dan nyeri perut ringan"@id owl:sameAs "Sakit kepala dan nyeri perut ringan"@id .
+
+"Sakit kepala ringan"@id owl:sameAs "Sakit kepala ringan"@id .
+
+"Sefalgia"@id owl:sameAs "Sefalgia"@id .
+
+"Senyawa kimia atau bahan aktif farmakologi yang terkandung di dalam obat."@id owl:sameAs "Senyawa kimia atau bahan aktif farmakologi yang terkandung di dalam obat."@id .
+
+"Sering buang air kecil dan dehidrasi"@id owl:sameAs "Sering buang air kecil dan dehidrasi"@id .
+
+"Simvastatin"@id owl:sameAs "Simvastatin"@id .
+
+"Sitagliptin"@id owl:sameAs "Sitagliptin"@id .
+
+"Sitagliptin Phosphate"@id owl:sameAs "Sitagliptin Phosphate"@id .
+
+"Skema Taksonomi Kelas Terapi & Penyakit MediFinder"@id owl:sameAs "Skema Taksonomi Kelas Terapi & Penyakit MediFinder"@id .
+
+"Skema ontologi obat berbasis OWL 2 RL dan taksonomi SKOS untuk katalog klinis dan GraphRAG."@id owl:sameAs "Skema ontologi obat berbasis OWL 2 RL dan taksonomi SKOS untuk katalog klinis dan GraphRAG."@id .
+
+"Sucralfate"@id owl:sameAs "Sucralfate"@id .
+
+"Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2."@id owl:sameAs "Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2."@id .
+
+"Taksonomi MediFinder"@id owl:sameAs "Taksonomi MediFinder"@id .
+
+"Tekanan Darah Tinggi"@id owl:sameAs "Tekanan Darah Tinggi"@id .
+
+"Tendinitis atau ruptur tendon"@id owl:sameAs "Tendinitis atau ruptur tendon"@id .
+
+"Tim MediFinder"@id owl:sameAs "Tim MediFinder"@id .
+
+"Wajah terasa hangat (flushing) dan pusing"@id owl:sameAs "Wajah terasa hangat (flushing) dan pusing"@id .
+
+"Warfarin"@id owl:sameAs "Warfarin"@id .
+
+"Zat Aktif"@id owl:sameAs "Zat Aktif"@id .
+
+"berinteraksi dengan"@id owl:sameAs "berinteraksi dengan"@id .
+
+"catatan interaksi"@id owl:sameAs "catatan interaksi"@id .
+
+"diobati oleh"@id owl:sameAs "diobati oleh"@id .
+
+"dosis anak"@id owl:sameAs "dosis anak"@id .
+
+"dosis dewasa"@id owl:sameAs "dosis dewasa"@id .
+
+"dosis maksimal harian"@id owl:sameAs "dosis maksimal harian"@id .
+
+"efek samping"@id owl:sameAs "efek samping"@id .
+
+"efek samping sekunder"@id owl:sameAs "efek samping sekunder"@id .
+
+"frekuensi efek samping"@id owl:sameAs "frekuensi efek samping"@id .
+
+"kekuatan zat aktif"@id owl:sameAs "kekuatan zat aktif"@id .
+
+"memiliki efek sama dengan"@id owl:sameAs "memiliki efek sama dengan"@id .
+
+"memiliki efek samping"@id owl:sameAs "memiliki efek samping"@id .
+
+"mengandung zat aktif"@id owl:sameAs "mengandung zat aktif"@id .
+
+"mengobati penyakit"@id owl:sameAs "mengobati penyakit"@id .
+
+"nama dagang"@id owl:sameAs "nama dagang"@id .
+
+"rute pemberian"@id owl:sameAs "rute pemberian"@id .
+
+"termasuk kelas terapi"@id owl:sameAs "termasuk kelas terapi"@id .
+
+obat:berinteraksiDengan a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "berinteraksi dengan"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:subPropertyOf obat:berinteraksiDengan ;
+    owl:equivalentProperty obat:berinteraksiDengan ;
+    owl:sameAs obat:berinteraksiDengan .
+
+obat:catatanInteraksi a owl:DatatypeProperty ;
+    rdfs:label "catatan interaksi"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:catatanInteraksi ;
+    owl:equivalentProperty obat:catatanInteraksi ;
+    owl:sameAs obat:catatanInteraksi .
+
+obat:dosisAnak a owl:DatatypeProperty ;
+    rdfs:label "dosis anak"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:dosisAnak ;
+    owl:equivalentProperty obat:dosisAnak ;
+    owl:sameAs obat:dosisAnak .
+
+obat:dosisDewasa a owl:DatatypeProperty ;
+    rdfs:label "dosis dewasa"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:dosisDewasa ;
+    owl:equivalentProperty obat:dosisDewasa ;
+    owl:sameAs obat:dosisDewasa .
+
+obat:dosisMaksimalHarian a owl:DatatypeProperty ;
+    rdfs:label "dosis maksimal harian"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:dosisMaksimalHarian ;
+    owl:equivalentProperty obat:dosisMaksimalHarian ;
+    owl:sameAs obat:dosisMaksimalHarian .
+
+obat:efekSamping a owl:DatatypeProperty ;
+    rdfs:label "efek samping"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:efekSamping ;
+    owl:equivalentProperty obat:efekSamping ;
+    owl:sameAs obat:efekSamping .
+
+obat:efekSampingSekunder a owl:DatatypeProperty ;
+    rdfs:label "efek samping sekunder"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:efekSampingSekunder ;
+    owl:equivalentProperty obat:efekSampingSekunder ;
+    owl:sameAs obat:efekSampingSekunder .
+
+obat:frekuensiEfekSamping a owl:DatatypeProperty ;
+    rdfs:label "frekuensi efek samping"@id ;
+    rdfs:domain obat:EfekSamping,
+        owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:frekuensiEfekSamping ;
+    owl:equivalentProperty obat:frekuensiEfekSamping ;
+    owl:sameAs obat:frekuensiEfekSamping .
+
+obat:kekuatanZatAktif a owl:DatatypeProperty ;
+    rdfs:label "kekuatan zat aktif"@id ;
+    rdfs:domain obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:kekuatanZatAktif ;
+    owl:equivalentProperty obat:kekuatanZatAktif ;
+    owl:sameAs obat:kekuatanZatAktif .
+
+obat:memilikiEfekSamaDengan a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "memiliki efek sama dengan"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:subPropertyOf obat:memilikiEfekSamaDengan ;
+    owl:equivalentProperty obat:memilikiEfekSamaDengan ;
+    owl:sameAs obat:memilikiEfekSamaDengan .
+
+obat:memilikiEfekSamping a owl:ObjectProperty ;
+    rdfs:label "memiliki efek samping"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:EfekSamping,
+        owl:Thing ;
+    rdfs:subPropertyOf obat:memilikiEfekSamping ;
+    owl:equivalentProperty obat:memilikiEfekSamping ;
+    owl:sameAs obat:memilikiEfekSamping .
+
+obat:mengandungZatAktif a owl:ObjectProperty ;
+    rdfs:label "mengandung zat aktif"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:subPropertyOf obat:mengandungZatAktif ;
+    owl:equivalentProperty obat:mengandungZatAktif ;
+    owl:sameAs obat:mengandungZatAktif .
+
+obat:namaDagang a owl:DatatypeProperty ;
+    rdfs:label "nama dagang"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:namaDagang ;
+    owl:equivalentProperty obat:namaDagang ;
+    owl:sameAs obat:namaDagang .
+
+obat:rutePemberian a owl:DatatypeProperty ;
+    rdfs:label "rute pemberian"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:rutePemberian ;
+    owl:equivalentProperty obat:rutePemberian ;
+    owl:sameAs obat:rutePemberian .
+
+obat:termasukKelasTerapi a owl:ObjectProperty ;
+    rdfs:label "termasuk kelas terapi"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:subPropertyOf obat:termasukKelasTerapi ;
+    owl:equivalentProperty obat:termasukKelasTerapi ;
+    owl:sameAs obat:termasukKelasTerapi .
+
+data:efek_hiperkalemia a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Hiperkalemia"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_hiperkalemia .
+
+data:efek_mual-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Mual ringan"@id ;
+    obat:frekuensiEfekSamping "Jarang" ;
+    owl:sameAs data:efek_mual-ringan .
+
+data:kelas_analgesik-dan-antipiretik a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Analgesik dan Antipiretik"@id ;
+    owl:sameAs data:kelas_analgesik-dan-antipiretik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Analgesik dan Antipiretik"@id .
+
+data:kelas_antibiotik-penisilin a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antibiotik Penisilin"@id ;
+    owl:sameAs data:kelas_antibiotik-penisilin ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antibiotik Penisilin"@id .
+
+data:kelas_antidiabetes-sulfonilurea a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antidiabetes Sulfonilurea"@id ;
+    owl:sameAs data:kelas_antidiabetes-sulfonilurea ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antidiabetes Sulfonilurea"@id .
+
+data:kelas_antihistamin-generasi-kedua a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Antihistamin Generasi Kedua"@id ;
+    owl:sameAs data:kelas_antihistamin-generasi-kedua ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antihistamin Generasi Kedua"@id .
+
+data:kelas_obat-lambung-proton-pump-inhibitor-ppi a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Obat Lambung Proton Pump Inhibitor (PPI)"@id ;
+    owl:sameAs data:kelas_obat-lambung-proton-pump-inhibitor-ppi ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Obat Lambung Proton Pump Inhibitor (PPI)"@id .
+
+data:penyakit_asam-urat-akut a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Asam Urat Akut"@id ;
+    obat:diobatiOleh data:natrium-diklofenak-50mg ;
+    owl:sameAs data:penyakit_asam-urat-akut ;
+    skos:prefLabel "Asam Urat Akut"@id .
+
+data:penyakit_demam-tifoid a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Demam Tifoid"@id ;
+    obat:diobatiOleh data:ciprofloxacin-500mg ;
+    owl:sameAs data:penyakit_demam-tifoid ;
+    skos:prefLabel "Demam Tifoid"@id .
+
+data:penyakit_diare-bakterial a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Diare Bakterial"@id ;
+    obat:diobatiOleh data:ciprofloxacin-500mg ;
+    owl:sameAs data:penyakit_diare-bakterial ;
+    skos:prefLabel "Diare Bakterial"@id .
+
+data:penyakit_edema-paru-atau-perifer a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Edema Paru atau Perifer"@id ;
+    obat:diobatiOleh data:furosemide-40mg ;
+    owl:sameAs data:penyakit_edema-paru-atau-perifer ;
+    skos:prefLabel "Edema Paru atau Perifer"@id .
+
+data:penyakit_eradikasi-helicobacter-pylori a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Eradikasi Helicobacter pylori"@id ;
+    obat:diobatiOleh data:lansoprazole-30mg ;
+    owl:sameAs data:penyakit_eradikasi-helicobacter-pylori ;
+    skos:prefLabel "Eradikasi Helicobacter pylori"@id .
+
+data:penyakit_faringitis-bakterial a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Faringitis Bakterial"@id ;
+    obat:diobatiOleh data:cefadroxil-500mg ;
+    owl:sameAs data:penyakit_faringitis-bakterial ;
+    skos:prefLabel "Faringitis Bakterial"@id .
+
+data:penyakit_gagal-jantung-kronis a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Gagal Jantung Kronis"@id ;
+    obat:diobatiOleh data:bisoprolol-5mg ;
+    owl:sameAs data:penyakit_gagal-jantung-kronis ;
+    skos:prefLabel "Gagal Jantung Kronis"@id .
+
+data:penyakit_gastritis-akut a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Gastritis Akut"@id ;
+    obat:diobatiOleh data:antasida-doen ;
+    owl:sameAs data:penyakit_gastritis-akut ;
+    skos:prefLabel "Gastritis Akut"@id .
+
+data:penyakit_infeksi-gigi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Infeksi Gigi"@id ;
+    obat:diobatiOleh data:amoxicillin-500mg ;
+    owl:sameAs data:penyakit_infeksi-gigi ;
+    skos:prefLabel "Infeksi Gigi"@id .
+
+data:penyakit_migrain-ringan a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Migrain Ringan"@id ;
+    obat:diobatiOleh data:paracetamol-caffeine-500mg ;
+    owl:sameAs data:penyakit_migrain-ringan ;
+    skos:prefLabel "Migrain Ringan"@id .
+
+data:penyakit_nefropati-diabetik a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Nefropati Diabetik"@id ;
+    obat:diobatiOleh data:captopril-25mg ;
+    owl:sameAs data:penyakit_nefropati-diabetik ;
+    skos:prefLabel "Nefropati Diabetik"@id .
+
+data:penyakit_otitis-media a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Otitis Media"@id ;
+    obat:diobatiOleh data:amoxicillin-500mg ;
+    owl:sameAs data:penyakit_otitis-media ;
+    skos:prefLabel "Otitis Media"@id .
+
+data:penyakit_prostatitis-bakterial a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Prostatitis Bakterial"@id ;
+    obat:diobatiOleh data:ciprofloxacin-500mg ;
+    owl:sameAs data:penyakit_prostatitis-bakterial ;
+    skos:prefLabel "Prostatitis Bakterial"@id .
+
+data:penyakit_sindrom-ovarium-polikistik a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Sindrom Ovarium Polikistik"@id ;
+    obat:diobatiOleh data:metformin-500mg ;
+    owl:sameAs data:penyakit_sindrom-ovarium-polikistik ;
+    skos:prefLabel "Sindrom Ovarium Polikistik"@id .
+
+data:penyakit_sinusitis-bakterial a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Sinusitis Bakterial"@id ;
+    obat:diobatiOleh data:amoxicillin-clavulanate-625mg ;
+    owl:sameAs data:penyakit_sinusitis-bakterial ;
+    skos:prefLabel "Sinusitis Bakterial"@id .
+
+data:penyakit_uretritis-non-gonore a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Uretritis Non-Gonore"@id ;
+    obat:diobatiOleh data:azithromycin-500mg ;
+    owl:sameAs data:penyakit_uretritis-non-gonore ;
+    skos:prefLabel "Uretritis Non-Gonore"@id .
+
+data:sitagliptin-100mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Sitagliptin"@id ;
+    obat:berinteraksiDengan data:glimepiride-2mg ;
+    obat:catatanInteraksi "Glimepiride (Ringan): Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea." ;
+    obat:dosisAnak "Belum direkomendasikan untuk pasien di bawah 18 tahun" ;
+    obat:dosisDewasa "100 mg sekali sehari dengan atau tanpa makanan" ;
+    obat:dosisMaksimalHarian "100 mg per hari" ;
+    obat:efekSamping "Nasofaringitis atau sakit kepala ringan" ;
+    obat:efekSampingSekunder "Pankreatitis akut" ;
+    obat:memilikiEfekSamping data:efek_nasofaringitis-atau-sakit-kepala-ringan,
+        data:efek_pankreatitis-akut ;
+    obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:mengandungZatAktif data:zat_sitagliptin-phosphate ;
+    obat:mengobatiPenyakit data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:namaDagang "Januvia",
+        "Sitagliptin Generik" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antidiabetes-dpp-4-inhibitor ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Sitagliptin 100 mg"@id ;
+    owl:sameAs data:sitagliptin-100mg ;
+    schema:description "Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan."@id .
+
+data:zat_aluminium-hidroksida-antasida a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Aluminium Hidroksida (Antasida)"@id ;
+    obat:berinteraksiDengan data:azithromycin-500mg,
+        data:ciprofloxacin-500mg ;
+    owl:sameAs data:zat_aluminium-hidroksida-antasida .
+
+data:zat_amoxicillin-trihydrate a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Amoxicillin Trihydrate"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_amoxicillin-trihydrate .
+
+data:zat_etanol-alkohol a obat:Obat,
+        obat:ZatAktif,
+        owl:Thing,
+        schema:Drug,
+        schema:Substance ;
+    rdfs:label "Etanol (Alkohol)"@id ;
+    obat:berinteraksiDengan data:cetirizine-10mg,
+        data:paracetamol-500mg ;
+    owl:sameAs data:zat_etanol-alkohol .
+
+data:zat_paracetamol a obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    rdfs:label "Paracetamol"@id ;
+    obat:kekuatanZatAktif "500 mg" ;
+    owl:sameAs data:zat_paracetamol .
+
+owl:Nothing a owl:Class ;
+    rdfs:subClassOf obat:EfekSamping,
+        obat:KelasTerapi,
+        obat:Obat,
+        obat:Penyakit,
+        obat:ZatAktif,
+        owl:Nothing,
+        owl:Thing,
+        skos:Concept,
+        schema:Drug,
+        schema:Substance ;
+    owl:equivalentClass owl:Nothing ;
+    owl:sameAs owl:Nothing .
+
+owl:SymmetricProperty owl:sameAs owl:SymmetricProperty .
+
+"10 mg" a xsd:string ;
+    owl:sameAs "10 mg" .
+
+"10 mg sekali sehari" a xsd:string ;
+    owl:sameAs "10 mg sekali sehari" .
+
+"150 mg per hari" a xsd:string ;
+    owl:sameAs "150 mg per hari" .
+
+"200 mg" a xsd:string ;
+    owl:sameAs "200 mg" .
+
+"Hiperkalemia" a xsd:string ;
+    owl:sameAs "Hiperkalemia" .
+
+"Mual ringan" a xsd:string ;
+    owl:sameAs "Mual ringan" .
+
+"Tidak dianjurkan untuk anak-anak" a xsd:string ;
+    owl:sameAs "Tidak dianjurkan untuk anak-anak" .
+
+"Analgesik Antiinflamasi Nonsteroid (OAINS)"@id owl:sameAs "Analgesik Antiinflamasi Nonsteroid (OAINS)"@id .
+
+"Analgesik dan Antipiretik"@id owl:sameAs "Analgesik dan Antipiretik"@id .
+
+"Angina Pektoris Stabil"@id owl:sameAs "Angina Pektoris Stabil"@id .
+
+"Antibiotik Fluorokuinolon"@id owl:sameAs "Antibiotik Fluorokuinolon"@id .
+
+"Antibiotik Makrolida"@id owl:sameAs "Antibiotik Makrolida"@id .
+
+"Antibiotik Penisilin"@id owl:sameAs "Antibiotik Penisilin"@id .
+
+"Antibiotik Sefalosporin"@id owl:sameAs "Antibiotik Sefalosporin"@id .
+
+"Antidiabetes Biguanide"@id owl:sameAs "Antidiabetes Biguanide"@id .
+
+"Antidiabetes DPP-4 Inhibitor"@id owl:sameAs "Antidiabetes DPP-4 Inhibitor"@id .
+
+"Antidiabetes Sulfonilurea"@id owl:sameAs "Antidiabetes Sulfonilurea"@id .
+
+"Antihipertensi ACE Inhibitor"@id owl:sameAs "Antihipertensi ACE Inhibitor"@id .
+
+"Antihipertensi Angiotensin II Receptor Blocker"@id owl:sameAs "Antihipertensi Angiotensin II Receptor Blocker"@id .
+
+"Antihipertensi Beta-Blocker Kardioselektif"@id owl:sameAs "Antihipertensi Beta-Blocker Kardioselektif"@id .
+
+"Antihipertensi Calcium Channel Blocker"@id owl:sameAs "Antihipertensi Calcium Channel Blocker"@id .
+
+"Antihistamin Generasi Kedua"@id owl:sameAs "Antihistamin Generasi Kedua"@id .
+
+"Antihistamin Generasi Pertama"@id owl:sameAs "Antihistamin Generasi Pertama"@id .
+
+"Asam Mefenamat"@id owl:sameAs "Asam Mefenamat"@id .
+
+"Asam Urat Akut"@id owl:sameAs "Asam Urat Akut"@id .
+
+"Captopril"@id owl:sameAs "Captopril"@id .
+
+"Chlorpheniramine Maleate"@id owl:sameAs "Chlorpheniramine Maleate"@id .
+
+"Demam"@id owl:sameAs "Demam"@id .
+
+"Demam Tifoid"@id owl:sameAs "Demam Tifoid"@id .
+
+"Diabetes Melitus Tipe 2"@id owl:sameAs "Diabetes Melitus Tipe 2"@id .
+
+"Diare Bakterial"@id owl:sameAs "Diare Bakterial"@id .
+
+"Dispepsia Asam"@id owl:sameAs "Dispepsia Asam"@id .
+
+"Diuretik Kuat (Loop Diuretic)"@id owl:sameAs "Diuretik Kuat (Loop Diuretic)"@id .
+
+"Edema Paru atau Perifer"@id owl:sameAs "Edema Paru atau Perifer"@id .
+
+"Eradikasi Helicobacter pylori"@id owl:sameAs "Eradikasi Helicobacter pylori"@id .
+
+"Faringitis Bakterial"@id owl:sameAs "Faringitis Bakterial"@id .
+
+"Furosemide"@id owl:sameAs "Furosemide"@id .
+
+"GERD"@id owl:sameAs "GERD"@id .
+
+"Gagal Jantung Kongestif"@id owl:sameAs "Gagal Jantung Kongestif"@id .
+
+"Gagal Jantung Kronis"@id owl:sameAs "Gagal Jantung Kronis"@id .
+
+"Gastritis Akut"@id owl:sameAs "Gastritis Akut"@id .
+
+"Gatal Alergi"@id owl:sameAs "Gatal Alergi"@id .
+
+"Glibenclamide"@id owl:sameAs "Glibenclamide"@id .
+
+"Glimepiride"@id owl:sameAs "Glimepiride"@id .
+
+"Hipertensi"@id owl:sameAs "Hipertensi"@id .
+
+"Ibuprofen"@id owl:sameAs "Ibuprofen"@id .
+
+"Infeksi Gigi"@id owl:sameAs "Infeksi Gigi"@id .
+
+"Infeksi Kulit"@id owl:sameAs "Infeksi Kulit"@id .
+
+"Infeksi Saluran Kemih"@id owl:sameAs "Infeksi Saluran Kemih"@id .
+
+"Infeksi Saluran Pernapasan Atas"@id owl:sameAs "Infeksi Saluran Pernapasan Atas"@id .
+
+"Lansoprazole"@id owl:sameAs "Lansoprazole"@id .
+
+"Loratadine"@id owl:sameAs "Loratadine"@id .
+
+"Migrain Ringan"@id owl:sameAs "Migrain Ringan"@id .
+
+"Natrium Diklofenak"@id owl:sameAs "Natrium Diklofenak"@id .
+
+"Nefropati Diabetik"@id owl:sameAs "Nefropati Diabetik"@id .
+
+"Nyeri Haid"@id owl:sameAs "Nyeri Haid"@id .
+
+"Nyeri Pasca Operasi"@id owl:sameAs "Nyeri Pasca Operasi"@id .
+
+"Nyeri Ringan hingga Sedang"@id owl:sameAs "Nyeri Ringan hingga Sedang"@id .
+
+"Nyeri Sendi"@id owl:sameAs "Nyeri Sendi"@id .
+
+"Obat Lambung Antasida"@id owl:sameAs "Obat Lambung Antasida"@id .
+
+"Obat Lambung Proton Pump Inhibitor (PPI)"@id owl:sameAs "Obat Lambung Proton Pump Inhibitor (PPI)"@id .
+
+"Omeprazole"@id owl:sameAs "Omeprazole"@id .
+
+"Osteoartritis"@id owl:sameAs "Osteoartritis"@id .
+
+"Otitis Media"@id owl:sameAs "Otitis Media"@id .
+
+"Paracetamol"@id owl:sameAs "Paracetamol"@id .
+
+"Pneumonia Komunitas"@id owl:sameAs "Pneumonia Komunitas"@id .
+
+"Prostatitis Bakterial"@id owl:sameAs "Prostatitis Bakterial"@id .
+
+"Rinitis Alergi"@id owl:sameAs "Rinitis Alergi"@id .
+
+"Sakit Gigi"@id owl:sameAs "Sakit Gigi"@id .
+
+"Sakit Kepala"@id owl:sameAs "Sakit Kepala"@id .
+
+"Sindrom Ovarium Polikistik"@id owl:sameAs "Sindrom Ovarium Polikistik"@id .
+
+"Sinusitis Bakterial"@id owl:sameAs "Sinusitis Bakterial"@id .
+
+"Tukak Lambung"@id owl:sameAs "Tukak Lambung"@id .
+
+"Uretritis Non-Gonore"@id owl:sameAs "Uretritis Non-Gonore"@id .
+
+"Urtikaria (Biduran)"@id owl:sameAs "Urtikaria (Biduran)"@id .
+
+"Valsartan"@id owl:sameAs "Valsartan"@id .
+
+obat:diobatiOleh a owl:ObjectProperty ;
+    rdfs:label "diobati oleh"@id ;
+    rdfs:domain obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:range obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:subPropertyOf obat:diobatiOleh ;
+    owl:equivalentProperty obat:diobatiOleh ;
+    owl:inverseOf obat:mengobatiPenyakit ;
+    owl:sameAs obat:diobatiOleh .
+
+obat:mengobatiPenyakit a owl:ObjectProperty ;
+    rdfs:label "mengobati penyakit"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:subPropertyOf obat:mengobatiPenyakit ;
+    owl:equivalentProperty obat:mengobatiPenyakit ;
+    owl:inverseOf obat:diobatiOleh ;
+    owl:sameAs obat:mengobatiPenyakit .
+
+data:efek_pusing-ringan a obat:EfekSamping,
+        owl:Thing ;
+    rdfs:label "Pusing ringan"@id ;
+    obat:frekuensiEfekSamping "Jarang",
+        "Umum" ;
+    owl:sameAs data:efek_pusing-ringan .
+
+data:kelas_analgesik-antiinflamasi-nonsteroid-oains a obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Analgesik Antiinflamasi Nonsteroid (OAINS)"@id ;
+    owl:sameAs data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Analgesik Antiinflamasi Nonsteroid (OAINS)"@id .
+
+data:metformin-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Metformin"@id ;
+    obat:berinteraksiDengan data:furosemide-40mg ;
+    obat:catatanInteraksi "Furosemide (Sedang): Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu." ;
+    obat:dosisAnak "500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)" ;
+    obat:dosisDewasa "500 mg 2 kali sehari bersama atau sesudah makan" ;
+    obat:dosisMaksimalHarian "2550 mg per hari" ;
+    obat:efekSamping "Mual, kembung, atau diare pada awal terapi" ;
+    obat:efekSampingSekunder "Asidosis laktat pada gangguan ginjal berat" ;
+    obat:memilikiEfekSamping data:efek_asidosis-laktat-pada-gangguan-ginjal-berat,
+        data:efek_mual-kembung-atau-diare-pada-awal-terapi ;
+    obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2,
+        data:penyakit_sindrom-ovarium-polikistik ;
+    obat:mengandungZatAktif data:zat_metformin-hydrochloride ;
+    obat:mengobatiPenyakit data:penyakit_diabetes-melitus-tipe-2,
+        data:penyakit_sindrom-ovarium-polikistik ;
+    obat:namaDagang "Forbetes",
+        "Glucophage",
+        "Glumin",
+        "Nevox" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antidiabetes-biguanide ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Metformin 500 mg"@id ;
+    owl:sameAs data:metformin-500mg ;
+    schema:description "Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin."@id .
+
+"10 mg per hari" a xsd:string ;
+    owl:sameAs "10 mg per hari" .
+
+"5 mg" a xsd:string ;
+    owl:sameAs "5 mg" .
+
+"Pusing ringan" a xsd:string ;
+    owl:sameAs "Pusing ringan" .
+
+"Sangat umum" a xsd:string ;
+    owl:sameAs "Sangat umum" .
+
+data:amlodipine-5mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Amlodipine"@id ;
+    obat:berinteraksiDengan data:bisoprolol-5mg,
+        data:zat_simvastatin ;
+    obat:catatanInteraksi "Simvastatin (Sedang): Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari." ;
+    obat:dosisAnak "2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)" ;
+    obat:dosisDewasa "5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari" ;
+    obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:efekSamping "Edema perifer (bengkak pergelangan kaki)" ;
+    obat:efekSampingSekunder "Wajah terasa hangat (flushing) dan pusing" ;
+    obat:memilikiEfekSamping data:efek_edema-perifer-bengkak-pergelangan-kaki,
+        data:efek_wajah-terasa-hangat-flushing-dan-pusing ;
+    obat:memilikiIndikasi data:penyakit_angina-pektoris-stabil,
+        data:penyakit_hipertensi ;
+    obat:mengandungZatAktif data:zat_amlodipine-besylate ;
+    obat:mengobatiPenyakit data:penyakit_angina-pektoris-stabil,
+        data:penyakit_hipertensi ;
+    obat:namaDagang "Amdixal",
+        "Intervask",
+        "Norvasc",
+        "Tensivask" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihipertensi-calcium-channel-blocker ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Amlodipine 5 mg"@id ;
+    owl:sameAs data:amlodipine-5mg ;
+    schema:description "Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina."@id .
+
+data:antasida-doen a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Aluminium Hidroksida + Magnesium Hidroksida"@id ;
+    obat:berinteraksiDengan data:ciprofloxacin-500mg ;
+    obat:catatanInteraksi "Ciprofloxacin (Berat): Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna." ;
+    obat:dosisAnak "0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)" ;
+    obat:dosisDewasa "1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur" ;
+    obat:dosisMaksimalHarian "8 tablet kunyah per hari" ;
+    obat:efekSamping "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)" ;
+    obat:efekSampingSekunder "Rasa berkapur di mulut" ;
+    obat:memilikiEfekSamping data:efek_konstipasi-dari-aluminium-atau-diare-ringan-dari-magnesium,
+        data:efek_rasa-berkapur-di-mulut ;
+    obat:memilikiIndikasi data:penyakit_dispepsia-asam,
+        data:penyakit_gastritis-akut,
+        data:penyakit_gerd ;
+    obat:mengandungZatAktif data:zat_aluminium-hidroksida,
+        data:zat_magnesium-hidroksida ;
+    obat:mengobatiPenyakit data:penyakit_dispepsia-asam,
+        data:penyakit_gastritis-akut,
+        data:penyakit_gerd ;
+    obat:namaDagang "Antasida DOEN",
+        "Mylanta",
+        "Polysilane",
+        "Promag" ;
+    obat:rutePemberian "Oral (Dikunyah)" ;
+    obat:termasukKelasTerapi data:kelas_obat-lambung-antasida ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Antasida DOEN"@id ;
+    owl:sameAs data:antasida-doen ;
+    schema:description "Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat."@id .
+
+data:cefadroxil-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Cefadroxil"@id ;
+    obat:berinteraksiDengan data:furosemide-40mg ;
+    obat:catatanInteraksi "Furosemide (Sedang): Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas." ;
+    obat:dosisAnak "30 mg/kgBB/hari dibagi setiap 12 jam" ;
+    obat:dosisDewasa "500-1000 mg setiap 12 jam" ;
+    obat:dosisMaksimalHarian "4000 mg per hari" ;
+    obat:efekSamping "Mual dan diare ringan" ;
+    obat:efekSampingSekunder "Reaksi alergi kulit" ;
+    obat:memilikiEfekSamping data:efek_mual-dan-diare-ringan,
+        data:efek_reaksi-alergi-kulit ;
+    obat:memilikiIndikasi data:penyakit_faringitis-bakterial,
+        data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-kemih ;
+    obat:mengandungZatAktif data:zat_cefadroxil-monohydrate ;
+    obat:mengobatiPenyakit data:penyakit_faringitis-bakterial,
+        data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-kemih ;
+    obat:namaDagang "Cefat",
+        "Lapicef",
+        "Longcef",
+        "Staforin" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antibiotik-sefalosporin ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Cefadroxil 500 mg"@id ;
+    owl:sameAs data:cefadroxil-500mg ;
+    schema:description "Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih."@id .
+
+data:chlorpheniramine-4mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Chlorpheniramine Maleate"@id ;
+    obat:berinteraksiDengan data:cetirizine-10mg ;
+    obat:catatanInteraksi "Cetirizine (Sedang): Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan." ;
+    obat:dosisAnak "1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)" ;
+    obat:dosisDewasa "4 mg setiap 4-6 jam" ;
+    obat:dosisMaksimalHarian "24 mg per hari (dewasa)" ;
+    obat:efekSamping "Mengantuk berat" ;
+    obat:efekSampingSekunder "Mulut kering dan pandangan kabur ringan" ;
+    obat:memilikiEfekSamping data:efek_mengantuk-berat,
+        data:efek_mulut-kering-dan-pandangan-kabur-ringan ;
+    obat:memilikiIndikasi data:penyakit_gatal-alergi,
+        data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:mengandungZatAktif data:zat_chlorpheniramine-maleate ;
+    obat:mengobatiPenyakit data:penyakit_gatal-alergi,
+        data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:namaDagang "Alleron",
+        "CTM",
+        "Pehachlor" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihistamin-generasi-pertama ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Chlorpheniramine Maleate 4 mg"@id ;
+    owl:sameAs data:chlorpheniramine-4mg ;
+    schema:description "Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat."@id .
+
+data:glibenclamide-5mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Glibenclamide"@id ;
+    obat:berinteraksiDengan data:bisoprolol-5mg ;
+    obat:catatanInteraksi "Bisoprolol (Sedang): Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia." ;
+    obat:dosisAnak "Tidak dianjurkan untuk anak-anak" ;
+    obat:dosisDewasa "2.5-5 mg sekali sehari bersama sarapan" ;
+    obat:dosisMaksimalHarian "15 mg per hari" ;
+    obat:efekSamping "Hipoglikemia berkepanjangan (terutama pada lansia)" ;
+    obat:efekSampingSekunder "Mual ringan" ;
+    obat:memilikiEfekSamaDengan data:glibenclamide-5mg,
+        data:glimepiride-2mg ;
+    obat:memilikiEfekSamping data:efek_hipoglikemia-berkepanjangan-terutama-pada-lansia,
+        data:efek_mual-ringan ;
+    obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:mengandungZatAktif data:zat_glibenclamide ;
+    obat:mengobatiPenyakit data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:namaDagang "Condiabet",
+        "Daonil",
+        "Prodiabet",
+        "Renabetic" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antidiabetes-sulfonilurea ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Glibenclamide 5 mg"@id ;
+    owl:sameAs data:glibenclamide-5mg ;
+    schema:description "Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2."@id .
+
+data:penyakit_angina-pektoris-stabil a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Angina Pektoris Stabil"@id ;
+    obat:diobatiOleh data:amlodipine-5mg,
+        data:bisoprolol-5mg ;
+    owl:sameAs data:penyakit_angina-pektoris-stabil ;
+    skos:prefLabel "Angina Pektoris Stabil"@id .
+
+data:penyakit_dispepsia-asam a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Dispepsia Asam"@id ;
+    obat:diobatiOleh data:antasida-doen,
+        data:omeprazole-20mg ;
+    owl:sameAs data:penyakit_dispepsia-asam ;
+    skos:altLabel "Nyeri Ulu Hati"@id,
+        "Perut Perih"@id,
+        "Sakit Maag"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Dispepsia Asam"@id .
+
+data:penyakit_gatal-alergi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Gatal Alergi"@id ;
+    obat:diobatiOleh data:cetirizine-10mg,
+        data:chlorpheniramine-4mg ;
+    owl:sameAs data:penyakit_gatal-alergi ;
+    skos:prefLabel "Gatal Alergi"@id .
+
+data:penyakit_infeksi-saluran-pernapasan-atas a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Infeksi Saluran Pernapasan Atas"@id ;
+    obat:diobatiOleh data:amoxicillin-500mg,
+        data:azithromycin-500mg ;
+    owl:sameAs data:penyakit_infeksi-saluran-pernapasan-atas ;
+    skos:prefLabel "Infeksi Saluran Pernapasan Atas"@id .
+
+data:penyakit_nyeri-haid a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Nyeri Haid"@id ;
+    obat:diobatiOleh data:asam-mefenamat-500mg,
+        data:ibuprofen-400mg ;
+    owl:sameAs data:penyakit_nyeri-haid ;
+    skos:prefLabel "Nyeri Haid"@id .
+
+data:penyakit_nyeri-pasca-operasi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Nyeri Pasca Operasi"@id ;
+    obat:diobatiOleh data:asam-mefenamat-500mg,
+        data:natrium-diklofenak-50mg ;
+    owl:sameAs data:penyakit_nyeri-pasca-operasi ;
+    skos:prefLabel "Nyeri Pasca Operasi"@id .
+
+data:penyakit_nyeri-sendi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Nyeri Sendi"@id ;
+    obat:diobatiOleh data:ibuprofen-400mg,
+        data:natrium-diklofenak-50mg ;
+    owl:sameAs data:penyakit_nyeri-sendi ;
+    skos:prefLabel "Nyeri Sendi"@id .
+
+data:penyakit_osteoartritis a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Osteoartritis"@id ;
+    obat:diobatiOleh data:ibuprofen-400mg,
+        data:natrium-diklofenak-50mg ;
+    owl:sameAs data:penyakit_osteoartritis ;
+    skos:prefLabel "Osteoartritis"@id .
+
+data:penyakit_pneumonia-komunitas a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Pneumonia Komunitas"@id ;
+    obat:diobatiOleh data:amoxicillin-clavulanate-625mg,
+        data:azithromycin-500mg ;
+    owl:sameAs data:penyakit_pneumonia-komunitas ;
+    skos:prefLabel "Pneumonia Komunitas"@id .
+
+data:penyakit_sakit-kepala a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Sakit Kepala"@id ;
+    obat:diobatiOleh data:paracetamol-500mg,
+        data:paracetamol-caffeine-500mg ;
+    owl:sameAs data:penyakit_sakit-kepala ;
+    skos:altLabel "Nyeri Kepala"@id,
+        "Pusing"@id,
+        "Sefalgia"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Sakit Kepala"@id .
+
+data:penyakit_tukak-lambung a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Tukak Lambung"@id ;
+    obat:diobatiOleh data:lansoprazole-30mg,
+        data:omeprazole-20mg ;
+    owl:sameAs data:penyakit_tukak-lambung ;
+    skos:prefLabel "Tukak Lambung"@id .
+
+data:valsartan-80mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Valsartan"@id ;
+    obat:berinteraksiDengan data:captopril-25mg,
+        data:natrium-diklofenak-50mg ;
+    obat:catatanInteraksi "Captopril (Berat): Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal." ;
+    obat:dosisAnak "1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)" ;
+    obat:dosisDewasa "80 mg sekali sehari" ;
+    obat:dosisMaksimalHarian "320 mg per hari" ;
+    obat:efekSamping "Pusing ringan" ;
+    obat:efekSampingSekunder "Hiperkalemia" ;
+    obat:memilikiEfekSamping data:efek_hiperkalemia,
+        data:efek_pusing-ringan ;
+    obat:memilikiIndikasi data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi ;
+    obat:mengandungZatAktif data:zat_valsartan ;
+    obat:mengobatiPenyakit data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi ;
+    obat:namaDagang "Diovan",
+        "Valesco",
+        "Valsartan Novell" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihipertensi-angiotensin-ii-receptor-blocker ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Valsartan 80 mg"@id ;
+    owl:sameAs data:valsartan-80mg ;
+    schema:description "Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin."@id .
+
+"Sangat jarang" a xsd:string ;
+    owl:sameAs "Sangat jarang" .
+
+data:azithromycin-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Azithromycin"@id ;
+    obat:berinteraksiDengan data:zat_aluminium-hidroksida-antasida ;
+    obat:catatanInteraksi "Aluminium Hidroksida (Antasida) (Ringan): Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam." ;
+    obat:dosisAnak "10 mg/kgBB sekali sehari selama 3 hari" ;
+    obat:dosisDewasa "500 mg sekali sehari selama 3 hari" ;
+    obat:dosisMaksimalHarian "500 mg per hari (regimen standar)" ;
+    obat:efekSamping "Diare dan nyeri perut" ;
+    obat:efekSampingSekunder "Perpanjangan interval QT" ;
+    obat:memilikiEfekSamping data:efek_diare-dan-nyeri-perut,
+        data:efek_perpanjangan-interval-qt ;
+    obat:memilikiIndikasi data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-pernapasan-atas,
+        data:penyakit_pneumonia-komunitas,
+        data:penyakit_uretritis-non-gonore ;
+    obat:mengandungZatAktif data:zat_azithromycin-dihydrate ;
+    obat:mengobatiPenyakit data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-pernapasan-atas,
+        data:penyakit_pneumonia-komunitas,
+        data:penyakit_uretritis-non-gonore ;
+    obat:namaDagang "Azomax",
+        "Mezatrin",
+        "Zibramax",
+        "Zithromax" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antibiotik-makrolida ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Azithromycin 500 mg"@id ;
+    owl:sameAs data:azithromycin-500mg ;
+    schema:description "Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S."@id .
+
+data:bisoprolol-5mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Bisoprolol"@id ;
+    obat:berinteraksiDengan data:amlodipine-5mg,
+        data:glibenclamide-5mg ;
+    obat:catatanInteraksi "Amlodipine (Ringan): Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter." ;
+    obat:dosisAnak "Belum ditetapkan keamanan dan efikasinya secara rutin pada anak" ;
+    obat:dosisDewasa "2.5-5 mg sekali sehari pada pagi hari" ;
+    obat:dosisMaksimalHarian "20 mg per hari" ;
+    obat:efekSamping "Bradikardia (denyut jantung lambat)" ;
+    obat:efekSampingSekunder "Kelelahan dan ekstremitas dingin" ;
+    obat:memilikiEfekSamping data:efek_bradikardia-denyut-jantung-lambat,
+        data:efek_kelelahan-dan-ekstremitas-dingin ;
+    obat:memilikiIndikasi data:penyakit_angina-pektoris-stabil,
+        data:penyakit_gagal-jantung-kronis,
+        data:penyakit_hipertensi ;
+    obat:mengandungZatAktif data:zat_bisoprolol-fumarate ;
+    obat:mengobatiPenyakit data:penyakit_angina-pektoris-stabil,
+        data:penyakit_gagal-jantung-kronis,
+        data:penyakit_hipertensi ;
+    obat:namaDagang "Bipro",
+        "Concor",
+        "Hapsen",
+        "Maintate" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihipertensi-beta-blocker-kardioselektif ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Bisoprolol 5 mg"@id ;
+    owl:sameAs data:bisoprolol-5mg ;
+    schema:description "Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah."@id .
+
+data:captopril-25mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Captopril"@id ;
+    obat:berinteraksiDengan data:ibuprofen-400mg,
+        data:valsartan-80mg ;
+    obat:catatanInteraksi "Ibuprofen (Sedang): Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal.",
+        "Valsartan (Berat): Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal." ;
+    obat:dosisAnak "0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)" ;
+    obat:dosisDewasa "12.5-25 mg 2-3 kali sehari 1 jam sebelum makan" ;
+    obat:dosisMaksimalHarian "150 mg per hari" ;
+    obat:efekSamping "Batuk kering persisten" ;
+    obat:efekSampingSekunder "Hiperkalemia",
+        "Hipotensi ortostatik atau pusing" ;
+    obat:memilikiEfekSamping data:efek_batuk-kering-persisten,
+        data:efek_hiperkalemia,
+        data:efek_hipotensi-ortostatik-atau-pusing ;
+    obat:memilikiIndikasi data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi,
+        data:penyakit_nefropati-diabetik ;
+    obat:mengandungZatAktif data:zat_captopril ;
+    obat:mengobatiPenyakit data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi,
+        data:penyakit_nefropati-diabetik ;
+    obat:namaDagang "Capoten",
+        "Dexacap",
+        "Farmoten",
+        "Tensicap" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihipertensi-ace-inhibitor ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Captopril 25 mg"@id ;
+    owl:sameAs data:captopril-25mg ;
+    schema:description "Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung."@id .
+
+data:glimepiride-2mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Glimepiride"@id ;
+    obat:berinteraksiDengan data:ciprofloxacin-500mg,
+        data:sitagliptin-100mg ;
+    obat:catatanInteraksi "Ciprofloxacin (Sedang): Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea." ;
+    obat:dosisAnak "Tidak dianjurkan untuk anak-anak" ;
+    obat:dosisDewasa "1-2 mg sekali sehari sebelum atau saat sarapan" ;
+    obat:dosisMaksimalHarian "8 mg per hari" ;
+    obat:efekSamping "Hipoglikemia (gula darah terlalu rendah)" ;
+    obat:efekSampingSekunder "Peningkatan berat badan ringan" ;
+    obat:memilikiEfekSamaDengan data:glibenclamide-5mg,
+        data:glimepiride-2mg ;
+    obat:memilikiEfekSamping data:efek_hipoglikemia-gula-darah-terlalu-rendah,
+        data:efek_peningkatan-berat-badan-ringan ;
+    obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:mengandungZatAktif data:zat_glimepiride ;
+    obat:mengobatiPenyakit data:penyakit_diabetes-melitus-tipe-2 ;
+    obat:namaDagang "Amaryl",
+        "Diaglime",
+        "Glucoryl",
+        "Metrix" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antidiabetes-sulfonilurea ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Glimepiride 2 mg"@id ;
+    owl:sameAs data:glimepiride-2mg ;
+    schema:description "Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin."@id .
+
+data:loratadine-10mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Loratadine"@id ;
+    obat:berinteraksiDengan data:zat_ketoconazole ;
+    obat:catatanInteraksi "Ketoconazole (Ringan): Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah." ;
+    obat:dosisAnak "5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)" ;
+    obat:dosisDewasa "10 mg sekali sehari" ;
+    obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:efekSamping "Sakit kepala ringan" ;
+    obat:efekSampingSekunder "Kelelahan" ;
+    obat:memilikiEfekSamaDengan data:cetirizine-10mg,
+        data:loratadine-10mg ;
+    obat:memilikiEfekSamping data:efek_kelelahan,
+        data:efek_sakit-kepala-ringan ;
+    obat:memilikiIndikasi data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:mengandungZatAktif data:zat_loratadine ;
+    obat:mengobatiPenyakit data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:namaDagang "Alloris",
+        "Claritin",
+        "Lohistine",
+        "Winatin" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihistamin-generasi-kedua ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Loratadine 10 mg"@id ;
+    owl:sameAs data:loratadine-10mg ;
+    schema:description "Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria."@id .
+
+data:furosemide-40mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Furosemide"@id ;
+    obat:berinteraksiDengan data:cefadroxil-500mg,
+        data:ibuprofen-400mg,
+        data:metformin-500mg ;
+    obat:catatanInteraksi "Metformin (Sedang): Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah." ;
+    obat:dosisAnak "1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)" ;
+    obat:dosisDewasa "20-40 mg sekali sehari pada pagi hari" ;
+    obat:dosisMaksimalHarian "600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)" ;
+    obat:efekSamping "Sering buang air kecil dan dehidrasi" ;
+    obat:efekSampingSekunder "Hipokalemia (kadar kalium rendah)" ;
+    obat:memilikiEfekSamping data:efek_hipokalemia-kadar-kalium-rendah,
+        data:efek_sering-buang-air-kecil-dan-dehidrasi ;
+    obat:memilikiIndikasi data:penyakit_edema-paru-atau-perifer,
+        data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi ;
+    obat:mengandungZatAktif data:zat_furosemide ;
+    obat:mengobatiPenyakit data:penyakit_edema-paru-atau-perifer,
+        data:penyakit_gagal-jantung-kongestif,
+        data:penyakit_hipertensi ;
+    obat:namaDagang "Farsix",
+        "Impugan",
+        "Lasix",
+        "Uresix" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_diuretik-kuat-loop-diuretic ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Furosemide 40 mg"@id ;
+    owl:sameAs data:furosemide-40mg ;
+    schema:description "Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi."@id .
+
+data:lansoprazole-30mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Lansoprazole"@id ;
+    obat:berinteraksiDengan data:zat_sucralfate ;
+    obat:catatanInteraksi "Sucralfate (Sedang): Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate." ;
+    obat:dosisAnak "15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)" ;
+    obat:dosisDewasa "30 mg sekali sehari 30 menit sebelum makan pagi" ;
+    obat:dosisMaksimalHarian "60 mg per hari" ;
+    obat:efekSamping "Diare atau konstipasi ringan" ;
+    obat:efekSampingSekunder "Pusing ringan" ;
+    obat:memilikiEfekSamaDengan data:lansoprazole-30mg,
+        data:omeprazole-20mg ;
+    obat:memilikiEfekSamping data:efek_diare-atau-konstipasi-ringan,
+        data:efek_pusing-ringan ;
+    obat:memilikiIndikasi data:penyakit_eradikasi-helicobacter-pylori,
+        data:penyakit_gerd,
+        data:penyakit_tukak-lambung ;
+    obat:mengandungZatAktif data:zat_lansoprazole ;
+    obat:mengobatiPenyakit data:penyakit_eradikasi-helicobacter-pylori,
+        data:penyakit_gerd,
+        data:penyakit_tukak-lambung ;
+    obat:namaDagang "Betalans",
+        "Lancid",
+        "Laz",
+        "Prosogan FD" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_obat-lambung-proton-pump-inhibitor-ppi ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Lansoprazole 30 mg"@id ;
+    owl:sameAs data:lansoprazole-30mg ;
+    schema:description "Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik."@id .
+
+data:omeprazole-20mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Omeprazole"@id ;
+    obat:berinteraksiDengan data:zat_clopidogrel ;
+    obat:catatanInteraksi "Clopidogrel (Berat): Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya." ;
+    obat:dosisAnak "0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)" ;
+    obat:dosisDewasa "20 mg sekali sehari 30-60 menit sebelum sarapan" ;
+    obat:dosisMaksimalHarian "40 mg per hari (kondisi hipersekresi tertentu)" ;
+    obat:efekSamping "Sakit kepala dan nyeri perut ringan" ;
+    obat:efekSampingSekunder "Hipomagnesemia pada penggunaan jangka panjang" ;
+    obat:memilikiEfekSamaDengan data:lansoprazole-30mg,
+        data:omeprazole-20mg ;
+    obat:memilikiEfekSamping data:efek_hipomagnesemia-pada-penggunaan-jangka-panjang,
+        data:efek_sakit-kepala-dan-nyeri-perut-ringan ;
+    obat:memilikiIndikasi data:penyakit_dispepsia-asam,
+        data:penyakit_gerd,
+        data:penyakit_tukak-lambung ;
+    obat:mengandungZatAktif data:zat_omeprazole ;
+    obat:mengobatiPenyakit data:penyakit_dispepsia-asam,
+        data:penyakit_gerd,
+        data:penyakit_tukak-lambung ;
+    obat:namaDagang "Losec",
+        "OMZ",
+        "Ozid",
+        "Pumpitor" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_obat-lambung-proton-pump-inhibitor-ppi ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Omeprazole 20 mg"@id ;
+    owl:sameAs data:omeprazole-20mg ;
+    schema:description "Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal."@id .
+
+data:penyakit_demam a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Demam"@id ;
+    obat:diobatiOleh data:ibuprofen-400mg,
+        data:paracetamol-500mg,
+        data:paracetamol-caffeine-500mg ;
+    owl:sameAs data:penyakit_demam ;
+    skos:altLabel "Badan Panas"@id,
+        "Febris"@id,
+        "Panas Tinggi"@id,
+        "Pireksia"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Demam"@id .
+
+data:penyakit_gagal-jantung-kongestif a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Gagal Jantung Kongestif"@id ;
+    obat:diobatiOleh data:captopril-25mg,
+        data:furosemide-40mg,
+        data:valsartan-80mg ;
+    owl:sameAs data:penyakit_gagal-jantung-kongestif ;
+    skos:prefLabel "Gagal Jantung Kongestif"@id .
+
+data:penyakit_gerd a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "GERD"@id ;
+    obat:diobatiOleh data:antasida-doen,
+        data:lansoprazole-30mg,
+        data:omeprazole-20mg ;
+    owl:sameAs data:penyakit_gerd ;
+    skos:altLabel "Asam Lambung Naik"@id,
+        "Maag Kronis"@id,
+        "Refluks Asam Lambung"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "GERD"@id .
+
+data:penyakit_infeksi-kulit a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Infeksi Kulit"@id ;
+    obat:diobatiOleh data:amoxicillin-clavulanate-625mg,
+        data:azithromycin-500mg,
+        data:cefadroxil-500mg ;
+    owl:sameAs data:penyakit_infeksi-kulit ;
+    skos:prefLabel "Infeksi Kulit"@id .
+
+data:penyakit_nyeri-ringan-hingga-sedang a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Nyeri Ringan hingga Sedang"@id ;
+    obat:diobatiOleh data:asam-mefenamat-500mg,
+        data:paracetamol-500mg,
+        data:paracetamol-caffeine-500mg ;
+    owl:sameAs data:penyakit_nyeri-ringan-hingga-sedang ;
+    skos:prefLabel "Nyeri Ringan hingga Sedang"@id .
+
+data:penyakit_rinitis-alergi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Rinitis Alergi"@id ;
+    obat:diobatiOleh data:cetirizine-10mg,
+        data:chlorpheniramine-4mg,
+        data:loratadine-10mg ;
+    owl:sameAs data:penyakit_rinitis-alergi ;
+    skos:altLabel "Bersin Alergi"@id,
+        "Pilek Alergi"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Rinitis Alergi"@id .
+
+data:penyakit_sakit-gigi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Sakit Gigi"@id ;
+    obat:diobatiOleh data:asam-mefenamat-500mg,
+        data:ibuprofen-400mg,
+        data:paracetamol-500mg ;
+    owl:sameAs data:penyakit_sakit-gigi ;
+    skos:prefLabel "Sakit Gigi"@id .
+
+data:penyakit_urtikaria-biduran a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Urtikaria (Biduran)"@id ;
+    obat:diobatiOleh data:cetirizine-10mg,
+        data:chlorpheniramine-4mg,
+        data:loratadine-10mg ;
+    owl:sameAs data:penyakit_urtikaria-biduran ;
+    skos:altLabel "Biduran"@id,
+        "Gatal Merah"@id,
+        "Kaligata"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Urtikaria (Biduran)"@id .
+
+data:amoxicillin-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Amoxicillin"@id ;
+    obat:berinteraksiDengan data:zat_allopurinol ;
+    obat:catatanInteraksi "Allopurinol (Sedang): Pemberian bersamaan meningkatkan insiden ruam kulit alergi." ;
+    obat:dosisAnak "25-50 mg/kgBB/hari dibagi setiap 8 jam" ;
+    obat:dosisDewasa "500 mg setiap 8 jam" ;
+    obat:dosisMaksimalHarian "3000 mg per hari" ;
+    obat:efekSamping "Diare ringan atau mual" ;
+    obat:efekSampingSekunder "Ruam kulit hipersensitivitas" ;
+    obat:memilikiEfekSamaDengan data:amoxicillin-500mg,
+        data:amoxicillin-clavulanate-625mg ;
+    obat:memilikiEfekSamping data:efek_diare-ringan-atau-mual,
+        data:efek_ruam-kulit-hipersensitivitas ;
+    obat:memilikiIndikasi data:penyakit_infeksi-gigi,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_infeksi-saluran-pernapasan-atas,
+        data:penyakit_otitis-media ;
+    obat:mengandungZatAktif data:zat_amoxicillin-trihydrate ;
+    obat:mengobatiPenyakit data:penyakit_infeksi-gigi,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_infeksi-saluran-pernapasan-atas,
+        data:penyakit_otitis-media ;
+    obat:namaDagang "Amoxsan",
+        "Kalmoxillin",
+        "Topcillin",
+        "Yusimox" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antibiotik-penisilin ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Amoxicillin 500 mg"@id ;
+    owl:sameAs data:amoxicillin-500mg ;
+    schema:description "Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri."@id .
+
+data:amoxicillin-clavulanate-625mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Amoxicillin + Asam Klavulanat"@id ;
+    obat:berinteraksiDengan data:zat_metotreksat ;
+    obat:catatanInteraksi "Metotreksat (Sedang): Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya." ;
+    obat:dosisAnak "25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam" ;
+    obat:dosisDewasa "625 mg setiap 8 jam pada awal makan" ;
+    obat:dosisMaksimalHarian "1875 mg kombinasi per hari" ;
+    obat:efekSamping "Diare dan kram perut" ;
+    obat:efekSampingSekunder "Kandidiasis mukokutan" ;
+    obat:memilikiEfekSamaDengan data:amoxicillin-500mg,
+        data:amoxicillin-clavulanate-625mg ;
+    obat:memilikiEfekSamping data:efek_diare-dan-kram-perut,
+        data:efek_kandidiasis-mukokutan ;
+    obat:memilikiIndikasi data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_pneumonia-komunitas,
+        data:penyakit_sinusitis-bakterial ;
+    obat:mengandungZatAktif data:zat_amoxicillin-trihydrate,
+        data:zat_asam-klavulanat ;
+    obat:mengobatiPenyakit data:penyakit_infeksi-kulit,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_pneumonia-komunitas,
+        data:penyakit_sinusitis-bakterial ;
+    obat:namaDagang "Augmentin",
+        "Claneksi",
+        "Co-Amoxiclav",
+        "Dexyclav" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antibiotik-penisilin ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id ;
+    owl:sameAs data:amoxicillin-clavulanate-625mg ;
+    schema:description "Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase."@id .
+
+data:cetirizine-10mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Cetirizine"@id ;
+    obat:berinteraksiDengan data:chlorpheniramine-4mg,
+        data:zat_etanol-alkohol ;
+    obat:catatanInteraksi "Etanol (Alkohol) (Sedang): Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk." ;
+    obat:dosisAnak "5 mg sekali sehari (usia 6-11 tahun)" ;
+    obat:dosisDewasa "10 mg sekali sehari" ;
+    obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:efekSamping "Mengantuk ringan" ;
+    obat:efekSampingSekunder "Mulut kering" ;
+    obat:memilikiEfekSamaDengan data:cetirizine-10mg,
+        data:loratadine-10mg ;
+    obat:memilikiEfekSamping data:efek_mengantuk-ringan,
+        data:efek_mulut-kering ;
+    obat:memilikiIndikasi data:penyakit_gatal-alergi,
+        data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:mengandungZatAktif data:zat_cetirizine-dihydrochloride ;
+    obat:mengobatiPenyakit data:penyakit_gatal-alergi,
+        data:penyakit_rinitis-alergi,
+        data:penyakit_urtikaria-biduran ;
+    obat:namaDagang "Cerini",
+        "Incidal-OD",
+        "Lerzin",
+        "Ryvel" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antihistamin-generasi-kedua ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Cetirizine 10 mg"@id ;
+    owl:sameAs data:cetirizine-10mg ;
+    schema:description "Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi."@id .
+
+data:paracetamol-caffeine-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Paracetamol + Kafein"@id ;
+    obat:berinteraksiDengan data:ciprofloxacin-500mg ;
+    obat:catatanInteraksi "Ciprofloxacin (Sedang): Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia." ;
+    obat:dosisAnak "Tidak dianjurkan untuk anak di bawah 12 tahun" ;
+    obat:dosisDewasa "1-2 kaplet setiap 4-6 jam bila perlu" ;
+    obat:dosisMaksimalHarian "8 kaplet per hari (4000 mg Paracetamol)" ;
+    obat:efekSamping "Jantung berdebar atau gelisah" ;
+    obat:efekSampingSekunder "Insomnia bila diminum malam hari" ;
+    obat:memilikiEfekSamaDengan data:paracetamol-500mg,
+        data:paracetamol-caffeine-500mg ;
+    obat:memilikiEfekSamping data:efek_insomnia-bila-diminum-malam-hari,
+        data:efek_jantung-berdebar-atau-gelisah ;
+    obat:memilikiIndikasi data:penyakit_demam,
+        data:penyakit_migrain-ringan,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-kepala ;
+    obat:mengandungZatAktif data:zat_kafein,
+        data:zat_paracetamol ;
+    obat:mengobatiPenyakit data:penyakit_demam,
+        data:penyakit_migrain-ringan,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-kepala ;
+    obat:namaDagang "Bodrex Extra",
+        "Panadol Extra",
+        "Paramex" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_analgesik-dan-antipiretik ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Paracetamol + Kafein"@id ;
+    owl:sameAs data:paracetamol-caffeine-500mg ;
+    schema:description "Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan."@id .
+
+owl:Class owl:sameAs owl:Class .
+
+owl:ObjectProperty owl:sameAs owl:ObjectProperty .
+
+"500 mg" a xsd:string ;
+    owl:sameAs "500 mg" .
+
+data:asam-mefenamat-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Asam Mefenamat"@id ;
+    obat:berinteraksiDengan data:ibuprofen-400mg ;
+    obat:catatanInteraksi "Ibuprofen (Berat): Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan." ;
+    obat:dosisAnak "Tidak dianjurkan untuk anak di bawah 14 tahun" ;
+    obat:dosisDewasa "500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan" ;
+    obat:dosisMaksimalHarian "1500 mg per hari (maksimal 7 hari)" ;
+    obat:efekSamping "Iritasi lambung dan nyeri epigastrium" ;
+    obat:efekSampingSekunder "Diare atau mual" ;
+    obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
+        data:ibuprofen-400mg,
+        data:natrium-diklofenak-50mg ;
+    obat:memilikiEfekSamping data:efek_diare-atau-mual,
+        data:efek_iritasi-lambung-dan-nyeri-epigastrium ;
+    obat:memilikiIndikasi data:penyakit_nyeri-haid,
+        data:penyakit_nyeri-pasca-operasi,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-gigi ;
+    obat:mengandungZatAktif data:zat_asam-mefenamat ;
+    obat:mengobatiPenyakit data:penyakit_nyeri-haid,
+        data:penyakit_nyeri-pasca-operasi,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-gigi ;
+    obat:namaDagang "Lapistan",
+        "Mefinal",
+        "Pondex",
+        "Ponstan" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Asam Mefenamat 500 mg"@id ;
+    owl:sameAs data:asam-mefenamat-500mg ;
+    schema:description "OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore."@id .
+
+data:ciprofloxacin-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Ciprofloxacin"@id ;
+    obat:berinteraksiDengan data:antasida-doen,
+        data:glimepiride-2mg,
+        data:paracetamol-caffeine-500mg,
+        data:zat_aluminium-hidroksida-antasida ;
+    obat:catatanInteraksi "Aluminium Hidroksida (Antasida) (Berat): Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis.",
+        "Kafein (Sedang): Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein." ;
+    obat:dosisAnak "Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)" ;
+    obat:dosisDewasa "500 mg setiap 12 jam" ;
+    obat:dosisMaksimalHarian "1500 mg per hari" ;
+    obat:efekSamping "Mual dan rasa tidak nyaman di perut" ;
+    obat:efekSampingSekunder "Tendinitis atau ruptur tendon" ;
+    obat:memilikiEfekSamping data:efek_mual-dan-rasa-tidak-nyaman-di-perut,
+        data:efek_tendinitis-atau-ruptur-tendon ;
+    obat:memilikiIndikasi data:penyakit_demam-tifoid,
+        data:penyakit_diare-bakterial,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_prostatitis-bakterial ;
+    obat:mengandungZatAktif data:zat_ciprofloxacin-hydrochloride ;
+    obat:mengobatiPenyakit data:penyakit_demam-tifoid,
+        data:penyakit_diare-bakterial,
+        data:penyakit_infeksi-saluran-kemih,
+        data:penyakit_prostatitis-bakterial ;
+    obat:namaDagang "Baquinor",
+        "Ciflos",
+        "Ciproxin",
+        "Teva-Cipro" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_antibiotik-fluorokuinolon ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Ciprofloxacin 500 mg"@id ;
+    owl:sameAs data:ciprofloxacin-500mg ;
+    schema:description "Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu."@id .
+
+data:natrium-diklofenak-50mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Natrium Diklofenak"@id ;
+    obat:berinteraksiDengan data:valsartan-80mg ;
+    obat:catatanInteraksi "Valsartan (Sedang): Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut." ;
+    obat:dosisAnak "1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)" ;
+    obat:dosisDewasa "50 mg 2-3 kali sehari sesudah makan" ;
+    obat:dosisMaksimalHarian "150 mg per hari" ;
+    obat:efekSamping "Nyeri lambung dan refluks asam" ;
+    obat:efekSampingSekunder "Pusing ringan" ;
+    obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
+        data:ibuprofen-400mg,
+        data:natrium-diklofenak-50mg ;
+    obat:memilikiEfekSamping data:efek_nyeri-lambung-dan-refluks-asam,
+        data:efek_pusing-ringan ;
+    obat:memilikiIndikasi data:penyakit_asam-urat-akut,
+        data:penyakit_nyeri-pasca-operasi,
+        data:penyakit_nyeri-sendi,
+        data:penyakit_osteoartritis ;
+    obat:mengandungZatAktif data:zat_natrium-diklofenak ;
+    obat:mengobatiPenyakit data:penyakit_asam-urat-akut,
+        data:penyakit_nyeri-pasca-operasi,
+        data:penyakit_nyeri-sendi,
+        data:penyakit_osteoartritis ;
+    obat:namaDagang "Cataflam",
+        "Flamar",
+        "Renadinac",
+        "Voltaren" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Natrium Diklofenak 50 mg"@id ;
+    owl:sameAs data:natrium-diklofenak-50mg ;
+    schema:description "Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal."@id .
+
+data:paracetamol-500mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Paracetamol"@id ;
+    obat:berinteraksiDengan data:zat_etanol-alkohol,
+        data:zat_warfarin ;
+    obat:catatanInteraksi "Etanol (Alkohol) (Berat): Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol.",
+        "Warfarin (Sedang): Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan." ;
+    obat:dosisAnak "10-15 mg/kgBB setiap 4-6 jam" ;
+    obat:dosisDewasa "500-1000 mg setiap 4-6 jam bila perlu" ;
+    obat:dosisMaksimalHarian "4000 mg per hari (dewasa)" ;
+    obat:efekSamping "Mual ringan" ;
+    obat:efekSampingSekunder "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)",
+        "Ruam kulit alergi" ;
+    obat:memilikiEfekSamaDengan data:paracetamol-500mg,
+        data:paracetamol-caffeine-500mg ;
+    obat:memilikiEfekSamping data:efek_gangguan-fungsi-hati-hepatotoksisitas-pada-dosis-berlebih,
+        data:efek_mual-ringan,
+        data:efek_ruam-kulit-alergi ;
+    obat:memilikiIndikasi data:penyakit_demam,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-gigi,
+        data:penyakit_sakit-kepala ;
+    obat:mengandungZatAktif data:zat_paracetamol ;
+    obat:mengobatiPenyakit data:penyakit_demam,
+        data:penyakit_nyeri-ringan-hingga-sedang,
+        data:penyakit_sakit-gigi,
+        data:penyakit_sakit-kepala ;
+    obat:namaDagang "Biogesic",
+        "Pamol",
+        "Panadol",
+        "Sanmol" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_analgesik-dan-antipiretik ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Paracetamol 500 mg"@id ;
+    owl:sameAs data:paracetamol-500mg ;
+    schema:description "Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus."@id .
+
+data:penyakit_diabetes-melitus-tipe-2 a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Diabetes Melitus Tipe 2"@id ;
+    obat:diobatiOleh data:glibenclamide-5mg,
+        data:glimepiride-2mg,
+        data:metformin-500mg,
+        data:sitagliptin-100mg ;
+    owl:sameAs data:penyakit_diabetes-melitus-tipe-2 ;
+    skos:altLabel "DM Tipe 2"@id,
+        "Gula Darah Tinggi"@id,
+        "Kencing Manis"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Diabetes Melitus Tipe 2"@id .
+
+data:penyakit_infeksi-saluran-kemih a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Infeksi Saluran Kemih"@id ;
+    obat:diobatiOleh data:amoxicillin-500mg,
+        data:amoxicillin-clavulanate-625mg,
+        data:cefadroxil-500mg,
+        data:ciprofloxacin-500mg ;
+    owl:sameAs data:penyakit_infeksi-saluran-kemih ;
+    skos:prefLabel "Infeksi Saluran Kemih"@id .
+
+owl:AnnotationProperty owl:sameAs owl:AnnotationProperty .
+
+data:penyakit_hipertensi a obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    rdfs:label "Hipertensi"@id ;
+    obat:diobatiOleh data:amlodipine-5mg,
+        data:bisoprolol-5mg,
+        data:captopril-25mg,
+        data:furosemide-40mg,
+        data:valsartan-80mg ;
+    owl:sameAs data:penyakit_hipertensi ;
+    skos:altLabel "Darah Tinggi"@id,
+        "Tekanan Darah Tinggi"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Hipertensi"@id .
+
+owl:DatatypeProperty owl:sameAs owl:DatatypeProperty .
+
+data:ibuprofen-400mg a obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:label "Ibuprofen"@id ;
+    obat:berinteraksiDengan data:asam-mefenamat-500mg,
+        data:captopril-25mg,
+        data:furosemide-40mg ;
+    obat:catatanInteraksi "Captopril (Sedang): OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal.",
+        "Furosemide (Sedang): Ibuprofen dapat mengurangi efek diuretik furosemide." ;
+    obat:dosisAnak "5-10 mg/kgBB setiap 6-8 jam" ;
+    obat:dosisDewasa "200-400 mg setiap 6-8 jam sesudah makan" ;
+    obat:dosisMaksimalHarian "2400 mg per hari (dewasa)" ;
+    obat:efekSamping "Nyeri ulu hati atau iritasi lambung" ;
+    obat:efekSampingSekunder "Mual dan dispepsia",
+        "Peningkatan tekanan darah" ;
+    obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
+        data:ibuprofen-400mg,
+        data:natrium-diklofenak-50mg ;
+    obat:memilikiEfekSamping data:efek_mual-dan-dispepsia,
+        data:efek_nyeri-ulu-hati-atau-iritasi-lambung,
+        data:efek_peningkatan-tekanan-darah ;
+    obat:memilikiIndikasi data:penyakit_demam,
+        data:penyakit_nyeri-haid,
+        data:penyakit_nyeri-sendi,
+        data:penyakit_osteoartritis,
+        data:penyakit_sakit-gigi ;
+    obat:mengandungZatAktif data:zat_ibuprofen ;
+    obat:mengobatiPenyakit data:penyakit_demam,
+        data:penyakit_nyeri-haid,
+        data:penyakit_nyeri-sendi,
+        data:penyakit_osteoartritis,
+        data:penyakit_sakit-gigi ;
+    obat:namaDagang "Bufect",
+        "Dolofen",
+        "Farsifen",
+        "Proris" ;
+    obat:rutePemberian "Oral" ;
+    obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    dc:date "2026-11-25"^^xsd:date ;
+    dc:language "id" ;
+    dc:publisher "MediFinder Semantic Health Data" ;
+    dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
+    dc:title "Monograf Obat Ibuprofen 400 mg"@id ;
+    owl:sameAs data:ibuprofen-400mg ;
+    schema:description "Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam."@id .
+
+"Jarang" a xsd:string ;
+    owl:sameAs "Jarang" .
+
+obat:KelasTerapi a owl:Class ;
+    rdfs:label "Kelas Terapi"@id ;
+    rdfs:comment "Klasifikasi farmakologi dan terapeutik obat menggunakan taksonomi SKOS."@id ;
+    rdfs:subClassOf obat:KelasTerapi,
+        owl:Thing,
+        skos:Concept ;
+    owl:equivalentClass obat:KelasTerapi ;
+    owl:sameAs obat:KelasTerapi .
+
+"Oral" a xsd:string ;
+    owl:sameAs "Oral" .
+
+"2026-11-25"^^xsd:date a xsd:date ;
+    owl:sameAs "2026-11-25"^^xsd:date .
+
+"Informatorium Obat Nasional Indonesia (IONI) BPOM" owl:sameAs "Informatorium Obat Nasional Indonesia (IONI) BPOM" .
+
+"MediFinder Semantic Health Data" owl:sameAs "MediFinder Semantic Health Data" .
+
+"id" owl:sameAs "id" .
+
+data:SkemaTaksonomiMediFinder a skos:ConceptScheme ;
+    rdfs:label "Skema Taksonomi Kelas Terapi & Penyakit MediFinder"@id ;
+    owl:sameAs data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Taksonomi MediFinder"@id .
+
+"Umum" a xsd:string ;
+    owl:sameAs "Umum" .
+
+rdfs:Datatype owl:sameAs rdfs:Datatype .
+
+schema:Substance owl:sameAs schema:Substance .
+
+obat:ZatAktif a owl:Class ;
+    rdfs:label "Zat Aktif"@id ;
+    rdfs:comment "Senyawa kimia atau bahan aktif farmakologi yang terkandung di dalam obat."@id ;
+    rdfs:subClassOf obat:ZatAktif,
+        owl:Thing,
+        schema:Substance ;
+    owl:equivalentClass obat:ZatAktif ;
+    owl:sameAs obat:ZatAktif .
+
+obat:Penyakit a owl:Class ;
+    rdfs:label "Penyakit / Indikasi"@id ;
+    rdfs:comment "Kondisi medis, gejala, atau penyakit yang menjadi indikasi terapi obat."@id ;
+    rdfs:subClassOf obat:Penyakit,
+        owl:Thing,
+        skos:Concept ;
+    owl:equivalentClass obat:Penyakit ;
+    owl:sameAs obat:Penyakit .
+
+schema:Drug owl:sameAs schema:Drug .
+
+obat:EfekSamping a owl:Class ;
+    rdfs:label "Efek Samping"@id ;
+    rdfs:comment "Reaksi yang tidak diinginkan yang dapat timbul akibat penggunaan obat."@id ;
+    rdfs:subClassOf obat:EfekSamping,
+        owl:Thing ;
+    owl:equivalentClass obat:EfekSamping ;
+    owl:sameAs obat:EfekSamping .
+
+obat:Obat a owl:Class ;
+    rdfs:label "Obat"@id ;
+    rdfs:comment "Entitas sediaan obat jadi dengan nama generik, merek dagang, dosis, dan profil klinis."@id ;
+    rdfs:subClassOf obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    owl:equivalentClass obat:Obat ;
+    owl:sameAs obat:Obat .
+
+skos:Concept owl:sameAs skos:Concept .
+
+owl:Thing a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass owl:Thing ;
+    owl:sameAs owl:Thing .
+
+xsd:string a rdfs:Datatype ;
+    owl:sameAs xsd:string .
+
