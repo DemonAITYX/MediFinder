@@ -11,8 +11,9 @@ Dokumen ini adalah panduan wajib bagi pengembang dan AI agent yang bertugas meng
 
 ## Aturan Git Wajib (PR Governance)
 
-- **DILARANG** keras menjalankan `git push origin main` atau `git merge` ke branch `main`.
-- Setiap pengerjaan tugas **wajib** dilakukan di branch baru (`feat/<nama-fitur>`), di-push ke branch tersebut, lalu dibuatkan Pull Request yang ditujukan kepada **`@DemonAITYX`** (Nabil - Project Manager) sebagai satu-satunya reviewer dan merger.
+- **Tim Proyek**: `@DemonAITYX` (Project Manager), `@byuubub`, `@vshndrr-code`, `@albariqitarigan`, `@yopalll`.
+- **DILARANG** keras melakukan `git push` atau `git merge` ke branch `main`.
+- Setiap pengerjaan tugas **wajib** dilakukan di branch baru (`feat/<nama-fitur>`), **diverifikasi agar tidak ada error** (validasi JSON/CSV/XML/XSD lulus), lalu **langsung di-commit, di-push ke `origin`, dan dibuatkan Pull Request ke `main`** agar Project Manager (`@DemonAITYX`) bisa langsung melakukan merge di GitHub.
 
 ---
 
