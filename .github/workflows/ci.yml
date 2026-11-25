@@ -1,0 +1,135 @@
+name: MediFinder CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-data:
+    name: Validate Data (JSON / XML / XSD)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check data validation script existence
+        id: check_data
+        run: |
+          if [ -f "data/scripts/validate_and_convert.py" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python 3.11
+        if: steps.check_data.outputs.exists == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install data dependencies & validate
+        if: steps.check_data.outputs.exists == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas lxml xmlschema
+          python data/scripts/validate_and_convert.py
+
+  validate-ontology:
+    name: Validate Ontology (RDF / Turtle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check ontology files existence
+        id: check_ontology
+        run: |
+          FILES=$(find ontology -type f \( -name "*.ttl" -o -name "*.owl" \) 2>/dev/null)
+          if [ -n "$FILES" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python 3.11
+        if: steps.check_ontology.outputs.exists == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse Turtle & OWL files with rdflib
+        if: steps.check_ontology.outputs.exists == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install rdflib owlrl
+          python - <<'EOF'
+          from pathlib import Path
+          import rdflib
+
+          files = list(Path("ontology").rglob("*.ttl")) + list(Path("ontology").rglob("*.owl"))
+          for f in files:
+              g = rdflib.Graph()
+              g.parse(str(f), format="turtle")
+              print(f"OK: {f} ({len(g)} triples)")
+          EOF
+
+  test-backend:
+    name: Backend Tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check backend pyproject.toml existence
+        id: check_backend
+        run: |
+          if [ -f "backend/pyproject.toml" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install uv
+        if: steps.check_backend.outputs.exists == 'true'
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.11"
+
+      - name: Sync & run pytest
+        if: steps.check_backend.outputs.exists == 'true'
+        working-directory: backend
+        run: |
+          uv sync
+          uv run pytest -v
+
+  build-frontend:
+    name: Frontend Build (Vite / TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check frontend package.json existence
+        id: check_frontend
+        run: |
+          if [ -f "frontend/package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js 20
+        if: steps.check_frontend.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install & build frontend
+        if: steps.check_frontend.outputs.exists == 'true'
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
