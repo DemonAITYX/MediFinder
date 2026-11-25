@@ -34,14 +34,11 @@ export function App() {
                 MediFinder
               </h1>
               <p className="text-xs text-[#475569]">
-                Katalog Semantik Obat Indonesia
+                Katalog Informasi Obat Indonesia
               </p>
             </div>
           </button>
           <div className="flex items-center gap-2.5">
-            <span className="hidden rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#475569] sm:inline-block">
-              OWL 2 RL + SPARQL 1.1
-            </span>
             <button
               type="button"
               onClick={() => setIsChatOpen((prev) => !prev)}

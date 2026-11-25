@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
 import {
   ChevronRight,
-  Code2,
-  Database,
-  FileCode,
   Filter,
   LayoutGrid,
   Search,
   Table2,
 } from "lucide-react";
-import { getXmlExportUrl, searchDrugs } from "../services/api";
+import { searchDrugs } from "../services/api";
 import type { DrugSearchItem } from "../types/drug";
 
 interface SearchPageProps {
@@ -83,8 +80,6 @@ export function SearchPage({
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
 
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
-  const [sparqlQuery, setSparqlQuery] = useState("");
-  const [showSparql, setShowSparql] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -108,7 +103,6 @@ export function SearchPage({
         category: category === "Semua Golongan" ? undefined : category,
       });
       setDrugs(result.data);
-      setSparqlQuery(result.sparql_query_used);
     } catch (err) {
       setError(
         err instanceof Error
@@ -156,40 +150,19 @@ export function SearchPage({
 
   return (
     <div className="space-y-6">
-      {/* Panel Pencarian Katalog (Referensi Farmaplus Kemenkes) */}
+      {/* Panel Pencarian Katalog */}
       <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
-              Katalog Obat & Linked Open Data (Farmaplus + DBpedia + DrugBank)
-            </p>
-            <h2 className="mt-1 text-xl font-semibold text-[#0F172A]">
-              Cari Informasi Obat, Dosis, Estimasi HET & Interaksi
-            </h2>
-            <p className="mt-1 text-sm text-[#475569]">
-              Telusuri berdasarkan nama generik, merek dagang, zat aktif, golongan
-              obat, atau indikasi medis (mendukung sinonim SKOS).
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <a
-              href={getXmlExportUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-            >
-              <FileCode className="h-3.5 w-3.5" />
-              Ekspor XML
-            </a>
-            <button
-              type="button"
-              onClick={() => setShowSparql((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-            >
-              <Code2 className="h-3.5 w-3.5" />
-              {showSparql ? "Tutup Inspektor SPARQL" : "Inspeksi Query SPARQL"}
-            </button>
-          </div>
+        <div className="mb-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
+            Katalog Informasi Obat Indonesia
+          </p>
+          <h2 className="mt-1 text-xl font-semibold text-[#0F172A]">
+            Cari Informasi Obat, Dosis, Estimasi HET & Interaksi
+          </h2>
+          <p className="mt-1 text-sm text-[#475569]">
+            Telusuri berdasarkan nama generik, merek dagang, zat aktif, golongan
+            obat, atau keluhan dan indikasi medis.
+          </p>
         </div>
 
         <form
@@ -315,18 +288,6 @@ export function SearchPage({
             </div>
           </div>
         </form>
-
-        {showSparql && sparqlQuery && (
-          <div className="mt-4 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-4">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#475569]">
-              <Database className="h-3.5 w-3.5 text-[#0F766E]" />
-              Query SPARQL 1.1 Terakhir
-            </div>
-            <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[#0F172A]">
-              {sparqlQuery}
-            </pre>
-          </div>
-        )}
       </section>
 
       {/* Hasil Katalog */}

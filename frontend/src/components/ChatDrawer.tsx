@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  ChevronDown,
-  ChevronUp,
-  Code2,
-  MessageSquare,
-  Send,
-  X,
-} from "lucide-react";
+import { MessageSquare, Send, X } from "lucide-react";
 import { sendChatMessage } from "../services/api";
 import type { ReferencedDrug } from "../types/drug";
 
@@ -21,7 +14,6 @@ interface ChatMessageItem {
   role: "user" | "assistant";
   content: string;
   referencedDrugs?: ReferencedDrug[];
-  sparqlQuery?: string;
 }
 
 export function ChatDrawer({
@@ -31,19 +23,14 @@ export function ChatDrawer({
 }: ChatDrawerProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [expandedSparqlIds, setExpandedSparqlIds] = useState<Record<string, boolean>>({});
   const [messages, setMessages] = useState<ChatMessageItem[]>([
     {
       id: "welcome",
       role: "assistant",
       content:
-        "Silakan ajukan pertanyaan terkait indikasi, dosis, efek samping, atau interaksi obat berdasarkan graf pengetahuan MediFinder.",
+        "Silakan ajukan pertanyaan terkait indikasi, dosis, efek samping, atau interaksi obat pada katalog MediFinder.",
     },
   ]);
-
-  const toggleSparql = (msgId: string) => {
-    setExpandedSparqlIds((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
-  };
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,7 +54,6 @@ export function ChatDrawer({
         role: "assistant",
         content: response.data.answer,
         referencedDrugs: response.data.referenced_drugs,
-        sparqlQuery: response.sparql_query_used,
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -94,7 +80,7 @@ export function ChatDrawer({
           className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#0D655E]"
         >
           <MessageSquare className="h-4 w-4" />
-          Asisten Semantik Obat
+          Asisten Informasi Obat
         </button>
       </div>
     );
@@ -102,7 +88,7 @@ export function ChatDrawer({
 
   return (
     <aside
-      aria-label="Asisten Semantik Obat"
+      aria-label="Asisten Informasi Obat"
       className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col border-l border-[#E2E8F0] bg-[#FFFFFF]"
     >
       <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5">
@@ -110,10 +96,10 @@ export function ChatDrawer({
           <MessageSquare className="h-4 w-4 text-[#0F766E]" />
           <div>
             <h2 className="text-sm font-semibold text-[#0F172A]">
-              Asisten GraphRAG Obat
+              Asisten Informasi Obat
             </h2>
             <p className="text-xs text-[#475569]">
-              Berbasis Subgraf SPARQL & OWL 2 RL
+              Informasi Dosis, Indikasi & Interaksi
             </p>
           </div>
         </div>
@@ -130,7 +116,6 @@ export function ChatDrawer({
       <div className="flex-1 space-y-4 overflow-y-auto bg-[#FAFAFA] p-4">
         {messages.map((msg) => {
           const isUser = msg.role === "user";
-          const isSparqlOpen = Boolean(expandedSparqlIds[msg.id]);
 
           return (
             <div
@@ -170,36 +155,13 @@ export function ChatDrawer({
                   </div>
                 </div>
               )}
-
-              {!isUser && msg.sparqlQuery && (
-                <div className="mt-2.5 border-t border-[#E2E8F0] pt-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleSparql(msg.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#0F766E]"
-                  >
-                    <Code2 className="h-3.5 w-3.5" />
-                    Lihat Sumber SPARQL
-                    {isSparqlOpen ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                  {isSparqlOpen && (
-                    <pre className="mt-2 max-h-48 overflow-auto rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 font-mono text-[11px] text-[#0F172A]">
-                      {msg.sparqlQuery}
-                    </pre>
-                  )}
-                </div>
-              )}
             </div>
           );
         })}
 
         {loading && (
           <div className="mr-4 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 text-xs text-[#475569]">
-            Mengambil subgraf fakta dari Fuseki dan menyusun jawaban...
+            Sedang mencari informasi obat dan menyusun jawaban...
           </div>
         )}
       </div>

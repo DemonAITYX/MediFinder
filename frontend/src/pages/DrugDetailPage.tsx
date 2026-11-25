@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
-  Code2,
-  Database,
   ExternalLink,
   FileText,
   GitFork,
@@ -18,8 +16,6 @@ interface DrugDetailPageProps {
   onFilterByIndication: (indication: string) => void;
 }
 
-type InspectorTab = "rdf" | "dublin_core" | "jsonld" | "sparql";
-
 export function DrugDetailPage({
   drugId,
   onBack,
@@ -28,8 +24,6 @@ export function DrugDetailPage({
 }: DrugDetailPageProps) {
   const [detail, setDetail] = useState<DrugDetail | null>(null);
   const [jsonLd, setJsonLd] = useState<SchemaOrgDrugJsonLd | null>(null);
-  const [sparqlQuery, setSparqlQuery] = useState("");
-  const [activeTab, setActiveTab] = useState<InspectorTab>("rdf");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,7 +40,6 @@ export function DrugDetailPage({
         ]);
         if (cancelled) return;
         setDetail(detailRes.data);
-        setSparqlQuery(detailRes.sparql_query_used);
         setJsonLd(jsonLdRes);
       } catch (err) {
         if (cancelled) return;
@@ -69,7 +62,7 @@ export function DrugDetailPage({
     };
   }, [drugId]);
 
-  // Suntikkan <script type="application/ld+json"> (schema.org/Drug) ke <head>
+  // Menyisipkan metadata terstruktur di <head> (tidak ditampilkan di halaman)
   useEffect(() => {
     const existing = document.getElementById("medifinder-jsonld");
     if (existing) {
@@ -94,7 +87,7 @@ export function DrugDetailPage({
   if (loading) {
     return (
       <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center text-sm text-[#475569]">
-        Memuat monograf semantik obat...
+        Memuat informasi obat...
       </div>
     );
   }
@@ -119,7 +112,7 @@ export function DrugDetailPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
         <button
           type="button"
           onClick={onBack}
@@ -128,15 +121,6 @@ export function DrugDetailPage({
           <ArrowLeft className="h-4 w-4" />
           Kembali ke Katalog
         </button>
-        <a
-          href={`/api/drugs/${encodeURIComponent(detail.id)}/jsonld`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          Buka Endpoint JSON-LD
-        </a>
       </div>
 
       <header className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
@@ -169,25 +153,20 @@ export function DrugDetailPage({
               </p>
             )}
           </div>
-          <div className="text-right">
-            {detail.farmaplus_profile?.het_price_idr ? (
-              <div className="mb-1.5">
-                <p className="text-[11px] text-[#475569]">
-                  Estimasi HET ({detail.farmaplus_profile.packaging || "Per Kemasan"})
-                </p>
-                <p className="text-lg font-semibold text-[#0F172A]">
-                  {new Intl.NumberFormat("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                    maximumFractionDigits: 0,
-                  }).format(detail.farmaplus_profile.het_price_idr)}
-                </p>
-              </div>
-            ) : null}
-            <span className="inline-block rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 font-mono text-xs text-[#475569]">
-              ID: {detail.id}
-            </span>
-          </div>
+          {detail.farmaplus_profile?.het_price_idr ? (
+            <div className="text-right">
+              <p className="text-xs text-[#475569]">
+                Estimasi HET ({detail.farmaplus_profile.packaging || "Per Kemasan"})
+              </p>
+              <p className="text-xl font-semibold text-[#0F172A]">
+                {new Intl.NumberFormat("id-ID", {
+                  style: "currency",
+                  currency: "IDR",
+                  maximumFractionDigits: 0,
+                }).format(detail.farmaplus_profile.het_price_idr)}
+              </p>
+            </div>
+          ) : null}
         </div>
       </header>
 
@@ -336,35 +315,29 @@ export function DrugDetailPage({
               </ul>
             ) : (
               <p className="text-sm text-[#475569]">
-                Tidak ada interaksi antar-entitas obat yang tercatat pada graf.
+                Tidak ada interaksi obat yang tercatat saat ini.
               </p>
             )}
           </section>
         </div>
 
-        {/* Kolom Kanan: Relasi Semantik & Inspektor RDF/SPARQL */}
+        {/* Kolom Kanan: Informasi Farmakokinetik & Obat Terkait */}
         <div className="space-y-6 lg:col-span-5">
           <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
             <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-              Linked Open Data (DBpedia & DrugBank)
+              Informasi Sediaan & Farmakologi
             </h3>
             <dl className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
                 <dt className="font-semibold text-[#475569]">Kode ATC</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
+                <dd className="mt-0.5 text-[#0F172A]">
                   {detail.external_links?.atc_code || "-"}
                 </dd>
               </div>
               <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
                 <dt className="font-semibold text-[#475569]">Nomor CAS</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
+                <dd className="mt-0.5 text-[#0F172A]">
                   {detail.external_links?.cas_number || "-"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                <dt className="font-semibold text-[#475569]">DrugBank ID</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
-                  {detail.external_links?.drugbank_id || "-"}
                 </dd>
               </div>
               <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
@@ -373,9 +346,15 @@ export function DrugDetailPage({
                   {detail.farmaplus_profile?.dosage_form || "-"}
                 </dd>
               </div>
+              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">Kemasan</dt>
+                <dd className="mt-0.5 text-[#0F172A]">
+                  {detail.farmaplus_profile?.packaging || "-"}
+                </dd>
+              </div>
               <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
                 <dt className="font-semibold text-[#475569]">
-                  Bioavailabilitas (DBpedia)
+                  Bioavailabilitas
                 </dt>
                 <dd className="mt-0.5 text-[#0F172A]">
                   {detail.external_links?.bioavailability || "-"}
@@ -383,10 +362,11 @@ export function DrugDetailPage({
               </div>
               <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
                 <dt className="font-semibold text-[#475569]">
-                  Waktu Paruh Eliminasi (DBpedia)
+                  Referensi Sumber Data
                 </dt>
                 <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.external_links?.elimination_half_life || "-"}
+                  {detail.dublin_core?.source || "Informatorium Obat Nasional Indonesia"}
+                  {detail.dublin_core?.date ? ` (${detail.dublin_core.date})` : ""}
                 </dd>
               </div>
             </dl>
@@ -399,7 +379,7 @@ export function DrugDetailPage({
                   className="inline-flex items-center gap-1 rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
                 >
                   <ExternalLink className="h-3 w-3" />
-                  DBpedia (owl:sameAs)
+                  Referensi DBpedia
                 </a>
               )}
               {detail.external_links?.drugbank_url && (
@@ -410,7 +390,7 @@ export function DrugDetailPage({
                   className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
                 >
                   <ExternalLink className="h-3 w-3" />
-                  DrugBank ({detail.external_links.drugbank_id})
+                  Referensi DrugBank ({detail.external_links.drugbank_id})
                 </a>
               )}
             </div>
@@ -466,105 +446,6 @@ export function DrugDetailPage({
               <p className="text-xs text-[#475569]">
                 Belum ada obat lain dengan zat aktif yang sama.
               </p>
-            )}
-          </section>
-
-          <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-              <Code2 className="h-4 w-4 text-[#0F766E]" />
-              Panel Inspeksi RDF & Semantik
-            </h3>
-
-            <div className="mb-4 flex flex-wrap gap-1.5 border-b border-[#E2E8F0] pb-3">
-              {(
-                [
-                  ["rdf", "URI RDF"],
-                  ["dublin_core", "Dublin Core"],
-                  ["jsonld", "JSON-LD"],
-                  ["sparql", "SPARQL"],
-                ] as const
-              ).map(([tabKey, label]) => (
-                <button
-                  key={tabKey}
-                  type="button"
-                  onClick={() => setActiveTab(tabKey)}
-                  className={`rounded px-2.5 py-1 text-xs font-medium ${
-                    activeTab === tabKey
-                      ? "bg-[#0F766E] text-[#FFFFFF]"
-                      : "border border-[#E2E8F0] bg-[#FAFAFA] text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {activeTab === "rdf" && (
-              <div className="space-y-2 text-xs">
-                <p className="font-semibold text-[#475569]">
-                  Subject Resource URI
-                </p>
-                <p className="break-all rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 font-mono text-[#0F172A]">
-                  {detail.uri}
-                </p>
-                <p className="text-[#475569]">
-                  Tipe RDF: <code className="font-mono">obat:Obat</code>,{" "}
-                  <code className="font-mono">schema:Drug</code>
-                </p>
-              </div>
-            )}
-
-            {activeTab === "dublin_core" && (
-              <dl className="space-y-2 text-xs">
-                <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                  <dt className="font-semibold text-[#475569]">dc:title</dt>
-                  <dd className="text-[#0F172A]">
-                    {detail.dublin_core.title || "-"}
-                  </dd>
-                </div>
-                <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                  <dt className="font-semibold text-[#475569]">dc:source</dt>
-                  <dd className="text-[#0F172A]">
-                    {detail.dublin_core.source || "-"}
-                  </dd>
-                </div>
-                <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                  <dt className="font-semibold text-[#475569]">dc:publisher</dt>
-                  <dd className="text-[#0F172A]">
-                    {detail.dublin_core.publisher || "-"}
-                  </dd>
-                </div>
-                <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                  <dt className="font-semibold text-[#475569]">dc:date</dt>
-                  <dd className="text-[#0F172A]">
-                    {detail.dublin_core.date || "-"}
-                  </dd>
-                </div>
-                <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                  <dt className="font-semibold text-[#475569]">dc:language</dt>
-                  <dd className="text-[#0F172A]">
-                    {detail.dublin_core.language || "-"}
-                  </dd>
-                </div>
-              </dl>
-            )}
-
-            {activeTab === "jsonld" && (
-              <pre className="max-h-80 overflow-auto rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3 font-mono text-xs text-[#0F172A]">
-                {JSON.stringify(jsonLd, null, 2)}
-              </pre>
-            )}
-
-            {activeTab === "sparql" && (
-              <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
-                  <Database className="h-3.5 w-3.5 text-[#0F766E]" />
-                  SPARQL 1.1 Query
-                </div>
-                <pre className="max-h-80 overflow-auto rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3 font-mono text-xs text-[#0F172A]">
-                  {sparqlQuery}
-                </pre>
-              </div>
             )}
           </section>
         </div>
