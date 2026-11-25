@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:element name="drug_catalog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="drug" type="DrugType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="total" type="xs:nonNegativeInteger" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="DrugType">
+    <xs:sequence>
+      <xs:element name="drug_id" type="NonEmptyString"/>
+      <xs:element name="generic_name" type="NonEmptyString"/>
+      <xs:element name="brand_names" type="BrandNamesType"/>
+      <xs:element name="active_ingredients" type="ActiveIngredientsType"/>
+      <xs:element name="therapeutic_class" type="NonEmptyString"/>
+      <xs:element name="description" type="NonEmptyString"/>
+      <xs:element name="indications" type="IndicationsType"/>
+      <xs:element name="dosage" type="DosageType"/>
+      <xs:element name="side_effects" type="SideEffectsType"/>
+      <xs:element name="interactions" type="InteractionsType"/>
+      <xs:element name="dublin_core" type="DublinCoreType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="BrandNamesType">
+    <xs:sequence>
+      <xs:element name="brand_name" type="NonEmptyString" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ActiveIngredientsType">
+    <xs:sequence>
+      <xs:element name="ingredient" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="name" type="NonEmptyString"/>
+            <xs:element name="strength" type="NonEmptyString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IndicationsType">
+    <xs:sequence>
+      <xs:element name="indication" type="NonEmptyString" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DosageType">
+    <xs:sequence>
+      <xs:element name="adult" type="NonEmptyString"/>
+      <xs:element name="pediatric" type="NonEmptyString"/>
+      <xs:element name="max_daily_dose" type="NonEmptyString"/>
+      <xs:element name="administration_route" type="NonEmptyString"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SideEffectsType">
+    <xs:sequence>
+      <xs:element name="side_effect" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="effect" type="NonEmptyString"/>
+            <xs:element name="frequency" type="NonEmptyString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="InteractionsType">
+    <xs:sequence>
+      <xs:element name="interaction" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="interacting_drug_or_ingredient" type="NonEmptyString"/>
+            <xs:element name="severity">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="Ringan"/>
+                  <xs:enumeration value="Sedang"/>
+                  <xs:enumeration value="Berat"/>
+                  <xs:enumeration value="Kontraindikasi"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="description" type="NonEmptyString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DublinCoreType">
+    <xs:sequence>
+      <xs:element name="dc_title" type="NonEmptyString"/>
+      <xs:element name="dc_source" type="NonEmptyString"/>
+      <xs:element name="dc_publisher" type="NonEmptyString"/>
+      <xs:element name="dc_date" type="xs:date"/>
+      <xs:element name="dc_language" type="NonEmptyString"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
