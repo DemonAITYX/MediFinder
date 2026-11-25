@@ -11,7 +11,8 @@ Dokumen ini adalah panduan wajib bagi pengembang dan AI agent yang bertugas meng
 
 ## Aturan Git Wajib (PR Governance)
 
-- **Tim Proyek**: `@DemonAITYX` (Project Manager), `@byuubub`, `@vshndrr-code`, `@albariqitarigan`, `@yopalll`.
+- **Tim Proyek**: `@DemonAITYX` (Project Manager), `@byuubub`, `@vshndrr`, `@albariqitarigan`, `@yopalll`.
+- **Atribusi Author Commit Wajib**: `--author="bayu <229546430+byuubub@users.noreply.github.com>"` (atau gunakan `git c "pesan commit"`).
 - **DILARANG** keras melakukan `git push` atau `git merge` ke branch `main`.
 - Setiap pengerjaan tugas **wajib** dilakukan di branch baru (`feat/<nama-fitur>`), **diverifikasi agar tidak ada error** (validasi JSON/CSV/XML/XSD lulus), lalu **langsung di-commit, di-push ke `origin`, dan dibuatkan Pull Request ke `main`** agar Project Manager (`@DemonAITYX`) bisa langsung melakukan merge di GitHub.
 
