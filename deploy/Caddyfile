@@ -1,0 +1,25 @@
+# Ganti :80 dengan domain publik (mis. medifinder.example.com) saat deployment di Azure VPS Ubuntu
+# agar Caddy mengaktifkan HTTPS otomatis via Let's Encrypt.
+:80 {
+    encode gzip zstd
+
+    # Arahkan seluruh request API ke FastAPI backend
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # Arahkan dokumentasi OpenAPI/Swagger jika diperlukan
+    handle /docs* {
+        reverse_proxy backend:8000
+    }
+    handle /openapi.json {
+        reverse_proxy backend:8000
+    }
+
+    # Arahkan root (/) ke aplikasi frontend (build statis React + Vite)
+    handle {
+        root * /srv/frontend
+        try_files {path} /index.html
+        file_server
+    }
+}

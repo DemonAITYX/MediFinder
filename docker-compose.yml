@@ -1,0 +1,70 @@
+services:
+  fuseki:
+    image: stain/jena-fuseki:latest
+    container_name: medifinder-fuseki
+    restart: unless-stopped
+    environment:
+      - ADMIN_PASSWORD=${FUSEKI_PASSWORD:-admin}
+      - FUSEKI_DATASET_1=${FUSEKI_DATASET:-obat}
+      - JVM_ARGS=-Xmx1g
+    volumes:
+      - ./fuseki-data:/fuseki
+    ports:
+      - "127.0.0.1:3030:3030"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3030/$/ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - medifinder-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medifinder-backend
+    restart: unless-stopped
+    environment:
+      - FUSEKI_URL=http://fuseki:3030
+      - FUSEKI_DATASET=${FUSEKI_DATASET:-obat}
+      - FUSEKI_USER=${FUSEKI_USER:-admin}
+      - FUSEKI_PASSWORD=${FUSEKI_PASSWORD:-admin}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    depends_on:
+      fuseki:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - medifinder-net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: medifinder-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend/dist:/srv/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+    networks:
+      - medifinder-net
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  medifinder-net:
+    driver: bridge
