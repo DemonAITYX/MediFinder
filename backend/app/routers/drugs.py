@@ -135,7 +135,7 @@ WHERE {{
     OPTIONAL {{ ?ingredient rdfs:label ?ingredientLabel . }}
   }}
   OPTIONAL {{
-    ?obat obat:memilikiIndikasi ?indNode .
+    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
     OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
     OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
   }}
@@ -314,7 +314,7 @@ SELECT DISTINCT
   ?ingredientLabel ?therapeuticClass
   ?adultDose ?childDose ?maxDailyDose ?route
   ?indicationLabel ?sideEffect ?secondarySideEffect
-  ?dcTitle ?dcCreator ?dcSource ?dcDate ?dcDescription
+  ?dcTitle ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription
   ?sameIngDrug ?sameIngLabel
   ?sameClassDrug ?sameClassLabel
   ?interactionDrug ?interactionLabel
@@ -352,15 +352,17 @@ WHERE {{
   OPTIONAL {{ ?obat obat:dosisMaksimalHarian ?maxDailyDose . }}
   OPTIONAL {{ ?obat obat:rutePemberian ?route . }}
   OPTIONAL {{
-    ?obat obat:memilikiIndikasi ?indNode .
+    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
     OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
   }}
   OPTIONAL {{ ?obat obat:efekSamping ?sideEffect . }}
   OPTIONAL {{ ?obat obat:efekSampingSekunder ?secondarySideEffect . }}
   OPTIONAL {{ ?obat dc:title ?dcTitle . }}
   OPTIONAL {{ ?obat dc:creator ?dcCreator . }}
+  OPTIONAL {{ ?obat dc:publisher ?dcPublisher . }}
   OPTIONAL {{ ?obat dc:source ?dcSource . }}
   OPTIONAL {{ ?obat dc:date ?dcDate . }}
+  OPTIONAL {{ ?obat dc:language ?dcLanguage . }}
   OPTIONAL {{ ?obat dc:description ?dcDescription . }}
   OPTIONAL {{
     ?obat obat:berinteraksiDengan ?interactionDrug .
@@ -396,8 +398,10 @@ WHERE {{
         dublin_core=DublinCoreMetadata(
             title=first.get("dcTitle") or None,
             creator=first.get("dcCreator") or None,
+            publisher=first.get("dcPublisher") or None,
             source=first.get("dcSource") or None,
             date=first.get("dcDate") or None,
+            language=first.get("dcLanguage") or None,
             description=first.get("dcDescription") or None,
         ),
         related_drugs=RelatedDrugs(),
