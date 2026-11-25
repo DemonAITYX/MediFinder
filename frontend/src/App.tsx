@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pill } from "lucide-react";
+import { ChatDrawer } from "./components/ChatDrawer";
 import { DrugDetailPage } from "./pages/DrugDetailPage";
 import { SearchPage } from "./pages/SearchPage";
 
@@ -57,6 +58,8 @@ export function App() {
           />
         )}
       </main>
+
+      <ChatDrawer onSelectDrug={(id) => setSelectedDrugId(id)} />
     </div>
   );
 }

@@ -72,3 +72,14 @@ export interface SchemaOrgDrugJsonLd {
   warning?: string;
   interactingDrug?: Array<{ "@type": string; name: string }>;
 }
+
+export interface ReferencedDrug {
+  id: string;
+  name: string;
+}
+
+export interface ChatResponseData {
+  answer: string;
+  referenced_drugs: ReferencedDrug[];
+  model_used: string;
+}

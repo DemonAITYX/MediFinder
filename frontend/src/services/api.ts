@@ -1,4 +1,5 @@
 import type {
+  ChatResponseData,
   DrugDetail,
   DrugSearchItem,
   SchemaOrgDrugJsonLd,
@@ -75,4 +76,30 @@ export function getXmlExportUrl(xpath?: string): string {
     return `${base}?xpath=${encodeURIComponent(xpath.trim())}`;
   }
   return base;
+}
+
+export async function sendChatMessage(
+  message: string
+): Promise<SparqlAPIResponse<ChatResponseData>> {
+  const response = await fetch(`${API_BASE}/chat`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ message }),
+  });
+  if (!response.ok) {
+    let errMsg = `HTTP ${response.status}`;
+    try {
+      const body = (await response.json()) as { detail?: string };
+      if (body.detail) {
+        errMsg = body.detail;
+      }
+    } catch {
+      // Abaikan jika bukan JSON
+    }
+    throw new Error(errMsg);
+  }
+  return (await response.json()) as SparqlAPIResponse<ChatResponseData>;
 }
