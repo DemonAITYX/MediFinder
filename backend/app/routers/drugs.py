@@ -105,7 +105,9 @@ async def search_drugs(
         safe_q = _escape_sparql_literal(q)
         filters.append(
             f'FILTER(CONTAINS(LCASE(STR(?label)), LCASE("{safe_q}")) '
-            f'|| (BOUND(?brandName) && CONTAINS(LCASE(STR(?brandName)), LCASE("{safe_q}"))))'
+            f'|| (BOUND(?brandName) && CONTAINS(LCASE(STR(?brandName)), LCASE("{safe_q}"))) '
+            f'|| (BOUND(?indicationLabel) && CONTAINS(LCASE(STR(?indicationLabel)), LCASE("{safe_q}"))) '
+            f'|| (BOUND(?indicationAltLabel) && CONTAINS(LCASE(STR(?indicationAltLabel)), LCASE("{safe_q}"))))'
         )
 
     if indication:

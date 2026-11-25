@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import owlrl
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DC, OWL, RDF, RDFS, SKOS, XSD
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -139,8 +139,17 @@ def build_graph(schema_path: Path, drugs_json_path: Path) -> Graph:
 
 
 def run_reasoning(graph: Graph) -> Graph:
-    """Menjalankan OWL 2 RL DeductiveClosure menggunakan owlrl."""
+    """Menjalankan OWL 2 RL DeductiveClosure menggunakan owlrl dan menyaring generalized RDF."""
     owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(graph)
+    # Jena Fuseki mewajibkan RDF 1.1 strict: subject harus URIRef/BNode dan predicate harus URIRef
+    invalid_triples = [
+        triple
+        for triple in graph
+        if not isinstance(triple[0], (URIRef, BNode))
+        or not isinstance(triple[1], URIRef)
+    ]
+    for triple in invalid_triples:
+        graph.remove(triple)
     return graph
 
 
