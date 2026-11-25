@@ -62,6 +62,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>4500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Paracetamol</dbpedia_uri>
+      <drugbank_id>DB00316</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00316</drugbank_url>
+      <atc_code>N02BE01</atc_code>
+      <cas_number>103-90-2</cas_number>
+      <bioavailability>63.0</bioavailability>
+      <elimination_half_life>-9000.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>paracetamol-caffeine-500mg</drug_id>
@@ -119,6 +135,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas</drug_category>
+      <dosage_form>Kaplet</dosage_form>
+      <packaging>Strip @ 10 Kaplet</packaging>
+      <het_price_idr>13500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Paracetamol</dbpedia_uri>
+      <drugbank_id>DB00316</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00316</drugbank_url>
+      <atc_code>N02BE01</atc_code>
+      <cas_number>103-90-2</cas_number>
+      <bioavailability>63.0</bioavailability>
+      <elimination_half_life>-9000.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>ibuprofen-400mg</drug_id>
@@ -183,6 +215,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas Terbatas</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>8500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Ibuprofen</dbpedia_uri>
+      <drugbank_id>DB01050</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01050</drugbank_url>
+      <atc_code>1.0EB16</atc_code>
+      <cas_number>15687-27-1</cas_number>
+      <bioavailability>80.0</bioavailability>
+      <elimination_half_life>-14400.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>asam-mefenamat-500mg</drug_id>
@@ -237,6 +285,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kaplet Salut Selaput</dosage_form>
+      <packaging>Strip @ 10 Kaplet</packaging>
+      <het_price_idr>6500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Mefenamic_acid</dbpedia_uri>
+      <drugbank_id>DB00784</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00784</drugbank_url>
+      <atc_code>M01AG01</atc_code>
+      <cas_number>61-68-7</cas_number>
+      <bioavailability>90.0</bioavailability>
+      <elimination_half_life>7200.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>natrium-diklofenak-50mg</drug_id>
@@ -291,6 +355,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Enterik</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>5500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Diclofenac</dbpedia_uri>
+      <drugbank_id>DB00586</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00586</drugbank_url>
+      <atc_code>D11AX18</atc_code>
+      <cas_number>15307-86-5</cas_number>
+      <bioavailability>Data farmakokinetik tersedia pada referensi DrugBank</bioavailability>
+      <elimination_half_life>-7200.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>amoxicillin-500mg</drug_id>
@@ -345,6 +425,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kaplet</dosage_form>
+      <packaging>Strip @ 10 Kaplet</packaging>
+      <het_price_idr>7500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Amoxicillin</dbpedia_uri>
+      <drugbank_id>DB01060</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01060</drugbank_url>
+      <atc_code>J01CA04</atc_code>
+      <cas_number>26787-78-0</cas_number>
+      <bioavailability>Oral: 60%</bioavailability>
+      <elimination_half_life>3678.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>amoxicillin-clavulanate-625mg</drug_id>
@@ -403,6 +499,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kaplet Salut Selaput</dosage_form>
+      <packaging>Strip @ 6 Kaplet</packaging>
+      <het_price_idr>54000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Amoxicillin/clavulanic_acid</dbpedia_uri>
+      <drugbank_id>DB01060</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01060</drugbank_url>
+      <atc_code>J01CR02</atc_code>
+      <cas_number>74428-36-7</cas_number>
+      <bioavailability>Data farmakokinetik tersedia pada referensi DrugBank</bioavailability>
+      <elimination_half_life>Lihat profil farmakokinetik DrugBank</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>ciprofloxacin-500mg</drug_id>
@@ -462,6 +574,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>9500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Ciprofloxacin</dbpedia_uri>
+      <drugbank_id>DB00537</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00537</drugbank_url>
+      <atc_code>J01MA02</atc_code>
+      <cas_number>85721-33-1</cas_number>
+      <bioavailability>70.0</bioavailability>
+      <elimination_half_life>12600.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>azithromycin-500mg</drug_id>
@@ -516,6 +644,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Strip @ 6 Tablet</packaging>
+      <het_price_idr>38000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Azithromycin</dbpedia_uri>
+      <drugbank_id>DB00207</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00207</drugbank_url>
+      <atc_code>J01FA10</atc_code>
+      <cas_number>83905-01-5</cas_number>
+      <bioavailability>38.0</bioavailability>
+      <elimination_half_life>244800.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>cefadroxil-500mg</drug_id>
@@ -569,6 +713,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kapsul</dosage_form>
+      <packaging>Strip @ 10 Kapsul</packaging>
+      <het_price_idr>14500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Cefadroxil</dbpedia_uri>
+      <drugbank_id>DB01140</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01140</drugbank_url>
+      <atc_code>J01DB05</atc_code>
+      <cas_number>66592-87-8</cas_number>
+      <bioavailability>Data farmakokinetik tersedia pada referensi DrugBank</bioavailability>
+      <elimination_half_life>5400.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>amlodipine-5mg</drug_id>
@@ -621,6 +781,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>5000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Amlodipine</dbpedia_uri>
+      <drugbank_id>DB00381</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00381</drugbank_url>
+      <atc_code>8.0CA01</atc_code>
+      <cas_number>88150-42-9</cas_number>
+      <bioavailability>64.0</bioavailability>
+      <elimination_half_life>-180000.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>captopril-25mg</drug_id>
@@ -683,6 +859,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>4000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Captopril</dbpedia_uri>
+      <drugbank_id>DB01197</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01197</drugbank_url>
+      <atc_code>9.0AA01</atc_code>
+      <cas_number>62571-86-2</cas_number>
+      <bioavailability>70.0</bioavailability>
+      <elimination_half_life>6840.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>valsartan-80mg</drug_id>
@@ -734,6 +926,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Blister @ 10 Tablet</packaging>
+      <het_price_idr>24000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Valsartan</dbpedia_uri>
+      <drugbank_id>DB00177</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00177</drugbank_url>
+      <atc_code>9.0CA03</atc_code>
+      <cas_number>137862-53-4</cas_number>
+      <bioavailability>25.0</bioavailability>
+      <elimination_half_life>21600.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>bisoprolol-5mg</drug_id>
@@ -787,6 +995,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>9000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Bisoprolol</dbpedia_uri>
+      <drugbank_id>DB00612</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00612</drugbank_url>
+      <atc_code>7.0AB07</atc_code>
+      <cas_number>66722-44-9</cas_number>
+      <bioavailability>&gt;90%</bioavailability>
+      <elimination_half_life>-43200.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>furosemide-40mg</drug_id>
@@ -840,6 +1064,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>4500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Furosemide</dbpedia_uri>
+      <drugbank_id>DB00695</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00695</drugbank_url>
+      <atc_code>3.0CA01</atc_code>
+      <cas_number>54-31-9</cas_number>
+      <bioavailability>43.0</bioavailability>
+      <elimination_half_life>6000.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>metformin-500mg</drug_id>
@@ -892,6 +1132,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>4500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Metformin</dbpedia_uri>
+      <drugbank_id>DB00331</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00331</drugbank_url>
+      <atc_code>A10BA02</atc_code>
+      <cas_number>1115-70-4</cas_number>
+      <bioavailability>50.0</bioavailability>
+      <elimination_half_life>-31320.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>glimepiride-2mg</drug_id>
@@ -943,6 +1199,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>8500</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Glimepiride</dbpedia_uri>
+      <drugbank_id>DB00222</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00222</drugbank_url>
+      <atc_code>A10BB12</atc_code>
+      <cas_number>93479-97-1</cas_number>
+      <bioavailability>100.0</bioavailability>
+      <elimination_half_life>-28800.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>glibenclamide-5mg</drug_id>
@@ -994,6 +1266,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>4000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Glibenclamide</dbpedia_uri>
+      <drugbank_id>DB01016</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01016</drugbank_url>
+      <atc_code>A10BB01</atc_code>
+      <cas_number>10238-21-8</cas_number>
+      <bioavailability>Data farmakokinetik tersedia pada referensi DrugBank</bioavailability>
+      <elimination_half_life>36000.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>sitagliptin-100mg</drug_id>
@@ -1043,6 +1331,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Blister @ 14 Tablet</packaging>
+      <het_price_idr>165000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Sitagliptin</dbpedia_uri>
+      <drugbank_id>DB01261</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01261</drugbank_url>
+      <atc_code>A10BH01</atc_code>
+      <cas_number>486460-32-6</cas_number>
+      <bioavailability>87.0</bioavailability>
+      <elimination_half_life>50400.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>cetirizine-10mg</drug_id>
@@ -1096,6 +1400,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas Terbatas</drug_category>
+      <dosage_form>Tablet Salut Selaput</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>6500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Cetirizine</dbpedia_uri>
+      <drugbank_id>DB00341</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00341</drugbank_url>
+      <atc_code>R06AE07</atc_code>
+      <cas_number>83881-51-0</cas_number>
+      <bioavailability>Well-absorbed</bioavailability>
+      <elimination_half_life>29880.000000000004</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>loratadine-10mg</drug_id>
@@ -1148,6 +1468,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas Terbatas</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 10 Tablet</packaging>
+      <het_price_idr>7000</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Loratadine</dbpedia_uri>
+      <drugbank_id>DB00455</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00455</drugbank_url>
+      <atc_code>R06AX13</atc_code>
+      <cas_number>79794-75-5</cas_number>
+      <bioavailability>almost 100%</bioavailability>
+      <elimination_half_life>97200.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>chlorpheniramine-4mg</drug_id>
@@ -1200,6 +1536,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas Terbatas</drug_category>
+      <dosage_form>Tablet</dosage_form>
+      <packaging>Strip @ 12 Tablet</packaging>
+      <het_price_idr>3500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Chlorphenamine</dbpedia_uri>
+      <drugbank_id>DB01114</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB01114</drugbank_url>
+      <atc_code>R06AB04</atc_code>
+      <cas_number>132-22-9</cas_number>
+      <bioavailability>25.0</bioavailability>
+      <elimination_half_life>-156240.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>omeprazole-20mg</drug_id>
@@ -1253,6 +1605,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kapsul Lepas Tunda</dosage_form>
+      <packaging>Strip @ 10 Kapsul</packaging>
+      <het_price_idr>9000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Omeprazole</dbpedia_uri>
+      <drugbank_id>DB00338</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00338</drugbank_url>
+      <atc_code>A02BC01</atc_code>
+      <cas_number>73590-58-6</cas_number>
+      <bioavailability>35.0</bioavailability>
+      <elimination_half_life>-4320.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>lansoprazole-30mg</drug_id>
@@ -1306,6 +1674,22 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Keras</drug_category>
+      <dosage_form>Kapsul Lepas Tunda</dosage_form>
+      <packaging>Strip @ 10 Kapsul</packaging>
+      <het_price_idr>14000</het_price_idr>
+      <requires_prescription>true</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Lansoprazole</dbpedia_uri>
+      <drugbank_id>DB00448</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB00448</drugbank_url>
+      <atc_code>A02BC03</atc_code>
+      <cas_number>103577-45-3</cas_number>
+      <bioavailability>80.0</bioavailability>
+      <elimination_half_life>-5400.0</elimination_half_life>
+    </external_links>
   </drug>
   <drug>
     <drug_id>antasida-doen</drug_id>
@@ -1363,5 +1747,21 @@
       <dc_date>2026-11-25</dc_date>
       <dc_language>id</dc_language>
     </dublin_core>
+    <farmaplus_profile>
+      <drug_category>Obat Bebas</drug_category>
+      <dosage_form>Tablet Kunyah</dosage_form>
+      <packaging>Strip @ 10 Tablet Kunyah</packaging>
+      <het_price_idr>3500</het_price_idr>
+      <requires_prescription>false</requires_prescription>
+    </farmaplus_profile>
+    <external_links>
+      <dbpedia_uri>http://dbpedia.org/resource/Aluminium_hydroxide</dbpedia_uri>
+      <drugbank_id>DB06723</drugbank_id>
+      <drugbank_url>https://go.drugbank.com/drugs/DB06723</drugbank_url>
+      <atc_code>A02AD01</atc_code>
+      <cas_number>21645-51-2</cas_number>
+      <bioavailability>Data farmakokinetik tersedia pada referensi DrugBank</bioavailability>
+      <elimination_half_life>Lihat profil farmakokinetik DrugBank</elimination_half_life>
+    </external_links>
   </drug>
 </drug_catalog>

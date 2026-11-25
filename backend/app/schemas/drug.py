@@ -26,6 +26,31 @@ class DrugSearchItem(BaseModel):
     active_ingredients: list[str] = Field(default_factory=list)
     indications: list[str] = Field(default_factory=list)
     therapeutic_class: str | None = None
+    drug_category: str | None = None
+    dosage_form: str | None = None
+    packaging: str | None = None
+    het_price_idr: int | None = None
+    requires_prescription: bool | None = None
+    atc_code: str | None = None
+    drugbank_id: str | None = None
+
+
+class FarmaplusProfile(BaseModel):
+    drug_category: str | None = None
+    dosage_form: str | None = None
+    packaging: str | None = None
+    het_price_idr: int | None = None
+    requires_prescription: bool | None = None
+
+
+class ExternalLinkedData(BaseModel):
+    dbpedia_uri: str | None = None
+    drugbank_id: str | None = None
+    drugbank_url: str | None = None
+    atc_code: str | None = None
+    cas_number: str | None = None
+    bioavailability: str | None = None
+    elimination_half_life: str | None = None
 
 
 class DosageInfo(BaseModel):
@@ -70,4 +95,6 @@ class DrugDetail(BaseModel):
     side_effects: list[str] = Field(default_factory=list)
     secondary_side_effects: list[str] = Field(default_factory=list)
     dublin_core: DublinCoreMetadata = Field(default_factory=DublinCoreMetadata)
+    farmaplus_profile: FarmaplusProfile = Field(default_factory=FarmaplusProfile)
+    external_links: ExternalLinkedData = Field(default_factory=ExternalLinkedData)
     related_drugs: RelatedDrugs = Field(default_factory=RelatedDrugs)

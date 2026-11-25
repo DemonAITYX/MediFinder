@@ -130,6 +130,15 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
                 "dc_publisher": item["dublin_core"]["dc_publisher"],
                 "dc_date": item["dublin_core"]["dc_date"],
                 "dc_language": item["dublin_core"]["dc_language"],
+                "drug_category": item.get("farmaplus_profile", {}).get("drug_category", ""),
+                "dosage_form": item.get("farmaplus_profile", {}).get("dosage_form", ""),
+                "packaging": item.get("farmaplus_profile", {}).get("packaging", ""),
+                "het_price_idr": item.get("farmaplus_profile", {}).get("het_price_idr", ""),
+                "requires_prescription": item.get("farmaplus_profile", {}).get("requires_prescription", ""),
+                "dbpedia_uri": item.get("external_links", {}).get("dbpedia_uri", ""),
+                "drugbank_id": item.get("external_links", {}).get("drugbank_id", ""),
+                "atc_code": item.get("external_links", {}).get("atc_code", ""),
+                "cas_number": item.get("external_links", {}).get("cas_number", ""),
             }
         )
 
@@ -191,6 +200,28 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
         etree.SubElement(dc_el, "dc_publisher").text = item["dublin_core"]["dc_publisher"]
         etree.SubElement(dc_el, "dc_date").text = item["dublin_core"]["dc_date"]
         etree.SubElement(dc_el, "dc_language").text = item["dublin_core"]["dc_language"]
+
+        fp = item.get("farmaplus_profile")
+        if fp:
+            fp_el = etree.SubElement(drug_el, "farmaplus_profile")
+            etree.SubElement(fp_el, "drug_category").text = str(fp["drug_category"])
+            etree.SubElement(fp_el, "dosage_form").text = str(fp["dosage_form"])
+            etree.SubElement(fp_el, "packaging").text = str(fp["packaging"])
+            etree.SubElement(fp_el, "het_price_idr").text = str(fp["het_price_idr"])
+            etree.SubElement(fp_el, "requires_prescription").text = (
+                "true" if fp["requires_prescription"] else "false"
+            )
+
+        ext = item.get("external_links")
+        if ext:
+            ext_el = etree.SubElement(drug_el, "external_links")
+            etree.SubElement(ext_el, "dbpedia_uri").text = str(ext["dbpedia_uri"])
+            etree.SubElement(ext_el, "drugbank_id").text = str(ext["drugbank_id"])
+            etree.SubElement(ext_el, "drugbank_url").text = str(ext["drugbank_url"])
+            etree.SubElement(ext_el, "atc_code").text = str(ext["atc_code"])
+            etree.SubElement(ext_el, "cas_number").text = str(ext["cas_number"])
+            etree.SubElement(ext_el, "bioavailability").text = str(ext["bioavailability"])
+            etree.SubElement(ext_el, "elimination_half_life").text = str(ext["elimination_half_life"])
 
     xml_path.parent.mkdir(parents=True, exist_ok=True)
     tree = etree.ElementTree(root)

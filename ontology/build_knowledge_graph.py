@@ -111,6 +111,29 @@ def build_graph(schema_path: Path, drugs_json_path: Path) -> Graph:
         g.add((drug_uri, DC.date, Literal(dc_meta["dc_date"], datatype=XSD.date)))
         g.add((drug_uri, DC.language, Literal(dc_meta["dc_language"])))
 
+        fp = item.get("farmaplus_profile")
+        if fp:
+            g.add((drug_uri, OBAT.golonganObat, Literal(fp["drug_category"])))
+            g.add((drug_uri, OBAT.bentukSediaan, Literal(fp["dosage_form"])))
+            g.add((drug_uri, OBAT.kemasan, Literal(fp["packaging"])))
+            g.add((drug_uri, OBAT.hargaHET, Literal(int(fp["het_price_idr"]), datatype=XSD.integer)))
+            g.add((drug_uri, OBAT.wajibResep, Literal(bool(fp["requires_prescription"]), datatype=XSD.boolean)))
+
+        ext = item.get("external_links")
+        if ext:
+            if ext.get("drugbank_url"):
+                g.add((drug_uri, RDFS.seeAlso, URIRef(ext["drugbank_url"])))
+            if ext.get("drugbank_id"):
+                g.add((drug_uri, OBAT.drugbankId, Literal(ext["drugbank_id"])))
+            if ext.get("atc_code"):
+                g.add((drug_uri, OBAT.kodeATC, Literal(ext["atc_code"])))
+            if ext.get("cas_number"):
+                g.add((drug_uri, OBAT.nomorCAS, Literal(ext["cas_number"])))
+            if ext.get("bioavailability"):
+                g.add((drug_uri, OBAT.bioavailabilitas, Literal(ext["bioavailability"])))
+            if ext.get("elimination_half_life"):
+                g.add((drug_uri, OBAT.waktuParuhEliminasi, Literal(ext["elimination_half_life"])))
+
     # Relasi interaksi antar obat dan kesamaan kelas terapi
     for item in drugs:
         drug_uri = DATA[item["drug_id"]]
@@ -170,6 +193,15 @@ def main() -> int:
     graph = build_graph(args.schema, args.input)
     before_count = len(graph)
     run_reasoning(graph)
+
+    # Tambahkan tautan owl:sameAs ke DBpedia setelah reasoning agar owlrl tidak menggabungkan dua sediaan berbeda
+    with args.input.open("r", encoding="utf-8") as f:
+        drugs_data: list[dict[str, Any]] = json.load(f)
+    for item in drugs_data:
+        ext = item.get("external_links") or {}
+        if ext.get("dbpedia_uri"):
+            graph.add((DATA[item["drug_id"]], OWL.sameAs, URIRef(ext["dbpedia_uri"])))
+
     after_count = len(graph)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

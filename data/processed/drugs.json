@@ -2,13 +2,26 @@
   {
     "drug_id": "paracetamol-500mg",
     "generic_name": "Paracetamol",
-    "brand_names": ["Panadol", "Sanmol", "Biogesic", "Pamol"],
+    "brand_names": [
+      "Panadol",
+      "Sanmol",
+      "Biogesic",
+      "Pamol"
+    ],
     "active_ingredients": [
-      {"name": "Paracetamol", "strength": "500 mg"}
+      {
+        "name": "Paracetamol",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Analgesik dan Antipiretik",
     "description": "Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus.",
-    "indications": ["Demam", "Sakit Kepala", "Nyeri Ringan hingga Sedang", "Sakit Gigi"],
+    "indications": [
+      "Demam",
+      "Sakit Kepala",
+      "Nyeri Ringan hingga Sedang",
+      "Sakit Gigi"
+    ],
     "dosage": {
       "adult": "500-1000 mg setiap 4-6 jam bila perlu",
       "pediatric": "10-15 mg/kgBB setiap 4-6 jam",
@@ -16,9 +29,18 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mual ringan", "frequency": "Jarang"},
-      {"effect": "Ruam kulit alergi", "frequency": "Jarang"},
-      {"effect": "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)", "frequency": "Sangat jarang"}
+      {
+        "effect": "Mual ringan",
+        "frequency": "Jarang"
+      },
+      {
+        "effect": "Ruam kulit alergi",
+        "frequency": "Jarang"
+      },
+      {
+        "effect": "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)",
+        "frequency": "Sangat jarang"
+      }
     ],
     "interactions": [
       {
@@ -38,19 +60,50 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 4500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Paracetamol",
+      "drugbank_id": "DB00316",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00316",
+      "atc_code": "N02BE01",
+      "cas_number": "103-90-2",
+      "bioavailability": "63.0",
+      "elimination_half_life": "-9000.0"
     }
   },
   {
     "drug_id": "paracetamol-caffeine-500mg",
     "generic_name": "Paracetamol + Kafein",
-    "brand_names": ["Panadol Extra", "Bodrex Extra", "Paramex"],
+    "brand_names": [
+      "Panadol Extra",
+      "Bodrex Extra",
+      "Paramex"
+    ],
     "active_ingredients": [
-      {"name": "Paracetamol", "strength": "500 mg"},
-      {"name": "Kafein", "strength": "65 mg"}
+      {
+        "name": "Paracetamol",
+        "strength": "500 mg"
+      },
+      {
+        "name": "Kafein",
+        "strength": "65 mg"
+      }
     ],
     "therapeutic_class": "Analgesik dan Antipiretik",
     "description": "Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan.",
-    "indications": ["Sakit Kepala", "Migrain Ringan", "Nyeri Ringan hingga Sedang", "Demam"],
+    "indications": [
+      "Sakit Kepala",
+      "Migrain Ringan",
+      "Nyeri Ringan hingga Sedang",
+      "Demam"
+    ],
     "dosage": {
       "adult": "1-2 kaplet setiap 4-6 jam bila perlu",
       "pediatric": "Tidak dianjurkan untuk anak di bawah 12 tahun",
@@ -58,8 +111,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Jantung berdebar atau gelisah", "frequency": "Jarang"},
-      {"effect": "Insomnia bila diminum malam hari", "frequency": "Jarang"}
+      {
+        "effect": "Jantung berdebar atau gelisah",
+        "frequency": "Jarang"
+      },
+      {
+        "effect": "Insomnia bila diminum malam hari",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -74,18 +133,48 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas",
+      "dosage_form": "Kaplet",
+      "packaging": "Strip @ 10 Kaplet",
+      "het_price_idr": 13500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Paracetamol",
+      "drugbank_id": "DB00316",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00316",
+      "atc_code": "N02BE01",
+      "cas_number": "103-90-2",
+      "bioavailability": "63.0",
+      "elimination_half_life": "-9000.0"
     }
   },
   {
     "drug_id": "ibuprofen-400mg",
     "generic_name": "Ibuprofen",
-    "brand_names": ["Proris", "Farsifen", "Bufect", "Dolofen"],
+    "brand_names": [
+      "Proris",
+      "Farsifen",
+      "Bufect",
+      "Dolofen"
+    ],
     "active_ingredients": [
-      {"name": "Ibuprofen", "strength": "400 mg"}
+      {
+        "name": "Ibuprofen",
+        "strength": "400 mg"
+      }
     ],
     "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
     "description": "Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam.",
-    "indications": ["Nyeri Sendi", "Osteoartritis", "Demam", "Sakit Gigi", "Nyeri Haid"],
+    "indications": [
+      "Nyeri Sendi",
+      "Osteoartritis",
+      "Demam",
+      "Sakit Gigi",
+      "Nyeri Haid"
+    ],
     "dosage": {
       "adult": "200-400 mg setiap 6-8 jam sesudah makan",
       "pediatric": "5-10 mg/kgBB setiap 6-8 jam",
@@ -93,9 +182,18 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Nyeri ulu hati atau iritasi lambung", "frequency": "Umum"},
-      {"effect": "Mual dan dispepsia", "frequency": "Umum"},
-      {"effect": "Peningkatan tekanan darah", "frequency": "Jarang"}
+      {
+        "effect": "Nyeri ulu hati atau iritasi lambung",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Mual dan dispepsia",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Peningkatan tekanan darah",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -115,18 +213,47 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas Terbatas",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 8500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Ibuprofen",
+      "drugbank_id": "DB01050",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01050",
+      "atc_code": "1.0EB16",
+      "cas_number": "15687-27-1",
+      "bioavailability": "80.0",
+      "elimination_half_life": "-14400.0"
     }
   },
   {
     "drug_id": "asam-mefenamat-500mg",
     "generic_name": "Asam Mefenamat",
-    "brand_names": ["Ponstan", "Mefinal", "Pondex", "Lapistan"],
+    "brand_names": [
+      "Ponstan",
+      "Mefinal",
+      "Pondex",
+      "Lapistan"
+    ],
     "active_ingredients": [
-      {"name": "Asam Mefenamat", "strength": "500 mg"}
+      {
+        "name": "Asam Mefenamat",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
     "description": "OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore.",
-    "indications": ["Sakit Gigi", "Nyeri Haid", "Nyeri Ringan hingga Sedang", "Nyeri Pasca Operasi"],
+    "indications": [
+      "Sakit Gigi",
+      "Nyeri Haid",
+      "Nyeri Ringan hingga Sedang",
+      "Nyeri Pasca Operasi"
+    ],
     "dosage": {
       "adult": "500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan",
       "pediatric": "Tidak dianjurkan untuk anak di bawah 14 tahun",
@@ -134,8 +261,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Iritasi lambung dan nyeri epigastrium", "frequency": "Umum"},
-      {"effect": "Diare atau mual", "frequency": "Umum"}
+      {
+        "effect": "Iritasi lambung dan nyeri epigastrium",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Diare atau mual",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -150,18 +283,47 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kaplet Salut Selaput",
+      "packaging": "Strip @ 10 Kaplet",
+      "het_price_idr": 6500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Mefenamic_acid",
+      "drugbank_id": "DB00784",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00784",
+      "atc_code": "M01AG01",
+      "cas_number": "61-68-7",
+      "bioavailability": "90.0",
+      "elimination_half_life": "7200.0"
     }
   },
   {
     "drug_id": "natrium-diklofenak-50mg",
     "generic_name": "Natrium Diklofenak",
-    "brand_names": ["Voltaren", "Cataflam", "Renadinac", "Flamar"],
+    "brand_names": [
+      "Voltaren",
+      "Cataflam",
+      "Renadinac",
+      "Flamar"
+    ],
     "active_ingredients": [
-      {"name": "Natrium Diklofenak", "strength": "50 mg"}
+      {
+        "name": "Natrium Diklofenak",
+        "strength": "50 mg"
+      }
     ],
     "therapeutic_class": "Analgesik Antiinflamasi Nonsteroid (OAINS)",
     "description": "Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal.",
-    "indications": ["Nyeri Sendi", "Osteoartritis", "Asam Urat Akut", "Nyeri Pasca Operasi"],
+    "indications": [
+      "Nyeri Sendi",
+      "Osteoartritis",
+      "Asam Urat Akut",
+      "Nyeri Pasca Operasi"
+    ],
     "dosage": {
       "adult": "50 mg 2-3 kali sehari sesudah makan",
       "pediatric": "1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)",
@@ -169,8 +331,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Nyeri lambung dan refluks asam", "frequency": "Umum"},
-      {"effect": "Pusing ringan", "frequency": "Jarang"}
+      {
+        "effect": "Nyeri lambung dan refluks asam",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Pusing ringan",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -185,18 +353,47 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Enterik",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 5500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Diclofenac",
+      "drugbank_id": "DB00586",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00586",
+      "atc_code": "D11AX18",
+      "cas_number": "15307-86-5",
+      "bioavailability": "Data farmakokinetik tersedia pada referensi DrugBank",
+      "elimination_half_life": "-7200.0"
     }
   },
   {
     "drug_id": "amoxicillin-500mg",
     "generic_name": "Amoxicillin",
-    "brand_names": ["Amoxsan", "Kalmoxillin", "Topcillin", "Yusimox"],
+    "brand_names": [
+      "Amoxsan",
+      "Kalmoxillin",
+      "Topcillin",
+      "Yusimox"
+    ],
     "active_ingredients": [
-      {"name": "Amoxicillin Trihydrate", "strength": "500 mg"}
+      {
+        "name": "Amoxicillin Trihydrate",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Antibiotik Penisilin",
     "description": "Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri.",
-    "indications": ["Infeksi Saluran Pernapasan Atas", "Infeksi Saluran Kemih", "Otitis Media", "Infeksi Gigi"],
+    "indications": [
+      "Infeksi Saluran Pernapasan Atas",
+      "Infeksi Saluran Kemih",
+      "Otitis Media",
+      "Infeksi Gigi"
+    ],
     "dosage": {
       "adult": "500 mg setiap 8 jam",
       "pediatric": "25-50 mg/kgBB/hari dibagi setiap 8 jam",
@@ -204,8 +401,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Diare ringan atau mual", "frequency": "Umum"},
-      {"effect": "Ruam kulit hipersensitivitas", "frequency": "Jarang"}
+      {
+        "effect": "Diare ringan atau mual",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Ruam kulit hipersensitivitas",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -220,19 +423,51 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kaplet",
+      "packaging": "Strip @ 10 Kaplet",
+      "het_price_idr": 7500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Amoxicillin",
+      "drugbank_id": "DB01060",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01060",
+      "atc_code": "J01CA04",
+      "cas_number": "26787-78-0",
+      "bioavailability": "Oral: 60%",
+      "elimination_half_life": "3678.0"
     }
   },
   {
     "drug_id": "amoxicillin-clavulanate-625mg",
     "generic_name": "Amoxicillin + Asam Klavulanat",
-    "brand_names": ["Augmentin", "Co-Amoxiclav", "Claneksi", "Dexyclav"],
+    "brand_names": [
+      "Augmentin",
+      "Co-Amoxiclav",
+      "Claneksi",
+      "Dexyclav"
+    ],
     "active_ingredients": [
-      {"name": "Amoxicillin Trihydrate", "strength": "500 mg"},
-      {"name": "Asam Klavulanat", "strength": "125 mg"}
+      {
+        "name": "Amoxicillin Trihydrate",
+        "strength": "500 mg"
+      },
+      {
+        "name": "Asam Klavulanat",
+        "strength": "125 mg"
+      }
     ],
     "therapeutic_class": "Antibiotik Penisilin",
     "description": "Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase.",
-    "indications": ["Sinusitis Bakterial", "Pneumonia Komunitas", "Infeksi Saluran Kemih", "Infeksi Kulit"],
+    "indications": [
+      "Sinusitis Bakterial",
+      "Pneumonia Komunitas",
+      "Infeksi Saluran Kemih",
+      "Infeksi Kulit"
+    ],
     "dosage": {
       "adult": "625 mg setiap 8 jam pada awal makan",
       "pediatric": "25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam",
@@ -240,8 +475,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Diare dan kram perut", "frequency": "Umum"},
-      {"effect": "Kandidiasis mukokutan", "frequency": "Jarang"}
+      {
+        "effect": "Diare dan kram perut",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Kandidiasis mukokutan",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -256,18 +497,47 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kaplet Salut Selaput",
+      "packaging": "Strip @ 6 Kaplet",
+      "het_price_idr": 54000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Amoxicillin/clavulanic_acid",
+      "drugbank_id": "DB01060",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01060",
+      "atc_code": "J01CR02",
+      "cas_number": "74428-36-7",
+      "bioavailability": "Data farmakokinetik tersedia pada referensi DrugBank",
+      "elimination_half_life": "Lihat profil farmakokinetik DrugBank"
     }
   },
   {
     "drug_id": "ciprofloxacin-500mg",
     "generic_name": "Ciprofloxacin",
-    "brand_names": ["Ciproxin", "Baquinor", "Ciflos", "Teva-Cipro"],
+    "brand_names": [
+      "Ciproxin",
+      "Baquinor",
+      "Ciflos",
+      "Teva-Cipro"
+    ],
     "active_ingredients": [
-      {"name": "Ciprofloxacin Hydrochloride", "strength": "500 mg"}
+      {
+        "name": "Ciprofloxacin Hydrochloride",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Antibiotik Fluorokuinolon",
     "description": "Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu.",
-    "indications": ["Infeksi Saluran Kemih", "Diare Bakterial", "Demam Tifoid", "Prostatitis Bakterial"],
+    "indications": [
+      "Infeksi Saluran Kemih",
+      "Diare Bakterial",
+      "Demam Tifoid",
+      "Prostatitis Bakterial"
+    ],
     "dosage": {
       "adult": "500 mg setiap 12 jam",
       "pediatric": "Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)",
@@ -275,8 +545,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mual dan rasa tidak nyaman di perut", "frequency": "Umum"},
-      {"effect": "Tendinitis atau ruptur tendon", "frequency": "Sangat jarang"}
+      {
+        "effect": "Mual dan rasa tidak nyaman di perut",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Tendinitis atau ruptur tendon",
+        "frequency": "Sangat jarang"
+      }
     ],
     "interactions": [
       {
@@ -296,18 +572,47 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 9500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Ciprofloxacin",
+      "drugbank_id": "DB00537",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00537",
+      "atc_code": "J01MA02",
+      "cas_number": "85721-33-1",
+      "bioavailability": "70.0",
+      "elimination_half_life": "12600.0"
     }
   },
   {
     "drug_id": "azithromycin-500mg",
     "generic_name": "Azithromycin",
-    "brand_names": ["Zithromax", "Azomax", "Zibramax", "Mezatrin"],
+    "brand_names": [
+      "Zithromax",
+      "Azomax",
+      "Zibramax",
+      "Mezatrin"
+    ],
     "active_ingredients": [
-      {"name": "Azithromycin Dihydrate", "strength": "500 mg"}
+      {
+        "name": "Azithromycin Dihydrate",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Antibiotik Makrolida",
     "description": "Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S.",
-    "indications": ["Infeksi Saluran Pernapasan Atas", "Pneumonia Komunitas", "Infeksi Kulit", "Uretritis Non-Gonore"],
+    "indications": [
+      "Infeksi Saluran Pernapasan Atas",
+      "Pneumonia Komunitas",
+      "Infeksi Kulit",
+      "Uretritis Non-Gonore"
+    ],
     "dosage": {
       "adult": "500 mg sekali sehari selama 3 hari",
       "pediatric": "10 mg/kgBB sekali sehari selama 3 hari",
@@ -315,8 +620,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Diare dan nyeri perut", "frequency": "Umum"},
-      {"effect": "Perpanjangan interval QT", "frequency": "Jarang"}
+      {
+        "effect": "Diare dan nyeri perut",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Perpanjangan interval QT",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -331,18 +642,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Strip @ 6 Tablet",
+      "het_price_idr": 38000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Azithromycin",
+      "drugbank_id": "DB00207",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00207",
+      "atc_code": "J01FA10",
+      "cas_number": "83905-01-5",
+      "bioavailability": "38.0",
+      "elimination_half_life": "244800.0"
     }
   },
   {
     "drug_id": "cefadroxil-500mg",
     "generic_name": "Cefadroxil",
-    "brand_names": ["Cefat", "Lapicef", "Staforin", "Longcef"],
+    "brand_names": [
+      "Cefat",
+      "Lapicef",
+      "Staforin",
+      "Longcef"
+    ],
     "active_ingredients": [
-      {"name": "Cefadroxil Monohydrate", "strength": "500 mg"}
+      {
+        "name": "Cefadroxil Monohydrate",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Antibiotik Sefalosporin",
     "description": "Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih.",
-    "indications": ["Faringitis Bakterial", "Infeksi Kulit", "Infeksi Saluran Kemih"],
+    "indications": [
+      "Faringitis Bakterial",
+      "Infeksi Kulit",
+      "Infeksi Saluran Kemih"
+    ],
     "dosage": {
       "adult": "500-1000 mg setiap 12 jam",
       "pediatric": "30 mg/kgBB/hari dibagi setiap 12 jam",
@@ -350,8 +689,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mual dan diare ringan", "frequency": "Umum"},
-      {"effect": "Reaksi alergi kulit", "frequency": "Jarang"}
+      {
+        "effect": "Mual dan diare ringan",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Reaksi alergi kulit",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -366,18 +711,45 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kapsul",
+      "packaging": "Strip @ 10 Kapsul",
+      "het_price_idr": 14500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Cefadroxil",
+      "drugbank_id": "DB01140",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01140",
+      "atc_code": "J01DB05",
+      "cas_number": "66592-87-8",
+      "bioavailability": "Data farmakokinetik tersedia pada referensi DrugBank",
+      "elimination_half_life": "5400.0"
     }
   },
   {
     "drug_id": "amlodipine-5mg",
     "generic_name": "Amlodipine",
-    "brand_names": ["Norvasc", "Tensivask", "Amdixal", "Intervask"],
+    "brand_names": [
+      "Norvasc",
+      "Tensivask",
+      "Amdixal",
+      "Intervask"
+    ],
     "active_ingredients": [
-      {"name": "Amlodipine Besylate", "strength": "5 mg"}
+      {
+        "name": "Amlodipine Besylate",
+        "strength": "5 mg"
+      }
     ],
     "therapeutic_class": "Antihipertensi Calcium Channel Blocker",
     "description": "Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina.",
-    "indications": ["Hipertensi", "Angina Pektoris Stabil"],
+    "indications": [
+      "Hipertensi",
+      "Angina Pektoris Stabil"
+    ],
     "dosage": {
       "adult": "5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari",
       "pediatric": "2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)",
@@ -385,8 +757,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Edema perifer (bengkak pergelangan kaki)", "frequency": "Umum"},
-      {"effect": "Wajah terasa hangat (flushing) dan pusing", "frequency": "Umum"}
+      {
+        "effect": "Edema perifer (bengkak pergelangan kaki)",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Wajah terasa hangat (flushing) dan pusing",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -401,18 +779,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 5000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Amlodipine",
+      "drugbank_id": "DB00381",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00381",
+      "atc_code": "8.0CA01",
+      "cas_number": "88150-42-9",
+      "bioavailability": "64.0",
+      "elimination_half_life": "-180000.0"
     }
   },
   {
     "drug_id": "captopril-25mg",
     "generic_name": "Captopril",
-    "brand_names": ["Capoten", "Tensicap", "Farmoten", "Dexacap"],
+    "brand_names": [
+      "Capoten",
+      "Tensicap",
+      "Farmoten",
+      "Dexacap"
+    ],
     "active_ingredients": [
-      {"name": "Captopril", "strength": "25 mg"}
+      {
+        "name": "Captopril",
+        "strength": "25 mg"
+      }
     ],
     "therapeutic_class": "Antihipertensi ACE Inhibitor",
     "description": "Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung.",
-    "indications": ["Hipertensi", "Gagal Jantung Kongestif", "Nefropati Diabetik"],
+    "indications": [
+      "Hipertensi",
+      "Gagal Jantung Kongestif",
+      "Nefropati Diabetik"
+    ],
     "dosage": {
       "adult": "12.5-25 mg 2-3 kali sehari 1 jam sebelum makan",
       "pediatric": "0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)",
@@ -420,9 +826,18 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Batuk kering persisten", "frequency": "Umum"},
-      {"effect": "Hipotensi ortostatik atau pusing", "frequency": "Umum"},
-      {"effect": "Hiperkalemia", "frequency": "Jarang"}
+      {
+        "effect": "Batuk kering persisten",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Hipotensi ortostatik atau pusing",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Hiperkalemia",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -442,18 +857,44 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 4000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Captopril",
+      "drugbank_id": "DB01197",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01197",
+      "atc_code": "9.0AA01",
+      "cas_number": "62571-86-2",
+      "bioavailability": "70.0",
+      "elimination_half_life": "6840.0"
     }
   },
   {
     "drug_id": "valsartan-80mg",
     "generic_name": "Valsartan",
-    "brand_names": ["Diovan", "Valesco", "Valsartan Novell"],
+    "brand_names": [
+      "Diovan",
+      "Valesco",
+      "Valsartan Novell"
+    ],
     "active_ingredients": [
-      {"name": "Valsartan", "strength": "80 mg"}
+      {
+        "name": "Valsartan",
+        "strength": "80 mg"
+      }
     ],
     "therapeutic_class": "Antihipertensi Angiotensin II Receptor Blocker",
     "description": "Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin.",
-    "indications": ["Hipertensi", "Gagal Jantung Kongestif"],
+    "indications": [
+      "Hipertensi",
+      "Gagal Jantung Kongestif"
+    ],
     "dosage": {
       "adult": "80 mg sekali sehari",
       "pediatric": "1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)",
@@ -461,8 +902,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Pusing ringan", "frequency": "Umum"},
-      {"effect": "Hiperkalemia", "frequency": "Jarang"}
+      {
+        "effect": "Pusing ringan",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Hiperkalemia",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -477,18 +924,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Blister @ 10 Tablet",
+      "het_price_idr": 24000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Valsartan",
+      "drugbank_id": "DB00177",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00177",
+      "atc_code": "9.0CA03",
+      "cas_number": "137862-53-4",
+      "bioavailability": "25.0",
+      "elimination_half_life": "21600.0"
     }
   },
   {
     "drug_id": "bisoprolol-5mg",
     "generic_name": "Bisoprolol",
-    "brand_names": ["Concor", "Bipro", "Maintate", "Hapsen"],
+    "brand_names": [
+      "Concor",
+      "Bipro",
+      "Maintate",
+      "Hapsen"
+    ],
     "active_ingredients": [
-      {"name": "Bisoprolol Fumarate", "strength": "5 mg"}
+      {
+        "name": "Bisoprolol Fumarate",
+        "strength": "5 mg"
+      }
     ],
     "therapeutic_class": "Antihipertensi Beta-Blocker Kardioselektif",
     "description": "Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah.",
-    "indications": ["Hipertensi", "Angina Pektoris Stabil", "Gagal Jantung Kronis"],
+    "indications": [
+      "Hipertensi",
+      "Angina Pektoris Stabil",
+      "Gagal Jantung Kronis"
+    ],
     "dosage": {
       "adult": "2.5-5 mg sekali sehari pada pagi hari",
       "pediatric": "Belum ditetapkan keamanan dan efikasinya secara rutin pada anak",
@@ -496,8 +971,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Bradikardia (denyut jantung lambat)", "frequency": "Umum"},
-      {"effect": "Kelelahan dan ekstremitas dingin", "frequency": "Umum"}
+      {
+        "effect": "Bradikardia (denyut jantung lambat)",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Kelelahan dan ekstremitas dingin",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -512,18 +993,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 9000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Bisoprolol",
+      "drugbank_id": "DB00612",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00612",
+      "atc_code": "7.0AB07",
+      "cas_number": "66722-44-9",
+      "bioavailability": ">90%",
+      "elimination_half_life": "-43200.0"
     }
   },
   {
     "drug_id": "furosemide-40mg",
     "generic_name": "Furosemide",
-    "brand_names": ["Lasix", "Farsix", "Uresix", "Impugan"],
+    "brand_names": [
+      "Lasix",
+      "Farsix",
+      "Uresix",
+      "Impugan"
+    ],
     "active_ingredients": [
-      {"name": "Furosemide", "strength": "40 mg"}
+      {
+        "name": "Furosemide",
+        "strength": "40 mg"
+      }
     ],
     "therapeutic_class": "Diuretik Kuat (Loop Diuretic)",
     "description": "Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi.",
-    "indications": ["Edema Paru atau Perifer", "Gagal Jantung Kongestif", "Hipertensi"],
+    "indications": [
+      "Edema Paru atau Perifer",
+      "Gagal Jantung Kongestif",
+      "Hipertensi"
+    ],
     "dosage": {
       "adult": "20-40 mg sekali sehari pada pagi hari",
       "pediatric": "1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)",
@@ -531,8 +1040,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Sering buang air kecil dan dehidrasi", "frequency": "Sangat umum"},
-      {"effect": "Hipokalemia (kadar kalium rendah)", "frequency": "Umum"}
+      {
+        "effect": "Sering buang air kecil dan dehidrasi",
+        "frequency": "Sangat umum"
+      },
+      {
+        "effect": "Hipokalemia (kadar kalium rendah)",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -547,18 +1062,45 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 4500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Furosemide",
+      "drugbank_id": "DB00695",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00695",
+      "atc_code": "3.0CA01",
+      "cas_number": "54-31-9",
+      "bioavailability": "43.0",
+      "elimination_half_life": "6000.0"
     }
   },
   {
     "drug_id": "metformin-500mg",
     "generic_name": "Metformin",
-    "brand_names": ["Glucophage", "Forbetes", "Glumin", "Nevox"],
+    "brand_names": [
+      "Glucophage",
+      "Forbetes",
+      "Glumin",
+      "Nevox"
+    ],
     "active_ingredients": [
-      {"name": "Metformin Hydrochloride", "strength": "500 mg"}
+      {
+        "name": "Metformin Hydrochloride",
+        "strength": "500 mg"
+      }
     ],
     "therapeutic_class": "Antidiabetes Biguanide",
     "description": "Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin.",
-    "indications": ["Diabetes Melitus Tipe 2", "Sindrom Ovarium Polikistik"],
+    "indications": [
+      "Diabetes Melitus Tipe 2",
+      "Sindrom Ovarium Polikistik"
+    ],
     "dosage": {
       "adult": "500 mg 2 kali sehari bersama atau sesudah makan",
       "pediatric": "500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)",
@@ -566,8 +1108,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mual, kembung, atau diare pada awal terapi", "frequency": "Sangat umum"},
-      {"effect": "Asidosis laktat pada gangguan ginjal berat", "frequency": "Sangat jarang"}
+      {
+        "effect": "Mual, kembung, atau diare pada awal terapi",
+        "frequency": "Sangat umum"
+      },
+      {
+        "effect": "Asidosis laktat pada gangguan ginjal berat",
+        "frequency": "Sangat jarang"
+      }
     ],
     "interactions": [
       {
@@ -582,18 +1130,44 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 4500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Metformin",
+      "drugbank_id": "DB00331",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00331",
+      "atc_code": "A10BA02",
+      "cas_number": "1115-70-4",
+      "bioavailability": "50.0",
+      "elimination_half_life": "-31320.0"
     }
   },
   {
     "drug_id": "glimepiride-2mg",
     "generic_name": "Glimepiride",
-    "brand_names": ["Amaryl", "Glucoryl", "Metrix", "Diaglime"],
+    "brand_names": [
+      "Amaryl",
+      "Glucoryl",
+      "Metrix",
+      "Diaglime"
+    ],
     "active_ingredients": [
-      {"name": "Glimepiride", "strength": "2 mg"}
+      {
+        "name": "Glimepiride",
+        "strength": "2 mg"
+      }
     ],
     "therapeutic_class": "Antidiabetes Sulfonilurea",
     "description": "Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin.",
-    "indications": ["Diabetes Melitus Tipe 2"],
+    "indications": [
+      "Diabetes Melitus Tipe 2"
+    ],
     "dosage": {
       "adult": "1-2 mg sekali sehari sebelum atau saat sarapan",
       "pediatric": "Tidak dianjurkan untuk anak-anak",
@@ -601,8 +1175,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Hipoglikemia (gula darah terlalu rendah)", "frequency": "Umum"},
-      {"effect": "Peningkatan berat badan ringan", "frequency": "Umum"}
+      {
+        "effect": "Hipoglikemia (gula darah terlalu rendah)",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Peningkatan berat badan ringan",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -617,18 +1197,44 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 8500,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Glimepiride",
+      "drugbank_id": "DB00222",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00222",
+      "atc_code": "A10BB12",
+      "cas_number": "93479-97-1",
+      "bioavailability": "100.0",
+      "elimination_half_life": "-28800.0"
     }
   },
   {
     "drug_id": "glibenclamide-5mg",
     "generic_name": "Glibenclamide",
-    "brand_names": ["Daonil", "Condiabet", "Prodiabet", "Renabetic"],
+    "brand_names": [
+      "Daonil",
+      "Condiabet",
+      "Prodiabet",
+      "Renabetic"
+    ],
     "active_ingredients": [
-      {"name": "Glibenclamide", "strength": "5 mg"}
+      {
+        "name": "Glibenclamide",
+        "strength": "5 mg"
+      }
     ],
     "therapeutic_class": "Antidiabetes Sulfonilurea",
     "description": "Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2.",
-    "indications": ["Diabetes Melitus Tipe 2"],
+    "indications": [
+      "Diabetes Melitus Tipe 2"
+    ],
     "dosage": {
       "adult": "2.5-5 mg sekali sehari bersama sarapan",
       "pediatric": "Tidak dianjurkan untuk anak-anak",
@@ -636,8 +1242,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Hipoglikemia berkepanjangan (terutama pada lansia)", "frequency": "Umum"},
-      {"effect": "Mual ringan", "frequency": "Jarang"}
+      {
+        "effect": "Hipoglikemia berkepanjangan (terutama pada lansia)",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Mual ringan",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -652,18 +1264,42 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 4000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Glibenclamide",
+      "drugbank_id": "DB01016",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01016",
+      "atc_code": "A10BB01",
+      "cas_number": "10238-21-8",
+      "bioavailability": "Data farmakokinetik tersedia pada referensi DrugBank",
+      "elimination_half_life": "36000.0"
     }
   },
   {
     "drug_id": "sitagliptin-100mg",
     "generic_name": "Sitagliptin",
-    "brand_names": ["Januvia", "Sitagliptin Generik"],
+    "brand_names": [
+      "Januvia",
+      "Sitagliptin Generik"
+    ],
     "active_ingredients": [
-      {"name": "Sitagliptin Phosphate", "strength": "100 mg"}
+      {
+        "name": "Sitagliptin Phosphate",
+        "strength": "100 mg"
+      }
     ],
     "therapeutic_class": "Antidiabetes DPP-4 Inhibitor",
     "description": "Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan.",
-    "indications": ["Diabetes Melitus Tipe 2"],
+    "indications": [
+      "Diabetes Melitus Tipe 2"
+    ],
     "dosage": {
       "adult": "100 mg sekali sehari dengan atau tanpa makanan",
       "pediatric": "Belum direkomendasikan untuk pasien di bawah 18 tahun",
@@ -671,8 +1307,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Nasofaringitis atau sakit kepala ringan", "frequency": "Jarang"},
-      {"effect": "Pankreatitis akut", "frequency": "Sangat jarang"}
+      {
+        "effect": "Nasofaringitis atau sakit kepala ringan",
+        "frequency": "Jarang"
+      },
+      {
+        "effect": "Pankreatitis akut",
+        "frequency": "Sangat jarang"
+      }
     ],
     "interactions": [
       {
@@ -687,18 +1329,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Blister @ 14 Tablet",
+      "het_price_idr": 165000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Sitagliptin",
+      "drugbank_id": "DB01261",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01261",
+      "atc_code": "A10BH01",
+      "cas_number": "486460-32-6",
+      "bioavailability": "87.0",
+      "elimination_half_life": "50400.0"
     }
   },
   {
     "drug_id": "cetirizine-10mg",
     "generic_name": "Cetirizine",
-    "brand_names": ["Incidal-OD", "Cerini", "Lerzin", "Ryvel"],
+    "brand_names": [
+      "Incidal-OD",
+      "Cerini",
+      "Lerzin",
+      "Ryvel"
+    ],
     "active_ingredients": [
-      {"name": "Cetirizine Dihydrochloride", "strength": "10 mg"}
+      {
+        "name": "Cetirizine Dihydrochloride",
+        "strength": "10 mg"
+      }
     ],
     "therapeutic_class": "Antihistamin Generasi Kedua",
     "description": "Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi.",
-    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)", "Gatal Alergi"],
+    "indications": [
+      "Rinitis Alergi",
+      "Urtikaria (Biduran)",
+      "Gatal Alergi"
+    ],
     "dosage": {
       "adult": "10 mg sekali sehari",
       "pediatric": "5 mg sekali sehari (usia 6-11 tahun)",
@@ -706,8 +1376,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mengantuk ringan", "frequency": "Umum"},
-      {"effect": "Mulut kering", "frequency": "Jarang"}
+      {
+        "effect": "Mengantuk ringan",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Mulut kering",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -722,18 +1398,45 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas Terbatas",
+      "dosage_form": "Tablet Salut Selaput",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 6500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Cetirizine",
+      "drugbank_id": "DB00341",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00341",
+      "atc_code": "R06AE07",
+      "cas_number": "83881-51-0",
+      "bioavailability": "Well-absorbed",
+      "elimination_half_life": "29880.000000000004"
     }
   },
   {
     "drug_id": "loratadine-10mg",
     "generic_name": "Loratadine",
-    "brand_names": ["Claritin", "Alloris", "Lohistine", "Winatin"],
+    "brand_names": [
+      "Claritin",
+      "Alloris",
+      "Lohistine",
+      "Winatin"
+    ],
     "active_ingredients": [
-      {"name": "Loratadine", "strength": "10 mg"}
+      {
+        "name": "Loratadine",
+        "strength": "10 mg"
+      }
     ],
     "therapeutic_class": "Antihistamin Generasi Kedua",
     "description": "Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria.",
-    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)"],
+    "indications": [
+      "Rinitis Alergi",
+      "Urtikaria (Biduran)"
+    ],
     "dosage": {
       "adult": "10 mg sekali sehari",
       "pediatric": "5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)",
@@ -741,8 +1444,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Sakit kepala ringan", "frequency": "Jarang"},
-      {"effect": "Kelelahan", "frequency": "Jarang"}
+      {
+        "effect": "Sakit kepala ringan",
+        "frequency": "Jarang"
+      },
+      {
+        "effect": "Kelelahan",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -757,18 +1466,45 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas Terbatas",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 10 Tablet",
+      "het_price_idr": 7000,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Loratadine",
+      "drugbank_id": "DB00455",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00455",
+      "atc_code": "R06AX13",
+      "cas_number": "79794-75-5",
+      "bioavailability": "almost 100%",
+      "elimination_half_life": "97200.0"
     }
   },
   {
     "drug_id": "chlorpheniramine-4mg",
     "generic_name": "Chlorpheniramine Maleate",
-    "brand_names": ["CTM", "Alleron", "Pehachlor"],
+    "brand_names": [
+      "CTM",
+      "Alleron",
+      "Pehachlor"
+    ],
     "active_ingredients": [
-      {"name": "Chlorpheniramine Maleate", "strength": "4 mg"}
+      {
+        "name": "Chlorpheniramine Maleate",
+        "strength": "4 mg"
+      }
     ],
     "therapeutic_class": "Antihistamin Generasi Pertama",
     "description": "Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat.",
-    "indications": ["Rinitis Alergi", "Urtikaria (Biduran)", "Gatal Alergi"],
+    "indications": [
+      "Rinitis Alergi",
+      "Urtikaria (Biduran)",
+      "Gatal Alergi"
+    ],
     "dosage": {
       "adult": "4 mg setiap 4-6 jam",
       "pediatric": "1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)",
@@ -776,8 +1512,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Mengantuk berat", "frequency": "Sangat umum"},
-      {"effect": "Mulut kering dan pandangan kabur ringan", "frequency": "Umum"}
+      {
+        "effect": "Mengantuk berat",
+        "frequency": "Sangat umum"
+      },
+      {
+        "effect": "Mulut kering dan pandangan kabur ringan",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -792,18 +1534,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas Terbatas",
+      "dosage_form": "Tablet",
+      "packaging": "Strip @ 12 Tablet",
+      "het_price_idr": 3500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Chlorphenamine",
+      "drugbank_id": "DB01114",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01114",
+      "atc_code": "R06AB04",
+      "cas_number": "132-22-9",
+      "bioavailability": "25.0",
+      "elimination_half_life": "-156240.0"
     }
   },
   {
     "drug_id": "omeprazole-20mg",
     "generic_name": "Omeprazole",
-    "brand_names": ["Losec", "OMZ", "Pumpitor", "Ozid"],
+    "brand_names": [
+      "Losec",
+      "OMZ",
+      "Pumpitor",
+      "Ozid"
+    ],
     "active_ingredients": [
-      {"name": "Omeprazole", "strength": "20 mg"}
+      {
+        "name": "Omeprazole",
+        "strength": "20 mg"
+      }
     ],
     "therapeutic_class": "Obat Lambung Proton Pump Inhibitor (PPI)",
     "description": "Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal.",
-    "indications": ["GERD", "Tukak Lambung", "Dispepsia Asam"],
+    "indications": [
+      "GERD",
+      "Tukak Lambung",
+      "Dispepsia Asam"
+    ],
     "dosage": {
       "adult": "20 mg sekali sehari 30-60 menit sebelum sarapan",
       "pediatric": "0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)",
@@ -811,8 +1581,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Sakit kepala dan nyeri perut ringan", "frequency": "Umum"},
-      {"effect": "Hipomagnesemia pada penggunaan jangka panjang", "frequency": "Jarang"}
+      {
+        "effect": "Sakit kepala dan nyeri perut ringan",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Hipomagnesemia pada penggunaan jangka panjang",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -827,18 +1603,46 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kapsul Lepas Tunda",
+      "packaging": "Strip @ 10 Kapsul",
+      "het_price_idr": 9000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Omeprazole",
+      "drugbank_id": "DB00338",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00338",
+      "atc_code": "A02BC01",
+      "cas_number": "73590-58-6",
+      "bioavailability": "35.0",
+      "elimination_half_life": "-4320.0"
     }
   },
   {
     "drug_id": "lansoprazole-30mg",
     "generic_name": "Lansoprazole",
-    "brand_names": ["Prosogan FD", "Lancid", "Laz", "Betalans"],
+    "brand_names": [
+      "Prosogan FD",
+      "Lancid",
+      "Laz",
+      "Betalans"
+    ],
     "active_ingredients": [
-      {"name": "Lansoprazole", "strength": "30 mg"}
+      {
+        "name": "Lansoprazole",
+        "strength": "30 mg"
+      }
     ],
     "therapeutic_class": "Obat Lambung Proton Pump Inhibitor (PPI)",
     "description": "Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik.",
-    "indications": ["GERD", "Tukak Lambung", "Eradikasi Helicobacter pylori"],
+    "indications": [
+      "GERD",
+      "Tukak Lambung",
+      "Eradikasi Helicobacter pylori"
+    ],
     "dosage": {
       "adult": "30 mg sekali sehari 30 menit sebelum makan pagi",
       "pediatric": "15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)",
@@ -846,8 +1650,14 @@
       "administration_route": "Oral"
     },
     "side_effects": [
-      {"effect": "Diare atau konstipasi ringan", "frequency": "Umum"},
-      {"effect": "Pusing ringan", "frequency": "Jarang"}
+      {
+        "effect": "Diare atau konstipasi ringan",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Pusing ringan",
+        "frequency": "Jarang"
+      }
     ],
     "interactions": [
       {
@@ -862,19 +1672,50 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kapsul Lepas Tunda",
+      "packaging": "Strip @ 10 Kapsul",
+      "het_price_idr": 14000,
+      "requires_prescription": true
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Lansoprazole",
+      "drugbank_id": "DB00448",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB00448",
+      "atc_code": "A02BC03",
+      "cas_number": "103577-45-3",
+      "bioavailability": "80.0",
+      "elimination_half_life": "-5400.0"
     }
   },
   {
     "drug_id": "antasida-doen",
     "generic_name": "Aluminium Hidroksida + Magnesium Hidroksida",
-    "brand_names": ["Promag", "Mylanta", "Polysilane", "Antasida DOEN"],
+    "brand_names": [
+      "Promag",
+      "Mylanta",
+      "Polysilane",
+      "Antasida DOEN"
+    ],
     "active_ingredients": [
-      {"name": "Aluminium Hidroksida", "strength": "200 mg"},
-      {"name": "Magnesium Hidroksida", "strength": "200 mg"}
+      {
+        "name": "Aluminium Hidroksida",
+        "strength": "200 mg"
+      },
+      {
+        "name": "Magnesium Hidroksida",
+        "strength": "200 mg"
+      }
     ],
     "therapeutic_class": "Obat Lambung Antasida",
     "description": "Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat.",
-    "indications": ["Dispepsia Asam", "GERD", "Gastritis Akut"],
+    "indications": [
+      "Dispepsia Asam",
+      "GERD",
+      "Gastritis Akut"
+    ],
     "dosage": {
       "adult": "1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur",
       "pediatric": "0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)",
@@ -882,8 +1723,14 @@
       "administration_route": "Oral (Dikunyah)"
     },
     "side_effects": [
-      {"effect": "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)", "frequency": "Umum"},
-      {"effect": "Rasa berkapur di mulut", "frequency": "Umum"}
+      {
+        "effect": "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)",
+        "frequency": "Umum"
+      },
+      {
+        "effect": "Rasa berkapur di mulut",
+        "frequency": "Umum"
+      }
     ],
     "interactions": [
       {
@@ -898,6 +1745,22 @@
       "dc_publisher": "MediFinder Semantic Health Data",
       "dc_date": "2026-11-25",
       "dc_language": "id"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Bebas",
+      "dosage_form": "Tablet Kunyah",
+      "packaging": "Strip @ 10 Tablet Kunyah",
+      "het_price_idr": 3500,
+      "requires_prescription": false
+    },
+    "external_links": {
+      "dbpedia_uri": "http://dbpedia.org/resource/Aluminium_hydroxide",
+      "drugbank_id": "DB06723",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB06723",
+      "atc_code": "A02AD01",
+      "cas_number": "21645-51-2",
+      "bioavailability": "Data farmakokinetik tersedia pada referensi DrugBank",
+      "elimination_half_life": "Lihat profil farmakokinetik DrugBank"
     }
   }
 ]

@@ -142,10 +142,25 @@ export function DrugDetailPage({
       <header className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
-              {detail.therapeutic_class || "Katalog Klinis Obat"}
-            </p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#0F172A]">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
+                {detail.therapeutic_class || "Katalog Klinis Obat"}
+              </p>
+              {detail.farmaplus_profile?.drug_category && (
+                <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#0F172A]">
+                  {detail.farmaplus_profile.drug_category}
+                </span>
+              )}
+              {detail.farmaplus_profile?.requires_prescription !== null &&
+                detail.farmaplus_profile?.requires_prescription !== undefined && (
+                  <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+                    {detail.farmaplus_profile.requires_prescription
+                      ? "Wajib Resep Dokter"
+                      : "Tanpa Resep Dokter"}
+                  </span>
+                )}
+            </div>
+            <h2 className="mt-1.5 text-2xl font-semibold text-[#0F172A]">
               {detail.name}
             </h2>
             {detail.brand_names.length > 0 && (
@@ -155,6 +170,20 @@ export function DrugDetailPage({
             )}
           </div>
           <div className="text-right">
+            {detail.farmaplus_profile?.het_price_idr ? (
+              <div className="mb-1.5">
+                <p className="text-[11px] text-[#475569]">
+                  Estimasi HET ({detail.farmaplus_profile.packaging || "Per Kemasan"})
+                </p>
+                <p className="text-lg font-semibold text-[#0F172A]">
+                  {new Intl.NumberFormat("id-ID", {
+                    style: "currency",
+                    currency: "IDR",
+                    maximumFractionDigits: 0,
+                  }).format(detail.farmaplus_profile.het_price_idr)}
+                </p>
+              </div>
+            ) : null}
             <span className="inline-block rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 font-mono text-xs text-[#475569]">
               ID: {detail.id}
             </span>
@@ -315,6 +344,78 @@ export function DrugDetailPage({
 
         {/* Kolom Kanan: Relasi Semantik & Inspektor RDF/SPARQL */}
         <div className="space-y-6 lg:col-span-5">
+          <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+            <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
+              Linked Open Data (DBpedia & DrugBank)
+            </h3>
+            <dl className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">Kode ATC</dt>
+                <dd className="mt-0.5 font-mono text-[#0F172A]">
+                  {detail.external_links?.atc_code || "-"}
+                </dd>
+              </div>
+              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">Nomor CAS</dt>
+                <dd className="mt-0.5 font-mono text-[#0F172A]">
+                  {detail.external_links?.cas_number || "-"}
+                </dd>
+              </div>
+              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">DrugBank ID</dt>
+                <dd className="mt-0.5 font-mono text-[#0F172A]">
+                  {detail.external_links?.drugbank_id || "-"}
+                </dd>
+              </div>
+              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">Bentuk Sediaan</dt>
+                <dd className="mt-0.5 text-[#0F172A]">
+                  {detail.farmaplus_profile?.dosage_form || "-"}
+                </dd>
+              </div>
+              <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">
+                  Bioavailabilitas (DBpedia)
+                </dt>
+                <dd className="mt-0.5 text-[#0F172A]">
+                  {detail.external_links?.bioavailability || "-"}
+                </dd>
+              </div>
+              <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
+                <dt className="font-semibold text-[#475569]">
+                  Waktu Paruh Eliminasi (DBpedia)
+                </dt>
+                <dd className="mt-0.5 text-[#0F172A]">
+                  {detail.external_links?.elimination_half_life || "-"}
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {detail.external_links?.dbpedia_uri && (
+                <a
+                  href={detail.external_links.dbpedia_uri}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+                >
+                  <ExternalLink className="h-3 w-3" />
+                  DBpedia (owl:sameAs)
+                </a>
+              )}
+              {detail.external_links?.drugbank_url && (
+                <a
+                  href={detail.external_links.drugbank_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
+                >
+                  <ExternalLink className="h-3 w-3" />
+                  DrugBank ({detail.external_links.drugbank_id})
+                </a>
+              )}
+            </div>
+          </section>
+
           <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
               <GitFork className="h-4 w-4 text-[#0F766E]" />

@@ -160,6 +160,66 @@ obat:catatanInteraksi
     rdfs:range xsd:string ;
     rdfs:label "catatan interaksi"@id .
 
+obat:golonganObat
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "golongan obat (Farmaplus Kemenkes)"@id .
+
+obat:bentukSediaan
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "bentuk sediaan"@id .
+
+obat:kemasan
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "kemasan obat"@id .
+
+obat:hargaHET
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:integer ;
+    rdfs:label "harga eceran tertinggi (IDR)"@id .
+
+obat:wajibResep
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "wajib resep dokter"@id .
+
+obat:kodeATC
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "kode klasifikasi ATC"@id .
+
+obat:nomorCAS
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "nomor registrasi CAS"@id .
+
+obat:drugbankId
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "DrugBank ID"@id .
+
+obat:bioavailabilitas
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "bioavailabilitas (DBpedia)"@id .
+
+obat:waktuParuhEliminasi
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "waktu paruh eliminasi (DBpedia)"@id .
+
 # ==============================================================================
 # 4. SKOS CONCEPT SCHEME & SINONIM PENYAKIT (skos:altLabel)
 # ==============================================================================

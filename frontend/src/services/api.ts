@@ -31,6 +31,7 @@ export async function searchDrugs(params: {
   q?: string;
   indication?: string;
   activeIngredient?: string;
+  category?: string;
 }): Promise<SparqlAPIResponse<DrugSearchItem[]>> {
   const searchParams = new URLSearchParams();
   if (params.q?.trim()) {
@@ -41,6 +42,9 @@ export async function searchDrugs(params: {
   }
   if (params.activeIngredient?.trim()) {
     searchParams.set("active_ingredient", params.activeIngredient.trim());
+  }
+  if (params.category?.trim()) {
+    searchParams.set("category", params.category.trim());
   }
   const qs = searchParams.toString();
   const url = `${API_BASE}/drugs/search${qs ? `?${qs}` : ""}`;

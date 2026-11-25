@@ -23,6 +23,8 @@
       <xs:element name="side_effects" type="SideEffectsType"/>
       <xs:element name="interactions" type="InteractionsType"/>
       <xs:element name="dublin_core" type="DublinCoreType"/>
+      <xs:element name="farmaplus_profile" type="FarmaplusProfileType" minOccurs="0"/>
+      <xs:element name="external_links" type="ExternalLinksType" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 
@@ -110,6 +112,28 @@
       <xs:element name="dc_publisher" type="NonEmptyString"/>
       <xs:element name="dc_date" type="xs:date"/>
       <xs:element name="dc_language" type="NonEmptyString"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="FarmaplusProfileType">
+    <xs:sequence>
+      <xs:element name="drug_category" type="NonEmptyString"/>
+      <xs:element name="dosage_form" type="NonEmptyString"/>
+      <xs:element name="packaging" type="NonEmptyString"/>
+      <xs:element name="het_price_idr" type="xs:nonNegativeInteger"/>
+      <xs:element name="requires_prescription" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ExternalLinksType">
+    <xs:sequence>
+      <xs:element name="dbpedia_uri" type="NonEmptyString"/>
+      <xs:element name="drugbank_id" type="NonEmptyString"/>
+      <xs:element name="drugbank_url" type="NonEmptyString"/>
+      <xs:element name="atc_code" type="NonEmptyString"/>
+      <xs:element name="cas_number" type="NonEmptyString"/>
+      <xs:element name="bioavailability" type="NonEmptyString"/>
+      <xs:element name="elimination_half_life" type="NonEmptyString"/>
     </xs:sequence>
   </xs:complexType>
 

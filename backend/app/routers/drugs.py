@@ -10,6 +10,8 @@ from app.schemas.drug import (
     DrugDetail,
     DrugSearchItem,
     DublinCoreMetadata,
+    ExternalLinkedData,
+    FarmaplusProfile,
     HealthData,
     RelatedDrugItem,
     RelatedDrugs,
@@ -88,6 +90,26 @@ async def health_check() -> SparqlAPIResponse:
     )
 
 
+def _parse_int(value: str | None) -> int | None:
+    if not value:
+        return None
+    try:
+        return int(float(value))
+    except ValueError:
+        return None
+
+
+def _parse_bool(value: str | None) -> bool | None:
+    if not value:
+        return None
+    low = value.strip().lower()
+    if low in ("true", "1"):
+        return True
+    if low in ("false", "0"):
+        return False
+    return None
+
+
 @router.get("/drugs/search", response_model=SparqlAPIResponse)
 async def search_drugs(
     q: str | None = Query(default=None, description="Nama generik atau nama dagang obat"),
@@ -97,8 +119,11 @@ async def search_drugs(
     active_ingredient: str | None = Query(
         default=None, description="Zat aktif yang terkandung dalam obat"
     ),
+    category: str | None = Query(
+        default=None, description="Golongan obat Farmaplus (Obat Bebas, Obat Bebas Terbatas, Obat Keras)"
+    ),
 ) -> SparqlAPIResponse:
-    """Mencari obat berdasarkan nama generik/dagang, indikasi (skos:altLabel), atau zat aktif."""
+    """Mencari obat berdasarkan nama generik/dagang, indikasi (skos:altLabel), zat aktif, atau golongan obat."""
     filters: list[str] = []
 
     if q:
@@ -123,10 +148,18 @@ async def search_drugs(
             f'FILTER(BOUND(?ingredientLabel) && CONTAINS(LCASE(STR(?ingredientLabel)), LCASE("{safe_ing}")))'
         )
 
+    if category:
+        safe_cat = _escape_sparql_literal(category)
+        filters.append(
+            f'FILTER(BOUND(?drugCategory) && LCASE(STR(?drugCategory)) = LCASE("{safe_cat}"))'
+        )
+
     filter_block = "\n  ".join(filters)
 
     query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT ?obat ?label ?brandName ?ingredientLabel ?indicationLabel ?indicationAltLabel ?therapeuticClass
+SELECT DISTINCT
+  ?obat ?label ?brandName ?ingredientLabel ?indicationLabel ?indicationAltLabel ?therapeuticClass
+  ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription ?atcCode ?drugbankId
 WHERE {{
   ?obat a schema:Drug ;
         rdfs:label ?label .
@@ -145,10 +178,17 @@ WHERE {{
     ?obat obat:termasukKelasTerapi ?classNode .
     OPTIONAL {{ ?classNode rdfs:label ?therapeuticClass . }}
   }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:bentukSediaan ?dosageForm . }}
+  OPTIONAL {{ ?obat obat:kemasan ?packaging . }}
+  OPTIONAL {{ ?obat obat:hargaHET ?hetPrice . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
+  OPTIONAL {{ ?obat obat:drugbankId ?drugbankId . }}
   {filter_block}
 }}
 ORDER BY ?label
-LIMIT 100
+LIMIT 150
 """
 
     try:
@@ -169,6 +209,13 @@ LIMIT 100
                 uri=uri,
                 name=row.get("label", _extract_id(uri)),
                 therapeutic_class=row.get("therapeuticClass") or None,
+                drug_category=row.get("drugCategory") or None,
+                dosage_form=row.get("dosageForm") or None,
+                packaging=row.get("packaging") or None,
+                het_price_idr=_parse_int(row.get("hetPrice")),
+                requires_prescription=_parse_bool(row.get("requiresPrescription")),
+                atc_code=row.get("atcCode") or None,
+                drugbank_id=row.get("drugbankId") or None,
             )
         item = grouped[uri]
         _append_unique(item.brand_names, row.get("brandName"))
@@ -317,6 +364,8 @@ SELECT DISTINCT
   ?adultDose ?childDose ?maxDailyDose ?route
   ?indicationLabel ?sideEffect ?secondarySideEffect
   ?dcTitle ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription
+  ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
+  ?dbpediaUri ?drugbankId ?drugbankUrl ?atcCode ?casNumber ?bioavailability ?halfLife
   ?sameIngDrug ?sameIngLabel
   ?sameClassDrug ?sameClassLabel
   ?interactionDrug ?interactionLabel
@@ -366,6 +415,24 @@ WHERE {{
   OPTIONAL {{ ?obat dc:date ?dcDate . }}
   OPTIONAL {{ ?obat dc:language ?dcLanguage . }}
   OPTIONAL {{ ?obat dc:description ?dcDescription . }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:bentukSediaan ?dosageForm . }}
+  OPTIONAL {{ ?obat obat:kemasan ?packaging . }}
+  OPTIONAL {{ ?obat obat:hargaHET ?hetPrice . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{
+    ?obat owl:sameAs ?dbpediaUri .
+    FILTER(CONTAINS(STR(?dbpediaUri), "dbpedia.org"))
+  }}
+  OPTIONAL {{ ?obat obat:drugbankId ?drugbankId . }}
+  OPTIONAL {{
+    ?obat rdfs:seeAlso ?drugbankUrl .
+    FILTER(CONTAINS(STR(?drugbankUrl), "drugbank.com"))
+  }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
+  OPTIONAL {{ ?obat obat:nomorCAS ?casNumber . }}
+  OPTIONAL {{ ?obat obat:bioavailabilitas ?bioavailability . }}
+  OPTIONAL {{ ?obat obat:waktuParuhEliminasi ?halfLife . }}
   OPTIONAL {{
     ?obat obat:berinteraksiDengan ?interactionDrug .
     OPTIONAL {{ ?interactionDrug rdfs:label ?interactionLabel . }}
@@ -406,6 +473,22 @@ WHERE {{
             language=first.get("dcLanguage") or None,
             description=first.get("dcDescription") or None,
         ),
+        farmaplus_profile=FarmaplusProfile(
+            drug_category=first.get("drugCategory") or None,
+            dosage_form=first.get("dosageForm") or None,
+            packaging=first.get("packaging") or None,
+            het_price_idr=_parse_int(first.get("hetPrice")),
+            requires_prescription=_parse_bool(first.get("requiresPrescription")),
+        ),
+        external_links=ExternalLinkedData(
+            dbpedia_uri=first.get("dbpediaUri") or None,
+            drugbank_id=first.get("drugbankId") or None,
+            drugbank_url=first.get("drugbankUrl") or None,
+            atc_code=first.get("atcCode") or None,
+            cas_number=first.get("casNumber") or None,
+            bioavailability=first.get("bioavailability") or None,
+            elimination_half_life=first.get("halfLife") or None,
+        ),
         related_drugs=RelatedDrugs(),
     )
 
@@ -444,7 +527,7 @@ async def get_drug_jsonld(drug_id: str) -> JSONResponse:
     safe_id = _escape_sparql_literal(drug_id)
 
     query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT ?obat ?label ?brandName ?description ?ingredientLabel ?route ?indicationLabel ?sideEffect ?interactionLabel
+SELECT DISTINCT ?obat ?label ?brandName ?description ?ingredientLabel ?route ?indicationLabel ?sideEffect ?interactionLabel ?dosageForm ?requiresPrescription ?atcCode ?dbpediaUri ?drugbankUrl
 WHERE {{
   ?obat a schema:Drug ;
         rdfs:label ?label .
@@ -461,8 +544,19 @@ WHERE {{
     OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
   }}
   OPTIONAL {{ ?obat obat:rutePemberian ?route . }}
+  OPTIONAL {{ ?obat obat:bentukSediaan ?dosageForm . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
   OPTIONAL {{
-    ?obat obat:memilikiIndikasi ?indNode .
+    ?obat owl:sameAs ?dbpediaUri .
+    FILTER(CONTAINS(STR(?dbpediaUri), "dbpedia.org"))
+  }}
+  OPTIONAL {{
+    ?obat rdfs:seeAlso ?drugbankUrl .
+    FILTER(CONTAINS(STR(?drugbankUrl), "drugbank.com"))
+  }}
+  OPTIONAL {{
+    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
     OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
   }}
   OPTIONAL {{ ?obat obat:efekSamping ?sideEffect . }}
@@ -513,6 +607,26 @@ WHERE {{
         jsonld_payload["activeIngredient"] = ", ".join(ingredients)
     if first.get("route"):
         jsonld_payload["administrationRoute"] = first["route"]
+    if first.get("dosageForm"):
+        jsonld_payload["dosageForm"] = first["dosageForm"]
+    req_rx = _parse_bool(first.get("requiresPrescription"))
+    if req_rx is not None:
+        jsonld_payload["prescriptionStatus"] = (
+            "PrescriptionOnly" if req_rx else "OTC"
+        )
+    if first.get("atcCode"):
+        jsonld_payload["code"] = {
+            "@type": "MedicalCode",
+            "codeValue": first["atcCode"],
+            "codingSystem": "ATC",
+        }
+    same_as_links = [
+        link
+        for link in (first.get("dbpediaUri"), first.get("drugbankUrl"))
+        if link
+    ]
+    if same_as_links:
+        jsonld_payload["sameAs"] = same_as_links
     if indications:
         jsonld_payload["indication"] = [
             {"@type": "MedicalIndication", "name": ind} for ind in indications

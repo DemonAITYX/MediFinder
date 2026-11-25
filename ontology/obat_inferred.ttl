@@ -83,9 +83,6 @@ xsd:anyURI a rdfs:Datatype ;
 xsd:base64Binary a rdfs:Datatype ;
     owl:sameAs xsd:base64Binary .
 
-xsd:boolean a rdfs:Datatype ;
-    owl:sameAs xsd:boolean .
-
 xsd:byte a rdfs:Datatype ;
     owl:sameAs xsd:byte .
 
@@ -98,9 +95,6 @@ xsd:dateTime a rdfs:Datatype ;
 xsd:dateTimeStamp a rdfs:Datatype ;
     owl:sameAs xsd:dateTimeStamp .
 
-xsd:decimal a rdfs:Datatype ;
-    owl:sameAs xsd:decimal .
-
 xsd:double a rdfs:Datatype ;
     owl:sameAs xsd:double .
 
@@ -112,9 +106,6 @@ xsd:hexBinary a rdfs:Datatype ;
 
 xsd:int a rdfs:Datatype ;
     owl:sameAs xsd:int .
-
-xsd:integer a rdfs:Datatype ;
-    owl:sameAs xsd:integer .
 
 xsd:language a rdfs:Datatype ;
     owl:sameAs xsd:language .
@@ -163,6 +154,8 @@ owl:backwardCompatibleWith a owl:AnnotationProperty ;
 
 owl:deprecated a owl:AnnotationProperty ;
     owl:sameAs owl:deprecated .
+
+owl:disjointWith owl:sameAs owl:disjointWith .
 
 owl:equivalentClass owl:sameAs owl:equivalentClass .
 
@@ -792,11 +785,73 @@ data:zat_warfarin a obat:Obat,
     obat:berinteraksiDengan data:paracetamol-500mg ;
     owl:sameAs data:zat_warfarin .
 
+xsd:boolean a rdfs:Datatype ;
+    owl:disjointWith xsd:decimal ;
+    owl:sameAs xsd:boolean .
+
+xsd:decimal a rdfs:Datatype ;
+    owl:sameAs xsd:decimal .
+
+xsd:integer a rdfs:Datatype ;
+    owl:sameAs xsd:integer .
+
 owl:Ontology owl:sameAs owl:Ontology .
 
 owl:TransitiveProperty owl:sameAs owl:TransitiveProperty .
 
 skos:ConceptScheme owl:sameAs skos:ConceptScheme .
+
+<https://go.drugbank.com/drugs/DB00177> owl:sameAs <https://go.drugbank.com/drugs/DB00177> .
+
+<https://go.drugbank.com/drugs/DB00207> owl:sameAs <https://go.drugbank.com/drugs/DB00207> .
+
+<https://go.drugbank.com/drugs/DB00222> owl:sameAs <https://go.drugbank.com/drugs/DB00222> .
+
+<https://go.drugbank.com/drugs/DB00331> owl:sameAs <https://go.drugbank.com/drugs/DB00331> .
+
+<https://go.drugbank.com/drugs/DB00338> owl:sameAs <https://go.drugbank.com/drugs/DB00338> .
+
+<https://go.drugbank.com/drugs/DB00341> owl:sameAs <https://go.drugbank.com/drugs/DB00341> .
+
+<https://go.drugbank.com/drugs/DB00381> owl:sameAs <https://go.drugbank.com/drugs/DB00381> .
+
+<https://go.drugbank.com/drugs/DB00448> owl:sameAs <https://go.drugbank.com/drugs/DB00448> .
+
+<https://go.drugbank.com/drugs/DB00455> owl:sameAs <https://go.drugbank.com/drugs/DB00455> .
+
+<https://go.drugbank.com/drugs/DB00537> owl:sameAs <https://go.drugbank.com/drugs/DB00537> .
+
+<https://go.drugbank.com/drugs/DB00586> owl:sameAs <https://go.drugbank.com/drugs/DB00586> .
+
+<https://go.drugbank.com/drugs/DB00612> owl:sameAs <https://go.drugbank.com/drugs/DB00612> .
+
+<https://go.drugbank.com/drugs/DB00695> owl:sameAs <https://go.drugbank.com/drugs/DB00695> .
+
+<https://go.drugbank.com/drugs/DB00784> owl:sameAs <https://go.drugbank.com/drugs/DB00784> .
+
+<https://go.drugbank.com/drugs/DB01016> owl:sameAs <https://go.drugbank.com/drugs/DB01016> .
+
+<https://go.drugbank.com/drugs/DB01050> owl:sameAs <https://go.drugbank.com/drugs/DB01050> .
+
+<https://go.drugbank.com/drugs/DB01114> owl:sameAs <https://go.drugbank.com/drugs/DB01114> .
+
+<https://go.drugbank.com/drugs/DB01140> owl:sameAs <https://go.drugbank.com/drugs/DB01140> .
+
+<https://go.drugbank.com/drugs/DB01197> owl:sameAs <https://go.drugbank.com/drugs/DB01197> .
+
+<https://go.drugbank.com/drugs/DB01261> owl:sameAs <https://go.drugbank.com/drugs/DB01261> .
+
+<https://go.drugbank.com/drugs/DB06723> owl:sameAs <https://go.drugbank.com/drugs/DB06723> .
+
+obat:bentukSediaan a owl:DatatypeProperty ;
+    rdfs:label "bentuk sediaan"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:bentukSediaan ;
+    owl:equivalentProperty obat:bentukSediaan ;
+    owl:sameAs obat:bentukSediaan .
 
 obat:berinteraksiDengan a owl:ObjectProperty,
         owl:SymmetricProperty ;
@@ -810,6 +865,16 @@ obat:berinteraksiDengan a owl:ObjectProperty,
     rdfs:subPropertyOf obat:berinteraksiDengan ;
     owl:equivalentProperty obat:berinteraksiDengan ;
     owl:sameAs obat:berinteraksiDengan .
+
+obat:bioavailabilitas a owl:DatatypeProperty ;
+    rdfs:label "bioavailabilitas (DBpedia)"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:bioavailabilitas ;
+    owl:equivalentProperty obat:bioavailabilitas ;
+    owl:sameAs obat:bioavailabilitas .
 
 obat:catatanInteraksi a owl:DatatypeProperty ;
     rdfs:label "catatan interaksi"@id ;
@@ -851,6 +916,16 @@ obat:dosisMaksimalHarian a owl:DatatypeProperty ;
     owl:equivalentProperty obat:dosisMaksimalHarian ;
     owl:sameAs obat:dosisMaksimalHarian .
 
+obat:drugbankId a owl:DatatypeProperty ;
+    rdfs:label "DrugBank ID"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:drugbankId ;
+    owl:equivalentProperty obat:drugbankId ;
+    owl:sameAs obat:drugbankId .
+
 obat:efekSamping a owl:DatatypeProperty ;
     rdfs:label "efek samping"@id ;
     rdfs:domain obat:Obat,
@@ -880,6 +955,26 @@ obat:frekuensiEfekSamping a owl:DatatypeProperty ;
     owl:equivalentProperty obat:frekuensiEfekSamping ;
     owl:sameAs obat:frekuensiEfekSamping .
 
+obat:golonganObat a owl:DatatypeProperty ;
+    rdfs:label "golongan obat (Farmaplus Kemenkes)"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:golonganObat ;
+    owl:equivalentProperty obat:golonganObat ;
+    owl:sameAs obat:golonganObat .
+
+obat:hargaHET a owl:DatatypeProperty ;
+    rdfs:label "harga eceran tertinggi (IDR)"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf obat:hargaHET ;
+    owl:equivalentProperty obat:hargaHET ;
+    owl:sameAs obat:hargaHET .
+
 obat:kekuatanZatAktif a owl:DatatypeProperty ;
     rdfs:label "kekuatan zat aktif"@id ;
     rdfs:domain obat:ZatAktif,
@@ -889,6 +984,26 @@ obat:kekuatanZatAktif a owl:DatatypeProperty ;
     rdfs:subPropertyOf obat:kekuatanZatAktif ;
     owl:equivalentProperty obat:kekuatanZatAktif ;
     owl:sameAs obat:kekuatanZatAktif .
+
+obat:kemasan a owl:DatatypeProperty ;
+    rdfs:label "kemasan obat"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:kemasan ;
+    owl:equivalentProperty obat:kemasan ;
+    owl:sameAs obat:kemasan .
+
+obat:kodeATC a owl:DatatypeProperty ;
+    rdfs:label "kode klasifikasi ATC"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:kodeATC ;
+    owl:equivalentProperty obat:kodeATC ;
+    owl:sameAs obat:kodeATC .
 
 obat:memilikiEfekSamaDengan a owl:ObjectProperty,
         owl:SymmetricProperty,
@@ -937,6 +1052,16 @@ obat:namaDagang a owl:DatatypeProperty ;
     owl:equivalentProperty obat:namaDagang ;
     owl:sameAs obat:namaDagang .
 
+obat:nomorCAS a owl:DatatypeProperty ;
+    rdfs:label "nomor registrasi CAS"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:nomorCAS ;
+    owl:equivalentProperty obat:nomorCAS ;
+    owl:sameAs obat:nomorCAS .
+
 obat:rutePemberian a owl:DatatypeProperty ;
     rdfs:label "rute pemberian"@id ;
     rdfs:domain obat:Obat,
@@ -958,6 +1083,26 @@ obat:termasukKelasTerapi a owl:ObjectProperty ;
     rdfs:subPropertyOf obat:termasukKelasTerapi ;
     owl:equivalentProperty obat:termasukKelasTerapi ;
     owl:sameAs obat:termasukKelasTerapi .
+
+obat:wajibResep a owl:DatatypeProperty ;
+    rdfs:label "wajib resep dokter"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf obat:wajibResep ;
+    owl:equivalentProperty obat:wajibResep ;
+    owl:sameAs obat:wajibResep .
+
+obat:waktuParuhEliminasi a owl:DatatypeProperty ;
+    rdfs:label "waktu paruh eliminasi (DBpedia)"@id ;
+    rdfs:domain obat:Obat,
+        owl:Thing,
+        schema:Drug ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf obat:waktuParuhEliminasi ;
+    owl:equivalentProperty obat:waktuParuhEliminasi ;
+    owl:sameAs obat:waktuParuhEliminasi .
 
 data:efek_hiperkalemia a obat:EfekSamping,
         owl:Thing ;
@@ -1143,13 +1288,20 @@ data:sitagliptin-100mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Sitagliptin"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:glimepiride-2mg ;
+    obat:bioavailabilitas "87.0" ;
     obat:catatanInteraksi "Glimepiride (Ringan): Kombinasi dengan sulfonilurea dapat meningkatkan risiko hipoglikemia; pertimbangkan penyesuaian dosis sulfonilurea." ;
     obat:dosisAnak "Belum direkomendasikan untuk pasien di bawah 18 tahun" ;
     obat:dosisDewasa "100 mg sekali sehari dengan atau tanpa makanan" ;
     obat:dosisMaksimalHarian "100 mg per hari" ;
+    obat:drugbankId "DB01261" ;
     obat:efekSamping "Nasofaringitis atau sakit kepala ringan" ;
     obat:efekSampingSekunder "Pankreatitis akut" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 165000 ;
+    obat:kemasan "Blister @ 14 Tablet" ;
+    obat:kodeATC "A10BH01" ;
     obat:memilikiEfekSamping data:efek_nasofaringitis-atau-sakit-kepala-ringan,
         data:efek_pankreatitis-akut ;
     obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2 ;
@@ -1157,14 +1309,19 @@ data:sitagliptin-100mg a obat:Obat,
     obat:mengobatiPenyakit data:penyakit_diabetes-melitus-tipe-2 ;
     obat:namaDagang "Januvia",
         "Sitagliptin Generik" ;
+    obat:nomorCAS "486460-32-6" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antidiabetes-dpp-4-inhibitor ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "50400.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Sitagliptin 100 mg"@id ;
-    owl:sameAs data:sitagliptin-100mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01261> ;
+    owl:sameAs <http://dbpedia.org/resource/Sitagliptin>,
+        data:sitagliptin-100mg ;
     schema:description "Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan."@id .
 
 data:zat_aluminium-hidroksida-antasida a obat:Obat,
@@ -1217,6 +1374,10 @@ owl:Nothing a owl:Class ;
 
 owl:SymmetricProperty owl:sameAs owl:SymmetricProperty .
 
+<https://go.drugbank.com/drugs/DB00316> owl:sameAs <https://go.drugbank.com/drugs/DB00316> .
+
+<https://go.drugbank.com/drugs/DB01060> owl:sameAs <https://go.drugbank.com/drugs/DB01060> .
+
 obat:diobatiOleh a owl:ObjectProperty ;
     rdfs:label "diobati oleh"@id ;
     rdfs:domain obat:Penyakit,
@@ -1262,13 +1423,20 @@ data:metformin-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Metformin"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:furosemide-40mg ;
+    obat:bioavailabilitas "50.0" ;
     obat:catatanInteraksi "Furosemide (Sedang): Furosemide meningkatkan konsentrasi plasma metformin dan risiko asidosis laktat bila fungsi ginjal terganggu." ;
     obat:dosisAnak "500 mg 2 kali sehari (usia >= 10 tahun sesuai resep dokter)" ;
     obat:dosisDewasa "500 mg 2 kali sehari bersama atau sesudah makan" ;
     obat:dosisMaksimalHarian "2550 mg per hari" ;
+    obat:drugbankId "DB00331" ;
     obat:efekSamping "Mual, kembung, atau diare pada awal terapi" ;
     obat:efekSampingSekunder "Asidosis laktat pada gangguan ginjal berat" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 4500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "A10BA02" ;
     obat:memilikiEfekSamping data:efek_asidosis-laktat-pada-gangguan-ginjal-berat,
         data:efek_mual-kembung-atau-diare-pada-awal-terapi ;
     obat:memilikiIndikasi data:penyakit_diabetes-melitus-tipe-2,
@@ -1280,28 +1448,40 @@ data:metformin-500mg a obat:Obat,
         "Glucophage",
         "Glumin",
         "Nevox" ;
+    obat:nomorCAS "1115-70-4" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antidiabetes-biguanide ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-31320.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Metformin 500 mg"@id ;
-    owl:sameAs data:metformin-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00331> ;
+    owl:sameAs <http://dbpedia.org/resource/Metformin>,
+        data:metformin-500mg ;
     schema:description "Obat lini pertama diabetes melitus tipe 2 yang menurunkan produksi glukosa hati dan meningkatkan sensitivitas insulin."@id .
 
 data:amlodipine-5mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Amlodipine"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:bisoprolol-5mg,
         data:zat_simvastatin ;
+    obat:bioavailabilitas "64.0" ;
     obat:catatanInteraksi "Simvastatin (Sedang): Amlodipine meningkatkan paparan simvastatin; dosis simvastatin dibatasi maksimal 20 mg/hari." ;
     obat:dosisAnak "2.5-5 mg sekali sehari (usia 6-17 tahun sesuai resep dokter)" ;
     obat:dosisDewasa "5 mg sekali sehari, dapat ditingkatkan menjadi 10 mg sekali sehari" ;
     obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:drugbankId "DB00381" ;
     obat:efekSamping "Edema perifer (bengkak pergelangan kaki)" ;
     obat:efekSampingSekunder "Wajah terasa hangat (flushing) dan pusing" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 5000 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "8.0CA01" ;
     obat:memilikiEfekSamping data:efek_edema-perifer-bengkak-pergelangan-kaki,
         data:efek_wajah-terasa-hangat-flushing-dan-pusing ;
     obat:memilikiIndikasi data:penyakit_angina-pektoris-stabil,
@@ -1313,27 +1493,39 @@ data:amlodipine-5mg a obat:Obat,
         "Intervask",
         "Norvasc",
         "Tensivask" ;
+    obat:nomorCAS "88150-42-9" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihipertensi-calcium-channel-blocker ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-180000.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Amlodipine 5 mg"@id ;
-    owl:sameAs data:amlodipine-5mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00381> ;
+    owl:sameAs <http://dbpedia.org/resource/Amlodipine>,
+        data:amlodipine-5mg ;
     schema:description "Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina."@id .
 
 data:antasida-doen a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Aluminium Hidroksida + Magnesium Hidroksida"@id ;
+    obat:bentukSediaan "Tablet Kunyah" ;
     obat:berinteraksiDengan data:ciprofloxacin-500mg ;
+    obat:bioavailabilitas "Data farmakokinetik tersedia pada referensi DrugBank" ;
     obat:catatanInteraksi "Ciprofloxacin (Berat): Menghambat penyerapan ciprofloxacin secara signifikan melalui pembentukan kompleks kelat di saluran cerna." ;
     obat:dosisAnak "0.5-1 tablet kunyah bila perlu (usia 6-12 tahun)" ;
     obat:dosisDewasa "1-2 tablet kunyah 1 jam setelah makan dan sebelum tidur" ;
     obat:dosisMaksimalHarian "8 tablet kunyah per hari" ;
+    obat:drugbankId "DB06723" ;
     obat:efekSamping "Konstipasi (dari aluminium) atau diare ringan (dari magnesium)" ;
     obat:efekSampingSekunder "Rasa berkapur di mulut" ;
+    obat:golonganObat "Obat Bebas" ;
+    obat:hargaHET 3500 ;
+    obat:kemasan "Strip @ 10 Tablet Kunyah" ;
+    obat:kodeATC "A02AD01" ;
     obat:memilikiEfekSamping data:efek_konstipasi-dari-aluminium-atau-diare-ringan-dari-magnesium,
         data:efek_rasa-berkapur-di-mulut ;
     obat:memilikiIndikasi data:penyakit_dispepsia-asam,
@@ -1348,27 +1540,39 @@ data:antasida-doen a obat:Obat,
         "Mylanta",
         "Polysilane",
         "Promag" ;
+    obat:nomorCAS "21645-51-2" ;
     obat:rutePemberian "Oral (Dikunyah)" ;
     obat:termasukKelasTerapi data:kelas_obat-lambung-antasida ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "Lihat profil farmakokinetik DrugBank" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Antasida DOEN"@id ;
-    owl:sameAs data:antasida-doen ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB06723> ;
+    owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide>,
+        data:antasida-doen ;
     schema:description "Kombinasi antasida yang bekerja langsung menetralkan asam lambung berlebih untuk meredakan nyeri ulu hati dan maag dengan cepat."@id .
 
 data:cefadroxil-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Cefadroxil"@id ;
+    obat:bentukSediaan "Kapsul" ;
     obat:berinteraksiDengan data:furosemide-40mg ;
+    obat:bioavailabilitas "Data farmakokinetik tersedia pada referensi DrugBank" ;
     obat:catatanInteraksi "Furosemide (Sedang): Kombinasi sefalosporin dosis tinggi dan diuretik kuat berpotensi meningkatkan risiko nefrotoksisitas." ;
     obat:dosisAnak "30 mg/kgBB/hari dibagi setiap 12 jam" ;
     obat:dosisDewasa "500-1000 mg setiap 12 jam" ;
     obat:dosisMaksimalHarian "4000 mg per hari" ;
+    obat:drugbankId "DB01140" ;
     obat:efekSamping "Mual dan diare ringan" ;
     obat:efekSampingSekunder "Reaksi alergi kulit" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 14500 ;
+    obat:kemasan "Strip @ 10 Kapsul" ;
+    obat:kodeATC "J01DB05" ;
     obat:memilikiEfekSamping data:efek_mual-dan-diare-ringan,
         data:efek_reaksi-alergi-kulit ;
     obat:memilikiIndikasi data:penyakit_faringitis-bakterial,
@@ -1382,27 +1586,39 @@ data:cefadroxil-500mg a obat:Obat,
         "Lapicef",
         "Longcef",
         "Staforin" ;
+    obat:nomorCAS "66592-87-8" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antibiotik-sefalosporin ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "5400.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Cefadroxil 500 mg"@id ;
-    owl:sameAs data:cefadroxil-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01140> ;
+    owl:sameAs <http://dbpedia.org/resource/Cefadroxil>,
+        data:cefadroxil-500mg ;
     schema:description "Antibiotik sefalosporin generasi pertama yang efektif terhadap bakteri Gram-positif penyebab infeksi tenggorokan, kulit, dan saluran kemih."@id .
 
 data:chlorpheniramine-4mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Chlorpheniramine Maleate"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:cetirizine-10mg ;
+    obat:bioavailabilitas "25.0" ;
     obat:catatanInteraksi "Cetirizine (Sedang): Penggunaan ganda antihistamin meningkatkan efek antikolinergik dan sedasi tanpa manfaat klinis tambahan." ;
     obat:dosisAnak "1-2 mg setiap 4-6 jam (sesuai kelompok usia anak)" ;
     obat:dosisDewasa "4 mg setiap 4-6 jam" ;
     obat:dosisMaksimalHarian "24 mg per hari (dewasa)" ;
+    obat:drugbankId "DB01114" ;
     obat:efekSamping "Mengantuk berat" ;
     obat:efekSampingSekunder "Mulut kering dan pandangan kabur ringan" ;
+    obat:golonganObat "Obat Bebas Terbatas" ;
+    obat:hargaHET 3500 ;
+    obat:kemasan "Strip @ 12 Tablet" ;
+    obat:kodeATC "R06AB04" ;
     obat:memilikiEfekSamping data:efek_mengantuk-berat,
         data:efek_mulut-kering-dan-pandangan-kabur-ringan ;
     obat:memilikiIndikasi data:penyakit_gatal-alergi,
@@ -1415,27 +1631,39 @@ data:chlorpheniramine-4mg a obat:Obat,
     obat:namaDagang "Alleron",
         "CTM",
         "Pehachlor" ;
+    obat:nomorCAS "132-22-9" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihistamin-generasi-pertama ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "-156240.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Chlorpheniramine Maleate 4 mg"@id ;
-    owl:sameAs data:chlorpheniramine-4mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01114> ;
+    owl:sameAs <http://dbpedia.org/resource/Chlorphenamine>,
+        data:chlorpheniramine-4mg ;
     schema:description "Antihistamin klasik yang efektif meredakan bersin, pilek alergi, dan gatal, namun memiliki efek sedasi cukup kuat."@id .
 
 data:glibenclamide-5mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Glibenclamide"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:bisoprolol-5mg ;
+    obat:bioavailabilitas "Data farmakokinetik tersedia pada referensi DrugBank" ;
     obat:catatanInteraksi "Bisoprolol (Sedang): Beta-blocker dapat menutupi gejala takikardia akibat hipoglikemia." ;
     obat:dosisAnak "Tidak dianjurkan untuk anak-anak" ;
     obat:dosisDewasa "2.5-5 mg sekali sehari bersama sarapan" ;
     obat:dosisMaksimalHarian "15 mg per hari" ;
+    obat:drugbankId "DB01016" ;
     obat:efekSamping "Hipoglikemia berkepanjangan (terutama pada lansia)" ;
     obat:efekSampingSekunder "Mual ringan" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 4000 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "A10BB01" ;
     obat:memilikiEfekSamaDengan data:glibenclamide-5mg,
         data:glimepiride-2mg ;
     obat:memilikiEfekSamping data:efek_hipoglikemia-berkepanjangan-terutama-pada-lansia,
@@ -1447,14 +1675,19 @@ data:glibenclamide-5mg a obat:Obat,
         "Daonil",
         "Prodiabet",
         "Renabetic" ;
+    obat:nomorCAS "10238-21-8" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antidiabetes-sulfonilurea ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "36000.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Glibenclamide 5 mg"@id ;
-    owl:sameAs data:glibenclamide-5mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01016> ;
+    owl:sameAs <http://dbpedia.org/resource/Glibenclamide>,
+        data:glibenclamide-5mg ;
     schema:description "Sulfonilurea kerja panjang untuk menurunkan kadar gula darah pada pasien diabetes melitus tipe 2."@id .
 
 data:penyakit_angina-pektoris-stabil a obat:Penyakit,
@@ -1568,14 +1801,21 @@ data:valsartan-80mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Valsartan"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:captopril-25mg,
         data:natrium-diklofenak-50mg ;
+    obat:bioavailabilitas "25.0" ;
     obat:catatanInteraksi "Captopril (Berat): Kombinasi ARB dan ACE inhibitor meningkatkan risiko hiperkalemia dan gangguan ginjal." ;
     obat:dosisAnak "1.3 mg/kgBB sekali sehari (usia 6-16 tahun sesuai resep dokter)" ;
     obat:dosisDewasa "80 mg sekali sehari" ;
     obat:dosisMaksimalHarian "320 mg per hari" ;
+    obat:drugbankId "DB00177" ;
     obat:efekSamping "Pusing ringan" ;
     obat:efekSampingSekunder "Hiperkalemia" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 24000 ;
+    obat:kemasan "Blister @ 10 Tablet" ;
+    obat:kodeATC "9.0CA03" ;
     obat:memilikiEfekSamping data:efek_hiperkalemia,
         data:efek_pusing-ringan ;
     obat:memilikiIndikasi data:penyakit_gagal-jantung-kongestif,
@@ -1586,27 +1826,39 @@ data:valsartan-80mg a obat:Obat,
     obat:namaDagang "Diovan",
         "Valesco",
         "Valsartan Novell" ;
+    obat:nomorCAS "137862-53-4" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihipertensi-angiotensin-ii-receptor-blocker ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "21600.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Valsartan 80 mg"@id ;
-    owl:sameAs data:valsartan-80mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00177> ;
+    owl:sameAs <http://dbpedia.org/resource/Valsartan>,
+        data:valsartan-80mg ;
     schema:description "Antagonis reseptor angiotensin II (ARB) selektif yang menurunkan tekanan darah tanpa memicu batuk kering akibat bradikinin."@id .
 
 data:azithromycin-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Azithromycin"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:zat_aluminium-hidroksida-antasida ;
+    obat:bioavailabilitas "38.0" ;
     obat:catatanInteraksi "Aluminium Hidroksida (Antasida) (Ringan): Antasida menurunkan kadar puncak serum azithromycin; beri jeda minimal 2 jam." ;
     obat:dosisAnak "10 mg/kgBB sekali sehari selama 3 hari" ;
     obat:dosisDewasa "500 mg sekali sehari selama 3 hari" ;
     obat:dosisMaksimalHarian "500 mg per hari (regimen standar)" ;
+    obat:drugbankId "DB00207" ;
     obat:efekSamping "Diare dan nyeri perut" ;
     obat:efekSampingSekunder "Perpanjangan interval QT" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 38000 ;
+    obat:kemasan "Strip @ 6 Tablet" ;
+    obat:kodeATC "J01FA10" ;
     obat:memilikiEfekSamping data:efek_diare-dan-nyeri-perut,
         data:efek_perpanjangan-interval-qt ;
     obat:memilikiIndikasi data:penyakit_infeksi-kulit,
@@ -1622,28 +1874,40 @@ data:azithromycin-500mg a obat:Obat,
         "Mezatrin",
         "Zibramax",
         "Zithromax" ;
+    obat:nomorCAS "83905-01-5" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antibiotik-makrolida ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "244800.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Azithromycin 500 mg"@id ;
-    owl:sameAs data:azithromycin-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00207> ;
+    owl:sameAs <http://dbpedia.org/resource/Azithromycin>,
+        data:azithromycin-500mg ;
     schema:description "Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S."@id .
 
 data:bisoprolol-5mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Bisoprolol"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:amlodipine-5mg,
         data:glibenclamide-5mg ;
+    obat:bioavailabilitas ">90%" ;
     obat:catatanInteraksi "Amlodipine (Ringan): Efek aditif penurunan tekanan darah; umumnya aman bila dipantau dokter." ;
     obat:dosisAnak "Belum ditetapkan keamanan dan efikasinya secara rutin pada anak" ;
     obat:dosisDewasa "2.5-5 mg sekali sehari pada pagi hari" ;
     obat:dosisMaksimalHarian "20 mg per hari" ;
+    obat:drugbankId "DB00612" ;
     obat:efekSamping "Bradikardia (denyut jantung lambat)" ;
     obat:efekSampingSekunder "Kelelahan dan ekstremitas dingin" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 9000 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "7.0AB07" ;
     obat:memilikiEfekSamping data:efek_bradikardia-denyut-jantung-lambat,
         data:efek_kelelahan-dan-ekstremitas-dingin ;
     obat:memilikiIndikasi data:penyakit_angina-pektoris-stabil,
@@ -1657,30 +1921,42 @@ data:bisoprolol-5mg a obat:Obat,
         "Concor",
         "Hapsen",
         "Maintate" ;
+    obat:nomorCAS "66722-44-9" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihipertensi-beta-blocker-kardioselektif ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-43200.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Bisoprolol 5 mg"@id ;
-    owl:sameAs data:bisoprolol-5mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00612> ;
+    owl:sameAs <http://dbpedia.org/resource/Bisoprolol>,
+        data:bisoprolol-5mg ;
     schema:description "Penghambat reseptor beta-1 kardioselektif yang memperlambat denyut jantung dan menurunkan tekanan darah."@id .
 
 data:captopril-25mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Captopril"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:ibuprofen-400mg,
         data:valsartan-80mg ;
+    obat:bioavailabilitas "70.0" ;
     obat:catatanInteraksi "Ibuprofen (Sedang): Mengurangi efektivitas antihipertensi captopril dan berisiko menurunkan fungsi ginjal.",
         "Valsartan (Berat): Blokade ganda sistem renin-angiotensin meningkatkan risiko hipotensi, hiperkalemia, dan gagal ginjal." ;
     obat:dosisAnak "0.3 mg/kgBB setiap 8 jam (di bawah pengawasan spesialis)" ;
     obat:dosisDewasa "12.5-25 mg 2-3 kali sehari 1 jam sebelum makan" ;
     obat:dosisMaksimalHarian "150 mg per hari" ;
+    obat:drugbankId "DB01197" ;
     obat:efekSamping "Batuk kering persisten" ;
     obat:efekSampingSekunder "Hiperkalemia",
         "Hipotensi ortostatik atau pusing" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 4000 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "9.0AA01" ;
     obat:memilikiEfekSamping data:efek_batuk-kering-persisten,
         data:efek_hiperkalemia,
         data:efek_hipotensi-ortostatik-atau-pusing ;
@@ -1695,28 +1971,40 @@ data:captopril-25mg a obat:Obat,
         "Dexacap",
         "Farmoten",
         "Tensicap" ;
+    obat:nomorCAS "62571-86-2" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihipertensi-ace-inhibitor ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "6840.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Captopril 25 mg"@id ;
-    owl:sameAs data:captopril-25mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01197> ;
+    owl:sameAs <http://dbpedia.org/resource/Captopril>,
+        data:captopril-25mg ;
     schema:description "Penghambat Angiotensin-Converting Enzyme (ACE) yang menurunkan tekanan darah dan beban kerja jantung."@id .
 
 data:glimepiride-2mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Glimepiride"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:ciprofloxacin-500mg,
         data:sitagliptin-100mg ;
+    obat:bioavailabilitas "100.0" ;
     obat:catatanInteraksi "Ciprofloxacin (Sedang): Fluorokuinolon dapat mengganggu regulasi glukosa darah dan memicu hipoglikemia berat bila digabung dengan sulfonilurea." ;
     obat:dosisAnak "Tidak dianjurkan untuk anak-anak" ;
     obat:dosisDewasa "1-2 mg sekali sehari sebelum atau saat sarapan" ;
     obat:dosisMaksimalHarian "8 mg per hari" ;
+    obat:drugbankId "DB00222" ;
     obat:efekSamping "Hipoglikemia (gula darah terlalu rendah)" ;
     obat:efekSampingSekunder "Peningkatan berat badan ringan" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 8500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "A10BB12" ;
     obat:memilikiEfekSamaDengan data:glibenclamide-5mg,
         data:glimepiride-2mg ;
     obat:memilikiEfekSamping data:efek_hipoglikemia-gula-darah-terlalu-rendah,
@@ -1728,27 +2016,39 @@ data:glimepiride-2mg a obat:Obat,
         "Diaglime",
         "Glucoryl",
         "Metrix" ;
+    obat:nomorCAS "93479-97-1" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antidiabetes-sulfonilurea ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-28800.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Glimepiride 2 mg"@id ;
-    owl:sameAs data:glimepiride-2mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00222> ;
+    owl:sameAs <http://dbpedia.org/resource/Glimepiride>,
+        data:glimepiride-2mg ;
     schema:description "Obat antidiabetes golongan sulfonilurea generasi ketiga yang merangsang sel beta pankreas untuk melepaskan insulin."@id .
 
 data:loratadine-10mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Loratadine"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:zat_ketoconazole ;
+    obat:bioavailabilitas "almost 100%" ;
     obat:catatanInteraksi "Ketoconazole (Ringan): Penghambat CYP3A4 dapat meningkatkan kadar loratadine dalam darah." ;
     obat:dosisAnak "5 mg sekali sehari (usia 2-5 tahun) atau 10 mg sekali sehari (usia >= 6 tahun)" ;
     obat:dosisDewasa "10 mg sekali sehari" ;
     obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:drugbankId "DB00455" ;
     obat:efekSamping "Sakit kepala ringan" ;
     obat:efekSampingSekunder "Kelelahan" ;
+    obat:golonganObat "Obat Bebas Terbatas" ;
+    obat:hargaHET 7000 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "R06AX13" ;
     obat:memilikiEfekSamaDengan data:cetirizine-10mg,
         data:loratadine-10mg ;
     obat:memilikiEfekSamping data:efek_kelelahan,
@@ -1762,29 +2062,41 @@ data:loratadine-10mg a obat:Obat,
         "Claritin",
         "Lohistine",
         "Winatin" ;
+    obat:nomorCAS "79794-75-5" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihistamin-generasi-kedua ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "97200.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Loratadine 10 mg"@id ;
-    owl:sameAs data:loratadine-10mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00455> ;
+    owl:sameAs <http://dbpedia.org/resource/Loratadine>,
+        data:loratadine-10mg ;
     schema:description "Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria."@id .
 
 data:furosemide-40mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Furosemide"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:cefadroxil-500mg,
         data:ibuprofen-400mg,
         data:metformin-500mg ;
+    obat:bioavailabilitas "43.0" ;
     obat:catatanInteraksi "Metformin (Sedang): Furosemide dapat meningkatkan kadar metformin dalam darah dan memengaruhi kontrol gula darah." ;
     obat:dosisAnak "1-2 mg/kgBB dosis tunggal (maksimal 6 mg/kgBB/hari)" ;
     obat:dosisDewasa "20-40 mg sekali sehari pada pagi hari" ;
     obat:dosisMaksimalHarian "600 mg per hari (pada edema berat di bawah pengawasan rumah sakit)" ;
+    obat:drugbankId "DB00695" ;
     obat:efekSamping "Sering buang air kecil dan dehidrasi" ;
     obat:efekSampingSekunder "Hipokalemia (kadar kalium rendah)" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 4500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "3.0CA01" ;
     obat:memilikiEfekSamping data:efek_hipokalemia-kadar-kalium-rendah,
         data:efek_sering-buang-air-kecil-dan-dehidrasi ;
     obat:memilikiIndikasi data:penyakit_edema-paru-atau-perifer,
@@ -1798,27 +2110,39 @@ data:furosemide-40mg a obat:Obat,
         "Impugan",
         "Lasix",
         "Uresix" ;
+    obat:nomorCAS "54-31-9" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_diuretik-kuat-loop-diuretic ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "6000.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Furosemide 40 mg"@id ;
-    owl:sameAs data:furosemide-40mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00695> ;
+    owl:sameAs <http://dbpedia.org/resource/Furosemide>,
+        data:furosemide-40mg ;
     schema:description "Diuretik kuat yang menghambat reabsorpsi natrium dan klorida di lengkung Henle untuk mengatasi retensi cairan dan hipertensi."@id .
 
 data:lansoprazole-30mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Lansoprazole"@id ;
+    obat:bentukSediaan "Kapsul Lepas Tunda" ;
     obat:berinteraksiDengan data:zat_sucralfate ;
+    obat:bioavailabilitas "80.0" ;
     obat:catatanInteraksi "Sucralfate (Sedang): Sucralfate dapat menghambat absorpsi lansoprazole; berikan lansoprazole minimal 30 menit sebelum sucralfate." ;
     obat:dosisAnak "15 mg sekali sehari (berat < 30 kg) atau 30 mg (berat >= 30 kg)" ;
     obat:dosisDewasa "30 mg sekali sehari 30 menit sebelum makan pagi" ;
     obat:dosisMaksimalHarian "60 mg per hari" ;
+    obat:drugbankId "DB00448" ;
     obat:efekSamping "Diare atau konstipasi ringan" ;
     obat:efekSampingSekunder "Pusing ringan" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 14000 ;
+    obat:kemasan "Strip @ 10 Kapsul" ;
+    obat:kodeATC "A02BC03" ;
     obat:memilikiEfekSamaDengan data:lansoprazole-30mg,
         data:omeprazole-20mg ;
     obat:memilikiEfekSamping data:efek_diare-atau-konstipasi-ringan,
@@ -1834,27 +2158,39 @@ data:lansoprazole-30mg a obat:Obat,
         "Lancid",
         "Laz",
         "Prosogan FD" ;
+    obat:nomorCAS "103577-45-3" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_obat-lambung-proton-pump-inhibitor-ppi ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-5400.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Lansoprazole 30 mg"@id ;
-    owl:sameAs data:lansoprazole-30mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00448> ;
+    owl:sameAs <http://dbpedia.org/resource/Lansoprazole>,
+        data:lansoprazole-30mg ;
     schema:description "Penghambat pompa proton dengan onset cepat untuk mengobati penyakit refluks gastroesofageal dan tukak peptik."@id .
 
 data:omeprazole-20mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Omeprazole"@id ;
+    obat:bentukSediaan "Kapsul Lepas Tunda" ;
     obat:berinteraksiDengan data:zat_clopidogrel ;
+    obat:bioavailabilitas "35.0" ;
     obat:catatanInteraksi "Clopidogrel (Berat): Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efek antiplateletnya." ;
     obat:dosisAnak "0.7-1.4 mg/kgBB sekali sehari (maksimal 20 mg/hari)" ;
     obat:dosisDewasa "20 mg sekali sehari 30-60 menit sebelum sarapan" ;
     obat:dosisMaksimalHarian "40 mg per hari (kondisi hipersekresi tertentu)" ;
+    obat:drugbankId "DB00338" ;
     obat:efekSamping "Sakit kepala dan nyeri perut ringan" ;
     obat:efekSampingSekunder "Hipomagnesemia pada penggunaan jangka panjang" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 9000 ;
+    obat:kemasan "Strip @ 10 Kapsul" ;
+    obat:kodeATC "A02BC01" ;
     obat:memilikiEfekSamaDengan data:lansoprazole-30mg,
         data:omeprazole-20mg ;
     obat:memilikiEfekSamping data:efek_hipomagnesemia-pada-penggunaan-jangka-panjang,
@@ -1870,14 +2206,19 @@ data:omeprazole-20mg a obat:Obat,
         "OMZ",
         "Ozid",
         "Pumpitor" ;
+    obat:nomorCAS "73590-58-6" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_obat-lambung-proton-pump-inhibitor-ppi ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-4320.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Omeprazole 20 mg"@id ;
-    owl:sameAs data:omeprazole-20mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00338> ;
+    owl:sameAs <http://dbpedia.org/resource/Omeprazole>,
+        data:omeprazole-20mg ;
     schema:description "Penghambat pompa proton (H+/K+-ATPase) di sel parietal lambung untuk menekan sekresi asam lambung secara maksimal."@id .
 
 data:penyakit_demam a obat:Penyakit,
@@ -1980,13 +2321,20 @@ data:amoxicillin-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Amoxicillin"@id ;
+    obat:bentukSediaan "Kaplet" ;
     obat:berinteraksiDengan data:zat_allopurinol ;
+    obat:bioavailabilitas "Oral: 60%" ;
     obat:catatanInteraksi "Allopurinol (Sedang): Pemberian bersamaan meningkatkan insiden ruam kulit alergi." ;
     obat:dosisAnak "25-50 mg/kgBB/hari dibagi setiap 8 jam" ;
     obat:dosisDewasa "500 mg setiap 8 jam" ;
     obat:dosisMaksimalHarian "3000 mg per hari" ;
+    obat:drugbankId "DB01060" ;
     obat:efekSamping "Diare ringan atau mual" ;
     obat:efekSampingSekunder "Ruam kulit hipersensitivitas" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 7500 ;
+    obat:kemasan "Strip @ 10 Kaplet" ;
+    obat:kodeATC "J01CA04" ;
     obat:memilikiEfekSamaDengan data:amoxicillin-500mg,
         data:amoxicillin-clavulanate-625mg ;
     obat:memilikiEfekSamping data:efek_diare-ringan-atau-mual,
@@ -2004,27 +2352,39 @@ data:amoxicillin-500mg a obat:Obat,
         "Kalmoxillin",
         "Topcillin",
         "Yusimox" ;
+    obat:nomorCAS "26787-78-0" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antibiotik-penisilin ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "3678.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Amoxicillin 500 mg"@id ;
-    owl:sameAs data:amoxicillin-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01060> ;
+    owl:sameAs <http://dbpedia.org/resource/Amoxicillin>,
+        data:amoxicillin-500mg ;
     schema:description "Antibiotik beta-laktam spektrum luas golongan aminopenisilin yang menghambat sintesis dinding sel bakteri."@id .
 
 data:amoxicillin-clavulanate-625mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Amoxicillin + Asam Klavulanat"@id ;
+    obat:bentukSediaan "Kaplet Salut Selaput" ;
     obat:berinteraksiDengan data:zat_metotreksat ;
+    obat:bioavailabilitas "Data farmakokinetik tersedia pada referensi DrugBank" ;
     obat:catatanInteraksi "Metotreksat (Sedang): Penisilin dapat mengurangi klirens ginjal metotreksat dan meningkatkan toksisitasnya." ;
     obat:dosisAnak "25-45 mg/kgBB/hari (berdasarkan komponen amoxicillin) dibagi setiap 12 jam" ;
     obat:dosisDewasa "625 mg setiap 8 jam pada awal makan" ;
     obat:dosisMaksimalHarian "1875 mg kombinasi per hari" ;
+    obat:drugbankId "DB01060" ;
     obat:efekSamping "Diare dan kram perut" ;
     obat:efekSampingSekunder "Kandidiasis mukokutan" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 54000 ;
+    obat:kemasan "Strip @ 6 Kaplet" ;
+    obat:kodeATC "J01CR02" ;
     obat:memilikiEfekSamaDengan data:amoxicillin-500mg,
         data:amoxicillin-clavulanate-625mg ;
     obat:memilikiEfekSamping data:efek_diare-dan-kram-perut,
@@ -2043,28 +2403,40 @@ data:amoxicillin-clavulanate-625mg a obat:Obat,
         "Claneksi",
         "Co-Amoxiclav",
         "Dexyclav" ;
+    obat:nomorCAS "74428-36-7" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antibiotik-penisilin ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "Lihat profil farmakokinetik DrugBank" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id ;
-    owl:sameAs data:amoxicillin-clavulanate-625mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01060> ;
+    owl:sameAs <http://dbpedia.org/resource/Amoxicillin/clavulanic_acid>,
+        data:amoxicillin-clavulanate-625mg ;
     schema:description "Kombinasi amoxicillin dan penghambat beta-laktamase asam klavulanat untuk mengatasi bakteri penghasil beta-laktamase."@id .
 
 data:cetirizine-10mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Cetirizine"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:chlorpheniramine-4mg,
         data:zat_etanol-alkohol ;
+    obat:bioavailabilitas "Well-absorbed" ;
     obat:catatanInteraksi "Etanol (Alkohol) (Sedang): Dapat memperkuat efek depresi sistem saraf pusat dan rasa kantuk." ;
     obat:dosisAnak "5 mg sekali sehari (usia 6-11 tahun)" ;
     obat:dosisDewasa "10 mg sekali sehari" ;
     obat:dosisMaksimalHarian "10 mg per hari" ;
+    obat:drugbankId "DB00341" ;
     obat:efekSamping "Mengantuk ringan" ;
     obat:efekSampingSekunder "Mulut kering" ;
+    obat:golonganObat "Obat Bebas Terbatas" ;
+    obat:hargaHET 6500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "R06AE07" ;
     obat:memilikiEfekSamaDengan data:cetirizine-10mg,
         data:loratadine-10mg ;
     obat:memilikiEfekSamping data:efek_mengantuk-ringan,
@@ -2080,27 +2452,39 @@ data:cetirizine-10mg a obat:Obat,
         "Incidal-OD",
         "Lerzin",
         "Ryvel" ;
+    obat:nomorCAS "83881-51-0" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antihistamin-generasi-kedua ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "29880.000000000004" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Cetirizine 10 mg"@id ;
-    owl:sameAs data:cetirizine-10mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00341> ;
+    owl:sameAs <http://dbpedia.org/resource/Cetirizine>,
+        data:cetirizine-10mg ;
     schema:description "Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi."@id .
 
 data:paracetamol-caffeine-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Paracetamol + Kafein"@id ;
+    obat:bentukSediaan "Kaplet" ;
     obat:berinteraksiDengan data:ciprofloxacin-500mg ;
+    obat:bioavailabilitas "63.0" ;
     obat:catatanInteraksi "Ciprofloxacin (Sedang): Ciprofloxacin menghambat metabolisme kafein sehingga meningkatkan risiko efek samping kafein seperti tremor dan takikardia." ;
     obat:dosisAnak "Tidak dianjurkan untuk anak di bawah 12 tahun" ;
     obat:dosisDewasa "1-2 kaplet setiap 4-6 jam bila perlu" ;
     obat:dosisMaksimalHarian "8 kaplet per hari (4000 mg Paracetamol)" ;
+    obat:drugbankId "DB00316" ;
     obat:efekSamping "Jantung berdebar atau gelisah" ;
     obat:efekSampingSekunder "Insomnia bila diminum malam hari" ;
+    obat:golonganObat "Obat Bebas" ;
+    obat:hargaHET 13500 ;
+    obat:kemasan "Strip @ 10 Kaplet" ;
+    obat:kodeATC "N02BE01" ;
     obat:memilikiEfekSamaDengan data:paracetamol-500mg,
         data:paracetamol-caffeine-500mg ;
     obat:memilikiEfekSamping data:efek_insomnia-bila-diminum-malam-hari,
@@ -2118,14 +2502,19 @@ data:paracetamol-caffeine-500mg a obat:Obat,
     obat:namaDagang "Bodrex Extra",
         "Panadol Extra",
         "Paramex" ;
+    obat:nomorCAS "103-90-2" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_analgesik-dan-antipiretik ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "-9000.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Paracetamol + Kafein"@id ;
-    owl:sameAs data:paracetamol-caffeine-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00316> ;
+    owl:sameAs <http://dbpedia.org/resource/Paracetamol>,
+        data:paracetamol-caffeine-500mg ;
     schema:description "Kombinasi paracetamol dan kafein untuk meningkatkan efek analgesik dalam meredakan sakit kepala tegang dan migrain ringan."@id .
 
 owl:Class owl:sameAs owl:Class .
@@ -2136,13 +2525,20 @@ data:asam-mefenamat-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Asam Mefenamat"@id ;
+    obat:bentukSediaan "Kaplet Salut Selaput" ;
     obat:berinteraksiDengan data:ibuprofen-400mg ;
+    obat:bioavailabilitas "90.0" ;
     obat:catatanInteraksi "Ibuprofen (Berat): Penggunaan dua obat golongan OAINS secara bersamaan meningkatkan risiko perdarahan saluran cerna tanpa manfaat tambahan." ;
     obat:dosisAnak "Tidak dianjurkan untuk anak di bawah 14 tahun" ;
     obat:dosisDewasa "500 mg dosis awal, dilanjutkan 250-500 mg setiap 6-8 jam sesudah makan" ;
     obat:dosisMaksimalHarian "1500 mg per hari (maksimal 7 hari)" ;
+    obat:drugbankId "DB00784" ;
     obat:efekSamping "Iritasi lambung dan nyeri epigastrium" ;
     obat:efekSampingSekunder "Diare atau mual" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 6500 ;
+    obat:kemasan "Strip @ 10 Kaplet" ;
+    obat:kodeATC "M01AG01" ;
     obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
         data:ibuprofen-400mg,
         data:natrium-diklofenak-50mg ;
@@ -2161,31 +2557,43 @@ data:asam-mefenamat-500mg a obat:Obat,
         "Mefinal",
         "Pondex",
         "Ponstan" ;
+    obat:nomorCAS "61-68-7" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "7200.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Asam Mefenamat 500 mg"@id ;
-    owl:sameAs data:asam-mefenamat-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00784> ;
+    owl:sameAs <http://dbpedia.org/resource/Mefenamic_acid>,
+        data:asam-mefenamat-500mg ;
     schema:description "OAINS golongan fenamat yang efektif untuk mengatasi nyeri akut ringan hingga sedang termasuk sakit gigi dan dismenore."@id .
 
 data:ciprofloxacin-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Ciprofloxacin"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:antasida-doen,
         data:glimepiride-2mg,
         data:paracetamol-caffeine-500mg,
         data:zat_aluminium-hidroksida-antasida ;
+    obat:bioavailabilitas "70.0" ;
     obat:catatanInteraksi "Aluminium Hidroksida (Antasida) (Berat): Antasida mengandung kation polivalen mengkelat ciprofloxacin sehingga menurunkan absorpsi antibiotik secara drastis.",
         "Kafein (Sedang): Ciprofloxacin menghambat CYP1A2 sehingga memperlambat eliminasi kafein." ;
     obat:dosisAnak "Tidak dianjurkan secara rutin untuk anak kecuali indikasi khusus (10-20 mg/kgBB setiap 12 jam)" ;
     obat:dosisDewasa "500 mg setiap 12 jam" ;
     obat:dosisMaksimalHarian "1500 mg per hari" ;
+    obat:drugbankId "DB00537" ;
     obat:efekSamping "Mual dan rasa tidak nyaman di perut" ;
     obat:efekSampingSekunder "Tendinitis atau ruptur tendon" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 9500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "J01MA02" ;
     obat:memilikiEfekSamping data:efek_mual-dan-rasa-tidak-nyaman-di-perut,
         data:efek_tendinitis-atau-ruptur-tendon ;
     obat:memilikiIndikasi data:penyakit_demam-tifoid,
@@ -2201,27 +2609,39 @@ data:ciprofloxacin-500mg a obat:Obat,
         "Ciflos",
         "Ciproxin",
         "Teva-Cipro" ;
+    obat:nomorCAS "85721-33-1" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_antibiotik-fluorokuinolon ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "12600.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Ciprofloxacin 500 mg"@id ;
-    owl:sameAs data:ciprofloxacin-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00537> ;
+    owl:sameAs <http://dbpedia.org/resource/Ciprofloxacin>,
+        data:ciprofloxacin-500mg ;
     schema:description "Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu."@id .
 
 data:natrium-diklofenak-50mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Natrium Diklofenak"@id ;
+    obat:bentukSediaan "Tablet Salut Enterik" ;
     obat:berinteraksiDengan data:valsartan-80mg ;
+    obat:bioavailabilitas "Data farmakokinetik tersedia pada referensi DrugBank" ;
     obat:catatanInteraksi "Valsartan (Sedang): Dapat menurunkan efek antihipertensi valsartan dan meningkatkan risiko cedera ginjal akut." ;
     obat:dosisAnak "1-3 mg/kgBB/hari dibagi dalam dosis terbagi (sesuai resep dokter)" ;
     obat:dosisDewasa "50 mg 2-3 kali sehari sesudah makan" ;
     obat:dosisMaksimalHarian "150 mg per hari" ;
+    obat:drugbankId "DB00586" ;
     obat:efekSamping "Nyeri lambung dan refluks asam" ;
     obat:efekSampingSekunder "Pusing ringan" ;
+    obat:golonganObat "Obat Keras" ;
+    obat:hargaHET 5500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "D11AX18" ;
     obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
         data:ibuprofen-400mg,
         data:natrium-diklofenak-50mg ;
@@ -2240,30 +2660,42 @@ data:natrium-diklofenak-50mg a obat:Obat,
         "Flamar",
         "Renadinac",
         "Voltaren" ;
+    obat:nomorCAS "15307-86-5" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    obat:wajibResep true ;
+    obat:waktuParuhEliminasi "-7200.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Natrium Diklofenak 50 mg"@id ;
-    owl:sameAs data:natrium-diklofenak-50mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00586> ;
+    owl:sameAs <http://dbpedia.org/resource/Diclofenac>,
+        data:natrium-diklofenak-50mg ;
     schema:description "Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal."@id .
 
 data:paracetamol-500mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Paracetamol"@id ;
+    obat:bentukSediaan "Tablet" ;
     obat:berinteraksiDengan data:zat_etanol-alkohol,
         data:zat_warfarin ;
+    obat:bioavailabilitas "63.0" ;
     obat:catatanInteraksi "Etanol (Alkohol) (Berat): Konsumsi alkohol kronis meningkatkan risiko kerusakan hati akibat akumulasi metabolit toksik paracetamol.",
         "Warfarin (Sedang): Penggunaan rutin paracetamol dosis tinggi dapat meningkatkan efek antikoagulan warfarin dan risiko perdarahan." ;
     obat:dosisAnak "10-15 mg/kgBB setiap 4-6 jam" ;
     obat:dosisDewasa "500-1000 mg setiap 4-6 jam bila perlu" ;
     obat:dosisMaksimalHarian "4000 mg per hari (dewasa)" ;
+    obat:drugbankId "DB00316" ;
     obat:efekSamping "Mual ringan" ;
     obat:efekSampingSekunder "Gangguan fungsi hati (hepatotoksisitas pada dosis berlebih)",
         "Ruam kulit alergi" ;
+    obat:golonganObat "Obat Bebas" ;
+    obat:hargaHET 4500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "N02BE01" ;
     obat:memilikiEfekSamaDengan data:paracetamol-500mg,
         data:paracetamol-caffeine-500mg ;
     obat:memilikiEfekSamping data:efek_gangguan-fungsi-hati-hepatotoksisitas-pada-dosis-berlebih,
@@ -2282,14 +2714,19 @@ data:paracetamol-500mg a obat:Obat,
         "Pamol",
         "Panadol",
         "Sanmol" ;
+    obat:nomorCAS "103-90-2" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_analgesik-dan-antipiretik ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "-9000.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Paracetamol 500 mg"@id ;
-    owl:sameAs data:paracetamol-500mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB00316> ;
+    owl:sameAs <http://dbpedia.org/resource/Paracetamol>,
+        data:paracetamol-500mg ;
     schema:description "Obat pereda nyeri ringan hingga sedang dan penurun demam yang bekerja pada pusat pengatur suhu di hipotalamus."@id .
 
 data:penyakit_diabetes-melitus-tipe-2 a obat:Penyakit,
@@ -2335,26 +2772,28 @@ data:penyakit_hipertensi a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Hipertensi"@id .
 
-xsd:string a rdfs:Datatype ;
-    owl:sameAs xsd:string .
-
-owl:DatatypeProperty owl:sameAs owl:DatatypeProperty .
-
 data:ibuprofen-400mg a obat:Obat,
         owl:Thing,
         schema:Drug ;
     rdfs:label "Ibuprofen"@id ;
+    obat:bentukSediaan "Tablet Salut Selaput" ;
     obat:berinteraksiDengan data:asam-mefenamat-500mg,
         data:captopril-25mg,
         data:furosemide-40mg ;
+    obat:bioavailabilitas "80.0" ;
     obat:catatanInteraksi "Captopril (Sedang): OAINS dapat menurunkan efek antihipertensi ACE inhibitor dan meningkatkan risiko gangguan fungsi ginjal.",
         "Furosemide (Sedang): Ibuprofen dapat mengurangi efek diuretik furosemide." ;
     obat:dosisAnak "5-10 mg/kgBB setiap 6-8 jam" ;
     obat:dosisDewasa "200-400 mg setiap 6-8 jam sesudah makan" ;
     obat:dosisMaksimalHarian "2400 mg per hari (dewasa)" ;
+    obat:drugbankId "DB01050" ;
     obat:efekSamping "Nyeri ulu hati atau iritasi lambung" ;
     obat:efekSampingSekunder "Mual dan dispepsia",
         "Peningkatan tekanan darah" ;
+    obat:golonganObat "Obat Bebas Terbatas" ;
+    obat:hargaHET 8500 ;
+    obat:kemasan "Strip @ 10 Tablet" ;
+    obat:kodeATC "1.0EB16" ;
     obat:memilikiEfekSamaDengan data:asam-mefenamat-500mg,
         data:ibuprofen-400mg,
         data:natrium-diklofenak-50mg ;
@@ -2376,15 +2815,25 @@ data:ibuprofen-400mg a obat:Obat,
         "Dolofen",
         "Farsifen",
         "Proris" ;
+    obat:nomorCAS "15687-27-1" ;
     obat:rutePemberian "Oral" ;
     obat:termasukKelasTerapi data:kelas_analgesik-antiinflamasi-nonsteroid-oains ;
+    obat:wajibResep false ;
+    obat:waktuParuhEliminasi "-14400.0" ;
     dc:date "2026-11-25"^^xsd:date ;
     dc:language "id" ;
     dc:publisher "MediFinder Semantic Health Data" ;
     dc:source "Informatorium Obat Nasional Indonesia (IONI) BPOM" ;
     dc:title "Monograf Obat Ibuprofen 400 mg"@id ;
-    owl:sameAs data:ibuprofen-400mg ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB01050> ;
+    owl:sameAs <http://dbpedia.org/resource/Ibuprofen>,
+        data:ibuprofen-400mg ;
     schema:description "Obat antiinflamasi nonsteroid yang menghambat enzim siklooksigenase (COX) untuk meredakan nyeri, peradangan, dan demam."@id .
+
+xsd:string a rdfs:Datatype ;
+    owl:sameAs xsd:string .
+
+owl:DatatypeProperty owl:sameAs owl:DatatypeProperty .
 
 obat:KelasTerapi a owl:Class ;
     rdfs:label "Kelas Terapi"@id ;
@@ -2422,8 +2871,6 @@ obat:Penyakit a owl:Class ;
     owl:equivalentClass obat:Penyakit ;
     owl:sameAs obat:Penyakit .
 
-schema:Drug owl:sameAs schema:Drug .
-
 obat:EfekSamping a owl:Class ;
     rdfs:label "Efek Samping"@id ;
     rdfs:comment "Reaksi yang tidak diinginkan yang dapat timbul akibat penggunaan obat."@id ;
@@ -2431,6 +2878,10 @@ obat:EfekSamping a owl:Class ;
         owl:Thing ;
     owl:equivalentClass obat:EfekSamping ;
     owl:sameAs obat:EfekSamping .
+
+skos:Concept owl:sameAs skos:Concept .
+
+schema:Drug owl:sameAs schema:Drug .
 
 obat:Obat a owl:Class ;
     rdfs:label "Obat"@id ;
@@ -2440,8 +2891,6 @@ obat:Obat a owl:Class ;
         schema:Drug ;
     owl:equivalentClass obat:Obat ;
     owl:sameAs obat:Obat .
-
-skos:Concept owl:sameAs skos:Concept .
 
 owl:Thing a owl:Class ;
     rdfs:subClassOf owl:Thing ;

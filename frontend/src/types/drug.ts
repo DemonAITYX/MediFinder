@@ -12,6 +12,31 @@ export interface DrugSearchItem {
   active_ingredients: string[];
   indications: string[];
   therapeutic_class: string | null;
+  drug_category: string | null;
+  dosage_form: string | null;
+  packaging: string | null;
+  het_price_idr: number | null;
+  requires_prescription: boolean | null;
+  atc_code: string | null;
+  drugbank_id: string | null;
+}
+
+export interface FarmaplusProfile {
+  drug_category: string | null;
+  dosage_form: string | null;
+  packaging: string | null;
+  het_price_idr: number | null;
+  requires_prescription: boolean | null;
+}
+
+export interface ExternalLinkedData {
+  dbpedia_uri: string | null;
+  drugbank_id: string | null;
+  drugbank_url: string | null;
+  atc_code: string | null;
+  cas_number: string | null;
+  bioavailability: string | null;
+  elimination_half_life: string | null;
 }
 
 export interface DosageInfo {
@@ -56,6 +81,8 @@ export interface DrugDetail {
   side_effects: string[];
   secondary_side_effects: string[];
   dublin_core: DublinCoreMetadata;
+  farmaplus_profile: FarmaplusProfile;
+  external_links: ExternalLinkedData;
   related_drugs: RelatedDrugs;
 }
 
