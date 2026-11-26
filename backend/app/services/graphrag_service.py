@@ -36,6 +36,7 @@ STOPWORDS_ID = {
     "dan", "dari", "dengan", "di", "efek", "fungsi", "guna", "itu", "jika",
     "kapan", "ke", "kegunaan", "kenapa", "mana", "minum", "obat", "untuk",
     "yang", "saya", "anda", "kita", "atau", "pada", "dalam", "ada", "tidak",
+    "aku", "kamu", "kami", "kalian", "mereka", "dia", "gue", "gua", "kena",
     "penyakit", "gejala", "dosis", "interaksi", "samping", "sama", "aman",
     "tolong", "jelaskan", "sebutkan", "cari", "tentang", "ini", "tersebut",
     "sarankan", "rekomendasi", "rekomendasikan", "cocok", "paling", "sering",
@@ -46,6 +47,7 @@ STOPWORDS_ID = {
     "bebas", "harga", "murah", "mahal", "rupiah", "bawah", "lebih", "kurang",
     "terbaik", "bagus", "efektif", "ampuh", "cepat", "sembuh", "redakan",
     "meredakan", "mengatasi", "mengobati", "tercatat", "daftar", "semua",
+    "menderita", "mengidap", "penderita", "keluhan",
     "lansia", "dewasa", "anak", "wanita", "perempuan", "pria", "laki-laki",
     "usia", "umur", "sekarang", "harian", "kombinasi",
 }
@@ -136,16 +138,23 @@ def extract_candidate_entities(question: str) -> list[str]:
     all_phrases = list(dict.fromkeys(MULTIWORD_PHRASES + dynamic_phrases))
     all_phrases.sort(key=len, reverse=True)
 
+    consumed_phrases: list[str] = []
     for phrase in all_phrases:
-        if phrase in low and phrase not in candidates:
-            if not any(phrase in existing for existing in candidates):
+        if phrase in low and phrase not in consumed_phrases:
+            consumed_phrases.append(phrase)
+            # Disambiguasi "darah tinggi" agar tidak ikut mencocokkan substring "gula darah tinggi" (diabetes)
+            if phrase == "darah tinggi" and "gula" not in low:
+                if "hipertensi" not in candidates:
+                    candidates.append("hipertensi")
+                continue
+            if phrase not in candidates and not any(phrase in existing for existing in candidates):
                 candidates.append(phrase)
 
     tokens = re.findall(r"[a-zA-Z0-9+-]+", low)
     for token in tokens:
         if len(token) >= 3 and token not in STOPWORDS_ID and token not in candidates:
-            # Hindari duplikasi kata yang sudah tercakup frasa panjang
-            if not any(token in p for p in candidates):
+            # Hindari duplikasi kata yang sudah tercakup frasa panjang (termasuk frasa terdisambiguasi seperti "darah tinggi")
+            if not any(token in p for p in candidates) and not any(token in p for p in consumed_phrases):
                 candidates.append(token)
     if not candidates and question.strip():
         candidates.append(question.strip()[:60])
@@ -639,6 +648,7 @@ class GraphRAGService:
                     model=model_name,
                     messages=messages,  # type: ignore[arg-type]
                     temperature=0.2,
+                    max_tokens=900,
                 )
                 content = completion.choices[0].message.content or ""
                 return self._clean_llm_output(content), model_name

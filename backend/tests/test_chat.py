@@ -418,6 +418,9 @@ def test_detect_signals_does_not_misclassify_ibuprofen_as_female_or_tapi_as_enti
     assert "demam" in sig_rec["entities"]
     assert "captopril" in sig_rec["entities"]
 
+    sig_ht = detect_query_signals("AKU DARAH TINGGI")
+    assert sig_ht["entities"] == ["hipertensi"]
+
 
 @pytest.mark.anyio
 async def test_graphrag_falls_back_gracefully_when_router_quota_exhausted() -> None:
