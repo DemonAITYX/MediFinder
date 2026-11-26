@@ -196,6 +196,8 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
 
         etree.SubElement(drug_el, "therapeutic_class").text = item["therapeutic_class"]
         etree.SubElement(drug_el, "description").text = item["description"]
+        if item.get("mechanism_of_action_id"):
+            etree.SubElement(drug_el, "mechanism_of_action_id").text = item["mechanism_of_action_id"]
 
         inds_el = etree.SubElement(drug_el, "indications")
         for ind in item["indications"]:
@@ -229,11 +231,26 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
                 etree.SubElement(fi_el, "food_interaction").text = fi
 
         dc_el = etree.SubElement(drug_el, "dublin_core")
-        etree.SubElement(dc_el, "dc_title").text = item["dublin_core"]["dc_title"]
-        etree.SubElement(dc_el, "dc_source").text = item["dublin_core"]["dc_source"]
-        etree.SubElement(dc_el, "dc_publisher").text = item["dublin_core"]["dc_publisher"]
-        etree.SubElement(dc_el, "dc_date").text = item["dublin_core"]["dc_date"]
-        etree.SubElement(dc_el, "dc_language").text = item["dublin_core"]["dc_language"]
+        dc_meta = item["dublin_core"]
+        etree.SubElement(dc_el, "dc_title").text = dc_meta["dc_title"]
+        if dc_meta.get("dc_creator"):
+            etree.SubElement(dc_el, "dc_creator").text = dc_meta["dc_creator"]
+        if dc_meta.get("dc_subject"):
+            etree.SubElement(dc_el, "dc_subject").text = dc_meta["dc_subject"]
+        if dc_meta.get("dc_description"):
+            etree.SubElement(dc_el, "dc_description").text = dc_meta["dc_description"]
+        etree.SubElement(dc_el, "dc_source").text = dc_meta["dc_source"]
+        etree.SubElement(dc_el, "dc_publisher").text = dc_meta["dc_publisher"]
+        etree.SubElement(dc_el, "dc_date").text = dc_meta["dc_date"]
+        if dc_meta.get("dc_type"):
+            etree.SubElement(dc_el, "dc_type").text = dc_meta["dc_type"]
+        if dc_meta.get("dc_format"):
+            etree.SubElement(dc_el, "dc_format").text = dc_meta["dc_format"]
+        if dc_meta.get("dc_identifier"):
+            etree.SubElement(dc_el, "dc_identifier").text = dc_meta["dc_identifier"]
+        etree.SubElement(dc_el, "dc_language").text = dc_meta["dc_language"]
+        if dc_meta.get("dc_rights"):
+            etree.SubElement(dc_el, "dc_rights").text = dc_meta["dc_rights"]
 
         fp = item.get("farmaplus_profile")
         if fp:

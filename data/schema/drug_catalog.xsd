@@ -19,6 +19,7 @@
       <xs:element name="active_ingredients" type="ActiveIngredientsType"/>
       <xs:element name="therapeutic_class" type="NonEmptyString"/>
       <xs:element name="description" type="NonEmptyString"/>
+      <xs:element name="mechanism_of_action_id" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="indications" type="IndicationsType"/>
       <xs:element name="dosage" type="DosageType"/>
       <xs:element name="side_effects" type="SideEffectsType"/>
@@ -142,10 +143,17 @@
   <xs:complexType name="DublinCoreType">
     <xs:sequence>
       <xs:element name="dc_title" type="NonEmptyString"/>
+      <xs:element name="dc_creator" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_subject" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_description" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="dc_source" type="NonEmptyString"/>
       <xs:element name="dc_publisher" type="NonEmptyString"/>
       <xs:element name="dc_date" type="xs:date"/>
+      <xs:element name="dc_type" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_format" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_identifier" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="dc_language" type="NonEmptyString"/>
+      <xs:element name="dc_rights" type="NonEmptyString" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 
