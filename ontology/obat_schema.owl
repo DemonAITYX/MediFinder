@@ -6,15 +6,18 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc:     <http://purl.org/dc/elements/1.1/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix schema: <https://schema.org/> .
 
 <http://medifinder.org/ontology/obat>
     a owl:Ontology ;
-    owl:versionInfo "2.1.0" ;
-    rdfs:label "Ontologi Semantik Obat MediFinder v2"@id ;
-    dc:title "Ontologi Semantik Obat Indonesia & Farmakovigilans (OWL 2 RL + SKOS + DrugBank + OpenFDA + MedDRA)"@id ;
+    owl:versionInfo "3.0.0" ;
+    rdfs:label "Ontologi Semantik Obat MediFinder v3 (DrugBank Indonesia)"@id ;
+    dc:title "Ontologi Semantik Obat Indonesia & Farmakovigilans (OWL 2 RL + SKOS + DCTERMS + PROV-O + DrugBank + OpenFDA + MedDRA)"@id ;
     dc:creator "Tim MediFinder"@id ;
-    dc:description "Skema ontologi obat v2.1 berbasis OWL 2 RL dan taksonomi SKOS yang memisahkan entitas Produk Sediaan (Obat) dari Zat Aktif global (UNII/RxCUI/DrugBank) dengan aksioma disjointness formal, mendukung hierarki SKOS KelasTerapi 2-level, hierarki WHO ATC 5-level, taksonomi FDA EPC/MoA/PE/CS, reifikasi Interaksi Obat (IONI & OpenFDA Drug Label), Pola Polifarmasi Serius & Demografi Pasien OpenFDA FAERS, Skor Keamanan Empiris, sinonim penyakit dwibahasa (skos:altLabel), serta tautan terminologi MedDRA dan Wikidata."@id .
+    dct:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dc:description "Skema ontologi obat v3 berbasis OWL 2 RL, taksonomi SKOS, Dublin Core (DCMES/DCTERMS), dan PROV-O yang memisahkan entitas Produk Sediaan (Obat) dari Zat Aktif global (UNII/RxCUI/DrugBank) dengan aksioma disjointness formal, mendukung hierarki SKOS KelasTerapi 2-level untuk 100 obat esensial Indonesia, hierarki WHO ATC 5-level, taksonomi FDA EPC/MoA/PE/CS, reifikasi Interaksi Obat (IONI & OpenFDA Drug Label), Pola Polifarmasi Serius & Demografi Pasien OpenFDA FAERS, Skor Keamanan Empiris, sinonim penyakit dwibahasa (skos:altLabel), serta tautan terminologi MedDRA, DBpedia, dan Wikidata."@id .
 
 # ==============================================================================
 # 1. CLASSES (OWL 2 RL, Schema.org, SKOS, DrugBank & Pharmacovigilance)
@@ -418,6 +421,12 @@ obat:mekanismeKerjaTeks
     rdfs:range xsd:string ;
     rdfs:label "mekanisme kerja (OpenFDA Drug Label)"@id .
 
+obat:mekanismeKerjaID
+    a owl:DatatypeProperty ;
+    rdfs:domain obat:Obat ;
+    rdfs:range xsd:string ;
+    rdfs:label "mekanisme kerja farmakologi (Bahasa Indonesia)"@id .
+
 obat:farmakologiKlinis
     a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -517,7 +526,9 @@ data:SkemaTaksonomiMediFinder
         data:kelas_top_alergi-imunologi,
         data:kelas_top_kortikosteroid-imunomodulator,
         data:kelas_top_saluran-napas,
-        data:kelas_top_saluran-cerna .
+        data:kelas_top_saluran-cerna,
+        data:kelas_top_saraf-psikiatri,
+        data:kelas_top_vitamin-nutrisi .
 
 # --- Hierarki SKOS Kelas Terapi (Top Concepts & Broader/Narrower) ---
 
@@ -867,6 +878,282 @@ data:kelas_antidiare-antimotilitas
     rdfs:label "Antidiare (Antimotilitas)"@id ;
     skos:prefLabel "Antidiare (Antimotilitas)"@id ;
     skos:altLabel "Obat Diare"@id, "Obat Mencret"@id, "Antidiarrheal"@en .
+
+# --- Ekspansi Hierarki SKOS Kelas Terapi (100 Obat Esensial Indonesia) ---
+
+data:kelas_antigout-penghambat-xantin-oksidase
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_analgesik-antiinflamasi ;
+    rdfs:label "Antigout (Penghambat Xantin Oksidase)"@id ;
+    skos:prefLabel "Antigout (Penghambat Xantin Oksidase)"@id ;
+    skos:altLabel "Obat Asam Urat"@id, "Xanthine Oxidase Inhibitor"@en .
+
+data:kelas_antigout-antiinflamasi-serangan-gout
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_analgesik-antiinflamasi ;
+    rdfs:label "Antigout (Antiinflamasi Serangan Gout)"@id ;
+    skos:prefLabel "Antigout (Antiinflamasi Serangan Gout)"@id ;
+    skos:altLabel "Obat Serangan Asam Urat"@id, "Antigout"@en .
+
+data:kelas_antibiotik-tetrasiklin
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antibiotik ;
+    rdfs:label "Antibiotik Tetrasiklin"@id ;
+    skos:prefLabel "Antibiotik Tetrasiklin"@id .
+
+data:kelas_antibiotik-linkosamid
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antibiotik ;
+    rdfs:label "Antibiotik Linkosamid"@id ;
+    skos:prefLabel "Antibiotik Linkosamid"@id .
+
+data:kelas_antibiotik-sulfonamida-dan-trimetoprim
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antibiotik ;
+    rdfs:label "Antibiotik Sulfonamida dan Trimetoprim"@id ;
+    skos:prefLabel "Antibiotik Sulfonamida dan Trimetoprim"@id ;
+    skos:altLabel "Kotrimoksazol"@id .
+
+data:kelas_antijamur-azol-triazol
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antijamur-antivirus ;
+    rdfs:label "Antijamur Azol (Triazol)"@id ;
+    skos:prefLabel "Antijamur Azol (Triazol)"@id ;
+    skos:altLabel "Obat Jamur Triazol"@id, "Triazole Antifungal"@en .
+
+data:kelas_antivirus-inhibitor-neuraminidase
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antijamur-antivirus ;
+    rdfs:label "Antivirus Inhibitor Neuraminidase"@id ;
+    skos:prefLabel "Antivirus Inhibitor Neuraminidase"@id ;
+    skos:altLabel "Obat Flu Virus"@id, "Neuraminidase Inhibitor"@en .
+
+data:kelas_antelmintik-obat-cacing
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_antijamur-antivirus ;
+    rdfs:label "Antelmintik (Obat Cacing)"@id ;
+    skos:prefLabel "Antelmintik (Obat Cacing)"@id ;
+    skos:altLabel "Obat Cacing"@id, "Anthelmintic"@en .
+
+data:kelas_antihipertensi-beta-blocker-non-selektif
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    rdfs:label "Antihipertensi Beta-Blocker Non-Selektif"@id ;
+    skos:prefLabel "Antihipertensi Beta-Blocker Non-Selektif"@id .
+
+data:kelas_diuretik-tiazid
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    rdfs:label "Diuretik Tiazid"@id ;
+    skos:prefLabel "Diuretik Tiazid"@id ;
+    skos:altLabel "Thiazide Diuretic"@en .
+
+data:kelas_glikosida-jantung-inotropik-antiaritmia
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    rdfs:label "Glikosida Jantung (Inotropik & Antiaritmia)"@id ;
+    skos:prefLabel "Glikosida Jantung (Inotropik & Antiaritmia)"@id ;
+    skos:altLabel "Digitalis"@id, "Cardiac Glycoside"@en .
+
+data:kelas_vasodilator-nitrat-antiangina
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    rdfs:label "Vasodilator Nitrat (Antiangina)"@id ;
+    skos:prefLabel "Vasodilator Nitrat (Antiangina)"@id ;
+    skos:altLabel "Obat Nyeri Dada"@id, "Organic Nitrate"@en .
+
+data:kelas_antidiabetes-tiazolidindion
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_endokrin-metabolik ;
+    rdfs:label "Antidiabetes Tiazolidindion"@id ;
+    skos:prefLabel "Antidiabetes Tiazolidindion"@id .
+
+data:kelas_antidiabetes-sglt-2-inhibitor
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_endokrin-metabolik ;
+    rdfs:label "Antidiabetes SGLT-2 Inhibitor"@id ;
+    skos:prefLabel "Antidiabetes SGLT-2 Inhibitor"@id .
+
+data:kelas_hormon-tiroid
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_endokrin-metabolik ;
+    rdfs:label "Hormon Tiroid"@id ;
+    skos:prefLabel "Hormon Tiroid"@id ;
+    skos:altLabel "Obat Hipotiroid"@id, "Thyroid Hormone"@en .
+
+data:kelas_antitiroid
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_endokrin-metabolik ;
+    rdfs:label "Antitiroid"@id ;
+    skos:prefLabel "Antitiroid"@id ;
+    skos:altLabel "Obat Hipertiroid"@id, "Obat Gondok"@id .
+
+data:kelas_ekspektoran-peluruh-dahak
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-napas ;
+    rdfs:label "Ekspektoran (Peluruh Dahak)"@id ;
+    skos:prefLabel "Ekspektoran (Peluruh Dahak)"@id ;
+    skos:altLabel "Obat Batuk Berdahak"@id, "Expectorant"@en .
+
+data:kelas_antitusif-pereda-batuk-kering
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-napas ;
+    rdfs:label "Antitusif (Pereda Batuk Kering)"@id ;
+    skos:prefLabel "Antitusif (Pereda Batuk Kering)"@id ;
+    skos:altLabel "Obat Batuk Kering"@id, "Antitussive"@en .
+
+data:kelas_dekongestan-nasal-sistemik
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-napas ;
+    rdfs:label "Dekongestan Nasal Sistemik"@id ;
+    skos:prefLabel "Dekongestan Nasal Sistemik"@id ;
+    skos:altLabel "Obat Hidung Tersumbat"@id, "Obat Pilek"@id .
+
+data:kelas_antiasma-antagonis-reseptor-leukotrien
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-napas ;
+    rdfs:label "Antiasma (Antagonis Reseptor Leukotrien)"@id ;
+    skos:prefLabel "Antiasma (Antagonis Reseptor Leukotrien)"@id .
+
+data:kelas_kortikosteroid-inhalasi-pengontrol-asma
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-napas ;
+    rdfs:label "Kortikosteroid Inhalasi (Pengontrol Asma)"@id ;
+    skos:prefLabel "Kortikosteroid Inhalasi (Pengontrol Asma)"@id ;
+    skos:altLabel "Inhaler Asma"@id .
+
+data:kelas_antiemetik-dan-prokinetik
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-cerna ;
+    rdfs:label "Antiemetik dan Prokinetik"@id ;
+    skos:prefLabel "Antiemetik dan Prokinetik"@id ;
+    skos:altLabel "Obat Mual Muntah"@id, "Antiemetic"@en .
+
+data:kelas_obat-lambung-sitoprotektif
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-cerna ;
+    rdfs:label "Obat Lambung Sitoprotektif"@id ;
+    skos:prefLabel "Obat Lambung Sitoprotektif"@id ;
+    skos:altLabel "Pelindung Lambung"@id .
+
+data:kelas_laksatif-pencahar
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-cerna ;
+    rdfs:label "Laksatif (Pencahar)"@id ;
+    skos:prefLabel "Laksatif (Pencahar)"@id ;
+    skos:altLabel "Obat Sembelit"@id, "Obat Susah BAB"@id, "Laxative"@en .
+
+data:kelas_antispasmodik-saluran-cerna
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saluran-cerna ;
+    rdfs:label "Antispasmodik Saluran Cerna"@id ;
+    skos:prefLabel "Antispasmodik Saluran Cerna"@id ;
+    skos:altLabel "Obat Kram Perut"@id, "Obat Nyeri Perut"@id .
+
+data:kelas_top_saraf-psikiatri
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Saraf, Migrain & Vertigo"@id ;
+    skos:prefLabel "Saraf, Migrain & Vertigo"@id ;
+    skos:altLabel "Obat Saraf"@id, "Obat Vertigo"@id, "Obat Migrain"@id, "Neurology & Migraine"@en ;
+    skos:narrower
+        data:kelas_antivertigo-analog-histamin,
+        data:kelas_antivertigo-dan-antimabuk-perjalanan,
+        data:kelas_antiepilepsi-dan-analgesik-neuropatik,
+        data:kelas_antidepresan-trisiklik-dan-analgesik-neuropatik,
+        data:kelas_antimigrain-agonis-reseptor-5-ht1-triptan .
+
+data:kelas_antivertigo-analog-histamin
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    rdfs:label "Antivertigo (Analog Histamin)"@id ;
+    skos:prefLabel "Antivertigo (Analog Histamin)"@id ;
+    skos:altLabel "Obat Vertigo"@id, "Obat Pusing Berputar"@id .
+
+data:kelas_antivertigo-dan-antimabuk-perjalanan
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    rdfs:label "Antivertigo dan Antimabuk Perjalanan"@id ;
+    skos:prefLabel "Antivertigo dan Antimabuk Perjalanan"@id ;
+    skos:altLabel "Obat Mabuk Perjalanan"@id, "Antimo"@id .
+
+data:kelas_antiepilepsi-dan-analgesik-neuropatik
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    rdfs:label "Antiepilepsi dan Analgesik Neuropatik"@id ;
+    skos:prefLabel "Antiepilepsi dan Analgesik Neuropatik"@id ;
+    skos:altLabel "Obat Nyeri Saraf"@id, "Obat Kejang"@id .
+
+data:kelas_antidepresan-trisiklik-dan-analgesik-neuropatik
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    rdfs:label "Antidepresan Trisiklik dan Analgesik Neuropatik"@id ;
+    skos:prefLabel "Antidepresan Trisiklik dan Analgesik Neuropatik"@id .
+
+data:kelas_antimigrain-agonis-reseptor-5-ht1-triptan
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    rdfs:label "Antimigrain (Agonis Reseptor 5-HT1 / Triptan)"@id ;
+    skos:prefLabel "Antimigrain (Agonis Reseptor 5-HT1 / Triptan)"@id ;
+    skos:altLabel "Obat Migrain"@id, "Triptan"@en .
+
+data:kelas_top_vitamin-nutrisi
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Vitamin, Mineral & Antianemia"@id ;
+    skos:prefLabel "Vitamin, Mineral & Antianemia"@id ;
+    skos:altLabel "Vitamin"@id, "Suplemen"@id, "Obat Tambah Darah"@id, "Vitamins & Supplements"@en ;
+    skos:narrower
+        data:kelas_vitamin-dan-suplemen-antianemia,
+        data:kelas_vitamin-dan-suplemen-imunitas .
+
+data:kelas_vitamin-dan-suplemen-antianemia
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_vitamin-nutrisi ;
+    rdfs:label "Vitamin dan Suplemen Antianemia"@id ;
+    skos:prefLabel "Vitamin dan Suplemen Antianemia"@id ;
+    skos:altLabel "Obat Kurang Darah"@id, "Tablet Tambah Darah"@id .
+
+data:kelas_vitamin-dan-suplemen-imunitas
+    a obat:KelasTerapi, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:broader data:kelas_top_vitamin-nutrisi ;
+    rdfs:label "Vitamin dan Suplemen Imunitas"@id ;
+    skos:prefLabel "Vitamin dan Suplemen Imunitas"@id ;
+    skos:altLabel "Vitamin Daya Tahan Tubuh"@id, "Suplemen Tulang"@id .
 
 data:SkemaATCWHO
     a skos:ConceptScheme ;
@@ -1491,6 +1778,342 @@ data:penyakit_varisela-cacar-air
     rdfs:label "Varisela (Cacar Air)"@id ;
     skos:prefLabel "Varisela (Cacar Air)"@id ;
     skos:altLabel "Cacar Air"@id, "Chickenpox"@en, "Varicella"@en .
+
+# --- Sinonim Penyakit Tambahan Katalog DrugBank Indonesia (100 Obat Esensial) ---
+
+data:penyakit_anemia-defisiensi-besi
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Anemia Defisiensi Besi"@id ;
+    skos:prefLabel "Anemia Defisiensi Besi"@id ;
+    skos:altLabel "Kurang Darah"@id, "Anemia"@id, "Kekurangan Zat Besi"@id, "Iron Deficiency Anemia"@en .
+
+data:penyakit_anemia-defisiensi-folat-megaloblastik
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Anemia Defisiensi Folat (Megaloblastik)"@id ;
+    skos:prefLabel "Anemia Defisiensi Folat (Megaloblastik)"@id ;
+    skos:altLabel "Kurang Darah Folat"@id, "Anemia Megaloblastik"@id, "Folate Deficiency Anemia"@en .
+
+data:penyakit_artritis-reumatoid
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:exactMatch data:penyakit_rheumatoid-arthritis ;
+    rdfs:label "Artritis Reumatoid"@id ;
+    skos:prefLabel "Artritis Reumatoid"@id ;
+    skos:altLabel "Rematik"@id, "Radang Sendi"@id, "Rheumatoid Arthritis"@en .
+
+data:penyakit_batu-ginjal-asam-urat
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Batu Ginjal Asam Urat"@id ;
+    skos:prefLabel "Batu Ginjal Asam Urat"@id ;
+    skos:altLabel "Batu Ginjal Urat"@id, "Uric Acid Kidney Stones"@en .
+
+data:penyakit_batuk-kering-non-produktif
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Batuk Kering Non-Produktif"@id ;
+    skos:prefLabel "Batuk Kering Non-Produktif"@id ;
+    skos:altLabel "Batuk Kering"@id, "Batuk Tidak Berdahak"@id, "Batuk Gatal"@id, "Dry Cough"@en .
+
+data:penyakit_defisiensi-vitamin-c-dan-pemulihan-daya-tahan-tubuh
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Defisiensi Vitamin C dan Pemulihan Daya Tahan Tubuh"@id ;
+    skos:prefLabel "Defisiensi Vitamin C dan Pemulihan Daya Tahan Tubuh"@id ;
+    skos:altLabel "Kurang Vitamin C"@id, "Daya Tahan Tubuh"@id, "Sariawan Vitamin C"@id, "Imunitas"@id, "Vitamin C Deficiency"@en .
+
+data:penyakit_defisiensi-vitamin-d
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Defisiensi Vitamin D"@id ;
+    skos:prefLabel "Defisiensi Vitamin D"@id ;
+    skos:altLabel "Kurang Vitamin D"@id, "Vitamin D Deficiency"@en .
+
+data:penyakit_depresi-mayor
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:exactMatch data:penyakit_major-depression ;
+    rdfs:label "Depresi Mayor"@id ;
+    skos:prefLabel "Depresi Mayor"@id ;
+    skos:altLabel "Depresi"@id, "Depresi Berat"@id, "Major Depressive Disorder"@en .
+
+data:penyakit_dispepsia-fungsional-dan-kembung
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Dispepsia Fungsional dan Kembung"@id ;
+    skos:prefLabel "Dispepsia Fungsional dan Kembung"@id ;
+    skos:altLabel "Perut Kembung"@id, "Begah"@id, "Mual Kembung"@id, "Functional Dyspepsia"@en .
+
+data:penyakit_ensefalopati-hepatik
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Ensefalopati Hepatik"@id ;
+    skos:prefLabel "Ensefalopati Hepatik"@id ;
+    skos:altLabel "Komplikasi Hati Amonia"@id, "Hepatic Encephalopathy"@en .
+
+data:penyakit_epilepsi-kejang-parsial
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:closeMatch data:penyakit_epilepsy ;
+    rdfs:label "Epilepsi (Kejang Parsial)"@id ;
+    skos:prefLabel "Epilepsi (Kejang Parsial)"@id ;
+    skos:altLabel "Epilepsi"@id, "Kejang"@id, "Ayan"@id, "Partial Seizures"@en .
+
+data:penyakit_fibrilasi-atrium-kontrol-laju-jantung
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Fibrilasi Atrium (Kontrol Laju Jantung)"@id ;
+    skos:prefLabel "Fibrilasi Atrium (Kontrol Laju Jantung)"@id ;
+    skos:altLabel "Aritmia Jantung"@id, "Jantung Berdebar Tidak Teratur"@id, "Atrial Fibrillation"@en .
+
+data:penyakit_gastroparesis-diabetik
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Gastroparesis Diabetik"@id ;
+    skos:prefLabel "Gastroparesis Diabetik"@id ;
+    skos:altLabel "Pengosongan Lambung Lambat"@id, "Diabetic Gastroparesis"@en .
+
+data:penyakit_hidung-tersumbat-kongesti-nasal
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Hidung Tersumbat (Kongesti Nasal)"@id ;
+    skos:prefLabel "Hidung Tersumbat (Kongesti Nasal)"@id ;
+    skos:altLabel "Hidung Tersumbat"@id, "Hidung Mampet"@id, "Pilek"@id, "Nasal Congestion"@en .
+
+data:penyakit_hipertiroidisme-penyakit-graves
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Hipertiroidisme (Penyakit Graves)"@id ;
+    skos:prefLabel "Hipertiroidisme (Penyakit Graves)"@id ;
+    skos:altLabel "Hipertiroid"@id, "Kelebihan Hormon Tiroid"@id, "Gondok Beracun"@id, "Hyperthyroidism"@en .
+
+data:penyakit_hiperurisemia-dan-pencegahan-gout-kronis
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Hiperurisemia dan Pencegahan Gout Kronis"@id ;
+    skos:prefLabel "Hiperurisemia dan Pencegahan Gout Kronis"@id ;
+    skos:altLabel "Asam Urat Tinggi"@id, "Asam Urat"@id, "Gout Kronis"@id, "Hyperuricemia"@en .
+
+data:penyakit_hipotiroidisme
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Hipotiroidisme"@id ;
+    skos:prefLabel "Hipotiroidisme"@id ;
+    skos:altLabel "Hipotiroid"@id, "Kekurangan Hormon Tiroid"@id, "Hypothyroidism"@en .
+
+data:penyakit_infeksi-cacing-usus-cacing-gelang-kremi-tambang
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Infeksi Cacing Usus (Cacing Gelang, Kremi, Tambang)"@id ;
+    skos:prefLabel "Infeksi Cacing Usus (Cacing Gelang, Kremi, Tambang)"@id ;
+    skos:altLabel "Cacingan"@id, "Cacing Kremi"@id, "Cacing Gelang"@id, "Helminthiasis"@en .
+
+data:penyakit_infeksi-jamur-kuku-onikomikosis
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Infeksi Jamur Kuku (Onikomikosis)"@id ;
+    skos:prefLabel "Infeksi Jamur Kuku (Onikomikosis)"@id ;
+    skos:altLabel "Jamur Kuku"@id, "Onikomikosis"@id, "Onychomycosis"@en .
+
+data:penyakit_influenza-a-dan-b
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Influenza A dan B"@id ;
+    skos:prefLabel "Influenza A dan B"@id ;
+    skos:altLabel "Flu"@id, "Influenza"@id, "Flu Berat"@id, "Influenza"@en .
+
+data:penyakit_jerawat-inflamasi-sedang-hingga-berat
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Jerawat Inflamasi Sedang hingga Berat"@id ;
+    skos:prefLabel "Jerawat Inflamasi Sedang hingga Berat"@id ;
+    skos:altLabel "Jerawat Parah"@id, "Jerawat Meradang"@id, "Acne Vulgaris"@en .
+
+data:penyakit_kandidiasis-mulut-dan-esofagus
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Kandidiasis Mulut dan Esofagus"@id ;
+    skos:prefLabel "Kandidiasis Mulut dan Esofagus"@id ;
+    skos:altLabel "Jamur Mulut"@id, "Sariawan Jamur"@id, "Oral Candidiasis"@en .
+
+data:penyakit_kandidiasis-vaginalis-keputihan-jamur
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Kandidiasis Vaginalis (Keputihan Jamur)"@id ;
+    skos:prefLabel "Kandidiasis Vaginalis (Keputihan Jamur)"@id ;
+    skos:altLabel "Keputihan Jamur"@id, "Infeksi Jamur Vagina"@id, "Vaginal Candidiasis"@en .
+
+data:penyakit_konstipasi-sembelit
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:exactMatch data:penyakit_constipation ;
+    rdfs:label "Konstipasi (Sembelit)"@id ;
+    skos:prefLabel "Konstipasi (Sembelit)"@id ;
+    skos:altLabel "Sembelit"@id, "Susah BAB"@id, "Sulit Buang Air Besar"@id, "Constipation"@en .
+
+data:penyakit_kram-perut-dan-nyeri-kolik
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Kram Perut dan Nyeri Kolik"@id ;
+    skos:prefLabel "Kram Perut dan Nyeri Kolik"@id ;
+    skos:altLabel "Kram Perut"@id, "Sakit Perut Melilit"@id, "Kolik Abdomen"@id, "Abdominal Cramps"@en .
+
+data:penyakit_krisis-tiroid-badai-tiroid
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Krisis Tiroid (Badai Tiroid)"@id ;
+    skos:prefLabel "Krisis Tiroid (Badai Tiroid)"@id ;
+    skos:altLabel "Badai Tiroid"@id, "Thyroid Storm"@en .
+
+data:penyakit_mabuk-perjalanan-motion-sickness
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Mabuk Perjalanan (Motion Sickness)"@id ;
+    skos:prefLabel "Mabuk Perjalanan (Motion Sickness)"@id ;
+    skos:altLabel "Mabuk Perjalanan"@id, "Mabuk Darat"@id, "Mabuk Laut"@id, "Motion Sickness"@en .
+
+data:penyakit_membantu-penyerapan-zat-besi
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Membantu Penyerapan Zat Besi"@id ;
+    skos:prefLabel "Membantu Penyerapan Zat Besi"@id ;
+    skos:altLabel "Penyerapan Zat Besi"@id, "Iron Absorption Enhancement"@en .
+
+data:penyakit_migrain-akut-sedang-hingga-berat
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:closeMatch data:penyakit_migraine ;
+    rdfs:label "Migrain Akut Sedang hingga Berat"@id ;
+    skos:prefLabel "Migrain Akut Sedang hingga Berat"@id ;
+    skos:altLabel "Migrain Berat"@id, "Serangan Migrain"@id, "Sakit Kepala Sebelah Parah"@id, "Acute Migraine"@en .
+
+data:penyakit_mual-muntah-pasca-operasi-dan-kemoterapi
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Mual Muntah Pasca Operasi dan Kemoterapi"@id ;
+    skos:prefLabel "Mual Muntah Pasca Operasi dan Kemoterapi"@id ;
+    skos:altLabel "Muntah Kemoterapi"@id, "Mual Pasca Operasi"@id, "Postoperative and Chemotherapy Nausea"@en .
+
+data:penyakit_mual-dan-muntah
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Mual dan Muntah"@id ;
+    skos:prefLabel "Mual dan Muntah"@id ;
+    skos:altLabel "Mual"@id, "Muntah"@id, "Enek"@id, "Nausea and Vomiting"@en .
+
+data:penyakit_nyeri-akut-sedang-hingga-berat
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Nyeri Akut Sedang hingga Berat"@id ;
+    skos:prefLabel "Nyeri Akut Sedang hingga Berat"@id ;
+    skos:altLabel "Nyeri Berat"@id, "Sakit Hebat"@id, "Moderate to Severe Acute Pain"@en .
+
+data:penyakit_nyeri-neuropatik-neuropati-diabetik-dan-pasca-herpes
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Nyeri Neuropatik (Neuropati Diabetik dan Pasca Herpes)"@id ;
+    skos:prefLabel "Nyeri Neuropatik (Neuropati Diabetik dan Pasca Herpes)"@id ;
+    skos:altLabel "Nyeri Saraf"@id, "Kesemutan Diabetes"@id, "Neuropati"@id, "Neuropathic Pain"@en .
+
+data:penyakit_pemeliharaan-kesehatan-tulang-dan-imunitas
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Pemeliharaan Kesehatan Tulang dan Imunitas"@id ;
+    skos:prefLabel "Pemeliharaan Kesehatan Tulang dan Imunitas"@id ;
+    skos:altLabel "Kesehatan Tulang"@id, "Pencegahan Osteoporosis"@id, "Bone Health and Immunity"@en .
+
+data:penyakit_pencegahan-bronkospasme-akibat-olahraga
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Pencegahan Bronkospasme Akibat Olahraga"@id ;
+    skos:prefLabel "Pencegahan Bronkospasme Akibat Olahraga"@id ;
+    skos:altLabel "Asma Olahraga"@id, "Exercise-Induced Bronchospasm"@en .
+
+data:penyakit_pencegahan-stroke-pada-hipertensi-dengan-hipertrofi-ventrikel
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Pencegahan Stroke pada Hipertensi dengan Hipertrofi Ventrikel"@id ;
+    skos:prefLabel "Pencegahan Stroke pada Hipertensi dengan Hipertrofi Ventrikel"@id ;
+    skos:altLabel "Pencegahan Stroke Hipertensi"@id, "Stroke Prevention in Hypertension"@en .
+
+data:penyakit_persiapan-prosedur-diagnostik-usus
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Persiapan Prosedur Diagnostik Usus"@id ;
+    skos:prefLabel "Persiapan Prosedur Diagnostik Usus"@id ;
+    skos:altLabel "Pembersihan Usus Kolonoskopi"@id, "Bowel Preparation"@en .
+
+data:penyakit_profilaksis-malaria-dan-leptospirosis
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Profilaksis Malaria dan Leptospirosis"@id ;
+    skos:prefLabel "Profilaksis Malaria dan Leptospirosis"@id ;
+    skos:altLabel "Pencegahan Malaria"@id, "Leptospirosis"@id, "Malaria Prophylaxis"@en .
+
+data:penyakit_profilaksis-migrain
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Profilaksis Migrain"@id ;
+    skos:prefLabel "Profilaksis Migrain"@id ;
+    skos:altLabel "Pencegahan Migrain"@id, "Migraine Prophylaxis"@en .
+
+data:penyakit_profilaksis-pasca-paparan-influenza
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Profilaksis Pasca Paparan Influenza"@id ;
+    skos:prefLabel "Profilaksis Pasca Paparan Influenza"@id ;
+    skos:altLabel "Pencegahan Flu"@id, "Influenza Prophylaxis"@en .
+
+data:penyakit_profilaksis-serangan-gout
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Profilaksis Serangan Gout"@id ;
+    skos:prefLabel "Profilaksis Serangan Gout"@id ;
+    skos:altLabel "Pencegahan Kambuh Asam Urat"@id, "Gout Flare Prophylaxis"@en .
+
+data:penyakit_pusing-berputar-dan-tinitus
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Pusing Berputar dan Tinitus"@id ;
+    skos:prefLabel "Pusing Berputar dan Tinitus"@id ;
+    skos:altLabel "Pusing Berputar"@id, "Telinga Berdenging"@id, "Tinitus"@id, "Dizziness and Tinnitus"@en .
+
+data:penyakit_spondilitis-ankilosa
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Spondilitis Ankilosa"@id ;
+    skos:prefLabel "Spondilitis Ankilosa"@id ;
+    skos:altLabel "Radang Sendi Tulang Belakang"@id, "Ankylosing Spondylitis"@en .
+
+data:penyakit_suplementasi-kehamilan-pencegahan-cacat-tabung-saraf
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Suplementasi Kehamilan (Pencegahan Cacat Tabung Saraf)"@id ;
+    skos:prefLabel "Suplementasi Kehamilan (Pencegahan Cacat Tabung Saraf)"@id ;
+    skos:altLabel "Vitamin Ibu Hamil"@id, "Suplemen Kehamilan"@id, "Pregnancy Supplementation"@en .
+
+data:penyakit_supresi-tsh-pada-gondok-atau-pasca-operasi-tiroid
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Supresi TSH pada Gondok atau Pasca Operasi Tiroid"@id ;
+    skos:prefLabel "Supresi TSH pada Gondok atau Pasca Operasi Tiroid"@id ;
+    skos:altLabel "Gondok Tiroid"@id, "Pasca Operasi Tiroid"@id, "TSH Suppression"@en .
+
+data:penyakit_tremor-esensial-dan-gejala-hipertiroid
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Tremor Esensial dan Gejala Hipertiroid"@id ;
+    skos:prefLabel "Tremor Esensial dan Gejala Hipertiroid"@id ;
+    skos:altLabel "Tangan Gemetar"@id, "Tremor"@id, "Jantung Berdebar Hipertiroid"@id, "Essential Tremor"@en .
+
+data:penyakit_vertigo-dan-penyakit-meniere
+    a obat:Penyakit, skos:Concept ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    rdfs:label "Vertigo dan Penyakit Meniere"@id ;
+    skos:prefLabel "Vertigo dan Penyakit Meniere"@id ;
+    skos:altLabel "Vertigo"@id, "Pusing Berputar"@id, "Penyakit Meniere"@id, "Meniere Disease"@en .
 
 # --- Pemetaan Sinonim Bahasa Indonesia untuk Indikasi Utama OpenFDA ---
 

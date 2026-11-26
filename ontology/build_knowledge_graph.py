@@ -12,8 +12,8 @@ try:
     import owlrl
 except ImportError:  # pragma: no cover - fallback when only fast mode is used
     owlrl = None  # type: ignore[assignment]
-from rdflib import BNode, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DC, OWL, RDF, RDFS, SKOS, XSD
+from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DC, DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = BASE_DIR / "data" / "scripts"
@@ -27,10 +27,14 @@ DEFAULT_SCHEMA_PATH = BASE_DIR / "ontology" / "obat_schema.owl"
 DEFAULT_JSON_PATH = BASE_DIR / "data" / "processed" / "drugs.json"
 DEFAULT_OPENFDA_PATH = BASE_DIR / "data" / "processed" / "openfda_catalog.json"
 DEFAULT_OUTPUT_PATH = BASE_DIR / "ontology" / "obat_inferred.ttl"
+DEFAULT_ASSERTED_PATH = BASE_DIR / "ontology" / "obat_asserted.ttl"
+DEFAULT_TRIG_PATH = BASE_DIR / "ontology" / "obat_dataset.trig"
 
 OBAT = Namespace("http://medifinder.org/ontology/obat#")
 DATA = Namespace("http://medifinder.org/resource/obat/")
 SCHEMA = Namespace("https://schema.org/")
+IONI_SOURCE_URI = URIRef("https://pionas.pom.go.id/")
+OPENFDA_SOURCE_URI = URIRef("https://open.fda.gov/")
 
 PHARM_CLASS_MAP = {
     "epc": OBAT.KelasEPC,
@@ -176,6 +180,13 @@ def _add_reified_interaction(
     g.add((inter_uri, OBAT.tingkatKeparahan, Literal(severity)))
     g.add((inter_uri, OBAT.deskripsiInteraksi, Literal(description)))
     g.add((inter_uri, DC.source, Literal(source)))
+    g.add(
+        (
+            inter_uri,
+            PROV.wasDerivedFrom,
+            IONI_SOURCE_URI if "IONI" in source.upper() else OPENFDA_SOURCE_URI,
+        )
+    )
     # Relasi biner simetris tetap hanya antar ZatAktif (tidak pernah memicu phantom schema:Drug)
     g.add((zat_a, OBAT.berinteraksiDengan, zat_b))
     g.add((zat_b, OBAT.berinteraksiDengan, zat_a))
@@ -383,6 +394,8 @@ def build_graph(
     g.bind("xsd", XSD)
     g.bind("skos", SKOS)
     g.bind("dc", DC)
+    g.bind("dct", DCTERMS)
+    g.bind("prov", PROV)
     g.bind("schema", SCHEMA)
 
     g.parse(str(schema_path), format="turtle")
@@ -412,6 +425,8 @@ def build_graph(
         g.add((drug_uri, OBAT.sumberKatalog, Literal("IONI-ID")))
         g.add((drug_uri, RDFS.label, Literal(item["generic_name"], lang="id")))
         g.add((drug_uri, SCHEMA.description, Literal(item["description"], lang="id")))
+        if item.get("mechanism_of_action_id"):
+            g.add((drug_uri, OBAT.mekanismeKerjaID, Literal(item["mechanism_of_action_id"], lang="id")))
 
         for brand in item["brand_names"]:
             g.add((drug_uri, OBAT.namaDagang, Literal(brand)))
@@ -495,13 +510,35 @@ def build_graph(
             g.add((fi_uri, RDFS.label, Literal(fi_text, lang="id")))
             g.add((drug_uri, OBAT.memilikiInteraksiMakanan, fi_uri))
 
-        # Dublin Core
+        # Dublin Core (DCMES + DCTERMS lengkap) & PROV-O Provenance
         dc_meta = item["dublin_core"]
         g.add((drug_uri, DC.title, Literal(dc_meta["dc_title"], lang="id")))
+        g.add((drug_uri, DCTERMS.title, Literal(dc_meta["dc_title"], lang="id")))
         g.add((drug_uri, DC.source, Literal(dc_meta["dc_source"])))
         g.add((drug_uri, DC.publisher, Literal(dc_meta["dc_publisher"])))
         g.add((drug_uri, DC.date, Literal(dc_meta["dc_date"], datatype=XSD.date)))
+        g.add((drug_uri, DCTERMS.created, Literal(dc_meta["dc_date"], datatype=XSD.date)))
+        g.add((drug_uri, DCTERMS.modified, Literal(dc_meta["dc_date"], datatype=XSD.date)))
         g.add((drug_uri, DC.language, Literal(dc_meta["dc_language"])))
+        if dc_meta.get("dc_creator"):
+            g.add((drug_uri, DC.creator, Literal(dc_meta["dc_creator"])))
+        if dc_meta.get("dc_subject"):
+            g.add((drug_uri, DC.subject, Literal(dc_meta["dc_subject"], lang="id")))
+        if dc_meta.get("dc_description"):
+            g.add((drug_uri, DC.description, Literal(dc_meta["dc_description"], lang="id")))
+        if dc_meta.get("dc_type"):
+            g.add((drug_uri, DC.type, Literal(dc_meta["dc_type"])))
+        if dc_meta.get("dc_format"):
+            g.add((drug_uri, DC.format, Literal(dc_meta["dc_format"])))
+        dc_ident = dc_meta.get("dc_identifier") or f"urn:medifinder:drug:{drug_id}"
+        g.add((drug_uri, DC.identifier, Literal(dc_ident)))
+        g.add((drug_uri, DCTERMS.identifier, Literal(dc_ident)))
+        if dc_meta.get("dc_rights"):
+            g.add((drug_uri, DC.rights, Literal(dc_meta["dc_rights"])))
+            g.add((drug_uri, DCTERMS.license, Literal(dc_meta["dc_rights"])))
+        g.add((drug_uri, PROV.wasDerivedFrom, IONI_SOURCE_URI))
+        if (item.get("fda_label") or {}).get("fda_label_url"):
+            g.add((drug_uri, PROV.wasDerivedFrom, URIRef(str(item["fda_label"]["fda_label_url"]))))
 
         # Farmaplus Kemenkes
         fp = item.get("farmaplus_profile")
@@ -680,9 +717,17 @@ def build_graph(
             g.add((ind_uri, OBAT.diobatiOleh, drug_uri))
 
         g.add((drug_uri, DC.title, Literal(f"FDA Drug Profile - {sub['substance_name']}", lang="en")))
+        g.add((drug_uri, DCTERMS.title, Literal(f"FDA Drug Profile - {sub['substance_name']}", lang="en")))
+        g.add((drug_uri, DC.creator, Literal("US Food and Drug Administration (openFDA)")))
         g.add((drug_uri, DC.source, Literal("OpenFDA Drug Label (SPL) & FAERS")))
         g.add((drug_uri, DC.publisher, Literal("MediFinder Semantic Health Data")))
+        g.add((drug_uri, DC.type, Literal("Dataset")))
+        g.add((drug_uri, DC.format, Literal("application/ld+json")))
+        g.add((drug_uri, DC.identifier, Literal(f"urn:medifinder:drug:{drug_id}")))
+        g.add((drug_uri, DCTERMS.identifier, Literal(f"urn:medifinder:drug:{drug_id}")))
+        g.add((drug_uri, DC.rights, Literal("Public Domain (US Government OpenFDA Data)")))
         g.add((drug_uri, DC.language, Literal("en")))
+        g.add((drug_uri, PROV.wasDerivedFrom, OPENFDA_SOURCE_URI))
 
     # Pass 3: Tambahkan relasi interaksi klinis (IONI & OpenFDA Drug Label), profil FAERS, demografi, & polifarmasi
     for item in drugs:
@@ -886,14 +931,95 @@ def run_reasoning(graph: Graph, mode: str = "fast") -> Graph:
     return graph
 
 
+def build_named_graphs_dataset(
+    schema_path: Path,
+    drugs_json_path: Path,
+) -> tuple[Graph, Dataset, int, int, int]:
+    """Membangun graf asserted IONI-ID murni dan RDF Dataset (TriG) dengan Named Graphs terpisah (P7 & P12).
+
+    Named Graphs:
+      - data:gSchema   : Skema ontologi OWL 2 RL + taksonomi SKOS
+      - data:gIONI     : Fakta asserted 100 obat terkurasi IONI-ID (sebelum reasoning)
+      - data:gInferred : Triple hasil inferensi murni (closure - asserted) dari OWLRL_Semantics
+    """
+    schema_graph = Graph()
+    schema_graph.parse(str(schema_path), format="turtle")
+
+    asserted_graph, deferred_same_as = build_graph(
+        schema_path,
+        drugs_json_path,
+        openfda_catalog_path=None,
+        max_openfda_drugs=0,
+    )
+    asserted_triples = set(asserted_graph)
+
+    closure_graph = Graph()
+    for prefix, ns in asserted_graph.namespaces():
+        closure_graph.bind(prefix, ns)
+    for t in asserted_triples:
+        closure_graph.add(t)
+
+    reasoning_mode = "owlrl" if owlrl is not None else "fast"
+    run_reasoning(closure_graph, mode=reasoning_mode)
+    inferred_only_triples = set(closure_graph) - asserted_triples
+
+    # Tambahkan owl:sameAs DBpedia pasca-reasoning ke asserted_graph & gIONI
+    for subj, ext_uri in deferred_same_as:
+        asserted_graph.add((subj, OWL.sameAs, ext_uri))
+
+    schema_triples = set(schema_graph)
+    ioni_instance_triples = set(asserted_graph) - schema_triples
+
+    ds = Dataset()
+    ds.bind("obat", OBAT)
+    ds.bind("data", DATA)
+    ds.bind("owl", OWL)
+    ds.bind("rdf", RDF)
+    ds.bind("rdfs", RDFS)
+    ds.bind("xsd", XSD)
+    ds.bind("skos", SKOS)
+    ds.bind("dc", DC)
+    ds.bind("dct", DCTERMS)
+    ds.bind("prov", PROV)
+    ds.bind("schema", SCHEMA)
+
+    g_schema = ds.graph(DATA.gSchema)
+    for t in schema_triples:
+        g_schema.add(t)
+
+    g_ioni = ds.graph(DATA.gIONI)
+    for t in ioni_instance_triples:
+        g_ioni.add(t)
+
+    g_inferred = ds.graph(DATA.gInferred)
+    for t in inferred_only_triples:
+        g_inferred.add(t)
+
+    # Metadata provenance Named Graphs pada default graph (P7 & P12)
+    default_g = ds.default_graph
+    default_g.add((DATA.gSchema, DCTERMS.title, Literal("Skema Ontologi OWL 2 RL & Taksonomi SKOS MediFinder v3.0", lang="id")))
+    default_g.add((DATA.gSchema, DCTERMS.creator, Literal("Tim MediFinder Semantic Web")))
+    default_g.add((DATA.gIONI, DCTERMS.title, Literal("Graf Asserted 100 Obat Esensial Indonesia (IONI-ID)", lang="id")))
+    default_g.add((DATA.gIONI, PROV.wasDerivedFrom, IONI_SOURCE_URI))
+    default_g.add((DATA.gInferred, DCTERMS.title, Literal("Graf Hasil Inferensi OWL 2 RL (Closure dikurangi Asserted)", lang="id")))
+    default_g.add((DATA.gInferred, PROV.wasDerivedFrom, DATA.gSchema))
+    default_g.add((DATA.gInferred, PROV.wasDerivedFrom, DATA.gIONI))
+    default_g.add((DATA.gInferred, DC.description, Literal(f"Materialisasi inferensi mode={reasoning_mode} ({len(inferred_only_triples)} triple baru)", lang="id")))
+
+    return asserted_graph, ds, len(asserted_triples), len(closure_graph), len(inferred_only_triples)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build & infer MediFinder v2 RDF Knowledge Graph")
+    parser = argparse.ArgumentParser(description="Build & infer MediFinder v3 RDF Knowledge Graph")
     parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA_PATH)
     parser.add_argument("--input", type=Path, default=DEFAULT_JSON_PATH)
     parser.add_argument("--openfda", type=Path, default=DEFAULT_OPENFDA_PATH)
     parser.add_argument("--max-openfda", type=int, default=-1, help="Jumlah obat OpenFDA yang digabung ke KG (0 = nonaktif, -1 = semua)")
     parser.add_argument("--reasoning", choices=["fast", "owlrl"], default="fast")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
+    parser.add_argument("--asserted-output", type=Path, default=DEFAULT_ASSERTED_PATH)
+    parser.add_argument("--trig-output", type=Path, default=DEFAULT_TRIG_PATH)
+    parser.add_argument("--skip-named-graphs", action="store_true", help="Lewati pembuatan obat_asserted.ttl dan obat_dataset.trig")
     args = parser.parse_args()
 
     if not args.schema.exists():
@@ -921,6 +1047,22 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     graph.serialize(destination=str(args.output), format="turtle")
 
+    if not args.skip_named_graphs:
+        asserted_ioni, trig_ds, a_cnt, c_cnt, inf_cnt = build_named_graphs_dataset(
+            args.schema,
+            args.input,
+        )
+        args.asserted_output.parent.mkdir(parents=True, exist_ok=True)
+        asserted_ioni.serialize(destination=str(args.asserted_output), format="turtle")
+        args.trig_output.parent.mkdir(parents=True, exist_ok=True)
+        trig_ds.serialize(destination=str(args.trig_output), format="trig")
+        print(
+            f"NAMED GRAPHS & ASSERTED/INFERRED (IONI-ID): "
+            f"asserted={a_cnt} | closure={c_cnt} | inferred={inf_cnt}"
+        )
+        print(f"  - Output Asserted Turtle        : {args.asserted_output}")
+        print(f"  - Output Named Graphs TriG      : {args.trig_output}")
+
     drug_count = len(set(graph.subjects(RDF.type, SCHEMA.Drug)))
     zat_as_drug = [s for s in graph.subjects(RDF.type, SCHEMA.Drug) if "/zat_" in str(s)]
     self_loops = [
@@ -931,7 +1073,7 @@ def main() -> int:
     atc_nodes = len(set(graph.subjects(RDF.type, OBAT.KodeATC)))
     demo_nodes = len(set(graph.subjects(RDF.type, OBAT.ProfilEfekSampingDemografis)))
 
-    print(f"KNOWLEDGE GRAPH v2 SUKSES ({time.time() - t0:.2f}s, mode={args.reasoning}):")
+    print(f"KNOWLEDGE GRAPH v3 SUKSES ({time.time() - t0:.2f}s, mode={args.reasoning}):")
     print(f"  - Triple sebelum reasoning      : {before_count}")
     print(f"  - Triple setelah reasoning      : {after_count}")
     print(f"  - Total entitas schema:Drug     : {drug_count} (phantom zat_*: {len(zat_as_drug)})")

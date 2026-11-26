@@ -5,18 +5,21 @@ import json
 import sys
 from pathlib import Path
 
-from rdflib import BNode, Graph, Namespace, URIRef
+from rdflib import BNode, Dataset, Graph, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 ONTOLOGY_DIR = BASE_DIR / "ontology"
 SCHEMA_PATH = ONTOLOGY_DIR / "obat_schema.owl"
 INFERRED_PATH = ONTOLOGY_DIR / "obat_inferred.ttl"
+ASSERTED_PATH = ONTOLOGY_DIR / "obat_asserted.ttl"
+TRIG_PATH = ONTOLOGY_DIR / "obat_dataset.trig"
 DRUGS_JSON_PATH = BASE_DIR / "data" / "processed" / "drugs.json"
 
 OBAT = Namespace("http://medifinder.org/ontology/obat#")
 DATA = Namespace("http://medifinder.org/resource/obat/")
 SCHEMA = Namespace("https://schema.org/")
+ERR = Namespace("http://www.daml.org/2002/03/agents/agent-ont#")
 
 REQUIRED_CLASSES = [
     OBAT.Obat,
@@ -196,13 +199,23 @@ def validate_inferred_graph(inferred_path: Path) -> list[str]:
     PREFIX obat: <http://medifinder.org/ontology/obat#>
     PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
     SELECT (COUNT(DISTINCT ?drug) AS ?cnt) WHERE {
-        ?drug obat:termasukKelasTerapi ?kelas .
-        ?kelas skos:broader <http://medifinder.org/resource/obat/kelas_top_antibiotik> .
+        ?drug obat:termasukKelasTerapi/skos:broader+ <http://medifinder.org/resource/obat/kelas_top_antibiotik> .
     }
     """
     antibiotic_cnt = int(list(g.query(q_hier))[0][0])
     if antibiotic_cnt == 0:
-        errors.append("SPARQL hierarki SKOS gagal: tidak ada obat di bawah kelas_top_antibiotik.")
+        errors.append("SPARQL Property Path SKOS gagal: tidak ada obat di bawah kelas_top_antibiotik.")
+
+    ioni_drugs = [
+        s for s, o in g.subject_objects(OBAT.sumberKatalog) if str(o) == "IONI-ID"
+    ]
+    ioni_with_moa = [s for s in ioni_drugs if list(g.objects(s, OBAT.mekanismeKerjaID))]
+    if len(ioni_drugs) < 100:
+        errors.append(f"Katalog IONI-ID seharusnya memiliki >= 100 obat, ditemukan: {len(ioni_drugs)}.")
+    if len(ioni_with_moa) < len(ioni_drugs):
+        errors.append(
+            f"Ada obat IONI-ID tanpa obat:mekanismeKerjaID ({len(ioni_with_moa)}/{len(ioni_drugs)})."
+        )
 
     penyakit_with_alt = len(
         {s for s in g.subjects(RDF.type, OBAT.Penyakit) if list(g.objects(s, SKOS.altLabel))}
@@ -212,34 +225,75 @@ def validate_inferred_graph(inferred_path: Path) -> list[str]:
     )
 
     print(f"[GRAPH OK] {inferred_path.name}: {len(g)} triples")
-    print(f"  - Total schema:Drug           : {len(drugs)} (phantom zat_*: {len(phantom_zats)})")
+    print(f"  - Total schema:Drug           : {len(drugs)} (IONI-ID: {len(ioni_drugs)}, MoA-ID: {len(ioni_with_moa)}, phantom zat_*: {len(phantom_zats)})")
     print(f"  - Penyakit dengan skos:altLbl : {penyakit_with_alt}")
     print(f"  - KelasTerapi ber-hierarki    : {kelas_with_broader}")
     print(f"  - Obat bawah Top Antibiotik   : {antibiotic_cnt}")
     return errors
 
 
+def validate_trig_dataset(trig_path: Path) -> list[str]:
+    """Memvalidasi Named Graphs dataset TriG (data:gSchema, data:gIONI, data:gInferred)."""
+    errors: list[str] = []
+    if not trig_path.exists():
+        errors.append(f"File Named Graphs TriG tidak ditemukan: {trig_path}")
+        return errors
+
+    ds = Dataset()
+    ds.parse(str(trig_path), format="trig")
+    expected_graphs = [DATA.gSchema, DATA.gIONI, DATA.gInferred]
+    counts: dict[str, int] = {}
+    for g_uri in expected_graphs:
+        cnt = len(ds.graph(g_uri))
+        counts[str(g_uri).rsplit("/", 1)[-1]] = cnt
+        if cnt == 0:
+            errors.append(f"Named Graph wajib kosong atau tidak ditemukan di {trig_path.name}: {g_uri}")
+
+    print(
+        f"[TRIG OK] {trig_path.name}: "
+        + ", ".join(f"{k}={v}" for k, v in counts.items())
+    )
+    return errors
+
+
 def validate_owlrl_reasoning() -> list[str]:
-    """Memverifikasi full owlrl.DeductiveClosure(OWLRL_Semantics) pada katalog IONI."""
+    """Memverifikasi full owlrl.DeductiveClosure(OWLRL_Semantics) pada katalog IONI (P12: asserted vs inferred, owl:Nothing, & ERR.ErrorMessage)."""
     errors: list[str] = []
     if str(ONTOLOGY_DIR) not in sys.path:
         sys.path.insert(0, str(ONTOLOGY_DIR))
     from build_knowledge_graph import build_graph, run_reasoning
 
     g, _ = build_graph(SCHEMA_PATH, DRUGS_JSON_PATH, openfda_catalog_path=None, max_openfda_drugs=0)
-    before = len(g)
+    asserted_triples = set(g)
+    before = len(asserted_triples)
     run_reasoning(g, mode="owlrl")
     after = len(g)
+    inferred_only = len(set(g) - asserted_triples)
 
-    if after <= before:
+    if inferred_only <= 0:
         errors.append(f"Reasoning owlrl tidak menghasilkan triple baru ({before} -> {after}).")
 
-    # Cek tidak ada owl:Nothing (inkonsistensi ontologi)
+    # 1. Cek owl:Nothing (inkonsistensi ontologi)
     inconsistent = list(g.subjects(RDF.type, OWL.Nothing))
     if inconsistent:
         errors.append(f"Inkonsistensi OWL 2 RL terdeteksi (rdf:type owl:Nothing): {inconsistent[:5]}")
 
-    print(f"[OWLRL OK] Curated IONI graph: {before} -> {after} triples (0 owl:Nothing)")
+    # 2. Cek ERR.ErrorMessage sesuai Pertemuan 12 Demo D (agent-ont#ErrorMessage)
+    err_nodes = list(g.subjects(RDF.type, ERR.ErrorMessage))
+    if err_nodes:
+        msgs = [
+            str(msg)
+            for node in err_nodes[:5]
+            for msg in g.objects(node, ERR.error)
+        ]
+        errors.append(
+            f"Inkonsistensi owlrl ERR.ErrorMessage terdeteksi ({len(err_nodes)} pesan): {msgs}"
+        )
+
+    print(
+        f"[OWLRL OK] Curated IONI graph: Asserted={before} | Closure={after} | "
+        f"Inferred={inferred_only} | owl:Nothing=0 | ERR.ErrorMessage=0"
+    )
     return errors
 
 
@@ -247,12 +301,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Validasi Skema OWL 2 RL, SKOS, dan Knowledge Graph MediFinder")
     parser.add_argument("--schema", type=Path, default=SCHEMA_PATH)
     parser.add_argument("--inferred", type=Path, default=INFERRED_PATH)
+    parser.add_argument("--trig", type=Path, default=TRIG_PATH)
     parser.add_argument("--test-owlrl", action="store_true", help="Uji full owlrl OWLRL_Semantics pada subset IONI")
     args = parser.parse_args()
 
     errors: list[str] = []
     errors.extend(validate_schema(args.schema))
     errors.extend(validate_inferred_graph(args.inferred))
+    if args.trig.exists():
+        errors.extend(validate_trig_dataset(args.trig))
     if args.test_owlrl:
         errors.extend(validate_owlrl_reasoning())
 
