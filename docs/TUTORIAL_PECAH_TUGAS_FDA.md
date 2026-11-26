@@ -173,14 +173,23 @@ python scripts/publish_to_web.py
 ```
 > **PENTING sebelum commit PR:** Jika Anda baru saja menjalankan `publish_to_web.py` di laptop, file turunan seperti `drugs.json`, `drugs.xml`, `obat_inferred.ttl` ikut berubah secara lokal. **Jangan ikutkan file turunan tersebut ke commit PR Anda** — cukup commit file kontribusi Anda di `data/contributions/` saja!
 
-### Langkah 5 — Commit & Buka Pull Request (0% Konflik!)
-Pastikan Anda **hanya melakukan `git add` pada file `.jsonl` Anda sendiri**:
+### Langkah 5 — Commit Atas Nama Masing-Masing & Buka Pull Request (0% Konflik!)
+Pastikan Anda **hanya melakukan `git add` pada file `.jsonl` Anda sendiri** dan commit menggunakan identitas Git Anda masing-masing (bukan author modul lain):
 
 ```bash
 git add data/contributions/bayu_part01.jsonl
-git commit -m "feat(data): tambah 150 obat OpenFDA part 01 oleh bayu"
+
+# Gunakan --author sesuai identitas Anda (atau langsung pakai `git c "..."` yang otomatis membaca awalan nama file):
+git commit --author="bayu <229546430+byuubub@users.noreply.github.com>" -m "feat(data): tambah 150 obat OpenFDA part 01 oleh bayu"
 git push -u origin feat/fda-part01-bayu
 ```
+
+Daftar `--author` per anggota (otomatis tercetak di akhir `ingest_fda_partition.py` dan dikenali oleh `git c` / `scripts/smart-commit.ps1`):
+- `bayu`: `"bayu <229546430+byuubub@users.noreply.github.com>"`
+- `vshndrr`: `"vshndrr <234542813+vshndrr@users.noreply.github.com>"`
+- `albariqi`: `"Albariqi Deanda Tarigan <234525503+albariqitarigan@users.noreply.github.com>"`
+- `yopal`: `"Yosua Valentino <184183907+yopalll@users.noreply.github.com>"`
+- `nabil`: `"NAS <90076897+DemonAITYX@users.noreply.github.com>"`
 
 Buka GitHub -> buat **Pull Request** ke `main` -> tunggu **4 CI check hijau** (termasuk validasi otomatis `data/contributions/*.jsonl`) -> `@DemonAITYX` klik **Merge**!
 

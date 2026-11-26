@@ -47,6 +47,19 @@ CONTRIBUTIONS_DIR = BASE_DIR / "data" / "contributions"
 DEFAULT_DATA_DIR = BASE_DIR.parent / "DATA"
 OPENFDA_MANIFEST_URL = "https://api.fda.gov/download.json"
 
+CONTRIBUTOR_GIT_AUTHORS: dict[str, str] = {
+    "bayu": "bayu <229546430+byuubub@users.noreply.github.com>",
+    "byuubub": "bayu <229546430+byuubub@users.noreply.github.com>",
+    "vshndrr": "vshndrr <234542813+vshndrr@users.noreply.github.com>",
+    "albariqi": "Albariqi Deanda Tarigan <234525503+albariqitarigan@users.noreply.github.com>",
+    "yopal": "Yosua Valentino <184183907+yopalll@users.noreply.github.com>",
+    "yosua": "Yosua Valentino <184183907+yopalll@users.noreply.github.com>",
+    "yopalll": "Yosua Valentino <184183907+yopalll@users.noreply.github.com>",
+    "nabil": "NAS <90076897+DemonAITYX@users.noreply.github.com>",
+    "nas": "NAS <90076897+DemonAITYX@users.noreply.github.com>",
+    "demonaityx": "NAS <90076897+DemonAITYX@users.noreply.github.com>",
+}
+
 UNII_RE = re.compile(r"^[A-Z0-9]{10}$")
 
 
@@ -583,9 +596,14 @@ async def run_ingest(args: argparse.Namespace) -> int:
 
     print(f"\nINGEST PARTISI SUKSES ({time.time() - t0:.1f}s):")
     print(f"  - File kontribusi : {out_path} (total {len(entries)} obat valid, +{written} sesi ini)")
-    print("  - Langkah berikutnya:")
+    author_str = CONTRIBUTOR_GIT_AUTHORS.get(contributor_slug)
+    commit_msg = f"feat(data): tambah {written} obat OpenFDA ({part_tag}) oleh {args.contributor}"
+    print("  - Langkah berikutnya (commit atas nama Anda sendiri):")
     print(f"      git add {out_path.relative_to(BASE_DIR).as_posix()}")
-    print(f'      git commit -m "feat(data): tambah {written} obat OpenFDA ({part_tag}) oleh {args.contributor}"')
+    if author_str:
+        print(f'      git commit --author="{author_str}" -m "{commit_msg}"')
+    else:
+        print(f'      git commit -m "{commit_msg}"')
     print("      git push -u origin HEAD")
     return 0
 

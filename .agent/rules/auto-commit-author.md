@@ -4,7 +4,8 @@ Setiap kali AI agent menjalankan perintah `git commit` pada repositori **MediFin
 
 | Modul / Path yang Diubah | Author (`--author`) |
 | :--- | :--- |
-| `data/` | `"bayu <229546430+byuubub@users.noreply.github.com>"` |
+| `data/contributions/<nama>_*.jsonl` *(kontribusi data FDA per anggota)* | **Wajib pakai author anggota masing-masing** sesuai nama kontributor (`bayu_*` -> `bayu`, `vshndrr_*` -> `vshndrr`, `albariqi_*` -> `Albariqi Deanda Tarigan`, `yopal_*` -> `Yosua Valentino`, `nabil_*` -> `NAS`) |
+| `data/` *(selain `data/contributions/*.jsonl`)* | `"bayu <229546430+byuubub@users.noreply.github.com>"` |
 | `ontology/` | `"vshndrr <234542813+vshndrr@users.noreply.github.com>"` |
 | `backend/app/services/graphrag_service.py`, `backend/app/routers/chat.py`, `backend/tests/test_chat.py`, `frontend/src/components/ChatDrawer.tsx` | `"Yosua Valentino <184183907+yopalll@users.noreply.github.com>"` |
 | `frontend/` *(selain `ChatDrawer.tsx`)* | `"Albariqi Deanda Tarigan <234525503+albariqitarigan@users.noreply.github.com>"` |

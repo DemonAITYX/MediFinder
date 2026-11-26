@@ -51,6 +51,37 @@ $authors = @{
     backend  = "NAS <90076897+DemonAITYX@users.noreply.github.com>"
 }
 
+$contributorAuthors = @{
+    bayu     = $authors.data
+    byuubub  = $authors.data
+    vshndrr  = $authors.ontology
+    albariqi = $authors.frontend
+    yopal    = $authors.chatbot
+    yosua    = $authors.chatbot
+    yopalll  = $authors.chatbot
+    nabil    = $authors.backend
+    nas      = $authors.backend
+    demon    = $authors.backend
+}
+
+$contribFiles = @($staged | Where-Object { ($_ -replace "\\", "/") -match "^data/contributions/([a-z0-9-]+)_.*\.jsonl$" })
+if ($contribFiles.Count -gt 0 -and $contribFiles.Count -eq @($staged).Count) {
+    $firstNorm = ($contribFiles[0] -replace "\\", "/")
+    if ($firstNorm -match "^data/contributions/([a-z0-9]+)[_-].*\.jsonl$") {
+        $handle = $Matches[1].ToLower()
+        if ($contributorAuthors.ContainsKey($handle)) {
+            $selectedAuthor = $contributorAuthors[$handle]
+            Write-Host "Kontribusi data terdeteksi ($handle)"
+            Write-Host "Author otomatis  : $selectedAuthor"
+            git commit --author="$selectedAuthor" -m "$Message"
+            exit $LASTEXITCODE
+        }
+    }
+    Write-Host "Kontribusi data terdeteksi: memakai git user lokal masing-masing."
+    git commit -m "$Message"
+    exit $LASTEXITCODE
+}
+
 $topModule = ($counts.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 1).Name
 $selectedAuthor = $authors[$topModule]
 
