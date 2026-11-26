@@ -20,14 +20,20 @@ import type {
   PaginationMeta,
   ReactionDrugHit,
 } from "../types/drug";
+import {
+  DEFAULT_SEARCH_PARAMS,
+  type CatalogRouteParams,
+  type SearchMode,
+} from "../utils/router";
 
 interface SearchPageProps {
-  initialIndication?: string;
-  initialAtcPrefix?: string;
+  routeParams: CatalogRouteParams;
+  onRouteParamsChange: (
+    next: CatalogRouteParams,
+    options?: { replace?: boolean }
+  ) => void;
   onSelectDrug: (drugId: string) => void;
 }
-
-type SearchMode = "catalog" | "reaction" | "checker";
 
 const DRUG_CATEGORIES = [
   "Semua Golongan",
@@ -75,26 +81,27 @@ function getCategoryDotClass(category: string | null): string {
 }
 
 export function SearchPage({
-  initialIndication = "",
-  initialAtcPrefix = "",
+  routeParams,
+  onRouteParamsChange,
   onSelectDrug,
 }: SearchPageProps) {
-  const [mode, setMode] = useState<SearchMode>("catalog");
+  const mode = routeParams.mode;
+  const atcPrefix = routeParams.atc;
+  const selectedCategory = routeParams.category;
+  const selectedSource = routeParams.source;
+  const sortBy = routeParams.sort;
+  const page = routeParams.page;
+  const pageSize = routeParams.pageSize;
 
-  // State Mode 1: Katalog Obat
-  const [queryText, setQueryText] = useState("");
-  const [indicationFilter, setIndicationFilter] = useState(initialIndication);
-  const [atcPrefix, setAtcPrefix] = useState(initialAtcPrefix);
-  const [selectedCategory, setSelectedCategory] = useState("Semua Golongan");
-  const [selectedSource, setSelectedSource] = useState("ALL");
-  const [sortBy, setSortBy] = useState("source_then_name");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(36);
+  // State input teks lokal (disinkronkan dengan routeParams saat Back/Forward/Reset)
+  const [queryText, setQueryText] = useState(routeParams.q);
+  const [indicationFilter, setIndicationFilter] = useState(routeParams.indication);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [refreshNonce, setRefreshNonce] = useState(0);
 
   // State Mode 2: Pencarian Efek Samping (FAERS + MedDRA + Demografi)
   const [reactionQuery, setReactionQuery] = useState("Nausea");
@@ -116,71 +123,66 @@ export function SearchPage({
   const [checkerHasRun, setCheckerHasRun] = useState(false);
 
   useEffect(() => {
-    setIndicationFilter(initialIndication);
-    if (initialIndication) setMode("catalog");
-  }, [initialIndication]);
+    setQueryText(routeParams.q);
+  }, [routeParams.q]);
 
   useEffect(() => {
-    setAtcPrefix(initialAtcPrefix);
-    if (initialAtcPrefix) setMode("catalog");
-  }, [initialAtcPrefix]);
-
-  const fetchCatalog = async (
-    q: string,
-    indication: string,
-    category: string,
-    source: string,
-    atc: string,
-    sort: string,
-    targetPage: number,
-    targetPageSize: number
-  ) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await searchDrugs({
-        q,
-        indication,
-        category: category === "Semua Golongan" ? undefined : category,
-        source: source === "ALL" ? undefined : source,
-        atcPrefix: atc || undefined,
-        sortBy: sort,
-        limit: targetPageSize,
-        offset: (targetPage - 1) * targetPageSize,
-      });
-      setDrugs(result.data);
-      setPagination(result.pagination ?? null);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal mengambil data katalog obat dari server."
-      );
-      setDrugs([]);
-      setPagination(null);
-    } finally {
-      setLoading(false);
-    }
-  };
+    setIndicationFilter(routeParams.indication);
+  }, [routeParams.indication]);
 
   useEffect(() => {
-    setPage(1);
-  }, [indicationFilter, selectedCategory, selectedSource, atcPrefix, sortBy, pageSize]);
+    if (mode !== "catalog") return;
 
-  useEffect(() => {
-    if (mode === "catalog") {
-      void fetchCatalog(
-        queryText,
-        indicationFilter,
-        selectedCategory,
-        selectedSource,
-        atcPrefix,
-        sortBy,
-        page,
-        pageSize
-      );
-    }
-  }, [mode, indicationFilter, selectedCategory, selectedSource, atcPrefix, sortBy, page, pageSize]);
+    let cancelled = false;
+    const loadCatalog = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const result = await searchDrugs({
+          q: routeParams.q,
+          indication: routeParams.indication,
+          category: selectedCategory === "Semua Golongan" ? undefined : selectedCategory,
+          source: selectedSource === "ALL" ? undefined : selectedSource,
+          atcPrefix: atcPrefix || undefined,
+          sortBy,
+          limit: pageSize,
+          offset: (page - 1) * pageSize,
+        });
+        if (cancelled) return;
+        setDrugs(result.data);
+        setPagination(result.pagination ?? null);
+      } catch (err) {
+        if (cancelled) return;
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal mengambil data katalog obat dari server."
+        );
+        setDrugs([]);
+        setPagination(null);
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadCatalog();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    mode,
+    routeParams.q,
+    routeParams.indication,
+    selectedCategory,
+    selectedSource,
+    atcPrefix,
+    sortBy,
+    page,
+    pageSize,
+    refreshNonce,
+  ]);
 
   const runReactionSearch = async (q: string, age: string, sex: string) => {
     if (!q.trim()) return;
@@ -231,34 +233,42 @@ export function SearchPage({
     }
   };
 
+  const handleModeChange = (nextMode: SearchMode) => {
+    if (nextMode === mode) return;
+    onRouteParamsChange({ ...routeParams, mode: nextMode });
+  };
+
   const handleCatalogSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setPage(1);
-    void fetchCatalog(
-      queryText,
-      indicationFilter,
-      selectedCategory,
-      selectedSource,
-      atcPrefix,
-      sortBy,
-      1,
-      pageSize
-    );
+    const nextQ = queryText.trim();
+    const nextIndication = indicationFilter.trim();
+    const isUnchanged =
+      nextQ === routeParams.q &&
+      nextIndication === routeParams.indication &&
+      page === 1;
+    if (isUnchanged) {
+      setRefreshNonce((prev) => prev + 1);
+      return;
+    }
+    onRouteParamsChange({
+      ...routeParams,
+      mode: "catalog",
+      q: nextQ,
+      indication: nextIndication,
+      page: 1,
+    });
   };
 
   const handleReset = () => {
     setQueryText("");
     setIndicationFilter("");
-    setAtcPrefix("");
-    setSelectedCategory("Semua Golongan");
-    setSelectedSource("ALL");
-    setSortBy("source_then_name");
-    setPage(1);
-    void fetchCatalog("", "", "Semua Golongan", "ALL", "", "source_then_name", 1, pageSize);
+    onRouteParamsChange({ ...DEFAULT_SEARCH_PARAMS });
+    setRefreshNonce((prev) => prev + 1);
   };
 
   const handlePageChange = (nextPage: number) => {
-    setPage(nextPage);
+    if (nextPage === page) return;
+    onRouteParamsChange({ ...routeParams, page: nextPage });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -298,7 +308,7 @@ export function SearchPage({
             <button
               key={tab.id}
               type="button"
-              onClick={() => setMode(tab.id)}
+              onClick={() => handleModeChange(tab.id)}
               className={`inline-flex items-center gap-2 rounded border px-3.5 py-2 text-xs font-medium ${
                 mode === tab.id
                   ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
@@ -370,7 +380,18 @@ export function SearchPage({
                 <select
                   id="filter-source"
                   value={selectedSource}
-                  onChange={(e) => setSelectedSource(e.target.value)}
+                  onChange={(e) =>
+                    onRouteParamsChange(
+                      {
+                        ...routeParams,
+                        q: queryText.trim(),
+                        indication: indicationFilter.trim(),
+                        source: e.target.value,
+                        page: 1,
+                      },
+                      { replace: true }
+                    )
+                  }
                   className="w-full rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
                   <option value="ALL">Semua (IONI + OpenFDA)</option>
@@ -386,7 +407,18 @@ export function SearchPage({
                 <select
                   id="filter-category"
                   value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  onChange={(e) =>
+                    onRouteParamsChange(
+                      {
+                        ...routeParams,
+                        q: queryText.trim(),
+                        indication: indicationFilter.trim(),
+                        category: e.target.value,
+                        page: 1,
+                      },
+                      { replace: true }
+                    )
+                  }
                   className="w-full rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
                   {DRUG_CATEGORIES.map((cat) => (
@@ -404,7 +436,18 @@ export function SearchPage({
                 <select
                   id="sort-by"
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
+                  onChange={(e) =>
+                    onRouteParamsChange(
+                      {
+                        ...routeParams,
+                        q: queryText.trim(),
+                        indication: indicationFilter.trim(),
+                        sort: e.target.value,
+                        page: 1,
+                      },
+                      { replace: true }
+                    )
+                  }
                   className="w-full rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
                   <option value="source_then_name">Prioritas Katalog ID</option>
@@ -421,7 +464,16 @@ export function SearchPage({
                     <button
                       key={ind}
                       type="button"
-                      onClick={() => setIndicationFilter(ind)}
+                      onClick={() => {
+                        setIndicationFilter(ind);
+                        onRouteParamsChange({
+                          ...routeParams,
+                          mode: "catalog",
+                          q: queryText.trim(),
+                          indication: ind,
+                          page: 1,
+                        });
+                      }}
                       className={`rounded border px-2.5 py-1 text-xs font-medium ${
                         indicationFilter.toLowerCase() === ind.toLowerCase()
                           ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
@@ -475,7 +527,16 @@ export function SearchPage({
                 <select
                   aria-label="Jumlah obat per halaman"
                   value={pageSize}
-                  onChange={(e) => setPageSize(Number(e.target.value))}
+                  onChange={(e) =>
+                    onRouteParamsChange(
+                      {
+                        ...routeParams,
+                        pageSize: Number(e.target.value),
+                        page: 1,
+                      },
+                      { replace: true }
+                    )
+                  }
                   className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
                   <option value={24}>24 / halaman</option>
