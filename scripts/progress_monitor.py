@@ -98,8 +98,8 @@ def summarize_contributions(target_per_file: int, dynamic_targets: dict[str, int
         stem = fp.stem.lower()
         if stem == "yopal_extra_faers":
             owner_tag = "Gelombang 2: FAERS"
-        elif stem == "yopal_extra_combo_rx":
-            owner_tag = "Gelombang 3: Kombinasi Rx"
+        elif stem.startswith("yopal_extra_combo"):
+            owner_tag = "Gelombang 3: Kombinasi Rx/OTC"
         elif stem.startswith("yopal_extra_part"):
             owner_tag = "Gelombang 1: Ekspansi Sisa"
         elif stem.startswith("yopal_part0") and stem[-2:] in ("04", "05", "06"):
