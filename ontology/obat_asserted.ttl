@@ -4074,6 +4074,14 @@ data:penyakit_anestesi-umum a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Anestesi Umum"@id .
 
+data:penyakit_anestesi-umum-seimbang a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Anestesi Umum Seimbang"@id ;
+    skos:altLabel "balanced general anesthesia"@id,
+        "pembiusan umum"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Anestesi Umum Seimbang"@id .
+
 data:penyakit_angina-kronik a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Angina Kronik"@id ;
@@ -4190,6 +4198,14 @@ data:penyakit_anoreksia-pada-aids a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Anoreksia pada AIDS"@id .
 
+data:penyakit_antikoagulasi-pada-pci a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Antikoagulasi pada PCI"@id ;
+    skos:altLabel "Anticoagulation for PCI"@id,
+        "Antikoagulan saat intervensi koroner perkutan"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antikoagulasi pada PCI"@id .
+
 data:penyakit_antikonvulsan-epilepsi a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Antikonvulsan Epilepsi"@id ;
@@ -4220,7 +4236,9 @@ data:penyakit_apnea-tidur-obstruktif a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Apnea Tidur Obstruktif"@id ;
     skos:altLabel "Apnea tidur obstruktif"@id,
-        "Obstructive Sleep Apnea"@id ;
+        "Obstructive Sleep Apnea"@id,
+        "obstructive sleep apnea (OSA)"@id,
+        "sleep apnea"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Apnea Tidur Obstruktif"@id .
 
@@ -4239,6 +4257,14 @@ data:penyakit_aritmia-ventrikel a obat:Penyakit,
         "ventricular arrhythmia"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Aritmia Ventrikel"@id .
+
+data:penyakit_aritmia-ventrikel-mengancam-nyawa a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Aritmia Ventrikel Mengancam Nyawa"@id ;
+    skos:altLabel "Aritmia ventrikel berat"@id,
+        "Life-threatening ventricular arrhythmia"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Aritmia Ventrikel Mengancam Nyawa"@id .
 
 data:penyakit_arteriografi-koroner a obat:Penyakit,
         skos:Concept ;
@@ -4575,6 +4601,14 @@ data:penyakit_bakteremia-staphylococcus-aureus a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Bakteremia Staphylococcus aureus"@id .
 
+data:penyakit_batuk a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Batuk"@id ;
+    skos:altLabel "batuk simtomatik"@id,
+        "cough"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Batuk"@id .
+
 data:penyakit_berat-badan-berlebih a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Berat Badan Berlebih"@id ;
@@ -4791,6 +4825,14 @@ data:penyakit_defisiensi-asam-folat a obat:Penyakit,
         "kekurangan folat"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Defisiensi Asam Folat"@id .
+
+data:penyakit_defisiensi-besi a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Defisiensi Besi"@id ;
+    skos:altLabel "iron deficiency"@id,
+        "kurang zat besi"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Defisiensi Besi"@id .
 
 data:penyakit_defisiensi-cbs a obat:Penyakit,
         skos:Concept ;
@@ -5534,6 +5576,7 @@ data:penyakit_esofagitis-erosif a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Esofagitis Erosif"@id ;
     skos:altLabel "erosive esophagitis"@id,
+        "esofagitis erosif"@id,
         "radang kerongkongan akibat asam"@id,
         "radang kerongkongan erosif"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
@@ -5575,7 +5618,9 @@ data:penyakit_fibrilasi-atrium a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Fibrilasi Atrium"@id ;
     skos:altLabel "AF"@id,
-        "Atrial Fibrillation"@id ;
+        "AFib"@id,
+        "Atrial Fibrillation"@id,
+        "Atrial fibrillation"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Fibrilasi Atrium"@id .
 
@@ -5679,8 +5724,10 @@ data:penyakit_fibrosis-paru-idiopatik a obat:Penyakit,
 data:penyakit_flutter-atrium a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Flutter Atrium"@id ;
-    skos:altLabel "AFl"@id,
-        "Atrial Flutter"@id ;
+    skos:altLabel "AFL"@id,
+        "AFl"@id,
+        "Atrial Flutter"@id,
+        "Atrial flutter"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Flutter Atrium"@id .
 
@@ -5931,8 +5978,10 @@ data:penyakit_gangguan-kecemasan-sosial a obat:Penyakit,
 data:penyakit_gangguan-kerja-shift a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Gangguan Kerja Shift"@id ;
-    skos:altLabel "Shift work disorder"@id,
-        "gangguan jadwal kerja"@id ;
+    skos:altLabel "SWD"@id,
+        "Shift work disorder"@id,
+        "gangguan jadwal kerja"@id,
+        "shift work disorder"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Gangguan Kerja Shift"@id .
 
@@ -6073,6 +6122,14 @@ data:penyakit_gangguan-usus-fungsional a obat:Penyakit,
         "functional bowel disorder"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Gangguan Usus Fungsional"@id .
+
+data:penyakit_gejala-alergi-ringan a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Gejala Alergi Ringan"@id ;
+    skos:altLabel "gejala alergi ringan"@id,
+        "mild allergic symptoms"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Gejala Alergi Ringan"@id .
 
 data:penyakit_gejala-ansietas-jangka-pendek a obat:Penyakit,
         skos:Concept ;
@@ -6412,8 +6469,10 @@ data:penyakit_hiperkalsemia-terkait-kanker a obat:Penyakit,
 data:penyakit_hiperkolesterolemia-familial-heterozigot a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Hiperkolesterolemia Familial Heterozigot"@id ;
-    skos:altLabel "heterozygous familial hypercholesterolemia"@id,
-        "kolesterol genetik"@id ;
+    skos:altLabel "HeFH"@id,
+        "heterozygous familial hypercholesterolemia"@id,
+        "kolesterol genetik"@id,
+        "kolesterol keturunan"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Hiperkolesterolemia Familial Heterozigot"@id .
 
@@ -6453,7 +6512,8 @@ data:penyakit_hiperlipidemia-primer a obat:Penyakit,
 data:penyakit_hiperparatiroidisme-sekunder a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Hiperparatiroidisme Sekunder"@id ;
-    skos:altLabel "kelenjar paratiroid terlalu aktif"@id,
+    skos:altLabel "SHPT"@id,
+        "kelenjar paratiroid terlalu aktif"@id,
         "secondary hyperparathyroidism"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Hiperparatiroidisme Sekunder"@id .
@@ -6725,6 +6785,14 @@ data:penyakit_hipoparatiroidisme a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Hipoparatiroidisme"@id .
 
+data:penyakit_hipoparatiroidisme-dewasa a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Hipoparatiroidisme Dewasa"@id ;
+    skos:altLabel "hypoparathyroidism"@id,
+        "kekurangan hormon paratiroid"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Hipoparatiroidisme Dewasa"@id .
+
 data:penyakit_hipoprotrombinemia-akibat-antikoagulan a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Hipoprotrombinemia Akibat Antikoagulan"@id ;
@@ -6848,6 +6916,14 @@ data:penyakit_induksi-anestesi a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Induksi Anestesi"@id .
 
+data:penyakit_induksi-anestesi-bedah-mayor a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Induksi Anestesi Bedah Mayor"@id ;
+    skos:altLabel "induksi anestesi"@id,
+        "primary anesthetic agent"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Induksi Anestesi Bedah Mayor"@id .
+
 data:penyakit_induksi-anestesi-umum a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Induksi Anestesi Umum"@id ;
@@ -6900,6 +6976,7 @@ data:penyakit_infeksi-bakteri-gram-negatif a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Infeksi Bakteri Gram-Negatif"@id ;
     skos:altLabel "Gram-negative bacterial infection"@id,
+        "Infeksi bakteri gram negatif"@id,
         "infeksi bakteri gram negatif"@id,
         "infeksi gram negatif"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
@@ -7210,6 +7287,15 @@ data:penyakit_infeksi-sitomegalovirus a obat:Penyakit,
         "infeksi virus CMV"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Infeksi Sitomegalovirus"@id .
+
+data:penyakit_infeksi-streptokokus-grup-a a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Infeksi Streptokokus Grup A"@id ;
+    skos:altLabel "Group A streptococcal infection"@id,
+        "radang tenggorokan bakteri"@id,
+        "strep throat"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Infeksi Streptokokus Grup A"@id .
 
 data:penyakit_infeksi-struktur-kulit a obat:Penyakit,
         skos:Concept ;
@@ -7888,6 +7974,14 @@ data:penyakit_kanker-saluran-empedu a obat:Penyakit,
         "kanker empedu"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Kanker Saluran Empedu"@id .
+
+data:penyakit_kanker-serviks-metastatik a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Kanker Serviks Metastatik"@id ;
+    skos:altLabel "Cervical Cancer"@id,
+        "Kanker leher rahim lanjut"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Kanker Serviks Metastatik"@id .
 
 data:penyakit_kanker-testis-lanjut a obat:Penyakit,
         skos:Concept ;
@@ -8802,6 +8896,22 @@ data:penyakit_lesi-sistem-saraf-pusat a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Lesi Sistem Saraf Pusat"@id .
 
+data:penyakit_lesi-vaskularitas-abnormal-ssp a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Lesi Vaskularitas Abnormal SSP"@id ;
+    skos:altLabel "CNS lesions with abnormal vascularity"@id,
+        "lesi otak dan tulang belakang"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Lesi Vaskularitas Abnormal SSP"@id .
+
+data:penyakit_lesi-vaskularitas-abnormal-tubuh a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Lesi Vaskularitas Abnormal Tubuh"@id ;
+    skos:altLabel "body lesions with abnormal vascularity"@id,
+        "lesi kepala leher toraks abdomen pelvis"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Lesi Vaskularitas Abnormal Tubuh"@id .
+
 data:penyakit_leukafaresis a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Leukafaresis"@id ;
@@ -9060,6 +9170,14 @@ data:penyakit_limfoma-folikular-refrakter a obat:Penyakit,
         "refractory follicular lymphoma"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Limfoma Folikular Refrakter"@id .
+
+data:penyakit_limfoma-folikular-relaps-refrakter a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Limfoma Folikular Relaps Refrakter"@id ;
+    skos:altLabel "limfoma folikular"@id,
+        "relapsed refractory follicular lymphoma"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Limfoma Folikular Relaps Refrakter"@id .
 
 data:penyakit_limfoma-hodgkin a obat:Penyakit,
         skos:Concept ;
@@ -9605,6 +9723,7 @@ data:penyakit_migrain-episodik a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Migrain Episodik"@id ;
     skos:altLabel "Episodic migraine"@id,
+        "Migrain episodik"@id,
         "Migrain intermiten"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Migrain Episodik"@id .
@@ -9850,7 +9969,7 @@ data:penyakit_narkolepsi a obat:Penyakit,
         "Narkolepsi"@id,
         "narcolepsy"@id,
         "narkolepsi"@id,
-        "serangan tidur mendadak"@id ;
+        "penyakit tidur berlebihan"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Narkolepsi"@id .
 
@@ -10051,6 +10170,14 @@ data:penyakit_nyeri-epidural-intratekal a obat:Penyakit,
         "nyeri spinal"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Nyeri Epidural Intratekal"@id .
+
+data:penyakit_nyeri-kepala-klaster a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Nyeri Kepala Klaster"@id ;
+    skos:altLabel "cluster headache"@id,
+        "sakit kepala klaster"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Nyeri Kepala Klaster"@id .
 
 data:penyakit_nyeri-kepala-klaster-episodik a obat:Penyakit,
         skos:Concept ;
@@ -10374,6 +10501,14 @@ data:penyakit_pencegahan-cmv-transplan a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Pencegahan CMV Transplan"@id .
 
+data:penyakit_pencegahan-demam-rematik a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Pencegahan Demam Rematik"@id ;
+    skos:altLabel "profilaksis demam rematik"@id,
+        "rheumatic fever prophylaxis"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Pencegahan Demam Rematik"@id .
+
 data:penyakit_pencegahan-eksaserbasi-ppok a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Pencegahan Eksaserbasi PPOK"@id ;
@@ -10450,6 +10585,14 @@ data:penyakit_pencegahan-penolakan-transplantasi-ginjal a obat:Penyakit,
         "profilaksis rejeksi ginjal"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Pencegahan Penolakan Transplantasi Ginjal"@id .
+
+data:penyakit_pencegahan-perdarahan-ulkus a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Pencegahan Perdarahan Ulkus"@id ;
+    skos:altLabel "pencegahan perdarahan ulang ulkus"@id,
+        "rebleeding risk reduction"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Pencegahan Perdarahan Ulkus"@id .
 
 data:penyakit_pencegahan-stroke a obat:Penyakit,
         skos:Concept ;
@@ -10743,7 +10886,10 @@ data:penyakit_penyakit-mata-kering a obat:Penyakit,
 data:penyakit_penyakit-mata-tiroid a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Penyakit Mata Tiroid"@id ;
-    skos:altLabel "TED"@id,
+    skos:altLabel "Mata menonjol akibat tiroid"@id,
+        "Oftalmopati Graves"@id,
+        "TED"@id,
+        "Thyroid Eye Disease"@id,
         "thyroid eye disease"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penyakit Mata Tiroid"@id .
@@ -10987,8 +11133,10 @@ data:penyakit_pneumonia-bakteri-komunitas a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Pneumonia Bakteri Komunitas"@id ;
     skos:altLabel "CAP"@id,
+        "community-acquired bacterial pneumonia"@id,
         "community-acquired pneumonia"@id,
-        "pneumonia komunitas"@id ;
+        "pneumonia komunitas"@id,
+        "radang paru akibat bakteri"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Pneumonia Bakteri Komunitas"@id .
 
@@ -11576,6 +11724,14 @@ data:penyakit_rumatan-ulkus-duodenum a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Rumatan Ulkus Duodenum"@id .
 
+data:penyakit_sarkoma-epitelioid-metastatik a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Sarkoma Epitelioid Metastatik"@id ;
+    skos:altLabel "epithelioid sarcoma"@id,
+        "sarkoma epitelioid"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Sarkoma Epitelioid Metastatik"@id .
+
 data:penyakit_sarkoma-ewing a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Sarkoma Ewing"@id ;
@@ -11669,6 +11825,14 @@ data:penyakit_seizure a obat:Penyakit,
         "Step"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder .
 
+data:penyakit_sensitivitas-senyawa-fenolik a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Sensitivitas Senyawa Fenolik"@id ;
+    skos:altLabel "phenolic compound sensitivity"@id,
+        "sensitivitas terhadap fenol makanan"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Sensitivitas Senyawa Fenolik"@id .
+
 data:penyakit_sepsis-luka-bakar a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Sepsis Luka Bakar"@id ;
@@ -11710,6 +11874,14 @@ data:penyakit_sialorea-kronik a obat:Penyakit,
         "hipersalivasi"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Sialorea Kronik"@id .
+
+data:penyakit_sifilis a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Sifilis"@id ;
+    skos:altLabel "raja singa"@id,
+        "syphilis"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Sifilis"@id .
 
 data:penyakit_sindrom-aktivasi-makrofag a obat:Penyakit,
         skos:Concept ;
@@ -12423,6 +12595,14 @@ data:penyakit_trombositopenia-akibat-radiasi a obat:Penyakit,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Trombositopenia Akibat Radiasi"@id .
 
+data:penyakit_trombositopenia-induksi-heparin a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Trombositopenia Induksi Heparin"@id ;
+    skos:altLabel "HIT"@id,
+        "Heparin-induced thrombocytopenia"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Trombositopenia Induksi Heparin"@id .
+
 data:penyakit_tuberkulosis a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Tuberkulosis"@id ;
@@ -12463,6 +12643,22 @@ data:penyakit_tuberkulosis-paru-resistan a obat:Penyakit,
         "TB MDR"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Tuberkulosis Paru Resistan"@id .
+
+data:penyakit_tuberkulosis-paru-resisten-obat a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Tuberkulosis Paru Resisten Obat"@id ;
+    skos:altLabel "Multidrug-resistant tuberculosis"@id,
+        "TB MDR"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Tuberkulosis Paru Resisten Obat"@id .
+
+data:penyakit_tuberkulosis-paru-resistensi-rifampisin a obat:Penyakit,
+        skos:Concept ;
+    rdfs:label "Tuberkulosis Paru Resistensi Rifampisin"@id ;
+    skos:altLabel "Rifampicin-resistant tuberculosis"@id,
+        "TB RR"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Tuberkulosis Paru Resistensi Rifampisin"@id .
 
 data:penyakit_tuberkulosis-resistan-rifampin a obat:Penyakit,
         skos:Concept ;
@@ -28607,6 +28803,13 @@ data:kelas_agen-kemoterapi-enzim-asparaginase a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Agen Kemoterapi Enzim Asparaginase"@id .
 
+data:kelas_agen-kontras-mri-gadolinium a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Agen Kontras MRI Gadolinium"@id ;
+    skos:broader data:kelas_top_antidot-diagnostik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Agen Kontras MRI Gadolinium"@id .
+
 data:kelas_agen-kontras-paramagnetik a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Agen Kontras Paramagnetik"@id ;
@@ -28985,6 +29188,13 @@ data:kelas_agonis-reseptor-ppar-alpha a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Agonis Reseptor PPAR alpha"@id .
 
+data:kelas_agonis-reseptor-ppar-gamma a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Agonis Reseptor PPAR-Gamma"@id ;
+    skos:broader data:kelas_top_endokrin-metabolik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Agonis Reseptor PPAR-Gamma"@id .
+
 data:kelas_agonis-reseptor-prostaglandin a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Agonis Reseptor Prostaglandin"@id ;
@@ -29285,6 +29495,13 @@ data:kelas_analogon-prostaglandin-okular a obat:KelasTerapi,
     skos:broader data:kelas_top_organ-sensorik ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Analogon Prostaglandin Okular"@id .
+
+data:kelas_analogon-vitamin-d a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Analogon Vitamin D"@id ;
+    skos:broader data:kelas_top_vitamin-nutrisi ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Analogon Vitamin D"@id .
 
 data:kelas_analogs-insulin-kerja-cepat a obat:KelasTerapi,
         skos:Concept ;
@@ -29827,6 +30044,13 @@ data:kelas_antiaritmia-kelas-1c a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Antiaritmia Kelas 1C"@id .
 
+data:kelas_antiaritmia-kelas-ii-dan-iii a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antiaritmia Kelas II dan III"@id ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antiaritmia Kelas II dan III"@id .
+
 data:kelas_antiaritmia-kelas-iii a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Antiaritmia Kelas III"@id ;
@@ -29966,6 +30190,13 @@ data:kelas_antibiotik-golongan-penem a obat:KelasTerapi,
     skos:broader data:kelas_top_antibiotik ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Antibiotik Golongan Penem"@id .
+
+data:kelas_antibiotik-golongan-penisilin a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antibiotik Golongan Penisilin"@id ;
+    skos:broader data:kelas_top_antibiotik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antibiotik Golongan Penisilin"@id .
 
 data:kelas_antibiotik-golongan-tetrasiklin a obat:KelasTerapi,
         skos:Concept ;
@@ -30749,6 +30980,13 @@ data:kelas_antimikobakteri-anti-tuberkulosis a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Antimikobakteri Anti Tuberkulosis"@id .
 
+data:kelas_antimikobakteri-diarilkuinolin a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antimikobakteri Diarilkuinolin"@id ;
+    skos:broader data:kelas_top_antibiotik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antimikobakteri Diarilkuinolin"@id .
+
 data:kelas_antimikobakteri-nitroimidazooxazin a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Antimikobakteri Nitroimidazooxazin"@id ;
@@ -30872,6 +31110,13 @@ data:kelas_antitiroid-penghambat-sintesis-hormon a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Antitiroid Penghambat Sintesis Hormon"@id .
 
+data:kelas_antitusif-non-narkotik a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antitusif Non-Narkotik"@id ;
+    skos:broader data:kelas_top_saluran-napas ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antitusif Non-Narkotik"@id .
+
 data:kelas_antitusif-pereda-batuk-kering a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Antitusif (Pereda Batuk Kering)"@id ;
@@ -30901,6 +31146,13 @@ data:kelas_antiviral-dan-antiparkinson a obat:KelasTerapi,
     skos:broader data:kelas_top_antijamur-antivirus ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Antiviral dan Antiparkinson"@id .
+
+data:kelas_antiviral-penghambat-protease-hiv a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antiviral Penghambat Protease HIV"@id ;
+    skos:broader data:kelas_top_antijamur-antivirus ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Antiviral Penghambat Protease HIV"@id .
 
 data:kelas_antivirus-analog-nukleosida a obat:KelasTerapi,
         skos:Concept ;
@@ -31217,6 +31469,13 @@ data:kelas_enzim-spesifik-asam-urat a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Enzim Spesifik Asam Urat"@id .
 
+data:kelas_estrogen-konjugasi a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Estrogen Konjugasi"@id ;
+    skos:broader data:kelas_top_genitourinari-reproduksi ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Estrogen Konjugasi"@id .
+
 data:kelas_estrogen-konjugasi-alami a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Estrogen Konjugasi Alami"@id ;
@@ -31486,6 +31745,13 @@ data:kelas_inhibitor-glukosilseramida-sintase a obat:KelasTerapi,
     skos:broader data:kelas_top_endokrin-metabolik ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Inhibitor Glukosilseramida Sintase"@id .
+
+data:kelas_inhibitor-hmg-coa-reduktase a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Inhibitor HMG-CoA Reduktase"@id ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Inhibitor HMG-CoA Reduktase"@id .
 
 data:kelas_inhibitor-jalur-hedgehog a obat:KelasTerapi,
         skos:Concept ;
@@ -31965,6 +32231,13 @@ data:kelas_penghambat-alfa-glukosidase a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Alfa Glukosidase"@id .
 
+data:kelas_penghambat-anhidrase-karbonat a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat Anhidrase Karbonat"@id ;
+    skos:broader data:kelas_top_organ-sensorik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat Anhidrase Karbonat"@id .
+
 data:kelas_penghambat-anhidrase-karbonik a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Penghambat Anhidrase Karbonik"@id ;
@@ -32392,6 +32665,13 @@ data:kelas_penghambat-lisin-sitrat-atp a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Lisin Sitrat ATP"@id .
 
+data:kelas_penghambat-mao-b a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat MAO-B"@id ;
+    skos:broader data:kelas_top_saraf-psikiatri ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat MAO-B"@id .
+
 data:kelas_penghambat-menin a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Penghambat Menin"@id ;
@@ -32412,6 +32692,13 @@ data:kelas_penghambat-metabolisme-nukleosida a obat:KelasTerapi,
     skos:broader data:kelas_top_onkologi-antineoplastik ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Metabolisme Nukleosida"@id .
+
+data:kelas_penghambat-metiltransferase-ezh2 a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat Metiltransferase EZH2"@id ;
+    skos:broader data:kelas_top_onkologi-antineoplastik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat Metiltransferase EZH2"@id .
 
 data:kelas_penghambat-mikrotubulus a obat:KelasTerapi,
         skos:Concept ;
@@ -32518,6 +32805,13 @@ data:kelas_penghambat-proteinase-alfa-1 a obat:KelasTerapi,
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Proteinase Alfa-1"@id .
 
+data:kelas_penghambat-renin-langsung a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat Renin Langsung"@id ;
+    skos:broader data:kelas_top_kardiovaskular ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat Renin Langsung"@id .
+
 data:kelas_penghambat-reseptor-androgen a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Penghambat Reseptor Androgen"@id ;
@@ -32559,6 +32853,13 @@ data:kelas_penghambat-reseptor-beta-selektif a obat:KelasTerapi,
     skos:broader data:kelas_top_kardiovaskular ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Reseptor Beta Selektif"@id .
+
+data:kelas_penghambat-reseptor-igf-1 a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat Reseptor IGF-1"@id ;
+    skos:broader data:kelas_top_onkologi-antineoplastik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat Reseptor IGF-1"@id .
 
 data:kelas_penghambat-reseptor-p2y12 a obat:KelasTerapi,
         skos:Concept ;
@@ -32734,6 +33035,13 @@ data:kelas_penghambat-transporter-asam-empedu-ileum a obat:KelasTerapi,
     skos:broader data:kelas_top_saluran-cerna ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Penghambat Transporter Asam Empedu Ileum"@id .
+
+data:kelas_penghambat-trombin-langsung a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Penghambat Trombin Langsung"@id ;
+    skos:broader data:kelas_top_hematologi-antitrombotik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Penghambat Trombin Langsung"@id .
 
 data:kelas_penghambat-urease-urin a obat:KelasTerapi,
         skos:Concept ;
@@ -32986,6 +33294,13 @@ data:kelas_suplemen-besi-intravena a obat:KelasTerapi,
     skos:broader data:kelas_top_hematologi-antitrombotik ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
     skos:prefLabel "Suplemen Besi Intravena"@id .
+
+data:kelas_suplemen-besi-parenteral a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Suplemen Besi Parenteral"@id ;
+    skos:broader data:kelas_top_hematologi-antitrombotik ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:prefLabel "Suplemen Besi Parenteral"@id .
 
 data:kelas_suplemen-kalium-elektrolit a obat:KelasTerapi,
         skos:Concept ;
@@ -61030,26 +61345,6 @@ data:farm_moa_histamine-h1-receptor-antagonists a obat:KelasFarmakologi,
     skos:inScheme data:SkemaFarmakologiFDA ;
     skos:prefLabel "Histamine H1 Receptor Antagonists"@en .
 
-data:kelas_top_vitamin-nutrisi a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Vitamin, Mineral & Antianemia"@id ;
-    skos:altLabel "Vitamins & Supplements"@en,
-        "Obat Tambah Darah"@id,
-        "Suplemen"@id,
-        "Vitamin"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_alkalinisasi-sistemik,
-        data:kelas_asam-amino,
-        data:kelas_pengganti-cairan-dan-elektrolit,
-        data:kelas_suplemen-kalium-elektrolit,
-        data:kelas_suplemen-kalsium-intravena,
-        data:kelas_vitamin-b12,
-        data:kelas_vitamin-d2-suplemen,
-        data:kelas_vitamin-dan-suplemen-antianemia,
-        data:kelas_vitamin-dan-suplemen-imunitas ;
-    skos:prefLabel "Vitamin, Mineral & Antianemia"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:penyakit_angina-pektoris-stabil a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Angina Pektoris Stabil"@id ;
@@ -61259,6 +61554,27 @@ data:efek_pulmonary-embolism a obat:EfekSamping,
     rdfs:seeAlso <https://bioportal.bioontology.org/search?q=Pulmonary%20embolism&ontologies=MEDDRA> ;
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Pulmonary embolism"@en .
+
+data:kelas_top_vitamin-nutrisi a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Vitamin, Mineral & Antianemia"@id ;
+    skos:altLabel "Vitamins & Supplements"@en,
+        "Obat Tambah Darah"@id,
+        "Suplemen"@id,
+        "Vitamin"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_alkalinisasi-sistemik,
+        data:kelas_analogon-vitamin-d,
+        data:kelas_asam-amino,
+        data:kelas_pengganti-cairan-dan-elektrolit,
+        data:kelas_suplemen-kalium-elektrolit,
+        data:kelas_suplemen-kalsium-intravena,
+        data:kelas_vitamin-b12,
+        data:kelas_vitamin-d2-suplemen,
+        data:kelas_vitamin-dan-suplemen-antianemia,
+        data:kelas_vitamin-dan-suplemen-imunitas ;
+    skos:prefLabel "Vitamin, Mineral & Antianemia"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_53axn4nnhx a obat:ZatAktif,
         schema:Substance ;
@@ -61761,29 +62077,6 @@ data:efek_toxic-epidermal-necrolysis a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Toxic epidermal necrolysis"@en .
 
-data:kelas_top_antidot-diagnostik a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Antidot, Diagnostik & Lainnya"@id ;
-    skos:altLabel "Various"@en,
-        "Agen Diagnostik"@id,
-        "Penawar Racun"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-diagnostik-radioaktif,
-        data:kelas_agen-diagnostik-radioaktif-pet,
-        data:kelas_agen-kontras-paramagnetik,
-        data:kelas_agen-kontras-radiografi,
-        data:kelas_agen-kontras-radiografik-iodinasi,
-        data:kelas_agen-pembalik-blokade-neuromuskular,
-        data:kelas_agen-pengkelat-besi,
-        data:kelas_agen-sitoprotektif-urologi,
-        data:kelas_antagonis-benzodiazepin,
-        data:kelas_antidot-folat-analoga,
-        data:kelas_antidot-sianida,
-        data:kelas_kardioprotektif-kemoterapi,
-        data:kelas_pengikat-kalium ;
-    skos:prefLabel "Antidot, Diagnostik & Lainnya"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:penyakit_infeksi-saluran-kemih a obat:Penyakit,
         skos:Concept ;
     rdfs:label "Infeksi Saluran Kemih"@id ;
@@ -62055,6 +62348,30 @@ data:efek_therapeutic-product-effect-incomplete a obat:EfekSamping,
     rdfs:seeAlso <https://bioportal.bioontology.org/search?q=Therapeutic%20product%20effect%20incomplete&ontologies=MEDDRA> ;
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Therapeutic product effect incomplete"@en .
+
+data:kelas_top_antidot-diagnostik a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antidot, Diagnostik & Lainnya"@id ;
+    skos:altLabel "Various"@en,
+        "Agen Diagnostik"@id,
+        "Penawar Racun"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-diagnostik-radioaktif,
+        data:kelas_agen-diagnostik-radioaktif-pet,
+        data:kelas_agen-kontras-mri-gadolinium,
+        data:kelas_agen-kontras-paramagnetik,
+        data:kelas_agen-kontras-radiografi,
+        data:kelas_agen-kontras-radiografik-iodinasi,
+        data:kelas_agen-pembalik-blokade-neuromuskular,
+        data:kelas_agen-pengkelat-besi,
+        data:kelas_agen-sitoprotektif-urologi,
+        data:kelas_antagonis-benzodiazepin,
+        data:kelas_antidot-folat-analoga,
+        data:kelas_antidot-sianida,
+        data:kelas_kardioprotektif-kemoterapi,
+        data:kelas_pengikat-kalium ;
+    skos:prefLabel "Antidot, Diagnostik & Lainnya"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_140qmo216e a obat:ZatAktif,
         schema:Substance ;
@@ -62667,35 +62984,6 @@ data:kelas_top_alergi-imunologi a obat:KelasTerapi,
     skos:prefLabel "Antihistamin & Antialergi"@id ;
     skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
-data:kelas_top_organ-sensorik a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Mata, Telinga & Organ Sensorik"@id ;
-    skos:altLabel "Sensory Organs"@en,
-        "Obat Mata"@id,
-        "Oftalmologi"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agonis-reseptor-alfa-2-adrenergik,
-        data:kelas_agonis-reseptor-alfa-adrenergik,
-        data:kelas_agonis-termoreseptor-trpm8,
-        data:kelas_alkana-semifluorinasi-oftalmik,
-        data:kelas_analog-prostaglandin-oftalmik,
-        data:kelas_analogi-prostaglandin-okular,
-        data:kelas_analogon-prostaglandin-f2alfa,
-        data:kelas_analogon-prostaglandin-okular,
-        data:kelas_analogs-prostaglandin-okular,
-        data:kelas_antagonis-lfa-1-oftalmik,
-        data:kelas_antibodi-monoklonal-anti-vegf,
-        data:kelas_ektoparasitisida-oftalmik,
-        data:kelas_faktor-pertumbuhan-saraf-rekombinan,
-        data:kelas_inhibitor-komplemen,
-        data:kelas_kortikosteroid-oftalmik,
-        data:kelas_kortikosteroid-topikal-oftalmik,
-        data:kelas_penghambat-anhidrase-karbonik,
-        data:kelas_penghambat-beta-non-selektif,
-        data:kelas_penghambat-vegf-dan-ang-2 ;
-    skos:prefLabel "Mata, Telinga & Organ Sensorik"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:zat_08i79htp27 a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Clopidogrel"@en,
@@ -62868,34 +63156,34 @@ data:efek_rash a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Rash"@en .
 
-data:kelas_top_genitourinari-reproduksi a obat:KelasTerapi,
+data:kelas_top_organ-sensorik a obat:KelasTerapi,
         skos:Concept ;
-    rdfs:label "Genitourinari & Kesehatan Reproduksi"@id ;
-    skos:altLabel "Genito-urinary"@en,
-        "Hormon Reproduksi"@id,
-        "Urologi"@id ;
+    rdfs:label "Mata, Telinga & Organ Sensorik"@id ;
+    skos:altLabel "Sensory Organs"@en,
+        "Obat Mata"@id,
+        "Oftalmologi"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-pengurai-sistin-urin,
-        data:kelas_agonis-reseptor-adrenergik-beta-3,
-        data:kelas_agonis-reseptor-beta-3-adrenergik,
-        data:kelas_agonis-reseptor-prostaglandin,
-        data:kelas_androgen-dan-turunan,
-        data:kelas_androgen-terapi-sulih-hormon,
-        data:kelas_antagonis-alfa-1-adrenergik,
-        data:kelas_antagonis-alfa-1-adrenoseptor,
-        data:kelas_antagonis-reseptor-muskarinik,
-        data:kelas_antagonis-reseptor-neurokinin,
-        data:kelas_antagonis-reseptor-neurokinin-3,
-        data:kelas_estrogen-konjugasi-alami,
-        data:kelas_gonadotropin-rekombinan,
-        data:kelas_gonadotropin-stimulator-ovulasi,
-        data:kelas_penghambat-fosfodiesterase-5,
-        data:kelas_progestin-hormonal,
-        data:kelas_progestin-kontrasepsi,
-        data:kelas_progestin-kontrasepsi-hormonal,
-        data:kelas_progestin-kontrasepsi-sistem-intrauterin,
-        data:kelas_steroid-vaginal ;
-    skos:prefLabel "Genitourinari & Kesehatan Reproduksi"@id ;
+    skos:narrower data:kelas_agonis-reseptor-alfa-2-adrenergik,
+        data:kelas_agonis-reseptor-alfa-adrenergik,
+        data:kelas_agonis-termoreseptor-trpm8,
+        data:kelas_alkana-semifluorinasi-oftalmik,
+        data:kelas_analog-prostaglandin-oftalmik,
+        data:kelas_analogi-prostaglandin-okular,
+        data:kelas_analogon-prostaglandin-f2alfa,
+        data:kelas_analogon-prostaglandin-okular,
+        data:kelas_analogs-prostaglandin-okular,
+        data:kelas_antagonis-lfa-1-oftalmik,
+        data:kelas_antibodi-monoklonal-anti-vegf,
+        data:kelas_ektoparasitisida-oftalmik,
+        data:kelas_faktor-pertumbuhan-saraf-rekombinan,
+        data:kelas_inhibitor-komplemen,
+        data:kelas_kortikosteroid-oftalmik,
+        data:kelas_kortikosteroid-topikal-oftalmik,
+        data:kelas_penghambat-anhidrase-karbonat,
+        data:kelas_penghambat-anhidrase-karbonik,
+        data:kelas_penghambat-beta-non-selektif,
+        data:kelas_penghambat-vegf-dan-ang-2 ;
+    skos:prefLabel "Mata, Telinga & Organ Sensorik"@id ;
     skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_021sef3731 a obat:ZatAktif,
@@ -63057,6 +63345,37 @@ data:efek_myasthenia-gravis a obat:EfekSamping,
     rdfs:seeAlso <https://bioportal.bioontology.org/search?q=Myasthenia%20gravis&ontologies=MEDDRA> ;
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Myasthenia gravis"@en .
+
+data:kelas_top_genitourinari-reproduksi a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Genitourinari & Kesehatan Reproduksi"@id ;
+    skos:altLabel "Genito-urinary"@en,
+        "Hormon Reproduksi"@id,
+        "Urologi"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-pengurai-sistin-urin,
+        data:kelas_agonis-reseptor-adrenergik-beta-3,
+        data:kelas_agonis-reseptor-beta-3-adrenergik,
+        data:kelas_agonis-reseptor-prostaglandin,
+        data:kelas_androgen-dan-turunan,
+        data:kelas_androgen-terapi-sulih-hormon,
+        data:kelas_antagonis-alfa-1-adrenergik,
+        data:kelas_antagonis-alfa-1-adrenoseptor,
+        data:kelas_antagonis-reseptor-muskarinik,
+        data:kelas_antagonis-reseptor-neurokinin,
+        data:kelas_antagonis-reseptor-neurokinin-3,
+        data:kelas_estrogen-konjugasi,
+        data:kelas_estrogen-konjugasi-alami,
+        data:kelas_gonadotropin-rekombinan,
+        data:kelas_gonadotropin-stimulator-ovulasi,
+        data:kelas_penghambat-fosfodiesterase-5,
+        data:kelas_progestin-hormonal,
+        data:kelas_progestin-kontrasepsi,
+        data:kelas_progestin-kontrasepsi-hormonal,
+        data:kelas_progestin-kontrasepsi-sistem-intrauterin,
+        data:kelas_steroid-vaginal ;
+    skos:prefLabel "Genitourinari & Kesehatan Reproduksi"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_5qb0t2iun0 a obat:ZatAktif,
         schema:Substance ;
@@ -63283,35 +63602,6 @@ data:efek_foetal-exposure-during-pregnancy a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Foetal exposure during pregnancy"@en .
 
-data:kelas_top_saluran-napas a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Obat Saluran Napas & Respirasi"@id ;
-    skos:altLabel "Respiratory Drugs"@en,
-        "Obat Asma"@id,
-        "Obat Batuk"@id,
-        "Obat Sesak Napas"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-antifibrotik-oral,
-        data:kelas_agonis-beta-2-adrenergik-kerja-panjang,
-        data:kelas_antagonis-muskarinik-kerja-panjang,
-        data:kelas_antagonis-reseptor-leukotrien,
-        data:kelas_antibodi-monoklonal-anti-il-5,
-        data:kelas_antibodi-monoklonal-anti-tslp,
-        data:kelas_antikolinergik-inhalasi-kerja-panjang,
-        data:kelas_bronkodilator-agonis-beta-2-adrenergik,
-        data:kelas_bronkodilator-xantin,
-        data:kelas_ekspektoran-mukolitik,
-        data:kelas_enzim-mukolitik-rekombinan,
-        data:kelas_metilxantin-bronkodilator,
-        data:kelas_mukolitik-pengencer-dahak,
-        data:kelas_penghambat-5-lipoksigenase,
-        data:kelas_penghambat-dpp1,
-        data:kelas_penghambat-fosfodiesterase-3-dan-4,
-        data:kelas_potensiator-regulator-konduktansi-transmembran,
-        data:kelas_vasodilator-pulmonal ;
-    skos:prefLabel "Obat Saluran Napas & Respirasi"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:zat_786z46389e a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Metformin Hydrochloride"@en,
@@ -63379,6 +63669,36 @@ data:efek_vomiting a obat:EfekSamping,
     skos:exactMatch <http://www.wikidata.org/entity/Q127076> ;
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Vomiting"@en .
+
+data:kelas_top_saluran-napas a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Obat Saluran Napas & Respirasi"@id ;
+    skos:altLabel "Respiratory Drugs"@en,
+        "Obat Asma"@id,
+        "Obat Batuk"@id,
+        "Obat Sesak Napas"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-antifibrotik-oral,
+        data:kelas_agonis-beta-2-adrenergik-kerja-panjang,
+        data:kelas_antagonis-muskarinik-kerja-panjang,
+        data:kelas_antagonis-reseptor-leukotrien,
+        data:kelas_antibodi-monoklonal-anti-il-5,
+        data:kelas_antibodi-monoklonal-anti-tslp,
+        data:kelas_antikolinergik-inhalasi-kerja-panjang,
+        data:kelas_antitusif-non-narkotik,
+        data:kelas_bronkodilator-agonis-beta-2-adrenergik,
+        data:kelas_bronkodilator-xantin,
+        data:kelas_ekspektoran-mukolitik,
+        data:kelas_enzim-mukolitik-rekombinan,
+        data:kelas_metilxantin-bronkodilator,
+        data:kelas_mukolitik-pengencer-dahak,
+        data:kelas_penghambat-5-lipoksigenase,
+        data:kelas_penghambat-dpp1,
+        data:kelas_penghambat-fosfodiesterase-3-dan-4,
+        data:kelas_potensiator-regulator-konduktansi-transmembran,
+        data:kelas_vasodilator-pulmonal ;
+    skos:prefLabel "Obat Saluran Napas & Respirasi"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_6gnt3y5lmf a obat:ZatAktif,
         schema:Substance ;
@@ -64153,50 +64473,6 @@ data:efek_acute-kidney-injury a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Acute kidney injury"@en .
 
-data:kelas_top_hematologi-antitrombotik a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Hematologi & Antitrombotik"@id ;
-    skos:altLabel "Antithrombotic Agents"@en,
-        "Antitrombotik"@id,
-        "Pengencer Darah"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-antifibrinolitik,
-        data:kelas_agen-pematangan-eritroid,
-        data:kelas_agen-stimulasi-eritropoiesis,
-        data:kelas_agen-trombolitik-fibrinolitik,
-        data:kelas_agonis-reseptor-trombopoietin,
-        data:kelas_antagonis-tfpi-monoklonal,
-        data:kelas_antibodi-bispecific-faktor-ixa-x,
-        data:kelas_antifibrinolitik-sistemik,
-        data:kelas_antikoagulan-golongan-heparin,
-        data:kelas_antikoagulan-oral-antagonis-vitamin-k,
-        data:kelas_antikoagulan-penghambat-trombin,
-        data:kelas_antiplatelet-antitrombotik,
-        data:kelas_faktor-pertumbuhan-leukosit,
-        data:kelas_heparin-berat-molekul-rendah,
-        data:kelas_inhibitor-faktor-d-komplemen,
-        data:kelas_inhibitor-komplemen-c5,
-        data:kelas_inhibitor-prolil-hidroksilase-hif,
-        data:kelas_kelat-besi-oral,
-        data:kelas_pengaktivasi-piruvat-kinase,
-        data:kelas_pengembang-volume-plasma,
-        data:kelas_pengganti-besi-parenteral,
-        data:kelas_pengganti-heme-porphyria,
-        data:kelas_penghambat-agregasi-trombosit,
-        data:kelas_penghambat-c1-esterase,
-        data:kelas_penghambat-faktor-xa,
-        data:kelas_penghambat-fosfodiesterase-iii,
-        data:kelas_penghambat-kallikrein-plasma,
-        data:kelas_penghambat-komplemen-terminal,
-        data:kelas_penghambat-proteinase-alfa-1,
-        data:kelas_penghambat-reseptor-p2y12,
-        data:kelas_penghambat-tirosin-kinase-syk,
-        data:kelas_penurun-viskositas-darah,
-        data:kelas_suplemen-besi-intravena,
-        data:kelas_vitamin-k-pengganti-faktor-koagulasi ;
-    skos:prefLabel "Hematologi & Antitrombotik"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:kelas_top_saluran-cerna a obat:KelasTerapi,
         skos:Concept ;
     rdfs:label "Obat Saluran Cerna & Lambung"@id ;
@@ -64280,6 +64556,52 @@ data:zat_73k4184t59 a obat:ZatAktif,
     obat:skorKeamananEmpiris 46.1 ;
     rdfs:seeAlso <https://go.drugbank.com/drugs/DB00390> ;
     owl:sameAs <http://dbpedia.org/resource/Digoxin> .
+
+data:kelas_top_hematologi-antitrombotik a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Hematologi & Antitrombotik"@id ;
+    skos:altLabel "Antithrombotic Agents"@en,
+        "Antitrombotik"@id,
+        "Pengencer Darah"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-antifibrinolitik,
+        data:kelas_agen-pematangan-eritroid,
+        data:kelas_agen-stimulasi-eritropoiesis,
+        data:kelas_agen-trombolitik-fibrinolitik,
+        data:kelas_agonis-reseptor-trombopoietin,
+        data:kelas_antagonis-tfpi-monoklonal,
+        data:kelas_antibodi-bispecific-faktor-ixa-x,
+        data:kelas_antifibrinolitik-sistemik,
+        data:kelas_antikoagulan-golongan-heparin,
+        data:kelas_antikoagulan-oral-antagonis-vitamin-k,
+        data:kelas_antikoagulan-penghambat-trombin,
+        data:kelas_antiplatelet-antitrombotik,
+        data:kelas_faktor-pertumbuhan-leukosit,
+        data:kelas_heparin-berat-molekul-rendah,
+        data:kelas_inhibitor-faktor-d-komplemen,
+        data:kelas_inhibitor-komplemen-c5,
+        data:kelas_inhibitor-prolil-hidroksilase-hif,
+        data:kelas_kelat-besi-oral,
+        data:kelas_pengaktivasi-piruvat-kinase,
+        data:kelas_pengembang-volume-plasma,
+        data:kelas_pengganti-besi-parenteral,
+        data:kelas_pengganti-heme-porphyria,
+        data:kelas_penghambat-agregasi-trombosit,
+        data:kelas_penghambat-c1-esterase,
+        data:kelas_penghambat-faktor-xa,
+        data:kelas_penghambat-fosfodiesterase-iii,
+        data:kelas_penghambat-kallikrein-plasma,
+        data:kelas_penghambat-komplemen-terminal,
+        data:kelas_penghambat-proteinase-alfa-1,
+        data:kelas_penghambat-reseptor-p2y12,
+        data:kelas_penghambat-tirosin-kinase-syk,
+        data:kelas_penghambat-trombin-langsung,
+        data:kelas_penurun-viskositas-darah,
+        data:kelas_suplemen-besi-intravena,
+        data:kelas_suplemen-besi-parenteral,
+        data:kelas_vitamin-k-pengganti-faktor-koagulasi ;
+    skos:prefLabel "Hematologi & Antitrombotik"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_362o9itl9d a obat:ZatAktif,
         schema:Substance ;
@@ -64527,55 +64849,6 @@ data:efek_dyspnoea a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Dyspnoea"@en .
 
-data:kelas_top_antibiotik a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Antibiotik / Antimikroba"@id ;
-    skos:altLabel "Antibiotics"@en,
-        "Antibakteri"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-antimikobakteri,
-        data:kelas_antibakteri-aminoglikosida-inhalasi,
-        data:kelas_antibakteri-golongan-tetrasiklin,
-        data:kelas_antibakteri-lipoglikopeptida,
-        data:kelas_antibakteri-lipopeptida-siklik,
-        data:kelas_antibakteri-makrolid,
-        data:kelas_antibakteri-oksazolidinon,
-        data:kelas_antibakteri-penghambat-rna-sintetase,
-        data:kelas_antibakteri-rifamisin,
-        data:kelas_antibakteri-sulfonamid,
-        data:kelas_antibiotik-aminoglikosida,
-        data:kelas_antibiotik-aminoglikosida-inhalasi,
-        data:kelas_antibiotik-antituberkulosis-lini-kedua,
-        data:kelas_antibiotik-dan-antiprotozoa-nitroimidazol,
-        data:kelas_antibiotik-fluorokuinolon,
-        data:kelas_antibiotik-glikopeptida,
-        data:kelas_antibiotik-golongan-penem,
-        data:kelas_antibiotik-golongan-tetrasiklin,
-        data:kelas_antibiotik-karbapenem,
-        data:kelas_antibiotik-makrolida,
-        data:kelas_antibiotik-monobaktam,
-        data:kelas_antibiotik-penghambat-dihidrofolat-reduktase,
-        data:kelas_antibiotik-penisilin,
-        data:kelas_antibiotik-polimiksin,
-        data:kelas_antibiotik-rifamisin,
-        data:kelas_antibiotik-sefalosporin,
-        data:kelas_antibiotik-sefalosporin-generasi-empat,
-        data:kelas_antibiotik-sefalosporin-generasi-ketiga,
-        data:kelas_antibiotik-sefalosporin-generasi-pertama,
-        data:kelas_antibodi-monoklonal-anti-rsv,
-        data:kelas_antimikobakteri,
-        data:kelas_antimikobakteri-anti-tuberkulosis,
-        data:kelas_antimikobakteri-nitroimidazooxazin,
-        data:kelas_antimikobakteri-rifamisin,
-        data:kelas_antimikroba-kuinolon,
-        data:kelas_antimikroba-makrolid,
-        data:kelas_fluorokuinolon-antibakteri,
-        data:kelas_penghambat-urease-urin,
-        data:kelas_sefalosporin-antibakteri-intravena,
-        data:kelas_sefalosporin-antibiotik-oral ;
-    skos:prefLabel "Antibiotik / Antimikroba"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:zat_9y8nxq24vq a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Propranolol"@en,
@@ -64679,56 +64952,55 @@ data:kelas_top_kortikosteroid-imunomodulator a obat:KelasTerapi,
     skos:prefLabel "Kortikosteroid & Imunomodulator"@id ;
     skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
-data:kelas_top_antijamur-antivirus a obat:KelasTerapi,
+data:kelas_top_antibiotik a obat:KelasTerapi,
         skos:Concept ;
-    rdfs:label "Antijamur & Antivirus"@id ;
-    skos:altLabel "Antifungal & Antiviral"@en,
-        "Obat Jamur"@id,
-        "Obat Virus"@id ;
+    rdfs:label "Antibiotik / Antimikroba"@id ;
+    skos:altLabel "Antibiotics"@en,
+        "Antibakteri"@id ;
     skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-antileishmanial-oral,
-        data:kelas_analog-nukleosida-antivirus,
-        data:kelas_analog-nukleosida-penghambat-transkriptase,
-        data:kelas_analog-nukleotida-antiviral,
-        data:kelas_analogon-nukleosida-antiretroviral,
-        data:kelas_antagonis-koreseptor-ccr5,
-        data:kelas_antibakteri-golongan-sulfon,
-        data:kelas_antibiotik-poliena-antijamur,
-        data:kelas_antibodi-monoklonal-antiretroviral,
-        data:kelas_antijamur-analog-nukleosida,
-        data:kelas_antijamur-azol,
-        data:kelas_antijamur-azol-imidazol,
-        data:kelas_antijamur-azol-topikal,
-        data:kelas_antijamur-ekinokandin,
-        data:kelas_antijamur-golongan-azol,
-        data:kelas_antijamur-hidroksipiridon,
-        data:kelas_antijamur-poliena,
-        data:kelas_antijamur-poliena-berbasis-lipid,
-        data:kelas_antimalaria-dan-antiprotozoa,
-        data:kelas_antimalaria-dan-antireumatik,
-        data:kelas_antimalaria-golongan-alkaloid-kinin,
-        data:kelas_antimalaria-penghambat-dihidrofolat-reduktase,
-        data:kelas_antiparasit-skabisida-pedikulosida,
-        data:kelas_antiprotozoa-nitrofuran,
-        data:kelas_antiprotozoa-pentamidin,
-        data:kelas_antiviral-analog-nukleosida,
-        data:kelas_antiviral-analog-nukleotida,
-        data:kelas_antiviral-dan-antiparkinson,
-        data:kelas_antivirus-analog-nukleosida,
-        data:kelas_antivirus-analog-pirofosfat,
-        data:kelas_antivirus-nukleosida,
-        data:kelas_antivirus-nukleotida-analog,
-        data:kelas_antivirus-sitomegalovirus,
-        data:kelas_inhibitor-kompleks-terminase-cmv,
-        data:kelas_interferon-alfa-pegilasi,
-        data:kelas_nukleosida-analog-reverse-transcriptase,
-        data:kelas_nukleosida-reverse-transcriptase-inhibitor,
-        data:kelas_penghambat-integrase-hiv,
-        data:kelas_penghambat-protease-hiv,
-        data:kelas_penghambat-reverse-transcriptase-non-nukleosida,
-        data:kelas_penghambat-reverse-transcriptase-nukleosida,
-        data:kelas_penghambat-transkriptase-balik-non-nukleosida ;
-    skos:prefLabel "Antijamur & Antivirus"@id ;
+    skos:narrower data:kelas_agen-antimikobakteri,
+        data:kelas_antibakteri-aminoglikosida-inhalasi,
+        data:kelas_antibakteri-golongan-tetrasiklin,
+        data:kelas_antibakteri-lipoglikopeptida,
+        data:kelas_antibakteri-lipopeptida-siklik,
+        data:kelas_antibakteri-makrolid,
+        data:kelas_antibakteri-oksazolidinon,
+        data:kelas_antibakteri-penghambat-rna-sintetase,
+        data:kelas_antibakteri-rifamisin,
+        data:kelas_antibakteri-sulfonamid,
+        data:kelas_antibiotik-aminoglikosida,
+        data:kelas_antibiotik-aminoglikosida-inhalasi,
+        data:kelas_antibiotik-antituberkulosis-lini-kedua,
+        data:kelas_antibiotik-dan-antiprotozoa-nitroimidazol,
+        data:kelas_antibiotik-fluorokuinolon,
+        data:kelas_antibiotik-glikopeptida,
+        data:kelas_antibiotik-golongan-penem,
+        data:kelas_antibiotik-golongan-penisilin,
+        data:kelas_antibiotik-golongan-tetrasiklin,
+        data:kelas_antibiotik-karbapenem,
+        data:kelas_antibiotik-makrolida,
+        data:kelas_antibiotik-monobaktam,
+        data:kelas_antibiotik-penghambat-dihidrofolat-reduktase,
+        data:kelas_antibiotik-penisilin,
+        data:kelas_antibiotik-polimiksin,
+        data:kelas_antibiotik-rifamisin,
+        data:kelas_antibiotik-sefalosporin,
+        data:kelas_antibiotik-sefalosporin-generasi-empat,
+        data:kelas_antibiotik-sefalosporin-generasi-ketiga,
+        data:kelas_antibiotik-sefalosporin-generasi-pertama,
+        data:kelas_antibodi-monoklonal-anti-rsv,
+        data:kelas_antimikobakteri,
+        data:kelas_antimikobakteri-anti-tuberkulosis,
+        data:kelas_antimikobakteri-diarilkuinolin,
+        data:kelas_antimikobakteri-nitroimidazooxazin,
+        data:kelas_antimikobakteri-rifamisin,
+        data:kelas_antimikroba-kuinolon,
+        data:kelas_antimikroba-makrolid,
+        data:kelas_fluorokuinolon-antibakteri,
+        data:kelas_penghambat-urease-urin,
+        data:kelas_sefalosporin-antibakteri-intravena,
+        data:kelas_sefalosporin-antibiotik-oral ;
+    skos:prefLabel "Antibiotik / Antimikroba"@id ;
     skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_7s5i7g3jql a obat:ZatAktif,
@@ -64774,6 +65046,59 @@ data:zat_7s5i7g3jql a obat:ZatAktif,
     obat:skorKeamananEmpiris 0.0 ;
     rdfs:seeAlso <https://go.drugbank.com/drugs/DB01234> ;
     owl:sameAs <http://dbpedia.org/resource/Dexamethasone> .
+
+data:kelas_top_antijamur-antivirus a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Antijamur & Antivirus"@id ;
+    skos:altLabel "Antifungal & Antiviral"@en,
+        "Obat Jamur"@id,
+        "Obat Virus"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-antileishmanial-oral,
+        data:kelas_analog-nukleosida-antivirus,
+        data:kelas_analog-nukleosida-penghambat-transkriptase,
+        data:kelas_analog-nukleotida-antiviral,
+        data:kelas_analogon-nukleosida-antiretroviral,
+        data:kelas_antagonis-koreseptor-ccr5,
+        data:kelas_antibakteri-golongan-sulfon,
+        data:kelas_antibiotik-poliena-antijamur,
+        data:kelas_antibodi-monoklonal-antiretroviral,
+        data:kelas_antijamur-analog-nukleosida,
+        data:kelas_antijamur-azol,
+        data:kelas_antijamur-azol-imidazol,
+        data:kelas_antijamur-azol-topikal,
+        data:kelas_antijamur-ekinokandin,
+        data:kelas_antijamur-golongan-azol,
+        data:kelas_antijamur-hidroksipiridon,
+        data:kelas_antijamur-poliena,
+        data:kelas_antijamur-poliena-berbasis-lipid,
+        data:kelas_antimalaria-dan-antiprotozoa,
+        data:kelas_antimalaria-dan-antireumatik,
+        data:kelas_antimalaria-golongan-alkaloid-kinin,
+        data:kelas_antimalaria-penghambat-dihidrofolat-reduktase,
+        data:kelas_antiparasit-skabisida-pedikulosida,
+        data:kelas_antiprotozoa-nitrofuran,
+        data:kelas_antiprotozoa-pentamidin,
+        data:kelas_antiviral-analog-nukleosida,
+        data:kelas_antiviral-analog-nukleotida,
+        data:kelas_antiviral-dan-antiparkinson,
+        data:kelas_antiviral-penghambat-protease-hiv,
+        data:kelas_antivirus-analog-nukleosida,
+        data:kelas_antivirus-analog-pirofosfat,
+        data:kelas_antivirus-nukleosida,
+        data:kelas_antivirus-nukleotida-analog,
+        data:kelas_antivirus-sitomegalovirus,
+        data:kelas_inhibitor-kompleks-terminase-cmv,
+        data:kelas_interferon-alfa-pegilasi,
+        data:kelas_nukleosida-analog-reverse-transcriptase,
+        data:kelas_nukleosida-reverse-transcriptase-inhibitor,
+        data:kelas_penghambat-integrase-hiv,
+        data:kelas_penghambat-protease-hiv,
+        data:kelas_penghambat-reverse-transcriptase-non-nukleosida,
+        data:kelas_penghambat-reverse-transcriptase-nukleosida,
+        data:kelas_penghambat-transkriptase-balik-non-nukleosida ;
+    skos:prefLabel "Antijamur & Antivirus"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 data:zat_7lxu5n7zo5 a obat:ZatAktif,
         schema:Substance ;
@@ -64890,139 +65215,6 @@ data:zat_304nug5gf4 a obat:ZatAktif,
     rdfs:seeAlso <https://go.drugbank.com/drugs/DB01167> ;
     owl:sameAs <http://dbpedia.org/resource/Itraconazole> .
 
-data:kelas_top_kardiovaskular a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Kardiovaskular & Antihipertensi"@id ;
-    skos:altLabel "Obat Darah Tinggi"@id,
-        "Obat Jantung"@id,
-        "Obat Kolesterol"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-ablasi-jaringan,
-        data:kelas_agen-inotropik-beta-adrenergik,
-        data:kelas_agen-penurun-lipid,
-        data:kelas_agonis-alfa-2-sentral,
-        data:kelas_agonis-reseptor-alfa-1-adrenergik,
-        data:kelas_agonis-reseptor-prostasiklin,
-        data:kelas_analog-asam-amino-prekursor-norepinefrin,
-        data:kelas_analog-prostasiklin-vasodilator-pulmonal,
-        data:kelas_antagonis-aldosteron,
-        data:kelas_antagonis-beta-nonselektif,
-        data:kelas_antagonis-kalsium-dihidropiridin,
-        data:kelas_antagonis-reseptor-angiotensin-ii,
-        data:kelas_antagonis-reseptor-endotelin,
-        data:kelas_antagonis-reseptor-endotelin-dan-angiotensin,
-        data:kelas_antagonis-reseptor-mineralokortikoid-nonsteroid,
-        data:kelas_antiangina-penghambat-arus-natrium,
-        data:kelas_antiaritmia-kelas-1c,
-        data:kelas_antiaritmia-kelas-iii,
-        data:kelas_antiartimia-kelas-iii,
-        data:kelas_antihiperlipidemia-statin,
-        data:kelas_antihipertensi-ace-inhibitor,
-        data:kelas_antihipertensi-angiotensin-ii-receptor-blocker,
-        data:kelas_antihipertensi-beta-blocker-kardioselektif,
-        data:kelas_antihipertensi-calcium-channel-blocker,
-        data:kelas_diuretik-hemat-kalium,
-        data:kelas_diuretik-hemat-kalium-antagonis-aldosteron,
-        data:kelas_diuretik-kuat-loop-diuretic,
-        data:kelas_diuretik-lengkung,
-        data:kelas_diuretik-mirip-tiazid,
-        data:kelas_diuretik-osmotik,
-        data:kelas_diuretik-tiazid-mirip,
-        data:kelas_penghambat-absorpsi-kolesterol,
-        data:kelas_penghambat-alfa-dan-beta-adrenergik,
-        data:kelas_penghambat-enzim-konversi-angiotensin,
-        data:kelas_penghambat-hmg-coa-reduktase,
-        data:kelas_penghambat-kalsium-dihidropiridin,
-        data:kelas_penghambat-kanal-hcn-if,
-        data:kelas_penghambat-kanal-kalsium,
-        data:kelas_penghambat-kanal-kalsium-dihidropiridin,
-        data:kelas_penghambat-kanal-kalsium-non-dihidropiridin,
-        data:kelas_penghambat-lisin-sitrat-atp,
-        data:kelas_penghambat-pcsk9,
-        data:kelas_penghambat-reseptor-angiotensin-ii,
-        data:kelas_penghambat-reseptor-beta-adrenergik,
-        data:kelas_penghambat-reseptor-beta-non-selektif,
-        data:kelas_penghambat-reseptor-beta-nonselektif,
-        data:kelas_penghambat-reseptor-beta-selektif,
-        data:kelas_penghambat-sintase-aldosteron,
-        data:kelas_pengikat-asam-empedu,
-        data:kelas_penyekat-reseptor-beta-adrenergik,
-        data:kelas_stimulator-guanilat-siklase,
-        data:kelas_vasodilator-arteriolar-langsung,
-        data:kelas_vasodilator-nitrat,
-        data:kelas_vasodilator-nitrat-organik,
-        data:kelas_vasodilator-prostasiklin,
-        data:kelas_vasopresor-katekolamin ;
-    skos:prefLabel "Kardiovaskular & Antihipertensi"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
-data:kelas_top_endokrin-metabolik a obat:KelasTerapi,
-        skos:Concept ;
-    rdfs:label "Endokrin & Antidiabetes"@id ;
-    skos:altLabel "Obat Gula Darah"@id,
-        "Obat Kencing Manis"@id ;
-    skos:inScheme data:SkemaTaksonomiMediFinder ;
-    skos:narrower data:kelas_agen-metilasi,
-        data:kelas_agen-pengikat-nitrogen,
-        data:kelas_agen-penurun-trigliserida-sirna,
-        data:kelas_agonis-reseptor-dopamin,
-        data:kelas_agonis-reseptor-estrogen,
-        data:kelas_agonis-reseptor-gip-dan-glp-1,
-        data:kelas_agonis-reseptor-glp-1,
-        data:kelas_agonis-reseptor-hormon-tiroid-beta,
-        data:kelas_agonis-reseptor-ppar-alfa,
-        data:kelas_agonis-reseptor-ppar-alpha,
-        data:kelas_agonis-reseptor-retinoid,
-        data:kelas_aktivator-fenilalanin-hidroksilase,
-        data:kelas_aktivator-kanal-kalium,
-        data:kelas_analog-hormon-paratiroid,
-        data:kelas_analog-insulin-kerja-cepat,
-        data:kelas_analog-insulin-kerja-panjang,
-        data:kelas_analog-karnitin,
-        data:kelas_analog-leptin,
-        data:kelas_analog-vitamin-d3,
-        data:kelas_analogs-insulin-kerja-cepat,
-        data:kelas_analogs-somatostatin,
-        data:kelas_androgen-terapi-pengganti,
-        data:kelas_antagonis-reseptor-progesteron,
-        data:kelas_antagonis-reseptor-vasopresin-v2,
-        data:kelas_antibodi-monoklonal-anti-cd3,
-        data:kelas_antidiabetes-biguanide,
-        data:kelas_antidiabetes-dpp-4-inhibitor,
-        data:kelas_antidiabetes-sulfonilurea,
-        data:kelas_antitiroid-penghambat-sintesis-hormon,
-        data:kelas_bisfosfonat-penghambat-resorpsi-tulang,
-        data:kelas_enzim-lisosomal-pengganti,
-        data:kelas_enzim-metabolisme-fenilalanin,
-        data:kelas_enzim-pengganti-fosfatase-alkalin,
-        data:kelas_enzim-pengganti-lisosomal,
-        data:kelas_enzim-spesifik-asam-urat,
-        data:kelas_glinide-penstimulasi-insulin,
-        data:kelas_hormon-insulin-manusia,
-        data:kelas_hormon-pengatur-kalsium,
-        data:kelas_hormon-pertumbuhan-rekombinan,
-        data:kelas_hormon-tiroid-pengganti,
-        data:kelas_inhibitor-glukosilseramida-sintase,
-        data:kelas_inhibitor-kotransporter-natrium-glukosa,
-        data:kelas_inhibitor-sintesis-kortisol,
-        data:kelas_insulin-analog-kerja-panjang,
-        data:kelas_penghambat-alfa-glukosidase,
-        data:kelas_penghambat-dpp-4,
-        data:kelas_penghambat-ko-transporter-sglt2,
-        data:kelas_penghambat-ligan-rank,
-        data:kelas_penghambat-lipase-usus,
-        data:kelas_penghambat-sglt2,
-        data:kelas_penghambat-sglt2-oral,
-        data:kelas_penghambat-sintase-glukosilseramida,
-        data:kelas_penghambat-sintesis-kortisol,
-        data:kelas_penghambat-sintesis-steroid-adrenal,
-        data:kelas_penghambat-sklerostin,
-        data:kelas_penghambat-xantin-oksidase,
-        data:kelas_sekretagog-insulin-golongan-glinid,
-        data:kelas_sulfonilurea-antidiabetik-oral ;
-    skos:prefLabel "Endokrin & Antidiabetes"@id ;
-    skos:topConceptOf data:SkemaTaksonomiMediFinder .
-
 data:zat_6153cwm0cl a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Warfarin Sodium"@id ;
@@ -65136,6 +65328,143 @@ data:zat_r9400w927i a obat:ZatAktif,
     obat:skorKeamananEmpiris 73.0 ;
     rdfs:seeAlso <https://go.drugbank.com/drugs/DB01026> ;
     owl:sameAs <http://dbpedia.org/resource/Ketoconazole> .
+
+data:kelas_top_endokrin-metabolik a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Endokrin & Antidiabetes"@id ;
+    skos:altLabel "Obat Gula Darah"@id,
+        "Obat Kencing Manis"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-metilasi,
+        data:kelas_agen-pengikat-nitrogen,
+        data:kelas_agen-penurun-trigliserida-sirna,
+        data:kelas_agonis-reseptor-dopamin,
+        data:kelas_agonis-reseptor-estrogen,
+        data:kelas_agonis-reseptor-gip-dan-glp-1,
+        data:kelas_agonis-reseptor-glp-1,
+        data:kelas_agonis-reseptor-hormon-tiroid-beta,
+        data:kelas_agonis-reseptor-ppar-alfa,
+        data:kelas_agonis-reseptor-ppar-alpha,
+        data:kelas_agonis-reseptor-ppar-gamma,
+        data:kelas_agonis-reseptor-retinoid,
+        data:kelas_aktivator-fenilalanin-hidroksilase,
+        data:kelas_aktivator-kanal-kalium,
+        data:kelas_analog-hormon-paratiroid,
+        data:kelas_analog-insulin-kerja-cepat,
+        data:kelas_analog-insulin-kerja-panjang,
+        data:kelas_analog-karnitin,
+        data:kelas_analog-leptin,
+        data:kelas_analog-vitamin-d3,
+        data:kelas_analogs-insulin-kerja-cepat,
+        data:kelas_analogs-somatostatin,
+        data:kelas_androgen-terapi-pengganti,
+        data:kelas_antagonis-reseptor-progesteron,
+        data:kelas_antagonis-reseptor-vasopresin-v2,
+        data:kelas_antibodi-monoklonal-anti-cd3,
+        data:kelas_antidiabetes-biguanide,
+        data:kelas_antidiabetes-dpp-4-inhibitor,
+        data:kelas_antidiabetes-sulfonilurea,
+        data:kelas_antitiroid-penghambat-sintesis-hormon,
+        data:kelas_bisfosfonat-penghambat-resorpsi-tulang,
+        data:kelas_enzim-lisosomal-pengganti,
+        data:kelas_enzim-metabolisme-fenilalanin,
+        data:kelas_enzim-pengganti-fosfatase-alkalin,
+        data:kelas_enzim-pengganti-lisosomal,
+        data:kelas_enzim-spesifik-asam-urat,
+        data:kelas_glinide-penstimulasi-insulin,
+        data:kelas_hormon-insulin-manusia,
+        data:kelas_hormon-pengatur-kalsium,
+        data:kelas_hormon-pertumbuhan-rekombinan,
+        data:kelas_hormon-tiroid-pengganti,
+        data:kelas_inhibitor-glukosilseramida-sintase,
+        data:kelas_inhibitor-kotransporter-natrium-glukosa,
+        data:kelas_inhibitor-sintesis-kortisol,
+        data:kelas_insulin-analog-kerja-panjang,
+        data:kelas_penghambat-alfa-glukosidase,
+        data:kelas_penghambat-dpp-4,
+        data:kelas_penghambat-ko-transporter-sglt2,
+        data:kelas_penghambat-ligan-rank,
+        data:kelas_penghambat-lipase-usus,
+        data:kelas_penghambat-sglt2,
+        data:kelas_penghambat-sglt2-oral,
+        data:kelas_penghambat-sintase-glukosilseramida,
+        data:kelas_penghambat-sintesis-kortisol,
+        data:kelas_penghambat-sintesis-steroid-adrenal,
+        data:kelas_penghambat-sklerostin,
+        data:kelas_penghambat-xantin-oksidase,
+        data:kelas_sekretagog-insulin-golongan-glinid,
+        data:kelas_sulfonilurea-antidiabetik-oral ;
+    skos:prefLabel "Endokrin & Antidiabetes"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
+
+data:kelas_top_kardiovaskular a obat:KelasTerapi,
+        skos:Concept ;
+    rdfs:label "Kardiovaskular & Antihipertensi"@id ;
+    skos:altLabel "Obat Darah Tinggi"@id,
+        "Obat Jantung"@id,
+        "Obat Kolesterol"@id ;
+    skos:inScheme data:SkemaTaksonomiMediFinder ;
+    skos:narrower data:kelas_agen-ablasi-jaringan,
+        data:kelas_agen-inotropik-beta-adrenergik,
+        data:kelas_agen-penurun-lipid,
+        data:kelas_agonis-alfa-2-sentral,
+        data:kelas_agonis-reseptor-alfa-1-adrenergik,
+        data:kelas_agonis-reseptor-prostasiklin,
+        data:kelas_analog-asam-amino-prekursor-norepinefrin,
+        data:kelas_analog-prostasiklin-vasodilator-pulmonal,
+        data:kelas_antagonis-aldosteron,
+        data:kelas_antagonis-beta-nonselektif,
+        data:kelas_antagonis-kalsium-dihidropiridin,
+        data:kelas_antagonis-reseptor-angiotensin-ii,
+        data:kelas_antagonis-reseptor-endotelin,
+        data:kelas_antagonis-reseptor-endotelin-dan-angiotensin,
+        data:kelas_antagonis-reseptor-mineralokortikoid-nonsteroid,
+        data:kelas_antiangina-penghambat-arus-natrium,
+        data:kelas_antiaritmia-kelas-1c,
+        data:kelas_antiaritmia-kelas-ii-dan-iii,
+        data:kelas_antiaritmia-kelas-iii,
+        data:kelas_antiartimia-kelas-iii,
+        data:kelas_antihiperlipidemia-statin,
+        data:kelas_antihipertensi-ace-inhibitor,
+        data:kelas_antihipertensi-angiotensin-ii-receptor-blocker,
+        data:kelas_antihipertensi-beta-blocker-kardioselektif,
+        data:kelas_antihipertensi-calcium-channel-blocker,
+        data:kelas_diuretik-hemat-kalium,
+        data:kelas_diuretik-hemat-kalium-antagonis-aldosteron,
+        data:kelas_diuretik-kuat-loop-diuretic,
+        data:kelas_diuretik-lengkung,
+        data:kelas_diuretik-mirip-tiazid,
+        data:kelas_diuretik-osmotik,
+        data:kelas_diuretik-tiazid-mirip,
+        data:kelas_inhibitor-hmg-coa-reduktase,
+        data:kelas_penghambat-absorpsi-kolesterol,
+        data:kelas_penghambat-alfa-dan-beta-adrenergik,
+        data:kelas_penghambat-enzim-konversi-angiotensin,
+        data:kelas_penghambat-hmg-coa-reduktase,
+        data:kelas_penghambat-kalsium-dihidropiridin,
+        data:kelas_penghambat-kanal-hcn-if,
+        data:kelas_penghambat-kanal-kalsium,
+        data:kelas_penghambat-kanal-kalsium-dihidropiridin,
+        data:kelas_penghambat-kanal-kalsium-non-dihidropiridin,
+        data:kelas_penghambat-lisin-sitrat-atp,
+        data:kelas_penghambat-pcsk9,
+        data:kelas_penghambat-renin-langsung,
+        data:kelas_penghambat-reseptor-angiotensin-ii,
+        data:kelas_penghambat-reseptor-beta-adrenergik,
+        data:kelas_penghambat-reseptor-beta-non-selektif,
+        data:kelas_penghambat-reseptor-beta-nonselektif,
+        data:kelas_penghambat-reseptor-beta-selektif,
+        data:kelas_penghambat-sintase-aldosteron,
+        data:kelas_pengikat-asam-empedu,
+        data:kelas_penyekat-reseptor-beta-adrenergik,
+        data:kelas_stimulator-guanilat-siklase,
+        data:kelas_vasodilator-arteriolar-langsung,
+        data:kelas_vasodilator-nitrat,
+        data:kelas_vasodilator-nitrat-organik,
+        data:kelas_vasodilator-prostasiklin,
+        data:kelas_vasopresor-katekolamin ;
+    skos:prefLabel "Kardiovaskular & Antihipertensi"@id ;
+    skos:topConceptOf data:SkemaTaksonomiMediFinder .
 
 obat:KelasEPC a owl:Class ;
     rdfs:label "Established Pharmacologic Class (EPC)"@id ;
@@ -65253,6 +65582,7 @@ data:kelas_top_saraf-psikiatri a obat:KelasTerapi,
         data:kelas_penghambat-karbonat-anhidrase,
         data:kelas_penghambat-katekol-o-metiltransferase,
         data:kelas_penghambat-kolinesterase,
+        data:kelas_penghambat-mao-b,
         data:kelas_penghambat-monoamine-oksidase,
         data:kelas_penghambat-monoamine-oksidase-tipe-b,
         data:kelas_penghambat-pelepasan-asetilkolin,
@@ -65394,6 +65724,7 @@ data:kelas_top_onkologi-antineoplastik a obat:KelasTerapi,
         data:kelas_penghambat-menin,
         data:kelas_penghambat-metabolik-nukleosida,
         data:kelas_penghambat-metabolisme-nukleosida,
+        data:kelas_penghambat-metiltransferase-ezh2,
         data:kelas_penghambat-mikrotubulus,
         data:kelas_penghambat-parp-onkologi,
         data:kelas_penghambat-pi3k-alfa,
@@ -65401,6 +65732,7 @@ data:kelas_top_onkologi-antineoplastik a obat:KelasTerapi,
         data:kelas_penghambat-poli-adp-ribosa-polimerase,
         data:kelas_penghambat-proteasome,
         data:kelas_penghambat-reseptor-androgen,
+        data:kelas_penghambat-reseptor-igf-1,
         data:kelas_penghambat-tirosin-kinase,
         data:kelas_penghambat-tirosin-kinase-bcr-abl,
         data:kelas_penghambat-tirosin-kinase-bruton,
