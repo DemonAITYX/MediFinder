@@ -645,16 +645,32 @@ class GraphRAGService:
         last_model = models[-1]
         for model_name in models:
             try:
+                m_low = model_name.lower()
+                use_stream = m_low.startswith("combo:") or "sol" in m_low
                 kwargs: dict[str, Any] = {
                     "model": model_name,
                     "messages": messages,
                     "temperature": 0.2,
-                    "max_tokens": 1500,
+                    "max_tokens": 8192 if use_stream else 1500,
                 }
-                if "deepseek" in model_name.lower():
+                if "deepseek" in m_low:
                     kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
-                completion = await llm.chat.completions.create(**kwargs)
-                content = completion.choices[0].message.content or ""
+                elif use_stream:
+                    kwargs["extra_body"] = {"reasoning_effort": "low"}
+                    kwargs["stream"] = True
+                if use_stream:
+                    stream = await llm.chat.completions.create(**kwargs)
+                    parts: list[str] = []
+                    async for chunk in stream:
+                        if not getattr(chunk, "choices", None):
+                            continue
+                        piece = getattr(chunk.choices[0].delta, "content", None)
+                        if piece:
+                            parts.append(piece)
+                    content = "".join(parts)
+                else:
+                    completion = await llm.chat.completions.create(**kwargs)
+                    content = completion.choices[0].message.content or ""
                 cleaned = self._clean_llm_output(content)
                 if not cleaned:
                     # Jika model menaruh teks setelah tag reasoning atau kosong, coba fallback/error agar tidak mengirim jawaban kosong
