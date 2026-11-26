@@ -178,9 +178,14 @@ def merge_all(
     seen_uniis: set[str] = {
         str((d.get("external_links") or {}).get("unii") or "").strip().upper()
         for d in baseline
-        if (d.get("external_links") or {}).get("unii")
+        if (d.get("external_links") or {}).get("unii") and len(d.get("active_ingredients") or []) <= 1
     }
     seen_names: set[str] = {str(d["generic_name"]).strip().lower() for d in baseline}
+    seen_combo_sigs: set[tuple[str, ...]] = {
+        tuple(sorted(str(i.get("name") or "").strip().lower() for i in (d.get("active_ingredients") or []) if i.get("name")))
+        for d in baseline
+        if len(d.get("active_ingredients") or []) > 1
+    }
 
     skos_meta: dict[str, Any] = {"class_to_top": {}, "indication_synonyms": {}}
     if skos_meta_path.exists():
@@ -203,8 +208,19 @@ def merge_all(
             ext = clean.get("external_links") or {}
             unii = str(ext.get("unii") or "").strip().upper()
             gname_key = str(clean["generic_name"]).strip().lower()
+            ings = clean.get("active_ingredients") or []
+            combo_sig = (
+                tuple(sorted(str(i.get("name") or "").strip().lower() for i in ings if i.get("name")))
+                if len(ings) > 1
+                else ()
+            )
 
-            if (unii and unii in seen_uniis) or gname_key in seen_names:
+            is_dup = (gname_key in seen_names) or (
+                (bool(combo_sig) and combo_sig in seen_combo_sigs)
+                if len(ings) > 1
+                else (bool(unii) and unii in seen_uniis)
+            )
+            if is_dup:
                 skipped_here += 1
                 skipped_dup_total += 1
                 continue
@@ -226,8 +242,10 @@ def merge_all(
                 clean["catalog_source"] = "FDA-SPL-ID"
 
             seen_ids.add(drug_id)
-            if unii:
+            if unii and len(ings) <= 1:
                 seen_uniis.add(unii)
+            if len(ings) > 1 and combo_sig:
+                seen_combo_sigs.add(combo_sig)
             seen_names.add(gname_key)
             tier2.append(clean)
             added_here += 1
