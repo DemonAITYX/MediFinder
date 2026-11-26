@@ -209,12 +209,16 @@ def validate_inferred_graph(inferred_path: Path) -> list[str]:
     ioni_drugs = [
         s for s, o in g.subject_objects(OBAT.sumberKatalog) if str(o) == "IONI-ID"
     ]
-    ioni_with_moa = [s for s in ioni_drugs if list(g.objects(s, OBAT.mekanismeKerjaID))]
+    fda_spl_id_drugs = [
+        s for s, o in g.subject_objects(OBAT.sumberKatalog) if str(o) == "FDA-SPL-ID"
+    ]
+    all_id_drugs = ioni_drugs + fda_spl_id_drugs
+    id_with_moa = [s for s in all_id_drugs if list(g.objects(s, OBAT.mekanismeKerjaID))]
     if len(ioni_drugs) < 100:
         errors.append(f"Katalog IONI-ID seharusnya memiliki >= 100 obat, ditemukan: {len(ioni_drugs)}.")
-    if len(ioni_with_moa) < len(ioni_drugs):
+    if len(id_with_moa) < len(all_id_drugs):
         errors.append(
-            f"Ada obat IONI-ID tanpa obat:mekanismeKerjaID ({len(ioni_with_moa)}/{len(ioni_drugs)})."
+            f"Ada obat Indonesia tanpa obat:mekanismeKerjaID ({len(id_with_moa)}/{len(all_id_drugs)})."
         )
 
     penyakit_with_alt = len(
@@ -225,7 +229,11 @@ def validate_inferred_graph(inferred_path: Path) -> list[str]:
     )
 
     print(f"[GRAPH OK] {inferred_path.name}: {len(g)} triples")
-    print(f"  - Total schema:Drug           : {len(drugs)} (IONI-ID: {len(ioni_drugs)}, MoA-ID: {len(ioni_with_moa)}, phantom zat_*: {len(phantom_zats)})")
+    print(
+        f"  - Total schema:Drug           : {len(drugs)} "
+        f"(IONI-ID: {len(ioni_drugs)}, FDA-SPL-ID: {len(fda_spl_id_drugs)}, "
+        f"MoA-ID: {len(id_with_moa)}/{len(all_id_drugs)}, phantom zat_*: {len(phantom_zats)})"
+    )
     print(f"  - Penyakit dengan skos:altLbl : {penyakit_with_alt}")
     print(f"  - KelasTerapi ber-hierarki    : {kelas_with_broader}")
     print(f"  - Obat bawah Top Antibiotik   : {antibiotic_cnt}")
@@ -263,7 +271,13 @@ def validate_owlrl_reasoning() -> list[str]:
         sys.path.insert(0, str(ONTOLOGY_DIR))
     from build_knowledge_graph import build_graph, run_reasoning
 
-    g, _ = build_graph(SCHEMA_PATH, DRUGS_JSON_PATH, openfda_catalog_path=None, max_openfda_drugs=0)
+    g, _ = build_graph(
+        SCHEMA_PATH,
+        DRUGS_JSON_PATH,
+        openfda_catalog_path=None,
+        max_openfda_drugs=0,
+        curated_sources_filter={"IONI-ID"},
+    )
     asserted_triples = set(g)
     before = len(asserted_triples)
     run_reasoning(g, mode="owlrl")

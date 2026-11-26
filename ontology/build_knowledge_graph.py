@@ -383,8 +383,9 @@ def build_graph(
     drugs_json_path: Path,
     openfda_catalog_path: Path | None = None,
     max_openfda_drugs: int = 120,
+    curated_sources_filter: set[str] | None = None,
 ) -> tuple[Graph, list[tuple[URIRef, URIRef]]]:
-    """Membangun RDF Knowledge Graph v2 dari skema OWL 2 RL + katalog IONI/Farmaplus + OpenFDA Label & FAERS."""
+    """Membangun RDF Knowledge Graph v4 dari skema OWL 2 RL + katalog Indonesia (IONI-ID & FDA-SPL-ID) + OpenFDA Global."""
     g = Graph()
     g.bind("obat", OBAT)
     g.bind("data", DATA)
@@ -400,7 +401,13 @@ def build_graph(
 
     g.parse(str(schema_path), format="turtle")
 
-    drugs: list[dict[str, Any]] = json.loads(drugs_json_path.read_text(encoding="utf-8"))
+    all_drugs: list[dict[str, Any]] = json.loads(drugs_json_path.read_text(encoding="utf-8"))
+    drugs: list[dict[str, Any]] = [
+        d
+        for d in all_drugs
+        if curated_sources_filter is None
+        or d.get("catalog_source", "IONI-ID") in curated_sources_filter
+    ]
 
     zat_by_name: dict[str, URIRef] = {}
     zat_by_unii: dict[str, URIRef] = {}
@@ -420,9 +427,10 @@ def build_graph(
         if primary_unii:
             curated_uniis.add(primary_unii)
 
+        catalog_src = str(item.get("catalog_source") or "IONI-ID")
         g.add((drug_uri, RDF.type, OBAT.Obat))
         g.add((drug_uri, RDF.type, SCHEMA.Drug))
-        g.add((drug_uri, OBAT.sumberKatalog, Literal("IONI-ID")))
+        g.add((drug_uri, OBAT.sumberKatalog, Literal(catalog_src)))
         g.add((drug_uri, RDFS.label, Literal(item["generic_name"], lang="id")))
         g.add((drug_uri, SCHEMA.description, Literal(item["description"], lang="id")))
         if item.get("mechanism_of_action_id"):
@@ -467,7 +475,9 @@ def build_graph(
         g.add((tclass_uri, SKOS.prefLabel, Literal(tclass_name, lang="id")))
         g.add((tclass_uri, SKOS.inScheme, DATA.SkemaTaksonomiMediFinder))
         g.add((drug_uri, OBAT.termasukKelasTerapi, tclass_uri))
-        drugs_by_class.setdefault(tclass_name, []).append(drug_uri)
+        atc_l4 = str(ext.get("atc_code") or "").strip().upper()[:5]
+        equiv_bucket = f"{tclass_name}::{atc_l4}" if atc_l4 else tclass_name
+        drugs_by_class.setdefault(equiv_bucket, []).append(drug_uri)
 
         # Indikasi Penyakit
         for ind in item["indications"]:
@@ -536,17 +546,24 @@ def build_graph(
         if dc_meta.get("dc_rights"):
             g.add((drug_uri, DC.rights, Literal(dc_meta["dc_rights"])))
             g.add((drug_uri, DCTERMS.license, Literal(dc_meta["dc_rights"])))
-        g.add((drug_uri, PROV.wasDerivedFrom, IONI_SOURCE_URI))
+        g.add(
+            (
+                drug_uri,
+                PROV.wasDerivedFrom,
+                IONI_SOURCE_URI if catalog_src == "IONI-ID" else OPENFDA_SOURCE_URI,
+            )
+        )
         if (item.get("fda_label") or {}).get("fda_label_url"):
             g.add((drug_uri, PROV.wasDerivedFrom, URIRef(str(item["fda_label"]["fda_label_url"]))))
 
-        # Farmaplus Kemenkes
+        # Farmaplus Kemenkes (het_price_idr opsional bagi obat non-HET / FDA-SPL-ID)
         fp = item.get("farmaplus_profile")
         if fp:
             g.add((drug_uri, OBAT.golonganObat, Literal(fp["drug_category"])))
             g.add((drug_uri, OBAT.bentukSediaan, Literal(fp["dosage_form"])))
             g.add((drug_uri, OBAT.kemasan, Literal(fp["packaging"])))
-            g.add((drug_uri, OBAT.hargaHET, Literal(int(fp["het_price_idr"]), datatype=XSD.integer)))
+            if fp.get("het_price_idr") is not None:
+                g.add((drug_uri, OBAT.hargaHET, Literal(int(fp["het_price_idr"]), datatype=XSD.integer)))
             g.add((drug_uri, OBAT.wajibResep, Literal(bool(fp["requires_prescription"]), datatype=XSD.boolean)))
 
         # Linked Open Data & Hierarki WHO ATC 5-Level
@@ -762,6 +779,7 @@ def build_graph(
         _add_fda_label_fields(
             g, item.get("fda_label"), drug_uri, primary_zat, zat_by_unii, zat_by_name, seen_inter_pairs
         )
+        is_tier1 = item.get("catalog_source", "IONI-ID") == "IONI-ID"
         _add_faers_profile(
             g,
             item.get("faers_safety_profile"),
@@ -770,9 +788,9 @@ def build_graph(
             zat_by_unii,
             zat_by_name,
             seen_poly_pairs,
-            max_reactions=8,
-            max_demo_reactions=4,
-            max_poly_pairs=6,
+            max_reactions=8 if is_tier1 else 5,
+            max_demo_reactions=4 if is_tier1 else 2,
+            max_poly_pairs=6 if is_tier1 else 3,
         )
 
     for idx_sub, sub in enumerate(openfda_substances):
@@ -797,13 +815,14 @@ def build_graph(
             max_poly_pairs=4 if is_top_tier else 2,
         )
 
-    # Relasi kesamaan kelas terapi lokal (tanpa self-loop)
+    # Relasi kesamaan kelas terapi lokal per subkelompok ATC L4 (tanpa self-loop & anti ledakan O(n^2))
     for uri_list in drugs_by_class.values():
-        if len(uri_list) > 1:
-            for i in range(len(uri_list)):
-                for j in range(len(uri_list)):
+        capped = uri_list[:20]
+        if len(capped) > 1:
+            for i in range(len(capped)):
+                for j in range(len(capped)):
                     if i != j:
-                        g.add((uri_list[i], OBAT.memilikiEfekSamaDengan, uri_list[j]))
+                        g.add((capped[i], OBAT.memilikiEfekSamaDengan, capped[j]))
 
     return g, deferred_same_as
 
@@ -950,6 +969,7 @@ def build_named_graphs_dataset(
         drugs_json_path,
         openfda_catalog_path=None,
         max_openfda_drugs=0,
+        curated_sources_filter={"IONI-ID"},
     )
     asserted_triples = set(asserted_graph)
 
