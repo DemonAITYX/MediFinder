@@ -105,6 +105,7 @@ export function SearchPage({
   const [queryText, setQueryText] = useState(routeParams.q);
   const [indicationFilter, setIndicationFilter] = useState(routeParams.indication);
   const [taxonomyGroups, setTaxonomyGroups] = useState<TherapeuticGroupItem[]>([]);
+  const [showAllGroups, setShowAllGroups] = useState(false);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
@@ -134,7 +135,8 @@ export function SearchPage({
 
   useEffect(() => {
     let cancelled = false;
-    getTaxonomyGroups("IONI-ID")
+    const grpSrc = selectedSource === "OpenFDA" ? "ID" : selectedSource;
+    getTaxonomyGroups(grpSrc)
       .then((res) => {
         if (!cancelled) setTaxonomyGroups(res.data);
       })
@@ -144,7 +146,7 @@ export function SearchPage({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [selectedSource]);
 
   useEffect(() => {
     setQueryText(routeParams.q);
@@ -369,13 +371,14 @@ export function SearchPage({
                   Katalog Obat Esensial Indonesia, Taksonomi SKOS, Interaksi & Farmakovigilans
                 </h2>
                 <p className="mt-1 text-sm text-[#475569]">
-                  100 monograf obat terkurasi berbahasa Indonesia lengkap (IONI BPOM, Farmaplus HET, mekanisme kerja, interaksi) dengan akses 1-klik ke referensi global OpenFDA.
+                  1.000+ monograf obat lengkap berbahasa Indonesia (100 kurasi IONI BPOM + HET Farmaplus &amp; 900+ lokalisasi terverifikasi OpenFDA Drug Label SPL &amp; FAERS).
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-1">
                 {[
-                  { value: "IONI-ID", label: "Katalog Indonesia (100 Obat)" },
-                  { value: "OpenFDA", label: "Referensi Global OpenFDA" },
+                  { value: "ID", label: "Katalog Indonesia (1.000+)" },
+                  { value: "IONI-ID", label: "Kurasi IONI + HET (100)" },
+                  { value: "FDA-SPL-ID", label: "Lokalisasi SPL (900+)" },
                   { value: "ALL", label: "Semua Katalog" },
                 ].map((srcOpt) => (
                   <button
@@ -459,9 +462,11 @@ export function SearchPage({
                   }
                   className="w-full rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
-                  <option value="ALL">Semua (IONI + OpenFDA)</option>
-                  <option value="IONI-ID">Katalog Indonesia (IONI-ID)</option>
-                  <option value="OpenFDA">OpenFDA Global</option>
+                  <option value="ID">Katalog Indonesia (1.000+)</option>
+                  <option value="IONI-ID">Kurasi IONI + HET (100)</option>
+                  <option value="FDA-SPL-ID">Lokalisasi OpenFDA SPL (900+)</option>
+                  <option value="OpenFDA">OpenFDA Global (EN)</option>
+                  <option value="ALL">Semua Katalog</option>
                 </select>
               </div>
 
@@ -594,7 +599,7 @@ export function SearchPage({
                     >
                       Semua Grup
                     </button>
-                    {taxonomyGroups.map((grp) => (
+                    {(showAllGroups ? taxonomyGroups : taxonomyGroups.slice(0, 8)).map((grp) => (
                       <button
                         key={grp.id}
                         type="button"
@@ -614,6 +619,17 @@ export function SearchPage({
                         {grp.label} ({grp.drug_count})
                       </button>
                     ))}
+                    {taxonomyGroups.length > 8 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllGroups((prev) => !prev)}
+                        className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-medium text-[#0F766E] hover:border-[#0F766E]"
+                      >
+                        {showAllGroups
+                          ? "Ringkas"
+                          : `Lihat semua (${taxonomyGroups.length})`}
+                      </button>
+                    )}
                   </div>
                 </div>
               )}

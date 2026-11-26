@@ -24,7 +24,7 @@ export const DEFAULT_SEARCH_PARAMS: CatalogRouteParams = {
   atc: "",
   group: "",
   category: "Semua Golongan",
-  source: "IONI-ID",
+  source: "ID",
   sort: "source_then_name",
   page: 1,
   pageSize: 36,

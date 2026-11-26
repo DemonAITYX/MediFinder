@@ -232,7 +232,11 @@ export function DrugDetailPage({
               </p>
               {detail.catalog_source && (
                 <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
-                  {detail.catalog_source}
+                  {detail.catalog_source === "IONI-ID"
+                    ? "IONI-ID (Kurasi IONI & Farmaplus)"
+                    : detail.catalog_source === "FDA-SPL-ID"
+                      ? "FDA-SPL-ID (Lokalisasi OpenFDA SPL)"
+                      : detail.catalog_source}
                 </span>
               )}
               {detail.farmaplus_profile?.drug_category && (
