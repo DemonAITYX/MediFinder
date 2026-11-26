@@ -424,11 +424,17 @@ def test_drug_rdf_construct_multi_format() -> None:
 
 
 def test_single_drug_drugbank_xml_endpoint() -> None:
-    resp = client.get("/api/drugs/paracetamol-500mg/xml")
+    # Pastikan berhasil murni via XPath pada drugs.xml + drugs_drugbank.xml tanpa memerlukan Fuseki (aman di CI)
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(side_effect=AssertionError("Fuseki tidak boleh dipanggil untuk obat yang ada di drugs_drugbank.xml")),
+    ):
+        resp = client.get("/api/drugs/paracetamol-500mg/xml")
     assert resp.status_code == 200
     assert resp.headers["content-type"].startswith("application/xml")
     tree = etree.fromstring(resp.content)
     assert tree.tag.endswith("drug")
+    assert tree.findtext("{http://www.drugbank.ca}drugbank-id") == "DB00316"
 
 
 def test_quality_analytics_filter_not_exists_endpoint() -> None:

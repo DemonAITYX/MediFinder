@@ -1211,16 +1211,41 @@ WHERE {{
 @router.get("/drugs/{drug_id}/xml")
 async def get_single_drug_drugbank_xml(drug_id: str) -> Response:
     """Mengekspor 1 obat dalam format XML terstandar DrugBank (drugbank.xsd) menggunakan XPath lxml (Pertemuan 2)."""
+    target_dbid = drug_id.strip()
+    target_name_low = drug_id.strip().lower()
+
+    # Petakan MediFinder drug_id (mis. paracetamol-500mg) -> drugbank_id & generic_name via XPath pada drugs.xml
+    catalog_xml_path = resolve_project_file("data/processed/drugs.xml")
+    if catalog_xml_path and catalog_xml_path.exists():
+        try:
+            cat_tree = etree.parse(str(catalog_xml_path))
+            cat_nodes = cat_tree.xpath(
+                "//drug[translate(drug_id, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
+                low=target_name_low,
+            )
+            if isinstance(cat_nodes, list) and cat_nodes:
+                node0 = cat_nodes[0]
+                if isinstance(node0, etree._Element):
+                    dbid_txt = node0.findtext("external_links/drugbank_id")
+                    gname_txt = node0.findtext("generic_name")
+                    if dbid_txt:
+                        target_dbid = dbid_txt.strip()
+                    if gname_txt:
+                        target_name_low = gname_txt.strip().lower()
+        except Exception:
+            pass
+
     db_xml_path = resolve_project_file("data/processed/drugs_drugbank.xml")
     if db_xml_path and db_xml_path.exists():
         try:
             tree = etree.parse(str(db_xml_path))
             ns = {"db": "http://www.drugbank.ca"}
             matches = tree.xpath(
-                "//db:drug[db:medifinder-id=$target or db:drugbank-id=$target or translate(db:name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
+                "//db:drug[db:drugbank-id=$dbid or db:drugbank-id=$raw or translate(db:name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
                 namespaces=ns,
-                target=drug_id,
-                low=drug_id.lower(),
+                dbid=target_dbid,
+                raw=drug_id.strip(),
+                low=target_name_low,
             )
             if isinstance(matches, list) and matches:
                 xml_bytes = etree.tostring(
