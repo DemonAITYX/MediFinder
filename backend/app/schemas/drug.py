@@ -281,6 +281,7 @@ class DrugReasoningSummary(BaseModel):
 class QualityAnalyticsData(BaseModel):
     total_drugs: int = 0
     ioni_curated_count: int = 0
+    fda_spl_localized_count: int = 0
     openfda_count: int = 0
     missing_atc_count: int = 0
     missing_dosage_count: int = 0

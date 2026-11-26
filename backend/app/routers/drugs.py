@@ -226,9 +226,14 @@ async def search_drugs(
 
     if source:
         safe_src = _escape_sparql_literal(source)
-        extra_patterns.append(
-            f'?obat obat:sumberKatalog ?catalogSource .\n      FILTER(LCASE(STR(?catalogSource)) = LCASE("{safe_src}"))'
-        )
+        if safe_src.upper() == "ID":
+            extra_patterns.append(
+                '?obat obat:sumberKatalog ?catalogSource .\n      FILTER(LCASE(STR(?catalogSource)) IN ("ioni-id", "fda-spl-id"))'
+            )
+        else:
+            extra_patterns.append(
+                f'?obat obat:sumberKatalog ?catalogSource .\n      FILTER(LCASE(STR(?catalogSource)) = LCASE("{safe_src}"))'
+            )
 
     if atc_prefix:
         safe_atc = _escape_sparql_literal(atc_prefix)
@@ -278,8 +283,8 @@ async def search_drugs(
     elif sort_by == "name":
         order_clause = "ORDER BY ?label"
     else:
-        # Prioritaskan katalog terkurasi Indonesia (IONI-ID) di bagian atas, lalu urut nama
-        order_clause = 'ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, 1) ?label'
+        # Prioritaskan katalog terkurasi IONI-ID, lalu lokalisasi FDA-SPL-ID, lalu OpenFDA Global
+        order_clause = 'ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, IF(STR(?catalogSource) = "FDA-SPL-ID", 1, 2)) ?label'
 
     query = f"""{SPARQL_PREFIXES}
 SELECT
@@ -660,13 +665,16 @@ WHERE {{
 
 @router.get("/taxonomy/groups", response_model=SparqlAPIResponse)
 async def get_therapeutic_groups(
-    source: str | None = Query(default="IONI-ID", description="Filter sumber katalog (IONI-ID | OpenFDA | ALL)"),
+    source: str | None = Query(default="ID", description="Filter sumber katalog (ID | IONI-ID | FDA-SPL-ID | OpenFDA | ALL)"),
 ) -> SparqlAPIResponse:
-    """Mengambil 12 grup terapi SKOS Top Concept beserta jumlah obat via SPARQL 1.1 Property Path skos:broader* & GROUP BY."""
+    """Mengambil grup terapi SKOS Top Concept beserta jumlah obat via SPARQL 1.1 Property Path skos:broader* & GROUP BY."""
     src_filter = ""
     if source and source.upper() != "ALL":
         safe_src = _escape_sparql_literal(source)
-        src_filter = f'?obat obat:sumberKatalog ?catSrc . FILTER(LCASE(STR(?catSrc)) = LCASE("{safe_src}"))'
+        if safe_src.upper() == "ID":
+            src_filter = '?obat obat:sumberKatalog ?catSrc . FILTER(LCASE(STR(?catSrc)) IN ("ioni-id", "fda-spl-id"))'
+        else:
+            src_filter = f'?obat obat:sumberKatalog ?catSrc . FILTER(LCASE(STR(?catSrc)) = LCASE("{safe_src}"))'
 
     query = f"""{SPARQL_PREFIXES}
 SELECT ?group ?groupLabel (COUNT(DISTINCT ?obat) AS ?drugCount)
@@ -771,6 +779,7 @@ async def get_quality_analytics() -> SparqlAPIResponse:
 SELECT
   (COUNT(DISTINCT ?allDrug) AS ?totalDrugs)
   (COUNT(DISTINCT ?ioniDrug) AS ?ioniCount)
+  (COUNT(DISTINCT ?fdaSplIdDrug) AS ?fdaSplIdCount)
   (COUNT(DISTINCT ?fdaDrug) AS ?openfdaCount)
   (COUNT(DISTINCT ?noAtc) AS ?missingAtc)
   (COUNT(DISTINCT ?noDose) AS ?missingDosage)
@@ -780,6 +789,8 @@ WHERE {{
   {{ ?allDrug a schema:Drug . }}
   UNION
   {{ ?ioniDrug a schema:Drug ; obat:sumberKatalog "IONI-ID" . }}
+  UNION
+  {{ ?fdaSplIdDrug a schema:Drug ; obat:sumberKatalog "FDA-SPL-ID" . }}
   UNION
   {{ ?fdaDrug a schema:Drug ; obat:sumberKatalog "OpenFDA" . }}
   UNION
@@ -794,7 +805,8 @@ WHERE {{
   }}
   UNION
   {{
-    ?noMoaId a schema:Drug ; obat:sumberKatalog "IONI-ID" .
+    ?noMoaId a schema:Drug ; obat:sumberKatalog ?idSrc .
+    FILTER(?idSrc IN ("IONI-ID", "FDA-SPL-ID"))
     FILTER NOT EXISTS {{ ?noMoaId obat:mekanismeKerjaID ?m . }}
   }}
   UNION
@@ -810,8 +822,9 @@ WHERE {{
   ?group skos:topConceptOf data:SkemaTaksonomiMediFinder ;
          skos:prefLabel ?groupLabel .
   ?obat a schema:Drug ;
-        obat:sumberKatalog "IONI-ID" ;
+        obat:sumberKatalog ?idSrc ;
         obat:termasukKelasTerapi/skos:broader* ?group .
+  FILTER(?idSrc IN ("IONI-ID", "FDA-SPL-ID"))
 }}
 GROUP BY ?group ?groupLabel
 HAVING (COUNT(DISTINCT ?obat) > 0)
@@ -831,6 +844,7 @@ ORDER BY DESC(?drugCount) ?groupLabel
     analytics = QualityAnalyticsData(
         total_drugs=_parse_int(srow.get("totalDrugs")) or 0,
         ioni_curated_count=_parse_int(srow.get("ioniCount")) or 0,
+        fda_spl_localized_count=_parse_int(srow.get("fdaSplIdCount")) or 0,
         openfda_count=_parse_int(srow.get("openfdaCount")) or 0,
         missing_atc_count=_parse_int(srow.get("missingAtc")) or 0,
         missing_dosage_count=_parse_int(srow.get("missingDosage")) or 0,
