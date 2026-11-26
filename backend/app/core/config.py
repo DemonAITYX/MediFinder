@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     fuseki_timeout: float = 10.0
 
     gemini_api_key: str = ""
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
     ollama_base_url: str = ""
     ollama_model: str = "llama3.1"
 
