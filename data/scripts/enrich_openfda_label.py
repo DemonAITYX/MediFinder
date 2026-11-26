@@ -32,6 +32,70 @@ CACHE_PATH = BASE_DIR / "data" / "staging" / "openfda_label_cache.json"
 OPENFDA_LABEL_API = "https://api.fda.gov/drug/label.json"
 RXCLASS_ATC_API = "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json"
 RXCLASS_BY_NAME_API = "https://rxnav.nlm.nih.gov/REST/rxclass/class/byDrugName.json"
+WIKIDATA_SPARQL_API = "https://query.wikidata.org/sparql"
+
+HALF_LIFE_RE = re.compile(
+    r"(?:half[- ]life|t\s*1/2|t½)",
+    re.I,
+)
+TIME_UNIT_RE = re.compile(
+    r"\b\d+(?:\.\d+)?(?:\s*(?:to|-|–|±)\s*\d+(?:\.\d+)?)?\s*(?:hours?|hrs?|h\b|days?|minutes?|mins?|weeks?)\b",
+    re.I,
+)
+BIOAVAIL_RE = re.compile(r"\bbioavailabilit\w*\b", re.I)
+BIOAVAIL_VAL_RE = re.compile(
+    r"(?:\b\d+(?:\.\d+)?(?:\s*(?:to|-|–|±)\s*\d+(?:\.\d+)?)?\s*%|percent|complete|negligible|minimal|low|high)",
+    re.I,
+)
+MAX_DOSE_RE = re.compile(
+    r"(?:\bmaximum\b[^.]{0,60}\b(?:dose|daily|recommended)\b|\b(?:do not|not to|should not)\s+exceed\b)",
+    re.I,
+)
+DOSE_UNIT_RE = re.compile(
+    r"\b\d+(?:,\d+)?(?:\.\d+)?\s*(?:mg|mcg|µg|ug|g|gm|mL|L|IU|units?|tablets?|capsules?|mg/kg|mg/m\s*2)\b",
+    re.I,
+)
+
+
+def _split_sentences(text: str) -> list[str]:
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if not cleaned:
+        return []
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if len(s.strip()) >= 12]
+
+
+def extract_half_life(text: str | None) -> str | None:
+    if not text:
+        return None
+    for sent in _split_sentences(text):
+        if HALF_LIFE_RE.search(sent) and TIME_UNIT_RE.search(sent):
+            return _truncate_clean(sent, max_len=200)
+    return None
+
+
+def extract_bioavailability(text: str | None) -> str | None:
+    if not text:
+        return None
+    for sent in _split_sentences(text):
+        if BIOAVAIL_RE.search(sent) and BIOAVAIL_VAL_RE.search(sent):
+            return _truncate_clean(sent, max_len=200)
+    return None
+
+
+def extract_max_daily_dose(text: str | None) -> str | None:
+    if not text:
+        return None
+    for sent in _split_sentences(text):
+        if MAX_DOSE_RE.search(sent) and DOSE_UNIT_RE.search(sent):
+            return _truncate_clean(sent, max_len=220)
+    return None
+
+
+def _strip_section_heading(text: str | None, pattern: str) -> str | None:
+    if not text:
+        return None
+    cleaned = re.sub(pattern, "", text, count=1, flags=re.I).strip(" :.-•")
+    return cleaned or text
 
 SEVERITY_RULES: list[tuple[str, re.Pattern[str]]] = [
     (
@@ -113,12 +177,27 @@ def summarize_label_doc(label_doc: dict[str, Any]) -> dict[str, Any]:
     raw_inter_full = " ".join(
         v for v in (label_doc.get("drug_interactions") or []) if isinstance(v, str)
     )
+    raw_pk_full = " ".join(
+        v
+        for field in ("pharmacokinetics", "clinical_pharmacology")
+        for v in (label_doc.get(field) or [])
+        if isinstance(v, str)
+    )
+    raw_dosage_full = " ".join(
+        v for v in (label_doc.get("dosage_and_administration") or []) if isinstance(v, str)
+    )
+    pediatric_raw = _first_text(label_doc, "pediatric_use", 320)
+    pediatric_clean = _strip_section_heading(pediatric_raw, r"^(?:8\.4\s+)?pediatric\s+use\b")
     return {
         "spl_set_id": set_id,
         "fda_label_url": dailymed_url,
         "effective_time": label_doc.get("effective_time"),
         "indications_and_usage": _first_text(label_doc, "indications_and_usage", 450),
         "dosage_and_administration": _first_text(label_doc, "dosage_and_administration", 400),
+        "pediatric_use": pediatric_clean,
+        "max_daily_dose": extract_max_daily_dose(raw_dosage_full),
+        "elimination_half_life": extract_half_life(raw_pk_full),
+        "bioavailability": extract_bioavailability(raw_pk_full),
         "mechanism_of_action": _first_text(label_doc, "mechanism_of_action", 450),
         "clinical_pharmacology": _first_text(label_doc, "clinical_pharmacology", 450),
         "contraindications": _first_text(label_doc, "contraindications", 400),
@@ -354,6 +433,162 @@ async def fetch_pharm_classes_from_rxclass(
     return {"epc": [], "moa": [], "pe": [], "cs": []}
 
 
+async def fetch_wikidata_metadata_batch(
+    client: httpx.AsyncClient,
+    uniis: list[str],
+    chunk_size: int = 100,
+) -> dict[str, dict[str, Any]]:
+    """Mengambil CAS, DrugBank ID, WHO ATC, dan DBpedia URI dari Wikidata SPARQL berdasarkan FDA UNII."""
+    merged: dict[str, dict[str, Any]] = {}
+    for start in range(0, len(uniis), chunk_size):
+        chunk = [u for u in uniis[start : start + chunk_size] if re.fullmatch(r"[A-Z0-9]{10}", u)]
+        if not chunk:
+            continue
+        values_str = " ".join(f'"{u}"' for u in chunk)
+        query = f"""
+SELECT ?unii ?cas ?drugbank ?atc ?article WHERE {{
+  VALUES ?unii {{ {values_str} }}
+  ?item wdt:P652 ?unii .
+  OPTIONAL {{ ?item wdt:P231 ?cas . }}
+  OPTIONAL {{ ?item wdt:P715 ?drugbank . }}
+  OPTIONAL {{ ?item wdt:P267 ?atc . }}
+  OPTIONAL {{
+    ?article schema:about ?item ;
+             schema:isPartOf <https://en.wikipedia.org/> .
+  }}
+}}
+"""
+        for attempt in range(3):
+            try:
+                resp = await client.post(
+                    WIKIDATA_SPARQL_API,
+                    data={"query": query},
+                    headers={
+                        "Accept": "application/sparql-results+json",
+                        "User-Agent": "MediFinder-Semantic-Catalog/2.1 (academic drug knowledge graph)",
+                    },
+                )
+                if resp.status_code == 200:
+                    bindings = resp.json().get("results", {}).get("bindings", [])
+                    for row in bindings:
+                        u = row.get("unii", {}).get("value", "").strip().upper()
+                        if not u:
+                            continue
+                        rec = merged.setdefault(
+                            u,
+                            {
+                                "cas_number": None,
+                                "drugbank_id": None,
+                                "drugbank_url": None,
+                                "dbpedia_uri": None,
+                                "atc_codes": [],
+                            },
+                        )
+                        cas = row.get("cas", {}).get("value", "").strip()
+                        if cas and not rec["cas_number"]:
+                            rec["cas_number"] = cas
+                        db_id = row.get("drugbank", {}).get("value", "").strip().upper()
+                        if db_id and not rec["drugbank_id"]:
+                            rec["drugbank_id"] = db_id
+                            rec["drugbank_url"] = f"https://go.drugbank.com/drugs/{db_id}"
+                        atc = row.get("atc", {}).get("value", "").strip().upper()
+                        if atc and atc not in rec["atc_codes"]:
+                            rec["atc_codes"].append(atc)
+                        article = row.get("article", {}).get("value", "").strip()
+                        if article and "/wiki/" in article and not rec["dbpedia_uri"]:
+                            title = article.split("/wiki/", 1)[1]
+                            rec["dbpedia_uri"] = f"http://dbpedia.org/resource/{title}"
+                    break
+                if resp.status_code in (429, 502, 503, 504):
+                    await asyncio.sleep(2.0 * (attempt + 1))
+                else:
+                    break
+            except httpx.HTTPError:
+                await asyncio.sleep(1.5 * (attempt + 1))
+        await asyncio.sleep(0.25)
+    return merged
+
+
+async def fetch_openfda_labels_batched(
+    client: httpx.AsyncClient,
+    uniis: list[str],
+    concurrency: int = 3,
+    batch_size: int = 10,
+) -> dict[str, dict[str, Any]]:
+    """Mengambil monograf SPL OpenFDA secara hemat kuota: batch OR dulu, fallback per-UNII hanya jika batch >100."""
+    best_by_unii: dict[str, tuple[int, dict[str, Any]]] = {}
+    need_single: list[str] = []
+    sem = asyncio.Semaphore(concurrency)
+
+    def _consider_doc(target_set: set[str], doc: dict[str, Any]) -> None:
+        ofda = doc.get("openfda") or {}
+        doc_uniis = [str(x).strip().upper() for x in (ofda.get("unii") or [])]
+        doc_subs = ofda.get("substance_name") or []
+        if len(doc_uniis) != 1 or len(doc_subs) > 1:
+            return
+        u = doc_uniis[0]
+        if u not in target_set:
+            return
+        sc = _label_richness_score(doc)
+        prev = best_by_unii.get(u)
+        if prev is None or sc > prev[0]:
+            best_by_unii[u] = (sc, summarize_label_doc(doc))
+
+    async def _fetch_chunk(chunk: list[str]) -> list[str]:
+        chunk_set = set(chunk)
+        q = "openfda.unii:(" + " OR ".join(f'"{u}"' for u in chunk) + ")"
+        async with sem:
+            for attempt in range(3):
+                try:
+                    resp = await client.get(OPENFDA_LABEL_API, params={"search": q, "limit": 100})
+                    if resp.status_code == 200:
+                        payload = resp.json()
+                        total = int(payload.get("meta", {}).get("results", {}).get("total", 0))
+                        for doc in payload.get("results") or []:
+                            _consider_doc(chunk_set, doc)
+                        if total > 100:
+                            return [u for u in chunk if u not in best_by_unii]
+                        return []
+                    if resp.status_code == 404:
+                        return []
+                    if resp.status_code == 429:
+                        await asyncio.sleep(2.0 * (attempt + 1))
+                        continue
+                    return []
+                except httpx.HTTPError:
+                    await asyncio.sleep(1.0 * (attempt + 1))
+            return []
+
+    chunks = [uniis[i : i + batch_size] for i in range(0, len(uniis), batch_size)]
+    overflow_lists = await asyncio.gather(*(_fetch_chunk(ch) for ch in chunks))
+    for lst in overflow_lists:
+        need_single.extend(lst)
+
+    if need_single:
+        print(f"  - Fallback single-UNII OpenFDA untuk {len(need_single)} zat (dari batch >100 hasil)...")
+
+        async def _fetch_one(u: str) -> None:
+            q_rx = f'openfda.unii:"{u}" AND openfda.product_type:"HUMAN PRESCRIPTION DRUG"'
+            q_any = f'openfda.unii:"{u}"'
+            async with sem:
+                for q in (q_rx, q_any):
+                    try:
+                        resp = await client.get(OPENFDA_LABEL_API, params={"search": q, "limit": 5})
+                        if resp.status_code == 200:
+                            for doc in resp.json().get("results") or []:
+                                _consider_doc({u}, doc)
+                            if u in best_by_unii:
+                                return
+                        elif resp.status_code == 429:
+                            await asyncio.sleep(2.0)
+                    except httpx.HTTPError:
+                        continue
+
+        await asyncio.gather(*(_fetch_one(u) for u in need_single))
+
+    return {u: rec for u, (_, rec) in best_by_unii.items()}
+
+
 async def run_enrichment(
     curated_path: Path,
     openfda_path: Path,
@@ -362,6 +597,7 @@ async def run_enrichment(
     max_api_enrich: int,
     max_atc_enrich: int,
     refresh_curated: bool,
+    enrich_wikidata: bool,
     concurrency: int,
 ) -> int:
     t0 = time.time()
@@ -436,11 +672,24 @@ async def run_enrichment(
         except json.JSONDecodeError:
             cache = {}
 
-    # Isi cache dari local_labels (prioritas bila local_labels lebih kaya)
+    # Isi cache dari local_labels (prioritas bila local_labels lebih kaya atau membawa field PK/pediatric baru)
     for u, lbl in local_labels.items():
         prev = cache.get(u) or {}
-        if not prev.get("label") or (lbl.get("drug_interactions_raw") and not prev["label"].get("drug_interactions_raw")):
-            prev["label"] = lbl
+        prev_lbl = prev.get("label")
+        has_new_meta = any(
+            lbl.get(k) and not (prev_lbl or {}).get(k)
+            for k in ("pediatric_use", "max_daily_dose", "elimination_half_life", "bioavailability")
+        )
+        if (
+            not prev_lbl
+            or (lbl.get("drug_interactions_raw") and not prev_lbl.get("drug_interactions_raw"))
+            or has_new_meta
+        ):
+            if prev_lbl:
+                merged_lbl = {**prev_lbl, **{k: v for k, v in lbl.items() if v is not None}}
+            else:
+                merged_lbl = lbl
+            prev["label"] = merged_lbl
             cache[u] = prev
 
     # Pemetaan alias generik Indonesia -> nama standar FDA untuk fallback query OpenFDA drug/label
@@ -455,8 +704,31 @@ async def run_enrichment(
         "antasida doen (aluminium hidroksida + magnesium hidroksida)": "ALUMINUM HYDROXIDE",
     }
 
+    # 3a-0. Perkaya CAS, DrugBank ID, WHO ATC, dan DBpedia URI dari Wikidata SPARQL secara batch
+    if enrich_wikidata:
+        wd_targets = sorted(
+            {
+                str(sub.get("unii") or "").strip().upper()
+                for sub in openfda_subs
+                if sub.get("unii") and not (cache.get(str(sub.get("unii")).strip().upper()) or {}).get("wikidata_checked")
+            }
+        )
+        if wd_targets:
+            print(f"Mengambil CAS / DrugBank / ATC / DBpedia dari Wikidata SPARQL untuk {len(wd_targets)} UNII...")
+            async with httpx.AsyncClient(timeout=35.0) as client:
+                wd_map = await fetch_wikidata_metadata_batch(client, wd_targets, chunk_size=100)
+            wd_hits = 0
+            for u in wd_targets:
+                prev = cache.get(u) or {}
+                prev["wikidata_checked"] = True
+                if u in wd_map:
+                    prev["wikidata"] = wd_map[u]
+                    wd_hits += 1
+                cache[u] = prev
+            print(f"  - Wikidata cocok: {wd_hits}/{len(wd_targets)} UNII")
+
     if max_api_enrich > 0 or refresh_curated:
-        targets: list[tuple[str, str | None, str | None, bool]] = []
+        curated_to_fetch: list[tuple[str, str | None, str | None]] = []
         seen_u: set[str] = set()
         for d in curated:
             ext = d.get("external_links") or {}
@@ -467,22 +739,28 @@ async def run_enrichment(
                 need_refresh = refresh_curated or not d.get("fda_label") or not any(
                     (d.get("pharmacologic_classes") or {}).get(k) for k in ("epc", "moa", "pe", "cs")
                 )
-                targets.append((u, str(ext.get("rxcui")) if ext.get("rxcui") else None, gname, need_refresh))
-        for sub in openfda_subs[:max_api_enrich]:
-            u = str(sub.get("unii") or "").strip().upper()
-            rxc_list = sub.get("rxcui") or []
-            if u and u not in seen_u:
-                seen_u.add(u)
-                need_lbl = not sub.get("fda_label") and not (cache.get(u) or {}).get("label")
-                targets.append((u, str(rxc_list[0]) if rxc_list else None, sub.get("substance_name"), need_lbl))
+                if need_refresh:
+                    curated_to_fetch.append((u, str(ext.get("rxcui")) if ext.get("rxcui") else None, gname))
 
-        to_fetch = [(u, rxc, gname) for u, rxc, gname, should in targets if should]
-        if to_fetch:
-            print(f"Mengambil API OpenFDA drug/label & RxClass untuk {len(to_fetch)} UNII...")
+        openfda_missing_uniis: list[str] = []
+        for sub in openfda_subs:
+            u = str(sub.get("unii") or "").strip().upper()
+            if not u or u in seen_u:
+                continue
+            seen_u.add(u)
+            rec = cache.get(u) or {}
+            has_lbl = bool(sub.get("fda_label") or rec.get("label"))
+            if not has_lbl and not rec.get("openfda_api_checked"):
+                openfda_missing_uniis.append(u)
+                if len(openfda_missing_uniis) >= max_api_enrich:
+                    break
+
+        if curated_to_fetch:
+            print(f"Mengambil API OpenFDA drug/label & RxClass untuk {len(curated_to_fetch)} obat terkurasi...")
             sem = asyncio.Semaphore(concurrency)
             async with httpx.AsyncClient(
                 timeout=25.0,
-                headers={"User-Agent": "MediFinder-Semantic-Catalog/2.0"},
+                headers={"User-Agent": "MediFinder-Semantic-Catalog/2.1"},
             ) as client:
                 async def _fetch_pair(u: str, rxc: str | None, gname: str | None) -> tuple[str, dict[str, Any]]:
                     label_doc = await fetch_single_label(client, u, sem, generic_name=gname)
@@ -492,7 +770,7 @@ async def run_enrichment(
                         "rxclass_atc": atc_classes,
                     }
 
-                results = await asyncio.gather(*(_fetch_pair(u, rxc, gname) for u, rxc, gname in to_fetch))
+                results = await asyncio.gather(*(_fetch_pair(u, rxc, gname) for u, rxc, gname in curated_to_fetch))
                 for u, rec in results:
                     prev = cache.get(u) or {}
                     if rec.get("label"):
@@ -500,6 +778,26 @@ async def run_enrichment(
                     if rec.get("rxclass_atc"):
                         prev["rxclass_atc"] = rec["rxclass_atc"]
                     cache[u] = prev
+
+        if openfda_missing_uniis:
+            print(f"Mengambil monograf OpenFDA drug/label (batch hemat kuota) untuk {len(openfda_missing_uniis)} zat OpenFDA...")
+            async with httpx.AsyncClient(
+                timeout=30.0,
+                headers={"User-Agent": "MediFinder-Semantic-Catalog/2.1"},
+            ) as client:
+                batch_labels = await fetch_openfda_labels_batched(
+                    client,
+                    openfda_missing_uniis,
+                    concurrency=min(max(concurrency, 2), 4),
+                    batch_size=10,
+                )
+            for u in openfda_missing_uniis:
+                prev = cache.get(u) or {}
+                prev["openfda_api_checked"] = True
+                if u in batch_labels:
+                    prev["label"] = batch_labels[u]
+                cache[u] = prev
+            print(f"  - Monograf SPL baru ditemukan via API: {len(batch_labels)}/{len(openfda_missing_uniis)} zat")
 
     # 3b. Perkaya WHO ATC dari NIH RxClass untuk entri openfda_catalog.json yang belum punya atc_classes
     if max_atc_enrich > 0:
@@ -512,7 +810,12 @@ async def run_enrichment(
             rxc_list = sub.get("rxcui") or []
             if not u or not rxc_list or u in seen_atc_u:
                 continue
-            if sub.get("atc_classes") or (cache.get(u) or {}).get("rxclass_atc"):
+            rec_u = cache.get(u) or {}
+            if (
+                sub.get("atc_classes")
+                or rec_u.get("rxclass_atc")
+                or (rec_u.get("wikidata") or {}).get("atc_codes")
+            ):
                 continue
             seen_atc_u.add(u)
             atc_targets.append((u, str(rxc_list[0])))
@@ -660,16 +963,53 @@ async def run_enrichment(
     for sub in openfda_subs:
         u = str(sub.get("unii") or "").strip().upper()
         rec = cache.get(u) or {}
+        wd = rec.get("wikidata") or {}
+        if wd.get("cas_number") and not sub.get("cas_number"):
+            sub["cas_number"] = wd["cas_number"]
+        if wd.get("drugbank_id") and not sub.get("drugbank_id"):
+            sub["drugbank_id"] = wd["drugbank_id"]
+            sub["drugbank_url"] = wd.get("drugbank_url") or f"https://go.drugbank.com/drugs/{wd['drugbank_id']}"
+        if wd.get("dbpedia_uri") and not sub.get("dbpedia_uri"):
+            sub["dbpedia_uri"] = wd["dbpedia_uri"]
+
         rx_atc = rec.get("rxclass_atc") or []
+        wd_atc_codes = wd.get("atc_codes") or []
         if rx_atc:
             sub["atc_classes"] = rx_atc
             for ac in rx_atc:
                 if is_valid_atc_code(ac.get("code")):
                     sub["atc_code"] = ac["code"]
                     break
+        elif wd_atc_codes and not sub.get("atc_classes"):
+            sub["atc_classes"] = [{"code": c, "label": c} for c in wd_atc_codes[:4]]
+            for c in wd_atc_codes:
+                if is_valid_atc_code(c):
+                    sub["atc_code"] = c
+                    break
+        elif wd_atc_codes and not sub.get("atc_code"):
+            for c in wd_atc_codes:
+                if is_valid_atc_code(c):
+                    sub["atc_code"] = c
+                    break
+
         lbl = rec.get("label")
         if not lbl:
-            total_label_interactions += len((sub.get("fda_label") or {}).get("label_interactions") or [])
+            # Ekstrak fallback max_daily_dose / PK dari fda_label yang sudah ada di katalog bila ada
+            existing_lbl = sub.get("fda_label") or {}
+            if existing_lbl:
+                if not existing_lbl.get("max_daily_dose"):
+                    existing_lbl["max_daily_dose"] = extract_max_daily_dose(
+                        existing_lbl.get("dosage_and_administration")
+                    )
+                if not existing_lbl.get("elimination_half_life"):
+                    existing_lbl["elimination_half_life"] = extract_half_life(
+                        existing_lbl.get("clinical_pharmacology")
+                    )
+                if not existing_lbl.get("bioavailability"):
+                    existing_lbl["bioavailability"] = extract_bioavailability(
+                        existing_lbl.get("clinical_pharmacology")
+                    )
+            total_label_interactions += len(existing_lbl.get("label_interactions") or [])
             continue
         self_names = {sub["substance_name"].lower()} | {g.lower() for g in sub.get("generic_names", [])}
         lbl_inters = extract_label_interactions_fast(
@@ -680,18 +1020,31 @@ async def run_enrichment(
             mega_regex=mega_regex,
         )
         total_label_interactions += len(lbl_inters)
+        dosage_text = lbl.get("dosage_and_administration")
+        clin_pharm_text = lbl.get("clinical_pharmacology")
+        max_daily = lbl.get("max_daily_dose") or extract_max_daily_dose(dosage_text)
+        half_life = lbl.get("elimination_half_life") or extract_half_life(clin_pharm_text)
+        bioavail = lbl.get("bioavailability") or extract_bioavailability(clin_pharm_text)
         sub["fda_label"] = {
             "spl_set_id": lbl.get("spl_set_id"),
             "fda_label_url": lbl.get("fda_label_url"),
             "indications_and_usage": lbl.get("indications_and_usage"),
-            "dosage_and_administration": lbl.get("dosage_and_administration"),
+            "dosage_and_administration": dosage_text,
+            "pediatric_use": lbl.get("pediatric_use"),
+            "max_daily_dose": max_daily,
+            "elimination_half_life": half_life,
+            "bioavailability": bioavail,
             "mechanism_of_action": lbl.get("mechanism_of_action"),
-            "clinical_pharmacology": lbl.get("clinical_pharmacology"),
+            "clinical_pharmacology": clin_pharm_text,
             "contraindications": lbl.get("contraindications"),
             "warnings": lbl.get("warnings"),
             "drug_interactions_summary": lbl.get("drug_interactions_summary"),
             "label_interactions": lbl_inters,
         }
+        if half_life:
+            sub["elimination_half_life"] = half_life
+        if bioavail:
+            sub["bioavailability"] = bioavail
         pc = sub.setdefault("pharmacologic_classes", {"epc": [], "moa": [], "pe": [], "cs": []})
         for ks, kl in [("epc", "pharm_class_epc"), ("moa", "pharm_class_moa"), ("pe", "pharm_class_pe"), ("cs", "pharm_class_cs")]:
             merged_vals = sorted(set((pc.get(ks) or []) + (lbl.get(kl) or [])))
@@ -699,7 +1052,10 @@ async def run_enrichment(
 
     curated_enriched = sum(1 for d in curated if d.get("fda_label"))
     openfda_enriched = sum(1 for s in openfda_subs if s.get("fda_label"))
-    atc_enriched = sum(1 for s in openfda_subs if s.get("atc_classes"))
+    atc_enriched = sum(1 for s in openfda_subs if s.get("atc_classes") or s.get("atc_code"))
+    cas_enriched = sum(1 for s in openfda_subs if s.get("cas_number"))
+    drugbank_enriched = sum(1 for s in openfda_subs if s.get("drugbank_id"))
+    pk_enriched = sum(1 for s in openfda_subs if s.get("elimination_half_life") or s.get("bioavailability"))
 
     openfda_doc["meta"]["exported_substances"] = len(openfda_subs)
     if scanned_local > 0:
@@ -707,30 +1063,37 @@ async def run_enrichment(
         openfda_doc["meta"]["local_spl_scanned"] = scanned_local
     openfda_doc["meta"]["drug_label_enriched"] = openfda_enriched
     openfda_doc["meta"]["atc_enriched"] = atc_enriched
+    openfda_doc["meta"]["cas_enriched"] = cas_enriched
+    openfda_doc["meta"]["drugbank_enriched"] = drugbank_enriched
+    openfda_doc["meta"]["pk_enriched"] = pk_enriched
     openfda_doc["substances"] = openfda_subs
     openfda_path.write_text(json.dumps(openfda_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    print(f"OPENFDA DRUG/LABEL (LOCAL + API) SUKSES ({time.time() - t0:.2f}s):")
+    print(f"OPENFDA DRUG/LABEL + WIKIDATA + RXCLASS SUKSES ({time.time() - t0:.2f}s):")
     print(f"  - Total zat di openfda_catalog : {len(openfda_subs)} (+{added_from_label} baru dari drug-label lokal)")
     print(f"  - Obat Indonesia diperkaya SPL : {curated_enriched}/{len(curated)}")
     print(f"  - Obat OpenFDA diperkaya SPL   : {openfda_enriched}/{len(openfda_subs)}")
     print(f"  - Obat OpenFDA dengan WHO ATC  : {atc_enriched}/{len(openfda_subs)}")
+    print(f"  - Obat OpenFDA dengan CAS      : {cas_enriched}/{len(openfda_subs)}")
+    print(f"  - Obat OpenFDA dengan DrugBank : {drugbank_enriched}/{len(openfda_subs)}")
+    print(f"  - Obat OpenFDA dengan PK/t1/2  : {pk_enriched}/{len(openfda_subs)}")
     print(f"  - Relasi interaksi dari SPL    : {total_label_interactions}")
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Memperkaya katalog MediFinder dengan monograf & interaksi dari OpenFDA drug/label lokal & API"
+        description="Memperkaya katalog MediFinder dengan monograf & interaksi dari OpenFDA drug/label lokal & API, Wikidata SPARQL, dan NIH RxClass"
     )
     parser.add_argument("--curated", type=Path, default=CURATED_JSON)
     parser.add_argument("--openfda", type=Path, default=OPENFDA_CATALOG_JSON)
     parser.add_argument("--local-labels", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--cache", type=Path, default=CACHE_PATH)
-    parser.add_argument("--max-api", type=int, default=80)
-    parser.add_argument("--max-atc", type=int, default=350)
+    parser.add_argument("--max-api", type=int, default=800)
+    parser.add_argument("--max-atc", type=int, default=900)
     parser.add_argument("--refresh-curated", action="store_true")
-    parser.add_argument("--concurrency", type=int, default=5)
+    parser.add_argument("--skip-wikidata", action="store_true")
+    parser.add_argument("--concurrency", type=int, default=4)
     args = parser.parse_args()
 
     return asyncio.run(
@@ -742,6 +1105,7 @@ def main() -> int:
             max_api_enrich=args.max_api,
             max_atc_enrich=args.max_atc,
             refresh_curated=args.refresh_curated,
+            enrich_wikidata=not args.skip_wikidata,
             concurrency=args.concurrency,
         )
     )
