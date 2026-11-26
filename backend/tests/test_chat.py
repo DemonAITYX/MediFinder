@@ -363,3 +363,41 @@ async def test_nl2sparql_guard_reject_falls_back_safely_and_attaches_source_iris
     assert result.guard_status.startswith("rejected_fallback:")
     assert "http://medifinder.org/resource/obat/amlodipine-5mg" in result.source_iris
     assert MEDICAL_DISCLAIMER in result.answer
+
+
+@pytest.mark.anyio
+async def test_graphrag_supports_local_router_deepseek_and_strips_think_tags() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/paracetamol-500mg",
+            "label": "Paracetamol",
+            "indications": "Demam",
+            "requiresPrescription": "false",
+        }
+    ]
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(return_value=mock_rows)
+    mock_create = AsyncMock(
+        return_value=_make_completion(
+            "<think>Analisis internal model deepseek...</think>\nParacetamol merupakan obat bebas untuk meredakan demam."
+        )
+    )
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(
+            llm_base_url="http://host.docker.internal:4000/v1",
+            llm_api_key="router-key",
+            llm_model="deepseek-r1",
+        ),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question("Obat bebas untuk demam?")
+
+    assert result.model_used == "deepseek-r1"
+    assert "<think>" not in result.answer
+    assert "Paracetamol merupakan obat bebas" in result.answer
+    assert MEDICAL_DISCLAIMER in result.answer

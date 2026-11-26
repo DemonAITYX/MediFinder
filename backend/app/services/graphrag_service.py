@@ -411,9 +411,15 @@ class GraphRAGService:
         self.sparql = client_sparql or sparql_client
 
     def _has_llm_configured(self) -> bool:
-        return bool(self.settings.gemini_api_key or self.settings.ollama_base_url)
+        return bool(
+            self.settings.llm_base_url
+            or self.settings.gemini_api_key
+            or self.settings.ollama_base_url
+        )
 
     def _get_model_sequence(self) -> tuple[str, ...]:
+        if self.settings.llm_base_url:
+            return (self.settings.llm_model or "deepseek-chat",)
         if self.settings.gemini_api_key:
             return (PRIMARY_MODEL, FALLBACK_MODEL)
         if self.settings.ollama_base_url:
@@ -421,6 +427,12 @@ class GraphRAGService:
         return (PRIMARY_MODEL, FALLBACK_MODEL)
 
     def _create_llm_client(self) -> AsyncOpenAI:
+        if self.settings.llm_base_url:
+            return AsyncOpenAI(
+                api_key=self.settings.llm_api_key or "local-router",
+                base_url=self.settings.llm_base_url,
+                timeout=60.0,
+            )
         if self.settings.gemini_api_key:
             return AsyncOpenAI(
                 api_key=self.settings.gemini_api_key,
@@ -431,13 +443,19 @@ class GraphRAGService:
             return AsyncOpenAI(
                 api_key="ollama",
                 base_url=self.settings.ollama_base_url,
-                timeout=35.0,
+                timeout=60.0,
             )
         return AsyncOpenAI(
             api_key="missing-api-key",
             base_url=GOOGLE_AI_STUDIO_BASE_URL,
             timeout=25.0,
         )
+
+    @staticmethod
+    def _clean_llm_output(text: str) -> str:
+        """Membersihkan blok <think>...</think> dari model reasoning seperti DeepSeek-R1."""
+        cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+        return cleaned.strip()
 
     def _format_subgraph_context(
         self,
@@ -615,7 +633,7 @@ class GraphRAGService:
                     temperature=0.2,
                 )
                 content = completion.choices[0].message.content or ""
-                return content.strip(), model_name
+                return self._clean_llm_output(content), model_name
             except (
                 RateLimitError,
                 APITimeoutError,
@@ -889,7 +907,7 @@ class GraphRAGService:
                     + "."
                 )
             summary_parts.append(
-                "LLM belum dikonfigurasi (atur GEMINI_API_KEY atau OLLAMA_BASE_URL pada file .env) untuk menyusun ringkasan naratif lengkap."
+                "LLM belum dikonfigurasi (atur LLM_BASE_URL + LLM_MODEL untuk router lokal, GEMINI_API_KEY, atau OLLAMA_BASE_URL pada file .env) untuk menyusun ringkasan naratif lengkap."
             )
             return GraphRAGResult(
                 answer="\n\n".join(summary_parts) + f"\n\n{MEDICAL_DISCLAIMER}",
