@@ -57,7 +57,7 @@ async def test_graphrag_uses_primary_model_and_returns_references() -> None:
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -102,7 +102,7 @@ async def test_graphrag_fallback_to_lite_on_rate_limit() -> None:
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -181,7 +181,7 @@ async def test_graphrag_recommender_flags_interacting_drug_as_avoided() -> None:
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -218,7 +218,7 @@ async def test_graphrag_demographic_safety_query() -> None:
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -313,7 +313,7 @@ async def test_nl2sparql_empty_result_never_calls_llm_synthesis() -> None:
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -353,7 +353,7 @@ async def test_nl2sparql_guard_reject_falls_back_safely_and_attaches_source_iris
     )
 
     service = GraphRAGService(
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(_env_file=None, gemini_api_key="test-key"),
         client_sparql=mock_sparql,
     )
     with patch.object(service, "_create_llm_client", return_value=mock_llm):
@@ -388,6 +388,7 @@ async def test_graphrag_supports_local_router_deepseek_and_strips_think_tags() -
 
     service = GraphRAGService(
         settings=Settings(
+            _env_file=None,
             llm_base_url="http://host.docker.internal:4000/v1",
             llm_api_key="router-key",
             llm_model="deepseek-r1",
@@ -401,3 +402,18 @@ async def test_graphrag_supports_local_router_deepseek_and_strips_think_tags() -
     assert "<think>" not in result.answer
     assert "Paracetamol merupakan obat bebas" in result.answer
     assert MEDICAL_DISCLAIMER in result.answer
+
+
+def test_detect_signals_does_not_misclassify_ibuprofen_as_female_or_tapi_as_entity() -> None:
+    from app.services.graphrag_service import detect_query_signals
+
+    sig_demo = detect_query_signals("Apa efek samping ibuprofen yang sering terjadi pada lansia?")
+    assert sig_demo["intent"] == "demographic_safety"
+    assert sig_demo["age_group"] == "lansia"
+    assert sig_demo["sex"] is None
+    assert "ibuprofen" in sig_demo["entities"]
+
+    sig_rec = detect_query_signals("Saya demam tapi sedang rutin minum Captopril, obat apa yang aman?")
+    assert "tapi" not in sig_rec["entities"]
+    assert "demam" in sig_rec["entities"]
+    assert "captopril" in sig_rec["entities"]

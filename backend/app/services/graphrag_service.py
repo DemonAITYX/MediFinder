@@ -40,6 +40,14 @@ STOPWORDS_ID = {
     "tolong", "jelaskan", "sebutkan", "cari", "tentang", "ini", "tersebut",
     "sarankan", "rekomendasi", "rekomendasikan", "cocok", "paling", "sering",
     "rutin", "sedang", "punya", "alami", "pasien", "orang", "atas", "tahun",
+    "tapi", "tetapi", "namun", "karena", "sebab", "sambil", "serta", "juga",
+    "kalau", "sudah", "belum", "masih", "lagi", "sangat", "terjadi", "dialami",
+    "dikonsumsi", "konsumsi", "beli", "apotek", "dokter", "resep", "tanpa",
+    "bebas", "harga", "murah", "mahal", "rupiah", "bawah", "lebih", "kurang",
+    "terbaik", "bagus", "efektif", "ampuh", "cepat", "sembuh", "redakan",
+    "meredakan", "mengatasi", "mengobati", "tercatat", "daftar", "semua",
+    "lansia", "dewasa", "anak", "wanita", "perempuan", "pria", "laki-laki",
+    "usia", "umur", "sekarang", "harian", "kombinasi",
 }
 
 MULTIWORD_PHRASES = [
@@ -148,17 +156,17 @@ def detect_query_signals(question: str) -> dict[str, Any]:
     """Deteksi intent (termasuk NL2SPARQL analitik), kelompok demografis, dan pola interaksi secara deterministik."""
     low = question.lower()
     age_group: str | None = None
-    if any(w in low for w in ("lansia", "manula", "di atas 60", "> 60", ">= 60", "usia 60", "tua")):
+    if re.search(r"\b(lansia|manula|tua)\b|di atas 60|>\s*60|>=\s*60|usia 60", low):
         age_group = "lansia"
-    elif any(w in low for w in ("anak", "balita", "pediatri", "di bawah 18")):
+    elif re.search(r"\b(anak|anak-anak|balita|pediatri)\b|di bawah 18", low):
         age_group = "anak"
-    elif "dewasa" in low:
+    elif re.search(r"\bdewasa\b", low):
         age_group = "dewasa"
 
     sex: str | None = None
-    if any(w in low for w in ("perempuan", "wanita", "ibu")):
+    if re.search(r"\b(perempuan|wanita|ibu)\b", low):
         sex = "perempuan"
-    elif any(w in low for w in ("laki-laki", "pria", "lelaki")):
+    elif re.search(r"\b(laki-laki|pria|lelaki)\b", low):
         sex = "laki-laki"
 
     is_reaction_lookup = bool(
@@ -326,12 +334,12 @@ def build_demographic_query(entities: list[str], age_group: str | None, sex: str
         f'CONTAINS(LCASE(STR(?label)), LCASE("{_escape_sparql_literal(t)}"))'
         for t in entities
     )
-    demo_filters: list[str] = []
+    demo_conds: list[str] = []
     if age_group:
-        demo_filters.append(f'FILTER(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = "{_escape_sparql_literal(age_group)}")')
+        demo_conds.append(f'(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = "{_escape_sparql_literal(age_group)}")')
     if sex:
-        demo_filters.append(f'FILTER(BOUND(?sexVal) && LCASE(STR(?sexVal)) = "{_escape_sparql_literal(sex)}")')
-    demo_clause = "\n  ".join(demo_filters)
+        demo_conds.append(f'(BOUND(?sexVal) && LCASE(STR(?sexVal)) = "{_escape_sparql_literal(sex)}")')
+    demo_clause = f"FILTER({' || '.join(demo_conds)})" if demo_conds else ""
 
     return f"""{SPARQL_PREFIXES}
 SELECT DISTINCT ?obat ?label ?ageGroup ?sexVal ?strataTotal ?effLabel ?effAltLabel ?reportCount ?seriousCount
