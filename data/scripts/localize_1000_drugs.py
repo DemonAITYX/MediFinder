@@ -444,14 +444,24 @@ async def localize_batch(
     model_name: str,
     batch_items: list[tuple[dict[str, Any], dict[str, str]]],
 ) -> tuple[dict[str, dict[str, Any]], str | None]:
-    """Melokalisasi 1 batch (3 obat) dengan thinking=disabled, json_object, & max_tokens lega (anti terpotong)."""
+    """Melokalisasi 1 batch obat dengan streaming otomatis untuk combo/reasoning & max_tokens lega (anti terpotong)."""
     prompt = build_batch_prompt(batch_items)
     by_unii = {sub["unii"].strip().upper(): (sub, wd) for sub, wd in batch_items}
     expected_keys = set(by_unii.keys())
-    max_tok = min(4096, max(1800, len(batch_items) * 1150))
+
+    m_low = model_name.lower()
+    use_stream = m_low.startswith("combo:") or "sol" in m_low
+    if "deepseek" in m_low:
+        extra: dict[str, Any] | None = {"thinking": {"type": "disabled"}}
+        max_tok = min(4096, max(1800, len(batch_items) * 1150))
+    elif use_stream:
+        extra = {"reasoning_effort": "low"}
+        max_tok = min(12288, max(8192, len(batch_items) * 3200))
+    else:
+        extra = None
+        max_tok = min(4096, max(1800, len(batch_items) * 1150))
 
     last_err = ""
-    extra = {"thinking": {"type": "disabled"}} if "deepseek" in model_name.lower() else None
     for attempt in range(4):
         try:
             async with sem:
@@ -466,8 +476,21 @@ async def localize_batch(
                 }
                 if extra:
                     kwargs["extra_body"] = extra
-                resp = await client.chat.completions.create(**kwargs)
-            raw = resp.choices[0].message.content or ""
+                if use_stream:
+                    kwargs["stream"] = True
+                    stream = await client.chat.completions.create(**kwargs)
+                    parts: list[str] = []
+                    async for chunk in stream:
+                        if not getattr(chunk, "choices", None):
+                            continue
+                        delta = chunk.choices[0].delta
+                        text_piece = getattr(delta, "content", None)
+                        if text_piece:
+                            parts.append(text_piece)
+                    raw = "".join(parts)
+                else:
+                    resp = await client.chat.completions.create(**kwargs)
+                    raw = resp.choices[0].message.content or ""
             parsed_map = parse_llm_json(raw, expected_uniis=expected_keys)
             out: dict[str, dict[str, Any]] = {}
             for k, v in parsed_map.items():
@@ -486,7 +509,12 @@ async def localize_batch(
                 or "kuota api key sudah habis" in last_err.lower()
             ):
                 return {}, f"INSUFFICIENT_BALANCE: {last_err}"
-            wait_sec = 4.0 * (attempt + 1) if "429" in last_err else 2.0 * (attempt + 1)
+            if attempt >= 1:
+                print(
+                    f"  [RETRY {attempt + 1}/4] {len(batch_items)} obat: {last_err[:120]}",
+                    flush=True,
+                )
+            wait_sec = 5.0 * (attempt + 1) if "429" in last_err else 2.5 * (attempt + 1)
             await asyncio.sleep(wait_sec)
     return {}, last_err
 

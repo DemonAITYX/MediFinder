@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import zipfile
@@ -165,26 +166,29 @@ def download_partition(part_info: dict[str, Any], dest_dir: Path) -> Path:
 def load_existing_keys(
     drugs_json_path: Path,
     contributions_dir: Path,
+    include_remote_branches: bool = False,
 ) -> tuple[set[str], set[str], set[str], dict[str, dict[str, str]]]:
-    """Memuat UNII, nama generik, dan drug_id yang sudah ada agar tidak ada duplikasi antar anggota."""
+    """Memuat UNII, nama generik, dan drug_id yang sudah ada (lokal + branch remote PR aktif) agar bebas duplikasi."""
     existing_uniis: set[str] = set()
     existing_names: set[str] = set()
     existing_ids: set[str] = set()
     known_substances: dict[str, dict[str, str]] = {}
 
-    def register(drug: dict[str, Any]) -> None:
+    def register(drug: dict[str, Any]) -> bool:
         did = str(drug.get("drug_id") or "").strip()
         if did:
             existing_ids.add(did)
         gname = str(drug.get("generic_name") or "").strip()
         ext = drug.get("external_links") or {}
         unii = str(ext.get("unii") or "").strip().upper()
+        is_new_unii = bool(unii and unii not in existing_uniis)
         if unii:
             existing_uniis.add(unii)
         if gname:
             low = gname.lower()
             existing_names.add(low)
             known_substances[low] = {"display_name": gname, "unii": unii}
+        return is_new_unii
 
     if drugs_json_path.exists():
         for d in json.loads(drugs_json_path.read_text(encoding="utf-8")):
@@ -199,6 +203,68 @@ def load_existing_keys(
                 register(json.loads(line))
             except json.JSONDecodeError:
                 continue
+
+    if include_remote_branches and (BASE_DIR / ".git").exists():
+        try:
+            subprocess.run(
+                ["git", "fetch", "origin", "--quiet"],
+                cwd=str(BASE_DIR),
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            refs_proc = subprocess.run(
+                ["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/"],
+                cwd=str(BASE_DIR),
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            if refs_proc.returncode == 0:
+                for ref in refs_proc.stdout.splitlines():
+                    ref = ref.strip()
+                    if not ref or ref.endswith("/HEAD"):
+                        continue
+                    tree_proc = subprocess.run(
+                        ["git", "ls-tree", "-r", "--name-only", ref, "--", "data/contributions"],
+                        cwd=str(BASE_DIR),
+                        capture_output=True,
+                        text=True,
+                        timeout=5,
+                    )
+                    if tree_proc.returncode != 0:
+                        continue
+                    for rel_path in tree_proc.stdout.splitlines():
+                        rel_path = rel_path.strip()
+                        if not rel_path.endswith(".jsonl"):
+                            continue
+                        show_proc = subprocess.run(
+                            ["git", "show", f"{ref}:{rel_path}"],
+                            cwd=str(BASE_DIR),
+                            capture_output=True,
+                            text=True,
+                            encoding="utf-8",
+                            errors="replace",
+                            timeout=10,
+                        )
+                        if show_proc.returncode != 0:
+                            continue
+                        added_from_remote = 0
+                        for ln in show_proc.stdout.splitlines():
+                            ln = ln.strip()
+                            if not ln:
+                                continue
+                            try:
+                                if register(json.loads(ln)):
+                                    added_from_remote += 1
+                            except json.JSONDecodeError:
+                                continue
+                        if added_from_remote > 0:
+                            print(
+                                f"  [REMOTE] Terdeteksi {ref}:{rel_path} (+{added_from_remote} UNII aktif dilewati otomatis agar bebas bentrok)."
+                            )
+        except Exception:
+            pass
 
     return existing_uniis, existing_names, existing_ids, known_substances
 
@@ -456,7 +522,9 @@ async def run_ingest(args: argparse.Namespace) -> int:
     shard_idx, shard_total = parse_shard(args.shard)
 
     existing_uniis, existing_names, existing_ids, known_substances = load_existing_keys(
-        DRUGS_JSON, CONTRIBUTIONS_DIR
+        DRUGS_JSON,
+        CONTRIBUTIONS_DIR,
+        include_remote_branches=not getattr(args, "skip_remote_check", False),
     )
     print(
         f"Baseline terdeteksi: {len(existing_uniis)} UNII & {len(existing_ids)} drug_id sudah ada "
@@ -531,22 +599,30 @@ async def run_ingest(args: argparse.Namespace) -> int:
                 [(sub, wd_cache.get(sub["unii"], {})) for sub in candidates[i : i + args.batch_size]]
                 for i in range(0, len(candidates), args.batch_size)
             ]
-            wave_size = max(args.concurrency, 3)
-            for start in range(0, len(batches), wave_size):
-                cur_wave = batches[start : start + wave_size]
-                results = await asyncio.gather(
-                    *(localize_batch(sem, client, model_name, bp) for bp in cur_wave)
-                )
-                stop_balance = False
-                for bp, (out_map, err) in zip(cur_wave, results):
-                    if err and err.startswith("INSUFFICIENT_BALANCE:"):
-                        print(f"  [STOP] Saldo API tidak mencukupi: {err[:180]}", file=sys.stderr)
-                        stop_balance = True
-                        break
-                    if not out_map:
-                        failed_batches += 1
-                        print(f"  [FAIL BATCH] {len(bp)} obat gagal: {(err or '')[:140]}", flush=True)
-                        continue
+
+            async def _run_batch(
+                bp: list[tuple[dict[str, Any], dict[str, str]]],
+            ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, dict[str, Any]], str | None]:
+                out_map, err = await localize_batch(sem, client, model_name, bp)
+                if args.delay > 0:
+                    await asyncio.sleep(args.delay)
+                return bp, out_map, err
+
+            tasks = [asyncio.create_task(_run_batch(bp)) for bp in batches]
+            stop_balance = False
+            for fut in asyncio.as_completed(tasks):
+                bp, out_map, err = await fut
+                if err and err.startswith("INSUFFICIENT_BALANCE:"):
+                    print(f"  [STOP] Saldo API tidak mencukupi: {err[:180]}", file=sys.stderr)
+                    stop_balance = True
+                    for t in tasks:
+                        if not t.done():
+                            t.cancel()
+                    break
+                if not out_map:
+                    failed_batches += 1
+                    print(f"  [FAIL BATCH] {len(bp)} obat gagal: {(err or '')[:140]}", flush=True)
+                else:
                     sub_lookup = {s["unii"]: (s, wd) for s, wd in bp}
                     for u, loc in out_map.items():
                         if u not in sub_lookup:
@@ -562,17 +638,15 @@ async def run_ingest(args: argparse.Namespace) -> int:
                         }
                         out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                         written += 1
-                out_f.flush()
-                if stop_balance:
-                    break
+                    out_f.flush()
                 elapsed = time.time() - t0
                 print(
                     f"  Progres: +{written}/{len(candidates)} obat tersimpan ke {out_path.name} "
                     f"(gagal-batch={failed_batches}, {elapsed:.0f}s)",
                     flush=True,
                 )
-                if args.delay > 0:
-                    await asyncio.sleep(args.delay)
+            if stop_balance:
+                await asyncio.gather(*tasks, return_exceptions=True)
 
     entries, errs = load_contribution_file(out_path)
     if errs:
@@ -652,6 +726,11 @@ def main() -> int:
     )
     parser.add_argument("--skip-wikidata", action="store_true", help="Lewati query Wikidata SPARQL")
     parser.add_argument("--skip-rxclass", action="store_true", help="Lewati query NIH RxClass")
+    parser.add_argument(
+        "--skip-remote-check",
+        action="store_true",
+        help="Lewati pengecekan file data/contributions/*.jsonl di branch remote origin/*",
+    )
     args = parser.parse_args()
     return asyncio.run(run_ingest(args))
 

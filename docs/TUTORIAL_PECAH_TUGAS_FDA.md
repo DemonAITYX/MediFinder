@@ -291,3 +291,15 @@ Mulai saat itu, **setiap kali `@DemonAITYX` menekan tombol Merge pada Pull Reque
 | **File mentah OpenFDA tidak sengaja ter-stage di Git** | Jangan pernah menaruh file `.json` / `.zip` mentah di dalam folder `MediFinder/`. Selalu simpan di `../DATA/` (di luar folder repo Git). |
 | **Obat saya duplikat dengan teman lain** | Tidak masalah — `merge_contributions.py` otomatis melakukan deduplikasi berdasarkan **FDA UNII** & nama generik saat merge ke `drugs.json`. |
 | **RAM Fuseki terasa penuh di VPS (>4.000 obat)** | Ubah `FUSEKI_JVM_ARGS=-Xmx2g` (atau `-Xmx4g`) di `.env` VPS lalu jalankan `docker compose up -d fuseki`. |
+
+---
+
+## 7. Skema Ambil Alih (*Takeover*) & Jika Pemilik Partisi Mengerjakan Susulan
+
+Jika ada anggota tim berhalangan/tertidur sehingga jatah partisinya diambil alih oleh anggota lain (misal `@yopalll` membantu mengerjakan Part 04–06 sebagai `yopal_part04.jsonl` dengan commit `--author` miliknya sendiri), lalu pemilik partisi asli tiba-tiba bangun dan ikut menjalankan skrip untuk partisi yang sama (`vshndrr_part04.jsonl`), sistem tetap **100% aman**:
+
+1. **0% Konflik Git:** Nama file tetap berbeda (`yopal_part04.jsonl` vs `vshndrr_part04.jsonl`), sehingga dua Pull Request tidak pernah menyentuh file yang sama.
+2. **Otomatis Scan Branch Remote & PR Aktif:** Sebelum memilih kandidat obat baru, `ingest_fda_partition.py` otomatis menjalankan `git fetch origin --quiet` dan membaca seluruh `data/contributions/*.jsonl` dari branch `origin/*` (bahkan PR yang belum di-merge). Obat-obatan yang sudah diambil oleh penolong **otomatis dilewati**, sehingga pemilik asli otomatis mengambil **obat unik batch berikutnya** dari 20.000 label pada partisi tersebut — hasilnya saling melengkapi, bukan tumpang tindih!
+3. **Deduplikasi Otomatis saat Merge:** Jika ada anggota yang lupa `git pull` dan terlanjur mengolah UNII yang sama, `merge_contributions.py` otomatis menyaring berdasarkan `UNII` dan `generic_name` sehingga hanya obat unik yang masuk ke `drugs.json` / Knowledge Graph tanpa duplikasi dan tanpa error.
+4. **Atribusi Tetap Adil:** Setiap file `.jsonl` tercatat atas nama pembuatnya masing-masing (`_contribution_meta.contributor` & `--author` commit Git).
+

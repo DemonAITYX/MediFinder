@@ -189,3 +189,45 @@ def test_ingest_streams_openfda_json_zip(tmp_path: Path) -> None:
     assert len(candidates) == 1
     assert candidates[0]["unii"] == "1234567890"
     assert candidates[0]["substance_name"] == "Testpril"
+
+
+def test_takeover_and_late_teammate_merge_cleanly(tmp_path: Path) -> None:
+    """Jika satu partisi diambil alih (yopal_part04) lalu pemilik asli bangun & mengirim vshndrr_part04, merge tetap 0-konflik & bebas duplikat."""
+    contrib_dir = tmp_path / "contributions"
+    contrib_dir.mkdir()
+    drugs_json = tmp_path / "drugs.json"
+    skos_meta = tmp_path / "skos_meta.json"
+
+    base_drug = _make_sample_drug("obat-base", "BaseDrug", "AAAAAAAAAA", with_meta=False)
+    base_drug["catalog_source"] = "IONI-ID"
+    drugs_json.write_text(json.dumps([base_drug], ensure_ascii=False), encoding="utf-8")
+
+    # @yopalll ambil alih Part 04 (2 obat unik)
+    yopal_p4 = contrib_dir / "yopal_part04.jsonl"
+    yopal_p4.write_text(
+        json.dumps(_make_sample_drug("takeover-1", "ObatTakeoverSatu", "DDDDDDDDDD"))
+        + "\n"
+        + json.dumps(_make_sample_drug("takeover-2", "ObatTakeoverDua", "EEEEEEEEEE"))
+        + "\n",
+        encoding="utf-8",
+    )
+
+    # @vshndrr bangun belakangan dan submit vshndrr_part04 dengan 1 overlap + 1 obat unik baru
+    vasha_p4 = contrib_dir / "vshndrr_part04.jsonl"
+    vasha_p4.write_text(
+        json.dumps(_make_sample_drug("late-overlap", "ObatOverlap", "DDDDDDDDDD"))
+        + "\n"
+        + json.dumps(_make_sample_drug("late-unique", "ObatVashaBaru", "FFFFFFFFFF"))
+        + "\n",
+        encoding="utf-8",
+    )
+
+    assert merge_contributions.merge_all(contrib_dir, drugs_json, skos_meta, validate_only=True) == 0
+    assert merge_contributions.merge_all(contrib_dir, drugs_json, skos_meta, validate_only=False) == 0
+
+    merged = json.loads(drugs_json.read_text(encoding="utf-8"))
+    uniis = [d["external_links"]["unii"] for d in merged]
+    assert len(merged) == 4
+    assert len(uniis) == len(set(uniis))
+    assert set(uniis) == {"AAAAAAAAAA", "DDDDDDDDDD", "EEEEEEEEEE", "FFFFFFFFFF"}
+
