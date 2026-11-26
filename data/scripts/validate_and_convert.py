@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
+try:
+    import pandas as pd
+except ImportError:  # pragma: no cover - fallback ke stdlib csv
+    pd = None  # type: ignore[assignment]
 import xmlschema
 from lxml import etree
 
@@ -178,9 +182,16 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
             }
         )
 
-    df = pd.DataFrame(rows)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(csv_path, index=False, encoding="utf-8")
+    if pd is not None:
+        df = pd.DataFrame(rows)
+        df.to_csv(csv_path, index=False, encoding="utf-8")
+    else:
+        fieldnames = list(rows[0].keys()) if rows else []
+        with csv_path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
