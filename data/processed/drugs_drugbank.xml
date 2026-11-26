@@ -78,6 +78,30 @@
         <category>Analgesik dan Antipiretik</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Barbiturate</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Central Nervous System Stimulant</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Methylxanthine</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Central Nervous System Stimulation</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Barbiturates</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Xanthines</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -209,6 +233,10 @@
         <mesh-id></mesh-id>
       </category>
       <category>
+        <category>Barbiturate</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
         <category>Central Nervous System Stimulant</category>
         <mesh-id></mesh-id>
       </category>
@@ -218,6 +246,10 @@
       </category>
       <category>
         <category>Central Nervous System Stimulation</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Barbiturates</category>
         <mesh-id></mesh-id>
       </category>
       <category>
@@ -581,7 +613,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Nyeri Sendi; Osteoartritis; Asam Urat Akut; Nyeri Pasca Operasi</indication>
     <pharmacodynamics>Analgesik Antiinflamasi Nonsteroid (OAINS)</pharmacodynamics>
-    <mechanism-of-action>Obat antiinflamasi nonsteroid poten yang digunakan untuk mengurangi peradangan dan nyeri pada kondisi muskuloskeletal.</mechanism-of-action>
+    <mechanism-of-action>Cyclooxygenase Inhibitors</mechanism-of-action>
     <toxicity>Nyeri lambung dan refluks asam (Umum); Pusing ringan (Jarang)</toxicity>
     <metabolism></metabolism>
     <absorption>50-60%</absorption>
@@ -634,6 +666,14 @@
     <categories>
       <category>
         <category>Analgesik Antiinflamasi Nonsteroid (OAINS)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Nonsteroidal Anti-inflammatory Drug</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Prostaglandin Production</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -766,6 +806,14 @@
         <category>Antibiotik Penisilin</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Penicillin-class Antibacterial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Penicillins</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -785,7 +833,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00b86913-50c8-443f-8467-f4f499d358af</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00cf4429-e37c-4490-b22d-3cd796124296</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Dapat diminum sebelum atau sesudah makan; minum bersama makanan membantu mengurangi mual.</food-interaction>
@@ -896,6 +944,14 @@
         <category>Antibiotik Penisilin</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Penicillin-class Antibacterial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Penicillins</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -915,7 +971,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00b86913-50c8-443f-8467-f4f499d358af</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00cf4429-e37c-4490-b22d-3cd796124296</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Minum pada awal waktu makan untuk meningkatkan penyerapan asam klavulanat dan mengurangi diare.</food-interaction>
@@ -971,7 +1027,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Infeksi Saluran Kemih; Diare Bakterial; Demam Tifoid; Prostatitis Bakterial</indication>
     <pharmacodynamics>Antibiotik Fluorokuinolon</pharmacodynamics>
-    <mechanism-of-action>Antibiotik fluorokuinolon bakterisidal yang menghambat enzim DNA gyrase bakteri Gram-negatif dan Gram-positif tertentu.</mechanism-of-action>
+    <mechanism-of-action>Cytochrome P450 1A2 Inhibitors</mechanism-of-action>
     <toxicity>Mual dan rasa tidak nyaman di perut (Umum); Tendinitis atau ruptur tendon (Sangat jarang)</toxicity>
     <metabolism></metabolism>
     <absorption>70%</absorption>
@@ -1026,6 +1082,14 @@
         <category>Antibiotik Fluorokuinolon</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Fluoroquinolone Antibacterial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Fluoroquinolones</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -1045,7 +1109,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05b2836d-cd3d-4d7f-970c-66ec2d788667</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c355077-7361-41d0-9e82-eb31beaf5daa</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Hindari konsumsi bersamaan dengan susu, yogurt, atau jus yang diperkaya kalsium (beri jeda minimal 2 jam).</food-interaction>
@@ -1089,7 +1153,7 @@
     <name>Azithromycin</name>
     <description>Antibiotik golongan makrolida (azalide) yang menghambat sintesis protein bakteri dengan berikatan pada subunit ribosom 50S.</description>
     <cas-number>83905-01-5</cas-number>
-    <unii></unii>
+    <unii>5FD1131I7S</unii>
     <groups>
       <group>approved</group>
     </groups>
@@ -1162,6 +1226,14 @@
         <category>Antibiotik Makrolida</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Macrolide Antimicrobial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Macrolides</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -1181,6 +1253,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003307c5-3f73-4a5d-a704-bfdea3c656e8</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Dapat diminum dengan atau tanpa makanan; hindari konsumsi bersamaan dengan antasida berbasis aluminium/magnesium.</food-interaction>
@@ -1291,6 +1364,14 @@
         <category>Antibiotik Sefalosporin</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Cephalosporin Antibacterial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Cephalosporins</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -1366,7 +1447,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Hipertensi; Angina Pektoris Stabil</indication>
     <pharmacodynamics>Antihipertensi Calcium Channel Blocker</pharmacodynamics>
-    <mechanism-of-action>Penghambat kanal kalsium golongan dihidropiridin yang melebarkan pembuluh darah perifer untuk menurunkan tekanan darah dan angina.</mechanism-of-action>
+    <mechanism-of-action>Calcium Channel Antagonists; Cytochrome P450 3A Inhibitors</mechanism-of-action>
     <toxicity>Edema perifer (bengkak pergelangan kaki) (Umum); Wajah terasa hangat (flushing) dan pusing (Umum)</toxicity>
     <metabolism></metabolism>
     <absorption>64-90%</absorption>
@@ -1419,6 +1500,18 @@
     <categories>
       <category>
         <category>Antihipertensi Calcium Channel Blocker</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Calcium Channel Blocker</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Dihydropyridine Calcium Channel Blocker</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Dihydropyridines</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -1582,7 +1675,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ea90fd4-0da6-4ad2-ab83-6cfbe0ae515e</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3362b7a8-026a-b277-e063-6394a90a9dc6</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Minum 1 jam sebelum makan karena makanan mengurangi penyerapan captopril sekitar 30-40%.</food-interaction>
@@ -1695,6 +1788,14 @@
       </category>
       <category>
         <category>Angiotensin 2 Receptor Blocker</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Increased Diuresis</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Thiazides</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -1996,7 +2097,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01a5f094-b473-4e46-9e61-69d5ec6dd766</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08a44bdd-028d-41af-9d4e-70971b0bcc4e</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Dapat diminum bersama makanan jika terjadi iritasi lambung; perhatikan kecukupan kalium sesuai anjuran dokter.</food-interaction>
@@ -2463,7 +2564,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Diabetes Melitus Tipe 2</indication>
     <pharmacodynamics>Antidiabetes DPP-4 Inhibitor</pharmacodynamics>
-    <mechanism-of-action>Penghambat enzim dipeptidyl peptidase-4 (DPP-4) yang meningkatkan kadar hormon inkretin untuk mengontrol glukosa darah pasca makan.</mechanism-of-action>
+    <mechanism-of-action>Dipeptidyl Peptidase 4 Inhibitors</mechanism-of-action>
     <toxicity>Nasofaringitis atau sakit kepala ringan (Jarang); Pankreatitis akut (Sangat jarang)</toxicity>
     <metabolism></metabolism>
     <absorption>87%</absorption>
@@ -2506,6 +2607,10 @@
     <categories>
       <category>
         <category>Antidiabetes DPP-4 Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Dipeptidyl Peptidase 4 Inhibitor</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -2583,7 +2688,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Rinitis Alergi; Urtikaria (Biduran); Gatal Alergi</indication>
     <pharmacodynamics>Antihistamin Generasi Kedua</pharmacodynamics>
-    <mechanism-of-action>Antihistamin selektif reseptor H1 perifer dengan efek sedasi minimal untuk meredakan gejala alergi.</mechanism-of-action>
+    <mechanism-of-action>Histamine H1 Receptor Antagonists</mechanism-of-action>
     <toxicity>Mengantuk ringan (Umum); Mulut kering (Jarang)</toxicity>
     <metabolism></metabolism>
     <absorption>70% (diserap baik)</absorption>
@@ -2638,6 +2743,10 @@
         <category>Antihistamin Generasi Kedua</category>
         <mesh-id></mesh-id>
       </category>
+      <category>
+        <category>Histamine-1 Receptor Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
     </categories>
     <affected-organisms/>
     <dosages>
@@ -2657,7 +2766,7 @@
     </atc-codes>
     <ahfs-codes/>
     <pdb-entries/>
-    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d7af88-87b4-370e-e063-6294a90a8af6</fda-label>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=573770f6-b76e-f6ba-e063-6294a90aa54d</fda-label>
     <patents/>
     <food-interactions>
       <food-interaction>Hindari konsumsi alkohol karena dapat memperberat efek kantuk.</food-interaction>
@@ -2713,7 +2822,7 @@
     <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
     <indication>Rinitis Alergi; Urtikaria (Biduran)</indication>
     <pharmacodynamics>Antihistamin Generasi Kedua</pharmacodynamics>
-    <mechanism-of-action>Antihistamin H1 non-sedatif kerja panjang untuk terapi rinitis alergi musiman maupun kronis serta urtikaria.</mechanism-of-action>
+    <mechanism-of-action>Histamine H1 Receptor Antagonists</mechanism-of-action>
     <toxicity>Sakit kepala ringan (Jarang); Kelelahan (Jarang)</toxicity>
     <metabolism></metabolism>
     <absorption>Hampir 100%</absorption>
@@ -2766,6 +2875,14 @@
     <categories>
       <category>
         <category>Antihistamin Generasi Kedua</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Histamine Activity</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Loratadine</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -2891,6 +3008,18 @@
     <categories>
       <category>
         <category>Antihistamin Generasi Pertama</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Expectorant</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Respiratory Secretion Viscosity</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Increased Respiratory Secretions</category>
         <mesh-id></mesh-id>
       </category>
     </categories>
@@ -3339,6 +3468,2161 @@
       <external-identifier>
         <resource>Wikipedia</resource>
         <identifier>Aluminium_hydroxide</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00641</drugbank-id>
+    <name>Simvastatin</name>
+    <description>Penghambat enzim HMG-CoA reduktase golongan statin yang menurunkan kadar kolesterol LDL dan trigliserida serta mengurangi risiko penyakit kardiovaskular.</description>
+    <cas-number>79902-63-9</cas-number>
+    <unii>AGG2FN16EV</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Simvastatin</title>
+          <url>https://go.drugbank.com/drugs/DB00641</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Hiperkolesterolemia Primer; Dislipidemia Campuran; Pencegahan Sekunder Penyakit Jantung Koroner</indication>
+    <pharmacodynamics>Antihiperlipidemia (Statin)</pharmacodynamics>
+    <mechanism-of-action>Hydroxymethylglutaryl-CoA Reductase Inhibitors</mechanism-of-action>
+    <toxicity>Nyeri otot (mialgia) (Umum); Peningkatan enzim hati (transaminase) (Jarang); Rabdomiolisis (Sangat jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>&lt;5% (metabolisme lintas pertama tinggi)</absorption>
+    <half-life>2-3 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Zocor</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Cholexin</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Simbado</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Normofat</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Zocor</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Cholexin</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Simbado</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Normofat</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Simvastatin</name>
+        <ingredients>Simvastatin 20 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Simvastatin (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">6500</cost>
+        <unit>Tablet Salut Selaput</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antihiperlipidemia (Statin)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>HMG-CoA Reductase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Cholesterol Absorption</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Selaput</form>
+        <route>Oral</route>
+        <strength>Simvastatin 20 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="C10AA01">
+        <level code="C10AA">HMG CoA reductase inhibitors</level>
+        <level code="C10A">Lipid modifying agents, plain</level>
+        <level code="C10">Lipid modifying agents</level>
+        <level code="C">Cardiovascular system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00896fff-081d-4553-be8c-1999a8a73dda</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Hindari konsumsi grapefruit (jeruk bali merah) atau jusnya karena meningkatkan risiko miopati dan rabdomiolisis.</food-interaction>
+      <food-interaction>Sebaiknya diminum pada malam hari untuk efektivitas sintesis kolesterol yang optimal.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01026</drugbank-id>
+        <name>Ketoconazole</name>
+        <description>[Kontraindikasi] Penghambat kuat CYP3A4 meningkatkan kadar simvastatin secara drastis dan memicu risiko rabdomiolisis berat.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00381</drugbank-id>
+        <name>Amlodipine</name>
+        <description>[Sedang] Amlodipine meningkatkan paparan simvastatin; batasi dosis simvastatin maksimal 20 mg per hari bila dikombinasikan.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>104490</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Simvastatin</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB01076</drugbank-id>
+    <name>Atorvastatin</name>
+    <description>Statin kerja panjang yang menghambat enzim HMG-CoA reduktase secara kompetitif di hati untuk menurunkan kolesterol LDL dan mencegah komplikasi kardiovaskular.</description>
+    <cas-number>134523-00-5</cas-number>
+    <unii>48A5M73Z4Q</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Atorvastatin</title>
+          <url>https://go.drugbank.com/drugs/DB01076</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Hiperkolesterolemia; Dislipidemia Campuran; Pencegahan Penyakit Kardiovaskular pada Pasien Risiko Tinggi</indication>
+    <pharmacodynamics>Antihiperlipidemia (Statin)</pharmacodynamics>
+    <mechanism-of-action>Hydroxymethylglutaryl-CoA Reductase Inhibitors</mechanism-of-action>
+    <toxicity>Nyeri sendi dan otot (Umum); Gangguan pencernaan (diare atau mual) (Umum); Peningkatan enzim hati dan miopati (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>12-14%</absorption>
+    <half-life>14 jam (aktivitas penghambatan 20-30 jam)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lipitor</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Truvaz</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Atorsan</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Stator</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Lipitor</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Truvaz</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Atorsan</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Stator</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Atorvastatin</name>
+        <ingredients>Atorvastatin Calcium 20 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Atorvastatin (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">16000</cost>
+        <unit>Tablet Salut Selaput</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antihiperlipidemia (Statin)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>HMG-CoA Reductase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Selaput</form>
+        <route>Oral</route>
+        <strength>Atorvastatin Calcium 20 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="C10AA05">
+        <level code="C10AA">HMG CoA reductase inhibitors</level>
+        <level code="C10A">Lipid modifying agents, plain</level>
+        <level code="C10">Lipid modifying agents</level>
+        <level code="C">Cardiovascular system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00afce9b-48c9-487a-a738-e359c005c707</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum kapan saja sebelum atau sesudah makan.</food-interaction>
+      <food-interaction>Hindari konsumsi grapefruit (jeruk bali merah) dalam jumlah besar (&gt;1,2 liter jus/hari).</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01026</drugbank-id>
+        <name>Ketoconazole</name>
+        <description>[Berat] Inhibitor kuat CYP3A4 meningkatkan kadar atorvastatin plasma sehingga menaikkan risiko miopati.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01211</drugbank-id>
+        <name>Clarithromycin</name>
+        <description>[Berat] Meningkatkan paparan sistemik atorvastatin; batasi dosis atorvastatin maksimal 20 mg per hari bila harus bersamaan.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>259255</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Atorvastatin</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00945</drugbank-id>
+    <name>Aspirin</name>
+    <description>Antiplatelet dosis rendah yang menghambat enzim siklooksigenase-1 (COX-1) secara ireversibel sehingga mencegah sintesis tromboksan A2 dan agregasi trombosit.</description>
+    <cas-number>50-78-2</cas-number>
+    <unii>R16CO5Y76E</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Aspirin</title>
+          <url>https://go.drugbank.com/drugs/DB00945</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Pencegahan Sekunder Infark Miokard; Pencegahan Stroke Iskemik; Sindrom Koroner Akut</indication>
+    <pharmacodynamics>Antiplatelet (Antitrombotik)</pharmacodynamics>
+    <mechanism-of-action>Cyclooxygenase Inhibitors</mechanism-of-action>
+    <toxicity>Iritasi lambung dan nyeri ulu hati (Umum); Perdarahan saluran cerna dan memar (Jarang); Bronkospasme pada penderita asma sensitif OAINS (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>80-100%</absorption>
+    <half-life>15-20 menit (salisilat 2-3 jam pada dosis rendah)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Aspilets</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Miniaspi</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Thrombo Aspilets</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Cardio Aspirin</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Aspilets</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Miniaspi</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Thrombo Aspilets</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Cardio Aspirin</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Aspirin</name>
+        <ingredients>Asam Asetilsalisilat 80 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Aspirin (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">9500</cost>
+        <unit>Tablet Salut Enterik</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antiplatelet (Antitrombotik)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Nonsteroidal Anti-inflammatory Drug</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Platelet Aggregation Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Platelet Aggregation</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Prostaglandin Production</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Anti-Inflammatory Agents, Non-Steroidal</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Enterik</form>
+        <route>Oral</route>
+        <strength>Asam Asetilsalisilat 80 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="B01AC06">
+        <level code="B01AC">Platelet aggregation inhibitors excl. heparin</level>
+        <level code="B01A">Antithrombotic agents</level>
+        <level code="B01">Antithrombotic agents</level>
+        <level code="B">Blood and blood forming organs</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=111a4f6a-c3e4-43e2-8f0e-8c72f71cddb2</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum sesudah makan untuk mengurangi iritasi lambung.</food-interaction>
+      <food-interaction>Hindari alkohol karena meningkatkan risiko perdarahan saluran cerna.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00682</drugbank-id>
+        <name>Warfarin</name>
+        <description>[Berat] Kombinasi antiplatelet dan antikoagulan meningkatkan risiko perdarahan mayor secara signifikan.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01050</drugbank-id>
+        <name>Ibuprofen</name>
+        <description>[Sedang] Ibuprofen dapat menghalangi efek kardioprotektif antiplatelet aspirin dan meningkatkan risiko tukak lambung.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1189781</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Aspirin</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00758</drugbank-id>
+    <name>Clopidogrel</name>
+    <description>Prodrug antiplatelet golongan tienopiridin yang secara selektif menghambat reseptor ADP P2Y12 pada trombosit untuk mencegah pembentukan trombus arteri.</description>
+    <cas-number>113665-84-2</cas-number>
+    <unii>08I79HTP27</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Clopidogrel</title>
+          <url>https://go.drugbank.com/drugs/DB00758</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Pencegahan Kejadian Aterotrombotik Pasca Infark Miokard; Pencegahan Stroke Iskemik; Penyakit Arteri Perifer; Sindrom Koroner Akut (bersama Aspirin)</indication>
+    <pharmacodynamics>Antiplatelet (Antitrombotik)</pharmacodynamics>
+    <mechanism-of-action>Cytochrome P450 2C8 Inhibitors; P2Y12 Receptor Antagonists</mechanism-of-action>
+    <toxicity>Memar atau perdarahan ringan (Umum); Dispepsia dan diare (Umum); Perdarahan saluran cerna berat (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>&gt;=50%</absorption>
+    <half-life>6 jam (metabolit aktif ~30 menit, efek antiplatelet 7-10 hari)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Plavix</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">CPG</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Vaclo</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Pidovix</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Plavix</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>CPG</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Vaclo</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Pidovix</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Clopidogrel</name>
+        <ingredients>Clopidogrel Bisulfate 75 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Clopidogrel (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">18500</cost>
+        <unit>Tablet Salut Selaput</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antiplatelet (Antitrombotik)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>P2Y12 Platelet Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Platelet Aggregation</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Selaput</form>
+        <route>Oral</route>
+        <strength>Clopidogrel Bisulfate 75 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="B01AC04">
+        <level code="B01AC">Platelet aggregation inhibitors excl. heparin</level>
+        <level code="B01A">Antithrombotic agents</level>
+        <level code="B01">Antithrombotic agents</level>
+        <level code="B">Blood and blood forming organs</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0078fb3d-3595-4ae1-a059-1d5e81c879cf</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum sebelum atau sesudah makan; hindari alkohol berlebihan untuk mengurangi risiko perdarahan lambung.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00338</drugbank-id>
+        <name>Omeprazole</name>
+        <description>[Berat] Omeprazole menghambat enzim CYP2C19 yang dibutuhkan untuk mengaktifkan clopidogrel sehingga menurunkan efektivitas antiplatelet.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00682</drugbank-id>
+        <name>Warfarin</name>
+        <description>[Berat] Penggunaan bersamaan meningkatkan risiko perdarahan serius; hindari kecuali atas pemantauan klinis ketat.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>213169</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Clopidogrel</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00682</drugbank-id>
+    <name>Warfarin</name>
+    <description>Antikoagulan oral yang menghambat sintesis faktor pembekuan darah bergantung vitamin K (faktor II, VII, IX, dan X) di hati dengan indeks terapi sempit.</description>
+    <cas-number>81-81-2</cas-number>
+    <unii>6153CWM0CL</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Warfarin</title>
+          <url>https://go.drugbank.com/drugs/DB00682</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Pencegahan dan Pengobatan Trombosis Vena Dalam (DVT); Emboli Paru; Pencegahan Stroke pada Fibrilasi Atrium; Profilaksis Tromboemboli Katup Jantung Mekanik</indication>
+    <pharmacodynamics>Antikoagulan Oral (Antagonis Vitamin K)</pharmacodynamics>
+    <mechanism-of-action>Vitamin K Inhibitors</mechanism-of-action>
+    <toxicity>Perdarahan (gusi berdarah, mimisan, memar) (Umum); Perdarahan saluran cerna atau intrakranial (Jarang); Nekrosis kulit akibat defisiensi protein C (Sangat jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>Hampir 100%</absorption>
+    <half-life>20-60 jam (rata-rata 40 jam)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Simarc-2</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Notisil</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Coumadin</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Warfarin Sodium Generik</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Simarc-2</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Notisil</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Coumadin</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Warfarin Sodium Generik</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Warfarin</name>
+        <ingredients>Warfarin Sodium 2 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Warfarin (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">12000</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antikoagulan Oral (Antagonis Vitamin K)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Vitamin K Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Warfarin Sodium 2 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="B01AA03">
+        <level code="B01AA">Vitamin K antagonists</level>
+        <level code="B01A">Antithrombotic agents</level>
+        <level code="B01">Antithrombotic agents</level>
+        <level code="B">Blood and blood forming organs</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Jaga asupan sayuran hijau kaya vitamin K (bayam, brokoli, kangkung) tetap konsisten setiap hari karena fluktuasi vitamin K mengubah efek antikoagulan.</food-interaction>
+      <food-interaction>Hindari alkohol dan jus cranberry dalam jumlah besar karena dapat memengaruhi nilai INR dan risiko perdarahan.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00945</drugbank-id>
+        <name>Aspirin</name>
+        <description>[Berat] Meningkatkan risiko perdarahan berat akibat efek aditif antikoagulan dan antiplatelet serta iritasi lambung.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00916</drugbank-id>
+        <name>Metronidazole</name>
+        <description>[Berat] Metronidazole menghambat metabolisme S-warfarin melalui CYP2C9 sehingga meningkatkan nilai INR dan risiko perdarahan.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>855288</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Warfarin</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00421</drugbank-id>
+    <name>Spironolactone</name>
+    <description>Antagonis reseptor aldosteron kompetitif di tubulus distal ginjal yang meningkatkan ekskresi natrium dan air sambil mempertahankan kadar kalium.</description>
+    <cas-number>52-01-7</cas-number>
+    <unii>27O7W4T232</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Spironolactone</title>
+          <url>https://go.drugbank.com/drugs/DB00421</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Gagal Jantung Kronis; Hipertensi; Edema dan Asites akibat Sirosis Hati; Hiperaldosteronisme Primer</indication>
+    <pharmacodynamics>Diuretik Hemat Kalium (Antagonis Aldosteron)</pharmacodynamics>
+    <mechanism-of-action>Aldosterone Antagonists</mechanism-of-action>
+    <toxicity>Peningkatan kadar kalium darah (hiperkalemia) (Umum); Pusing dan hipotensi (Umum); Ginekomastia atau nyeri payudara (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>60-90% (meningkat bersama makanan)</absorption>
+    <half-life>1.4 jam (metabolit aktif canrenone 16.5 jam)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Aldactone</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Spirola</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Carpiaton</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Letonal</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Aldactone</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Spirola</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Carpiaton</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Letonal</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Spironolactone</name>
+        <ingredients>Spironolactone 25 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Spironolactone (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">6000</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Diuretik Hemat Kalium (Antagonis Aldosteron)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Aldosterone Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Increased Diuresis</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Thiazides</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Spironolactone 25 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="C03DA01">
+        <level code="C03DA">Aldosterone antagonists</level>
+        <level code="C03D">Aldosterone antagonists and other potassium-sparing agents</level>
+        <level code="C03">Diuretics</level>
+        <level code="C">Cardiovascular system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08738ad4-1607-4d55-af71-6790477353bd</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum bersama makanan untuk meningkatkan penyerapan.</food-interaction>
+      <food-interaction>Hindari suplemen kalium atau pengganti garam tinggi kalium untuk mencegah hiperkalemia.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01197</drugbank-id>
+        <name>Captopril</name>
+        <description>[Berat] Kombinasi ACE inhibitor dan diuretik hemat kalium meningkatkan risiko hiperkalemia yang mengancam jiwa.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00177</drugbank-id>
+        <name>Valsartan</name>
+        <description>[Berat] Penggunaan bersama ARB meningkatkan risiko hiperkalemia dan penurunan fungsi ginjal.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>104232</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Spironolactone</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB01001</drugbank-id>
+    <name>Salbutamol</name>
+    <description>Agonis reseptor beta-2 adrenergik selektif kerja pendek yang merelaksasi otot polos saluran napas untuk meredakan bronkospasme.</description>
+    <cas-number>18559-94-9</cas-number>
+    <unii>021SEF3731</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Salbutamol</title>
+          <url>https://go.drugbank.com/drugs/DB01001</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Asma Bronkial; Penyakit Paru Obstruktif Kronis (PPOK); Bronkospasme Reversibel</indication>
+    <pharmacodynamics>Bronkodilator (Agonis Beta-2 Adrenergik)</pharmacodynamics>
+    <mechanism-of-action>Adrenergic beta2-Agonists</mechanism-of-action>
+    <toxicity>Gemetar halus pada tangan (tremor) (Umum); Jantung berdebar cepat (takikardia) (Umum); Penurunan kalium darah (hipokalemia) pada dosis tinggi (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>50%</absorption>
+    <half-life>3.8-6 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Ventolin</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Salbuven</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lasal</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Grafalin</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Ventolin</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Salbuven</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Lasal</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Grafalin</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Salbutamol</name>
+        <ingredients>Salbutamol Sulfate 4 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Salbutamol (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">4000</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Bronkodilator (Agonis Beta-2 Adrenergik)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>beta2-Adrenergic Agonist</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Salbutamol Sulfate 4 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="R03CC02">
+        <level code="R03CC">Selective beta-2-adrenoreceptor agonists</level>
+        <level code="R03C">Adrenergics for systemic use</level>
+        <level code="R03">Drugs for obstructive airway diseases</level>
+        <level code="R">Respiratory system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c8a345-0a0d-5a01-e063-6294a90a40d2</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Batasi konsumsi kopi, teh, atau minuman berkafein tinggi karena dapat memperkuat efek jantung berdebar dan tremor.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00612</drugbank-id>
+        <name>Bisoprolol</name>
+        <description>[Sedang] Beta-blocker dapat melawan efek bronkodilatasi salbutamol dan berisiko memicu bronkospasme.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00695</drugbank-id>
+        <name>Furosemide</name>
+        <description>[Sedang] Penggunaan bersamaan meningkatkan risiko hipokalemia yang dapat memicu gangguan irama jantung.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1649560</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Salbutamol</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB06151</drugbank-id>
+    <name>Acetylcysteine</name>
+    <description>Agen mukolitik turunan asam amino sistein yang memecah ikatan disulfida pada glikoprotein mukus sehingga menurunkan kekentalan dahak di saluran napas.</description>
+    <cas-number>616-91-1</cas-number>
+    <unii>WYQ7N0BPYC</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Acetylcysteine</title>
+          <url>https://go.drugbank.com/drugs/DB06151</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Batuk Berdahak Kental; Bronkitis Akut dan Kronis; Penyakit Paru Obstruktif Kronis dengan Hipersekresi Mukus</indication>
+    <pharmacodynamics>Mukolitik (Pengencer Dahak)</pharmacodynamics>
+    <mechanism-of-action>Reduction Activity</mechanism-of-action>
+    <toxicity>Mual dan rasa tidak nyaman di perut (Jarang); Ruam kulit atau urtikaria (Jarang); Bronkospasme pada pasien asma (Sangat jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>4-10%</absorption>
+    <half-life>5.6 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Fluimucil</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">N-Ace</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Nytex</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Sistenol</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Fluimucil</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>N-Ace</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Nytex</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Sistenol</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Acetylcysteine</name>
+        <ingredients>Acetylcysteine 200 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Acetylcysteine (Strip @ 10 Kapsul)</description>
+        <cost currency="IDR">11500</cost>
+        <unit>Kapsul</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Mukolitik (Pengencer Dahak)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Antidote</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Antidote for Acetaminophen Overdose</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Mucolytic</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Decreased Respiratory Secretion Viscosity</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Increased Glutathione Concentration</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Kapsul</form>
+        <route>Oral</route>
+        <strength>Acetylcysteine 200 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="R05CB01">
+        <level code="R05CB">Mucolytics</level>
+        <level code="R05C">Expectorants, excl. combinations with cough suppressants</level>
+        <level code="R05">Cough and cold preparations</level>
+        <level code="R">Respiratory system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cca4e4c-85a2-d575-e053-2995a90a6599</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum sesudah makan bersama segelas air putih; perbanyak minum air untuk membantu mengencerkan dahak.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00727</drugbank-id>
+        <name>Nitroglycerin</name>
+        <description>[Sedang] Acetylcysteine dapat memperkuat efek vasodilatasi nitroglycerin sehingga meningkatkan risiko hipotensi dan sakit kepala berat.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01060</drugbank-id>
+        <name>Amoxicillin</name>
+        <description>[Ringan] Disarankan memberi jeda minimal 2 jam saat diminum bersama antibiotik oral tertentu agar stabilitas penyerapan tetap optimal.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>307718</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Acetylcysteine</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB01234</drugbank-id>
+    <name>Dexamethasone</name>
+    <description>Glukokortikoid sintetik potensi tinggi dengan efek antiinflamasi dan imunosupresif kuat serta aktivitas mineralokortikoid minimal.</description>
+    <cas-number>50-02-2</cas-number>
+    <unii>7S5I7G3JQL</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Dexamethasone</title>
+          <url>https://go.drugbank.com/drugs/DB01234</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Reaksi Alergi Berat; Inflamasi Akut dan Penyakit Autoimun; Eksaserbasi Asma Berat; Edema Serebral</indication>
+    <pharmacodynamics>Kortikosteroid Sistemik (Glukokortikoid)</pharmacodynamics>
+    <mechanism-of-action>Corticosteroid Hormone Receptor Agonists</mechanism-of-action>
+    <toxicity>Peningkatan nafsu makan dan gula darah (hiperglikemia) (Umum); Iritasi lambung dan gangguan tidur (insomnia) (Umum); Supresi aksis HPA, sindrom Cushing, dan osteoporosis (pemakaian jangka panjang) (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>70-78%</absorption>
+    <half-life>3-4.5 jam (waktu paruh biologis 36-54 jam)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Kalmethasone</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Cortidex</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Dexaharsen</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Indexon</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Kalmethasone</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Cortidex</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Dexaharsen</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Indexon</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Dexamethasone</name>
+        <ingredients>Dexamethasone 0.5 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Dexamethasone (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">3500</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Kortikosteroid Sistemik (Glukokortikoid)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Corticosteroid</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Dexamethasone 0.5 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="H02AB02">
+        <level code="H02AB">Glucocorticoids</level>
+        <level code="H02A">Corticosteroids for systemic use, plain</level>
+        <level code="H02">Corticosteroids for systemic use</level>
+        <level code="H">Systemic hormonal preparations, excl. sex hormones and insulins</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01cfaa3e-5e30-18fa-e063-6394a90a084e</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum bersama atau sesudah makan (sebaiknya pagi hari) untuk mengurangi iritasi lambung dan gangguan tidur.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01050</drugbank-id>
+        <name>Ibuprofen</name>
+        <description>[Berat] Kombinasi kortikosteroid dan OAINS meningkatkan risiko tukak dan perdarahan saluran cerna secara bermakna.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00331</drugbank-id>
+        <name>Metformin</name>
+        <description>[Sedang] Kortikosteroid meningkatkan kadar glukosa darah sehingga dapat menurunkan efektivitas obat antidiabetes.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>197577</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Dexamethasone</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00959</drugbank-id>
+    <name>Methylprednisolone</name>
+    <description>Kortikosteroid sistemik kerja menengah yang menekan pelepasan mediator inflamasi dan respons imun berlebih pada berbagai kondisi radang dan alergi.</description>
+    <cas-number>83-43-2</cas-number>
+    <unii>X4W7ZR7023</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Methylprednisolone</title>
+          <url>https://go.drugbank.com/drugs/DB00959</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Artritis Reumatoid dan Penyakit Autoimun; Reaksi Alergi Berat; Eksaserbasi Asma; Dermatitis Inflamasi Berat</indication>
+    <pharmacodynamics>Kortikosteroid Sistemik (Glukokortikoid)</pharmacodynamics>
+    <mechanism-of-action>Corticosteroid Hormone Receptor Agonists</mechanism-of-action>
+    <toxicity>Gangguan lambung (dispepsia) (Umum); Retensi cairan dan peningkatan gula darah (Umum); Peningkatan risiko infeksi dan penurunan kepadatan tulang (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>80-90%</absorption>
+    <half-life>2-3 jam (waktu paruh biologis 18-36 jam)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Medrol</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lameson</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Sanexon</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Hexilon</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Medrol</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Lameson</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Sanexon</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Hexilon</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Methylprednisolone</name>
+        <ingredients>Methylprednisolone 4 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Methylprednisolone (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">6500</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Kortikosteroid Sistemik (Glukokortikoid)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Corticosteroid</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Methylprednisolone 4 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="H02AB04">
+        <level code="H02AB">Glucocorticoids</level>
+        <level code="H02A">Corticosteroids for systemic use, plain</level>
+        <level code="H02">Corticosteroids for systemic use</level>
+        <level code="H">Systemic hormonal preparations, excl. sex hormones and insulins</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=235ca8cf-1576-0dfd-e063-6394a90a8b25</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum bersama makanan untuk melindungi mukosa lambung; batasi asupan garam berlebih bila digunakan jangka panjang.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00945</drugbank-id>
+        <name>Aspirin</name>
+        <description>[Berat] Meningkatkan risiko ulserasi dan perdarahan gastrointestinal bila digunakan bersamaan.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01026</drugbank-id>
+        <name>Ketoconazole</name>
+        <description>[Sedang] Ketoconazole menghambat metabolisme methylprednisolone melalui CYP3A4 sehingga meningkatkan risiko efek samping steroid.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>197969</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Methylprednisolone</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00836</drugbank-id>
+    <name>Loperamide</name>
+    <description>Agonis reseptor opioid perifer yang bekerja langsung pada dinding usus untuk memperlambat peristaltik dan mengurangi frekuensi buang air besar cair.</description>
+    <cas-number>53179-11-6</cas-number>
+    <unii>77TI35393C</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Loperamide</title>
+          <url>https://go.drugbank.com/drugs/DB00836</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Diare Akut Non-Spesifik; Diare Kronis pada Penyakit Radang Usus</indication>
+    <pharmacodynamics>Antidiare (Antimotilitas)</pharmacodynamics>
+    <mechanism-of-action>Agonis reseptor opioid perifer yang bekerja langsung pada dinding usus untuk memperlambat peristaltik dan mengurangi frekuensi buang air besar cair.</mechanism-of-action>
+    <toxicity>Sembelit (konstipasi) dan kram perut (Umum); Pusing dan mulut kering (Jarang); Perpanjangan interval QT pada penyalahgunaan dosis sangat tinggi (Sangat jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>&lt;1% (bekerja lokal di saluran cerna)</absorption>
+    <half-life>9-14 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Imodium</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lodia</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Gradilex</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lopamid</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Imodium</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Lodia</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Gradilex</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Lopamid</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Loperamide</name>
+        <ingredients>Loperamide Hydrochloride 2 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Loperamide (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">4500</cost>
+        <unit>Tablet Salut Selaput</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antidiare (Antimotilitas)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Skin Barrier Activity</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Selaput</form>
+        <route>Oral</route>
+        <strength>Loperamide Hydrochloride 2 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="A07DA03">
+        <level code="A07DA">Antipropulsives</level>
+        <level code="A07D">Antipropulsives</level>
+        <level code="A07">Antidiarrheals, intestinal antiinflammatory/antiinfective agents</level>
+        <level code="A">Alimentary tract and metabolism</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03c907d5-87f8-47a6-9544-5a24f5272739</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum sebelum atau sesudah makan; pastikan asupan cairan dan elektrolit (oralit) tercukupi.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01026</drugbank-id>
+        <name>Ketoconazole</name>
+        <description>[Sedang] Penghambat CYP3A4 dan P-glikoprotein meningkatkan kadar loperamide dalam darah dan risiko efek sistem saraf pusat atau aritmia.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1250685</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Loperamide</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00927</drugbank-id>
+    <name>Famotidine</name>
+    <description>Antagonis reseptor histamin H2 selektif pada sel parietal lambung yang mengurangi sekresi asam lambung basal maupun yang distimulasi makanan.</description>
+    <cas-number>76824-35-6</cas-number>
+    <unii>5QZO15J2Z8</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Famotidine</title>
+          <url>https://go.drugbank.com/drugs/DB00927</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Tukak Lambung dan Tukak Duodenum; Gastroesophageal Reflux Disease (GERD); Dispepsia Asam Lambung; Sindrom Zollinger-Ellison</indication>
+    <pharmacodynamics>Obat Lambung Antagonis Reseptor H2</pharmacodynamics>
+    <mechanism-of-action>Histamine H2 Receptor Antagonists</mechanism-of-action>
+    <toxicity>Sakit kepala dan pusing (Jarang); Sembelit atau diare (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>40-45%</absorption>
+    <half-life>2.5-3.5 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Famocid</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Famos</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Gaster</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Lexmodine</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Famocid</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Famos</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Gaster</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Lexmodine</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Famotidine</name>
+        <ingredients>Famotidine 20 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Famotidine (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">4500</cost>
+        <unit>Tablet Salut Selaput</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Obat Lambung Antagonis Reseptor H2</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Histamine-2 Receptor Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Anti-Inflammatory Agents, Non-Steroidal</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Salut Selaput</form>
+        <route>Oral</route>
+        <strength>Famotidine 20 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="A02BA03">
+        <level code="A02BA">H2-receptor antagonists</level>
+        <level code="A02B">Drugs for peptic ulcer and gastro-oesophageal reflux disease (GORD)</level>
+        <level code="A02">Drugs for acid related disorders</level>
+        <level code="A">Alimentary tract and metabolism</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=002875d2-8c30-2d2e-e063-6294a90ae01e</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum sebelum atau sesudah makan; hindari alkohol, makanan pedas, dan asam yang memicu asam lambung.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01026</drugbank-id>
+        <name>Ketoconazole</name>
+        <description>[Sedang] Peningkatan pH lambung oleh famotidine menurunkan kelarutan dan penyerapan ketoconazole oral secara signifikan.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01140</drugbank-id>
+        <name>Cefadroxil</name>
+        <description>[Ringan] Perubahan keasaman lambung dapat sedikit memengaruhi kecepatan penyerapan beberapa antibiotik oral; pantau respons terapi.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>104094</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Famotidine</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00916</drugbank-id>
+    <name>Metronidazole</name>
+    <description>Antimikroba golongan nitroimidazol yang efektif terhadap bakteri anaerob dan protozoa dengan merusak struktur DNA mikroorganisme target.</description>
+    <cas-number>443-48-1</cas-number>
+    <unii>140QMO216E</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Metronidazole</title>
+          <url>https://go.drugbank.com/drugs/DB00916</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Infeksi Bakteri Anaerob; Vaginosis Bakterialis; Trikomoniasis; Amebiasis dan Giardiasis; Infeksi Gigi dan Rongga Mulut Anaerob</indication>
+    <pharmacodynamics>Antibiotik dan Antiprotozoa Nitroimidazol</pharmacodynamics>
+    <mechanism-of-action>Antimikroba golongan nitroimidazol yang efektif terhadap bakteri anaerob dan protozoa dengan merusak struktur DNA mikroorganisme target.</mechanism-of-action>
+    <toxicity>Mual dan rasa logam di mulut (Umum); Sakit kepala dan urin berwarna lebih gelap (Umum); Neuropati perifer (pemakaian jangka panjang) (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>&gt;90%</absorption>
+    <half-life>8 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Flagyl</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Grafazol</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Fladex</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Trichodazol</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Flagyl</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Grafazol</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Fladex</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Trichodazol</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Metronidazole</name>
+        <ingredients>Metronidazole 500 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Metronidazole (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">5500</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antibiotik dan Antiprotozoa Nitroimidazol</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Nitroimidazole Antimicrobial</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Nitroimidazoles</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Metronidazole 500 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="P01AB01">
+        <level code="P01AB">Nitroimidazole derivatives</level>
+        <level code="P01A">Agents against amoebiasis and other protozoal diseases</level>
+        <level code="P01">Antiprotozoals</level>
+        <level code="P">Antiparasitic products, insecticides and repellents</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02046a22-a5eb-4bb7-bec7-e5a2aa55e142</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum bersama atau sesudah makan untuk mengurangi mual dan rasa logam di mulut.</food-interaction>
+      <food-interaction>Dilarang keras mengonsumsi alkohol selama pengobatan hingga 48-72 jam setelah dosis terakhir (risiko reaksi mirip disulfiram).</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00898</drugbank-id>
+        <name>Etanol (Alkohol)</name>
+        <description>[Kontraindikasi] Menyebabkan reaksi mirip disulfiram (mual berat, muntah, kemerahan wajah, kram perut, dan takikardia).</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00682</drugbank-id>
+        <name>Warfarin</name>
+        <description>[Berat] Menghambat metabolisme warfarin sehingga meningkatkan nilai INR dan risiko perdarahan serius.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>142046</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Metronidazole</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB01026</drugbank-id>
+    <name>Ketoconazole</name>
+    <description>Antijamur sistemik golongan imidazol yang menghambat enzim 14-alfa-demetilase sitokrom P450 jamur untuk menghentikan sintesis ergosterol membran sel jamur.</description>
+    <cas-number>65277-42-1</cas-number>
+    <unii>R9400W927I</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Ketoconazole</title>
+          <url>https://go.drugbank.com/drugs/DB01026</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Infeksi Jamur Sistemik Berat (bila terapi lain tidak efektif atau tidak ditoleransi); Kandidiasis Mukokutan Kronis; Dermatomikosis Refrakter</indication>
+    <pharmacodynamics>Antijamur Azol (Imidazol)</pharmacodynamics>
+    <mechanism-of-action>Cytochrome P450 3A4 Inhibitors; Cytochrome P450 3A5 Inhibitors; P-Glycoprotein Inhibitors</mechanism-of-action>
+    <toxicity>Mual, muntah, dan nyeri perut (Umum); Gangguan fungsi hati berat (hepatotoksisitas) (Jarang); Supresi adrenal dan perpanjangan interval QT (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>75% (memerlukan suasana asam lambung)</absorption>
+    <half-life>2 jam (fase awal); 8 jam (fase terminal)</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Nizoral</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Mycoral</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Formyco</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Solinfec</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Nizoral</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Mycoral</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Formyco</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Solinfec</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Ketoconazole</name>
+        <ingredients>Ketoconazole 200 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Ketoconazole (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">7500</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antijamur Azol (Imidazol)</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Azole Antifungal</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Azoles</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Ketoconazole 200 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="J02AB02">
+        <level code="J02AB">Imidazole derivatives</level>
+        <level code="J02A">Antimycotics for systemic use</level>
+        <level code="J02">Antimycotics for systemic use</level>
+        <level code="J">Antiinfectives for systemic use</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4baebcab-a237-42c0-9183-6f447a44e371</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum bersama makanan untuk meningkatkan penyerapan dan mengurangi mual.</food-interaction>
+      <food-interaction>Hindari alkohol karena meningkatkan risiko hepatotoksisitas (kerusakan hati).</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB00641</drugbank-id>
+        <name>Simvastatin</name>
+        <description>[Kontraindikasi] Ketoconazole menghambat CYP3A4 secara kuat sehingga meningkatkan kadar simvastatin dan memicu rabdomiolisis fatal.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB00338</drugbank-id>
+        <name>Omeprazole</name>
+        <description>[Sedang] Penurunan keasaman lambung oleh PPI mengurangi penyerapan ketoconazole tablet secara drastis.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>106336</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Ketoconazole</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-26" updated="2026-11-26">
+    <drugbank-id primary="true">DB00787</drugbank-id>
+    <name>Acyclovir</name>
+    <description>Antivirus analog nukleosida guanosin yang menghambat enzim DNA polimerase virus herpes simpleks (HSV) dan varicella-zoster (VZV).</description>
+    <cas-number>59277-89-3</cas-number>
+    <unii>X4HES1O11F</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Acyclovir</title>
+          <url>https://go.drugbank.com/drugs/DB00787</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>Informatorium Obat Nasional Indonesia (IONI) BPOM</synthesis-reference>
+    <indication>Infeksi Herpes Simpleks (HSV-1 dan HSV-2); Herpes Zoster (Cacar Api); Varisela (Cacar Air)</indication>
+    <pharmacodynamics>Antivirus Nukleosida</pharmacodynamics>
+    <mechanism-of-action>DNA Polymerase Inhibitors</mechanism-of-action>
+    <toxicity>Mual, diare, dan sakit kepala (Umum); Kelelahan dan ruam kulit (Jarang); Gangguan fungsi ginjal (kristaluria bila kurang cairan) (Jarang)</toxicity>
+    <metabolism></metabolism>
+    <absorption>10-20%</absorption>
+    <half-life>2.5-3.3 jam</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Zovirax</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Clinovir</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Acifar</synonym>
+      <synonym language="Indonesian" coder="IONI-BPOM">Poviral</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Zovirax</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Clinovir</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Acifar</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+      <international-brand>
+        <name>Poviral</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Acyclovir</name>
+        <ingredients>Acyclovir 400 mg</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices>
+      <price>
+        <description>Acyclovir (Strip @ 10 Tablet)</description>
+        <cost currency="IDR">11000</cost>
+        <unit>Tablet</unit>
+      </price>
+    </prices>
+    <categories>
+      <category>
+        <category>Antivirus Nukleosida</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Herpes Simplex Virus Nucleoside Analog DNA Polymerase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Herpes Zoster Virus Nucleoside Analog DNA Polymerase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Herpesvirus Nucleoside Analog DNA Polymerase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Acyclovir 400 mg</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="J05AB01">
+        <level code="J05AB">Nucleosides and nucleotides excl. reverse transcriptase inhibitors</level>
+        <level code="J05A">Direct acting antivirals</level>
+        <level code="J05">Antivirals for systemic use</level>
+        <level code="J">Antiinfectives for systemic use</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01ae85df-d1a0-44f7-b4c0-0ac74d2216d4</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum sebelum atau sesudah makan; pastikan minum air putih yang cukup untuk menjaga fungsi ginjal.</food-interaction>
+    </food-interactions>
+    <drug-interactions>
+      <drug-interaction>
+        <drugbank-id>DB01032</drugbank-id>
+        <name>Probenecid</name>
+        <description>[Sedang] Probenecid menghambat sekresi tubulus ginjal acyclovir sehingga memperpanjang waktu paruh dan meningkatkan risiko nefrotoksisitas.</description>
+      </drug-interaction>
+      <drug-interaction>
+        <drugbank-id>DB01050</drugbank-id>
+        <name>Ibuprofen</name>
+        <description>[Ringan] Penggunaan bersama OAINS dapat menambah beban nefrotoksik terutama pada pasien lansia atau dehidrasi.</description>
+      </drug-interaction>
+    </drug-interactions>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>141859</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Aciclovir</identifier>
       </external-identifier>
     </external-identifiers>
     <external-links/>
