@@ -229,3 +229,137 @@ async def test_graphrag_demographic_safety_query() -> None:
     assert result.intent_detected == "demographic_safety"
     assert "obat:ProfilEfekSampingDemografis" in result.sparql_query_used
     assert result.referenced_drugs[0].id == "paracetamol-500mg"
+    assert "http://medifinder.org/resource/obat/paracetamol-500mg" in result.source_iris
+
+
+def test_nl2sparql_guard_enforces_p13_security_rules() -> None:
+    from app.services.nl2sparql_guard import build_nl2sparql_prompt, load_semantic_layer, validate_sparql_guard
+
+    layer = load_semantic_layer()
+    assert len(layer.kosakata) > 30
+
+    # 1. Valid SELECT dengan LIMIT & predikat valid -> DITERIMA
+    valid_q = """
+    PREFIX schema: <https://schema.org/>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX obat: <http://medifinder.org/ontology/obat#>
+    SELECT ?obat ?label ?het WHERE {
+      ?obat a schema:Drug ; rdfs:label ?label ; obat:hargaHET ?het .
+      FILTER(?het < 10000)
+    } LIMIT 10
+    """
+    ok, msg = validate_sparql_guard(valid_q, kosakata=layer.kosakata)
+    assert ok is True, msg
+
+    # 2. Query mutasi DELETE -> DITOLAK
+    delete_q = "DELETE WHERE { ?s ?p ?o }"
+    ok_del, _ = validate_sparql_guard(delete_q, kosakata=layer.kosakata)
+    assert ok_del is False
+
+    # 3. Query ASK (bukan SELECT) -> DITOLAK
+    ask_q = "PREFIX schema: <https://schema.org/> ASK { ?s a schema:Drug }"
+    ok_ask, _ = validate_sparql_guard(ask_q, kosakata=layer.kosakata)
+    assert ok_ask is False
+
+    # 4. Query tanpa LIMIT -> DITOLAK
+    no_limit_q = """
+    PREFIX schema: <https://schema.org/>
+    SELECT ?obat WHERE { ?obat a schema:Drug . }
+    """
+    ok_nolim, _ = validate_sparql_guard(no_limit_q, kosakata=layer.kosakata)
+    assert ok_nolim is False
+
+    # 5. Query LIMIT > 50 -> DITOLAK
+    over_limit_q = """
+    PREFIX schema: <https://schema.org/>
+    SELECT ?obat WHERE { ?obat a schema:Drug . } LIMIT 100
+    """
+    ok_over, _ = validate_sparql_guard(over_limit_q, kosakata=layer.kosakata)
+    assert ok_over is False
+
+    # 6. Query dengan predikat halusinasi -> DITOLAK
+    hallucinated_q = """
+    PREFIX schema: <https://schema.org/>
+    PREFIX obat: <http://medifinder.org/ontology/obat#>
+    SELECT ?obat ?x WHERE { ?obat a schema:Drug ; obat:propertiHalusinasi ?x . } LIMIT 5
+    """
+    ok_hal, reason_hal = validate_sparql_guard(hallucinated_q, kosakata=layer.kosakata)
+    assert ok_hal is False
+    assert "kosakata" in reason_hal.lower()
+
+    # 7. Prompt builder pakai .replace() (aman terhadap karakter '{' dan '}')
+    prompt = build_nl2sparql_prompt("Obat {demam} < Rp 10.000?", layer.summary_text)
+    assert "Obat {demam} < Rp 10.000?" in prompt
+
+
+@pytest.mark.anyio
+async def test_nl2sparql_empty_result_never_calls_llm_synthesis() -> None:
+    valid_generated_sparql = """
+    PREFIX schema: <https://schema.org/>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX obat: <http://medifinder.org/ontology/obat#>
+    SELECT ?obat ?label ?het WHERE {
+      ?obat a schema:Drug ; rdfs:label ?label ; obat:hargaHET ?het .
+      FILTER(?het < 100)
+    } LIMIT 10
+    """
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(return_value=[])
+
+    # LLM hanya dipanggil 1 kali untuk menghasilkan SPARQL, TIDAK dipanggil lagi saat hasil kosong
+    mock_create = AsyncMock(return_value=_make_completion(valid_generated_sparql))
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(gemini_api_key="test-key"),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question("Obat apa yang harga HET di bawah Rp 100?")
+
+    assert result.intent_detected == "analytical_nl2sparql"
+    assert result.retrieval_mode == "nl2sparql_guarded"
+    assert result.guard_status == "passed_empty_result"
+    assert result.model_used == "none"
+    assert result.source_iris == []
+    assert mock_create.await_count == 1
+    assert MEDICAL_DISCLAIMER in result.answer
+
+
+@pytest.mark.anyio
+async def test_nl2sparql_guard_reject_falls_back_safely_and_attaches_source_iris() -> None:
+    bad_sparql = "DELETE WHERE { ?s ?p ?o }"
+    fallback_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/amlodipine-5mg",
+            "label": "Amlodipine",
+            "hetPrice": "5500",
+            "requiresPrescription": "true",
+            "indications": "Hipertensi",
+        }
+    ]
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(return_value=fallback_rows)
+    mock_create = AsyncMock(
+        side_effect=[
+            _make_completion(bad_sparql),
+            _make_completion("Amlodipine memiliki estimasi HET Rp 5.500 untuk hipertensi."),
+        ]
+    )
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(gemini_api_key="test-key"),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question("Obat hipertensi termurah di bawah Rp 10000?")
+
+    assert result.retrieval_mode == "hybrid_graphrag_fallback"
+    assert result.guard_status.startswith("rejected_fallback:")
+    assert "http://medifinder.org/resource/obat/amlodipine-5mg" in result.source_iris
+    assert MEDICAL_DISCLAIMER in result.answer
