@@ -86,11 +86,16 @@ class DosageInfo(BaseModel):
 class DublinCoreMetadata(BaseModel):
     title: str | None = None
     creator: str | None = None
+    subject: str | None = None
     publisher: str | None = None
     source: str | None = None
     date: str | None = None
     language: str | None = None
     description: str | None = None
+    type: str | None = None
+    format: str | None = None
+    identifier: str | None = None
+    rights: str | None = None
 
 
 class AtcLevelItem(BaseModel):
@@ -194,6 +199,7 @@ class DrugDetail(BaseModel):
     catalog_source: str | None = None
     brand_names: list[str] = Field(default_factory=list)
     description: str | None = None
+    mechanism_of_action_id: str | None = None
     active_ingredients: list[str] = Field(default_factory=list)
     therapeutic_class: str | None = None
     dosage: DosageInfo = Field(default_factory=DosageInfo)
@@ -247,3 +253,38 @@ class InteractionCheckFinding(BaseModel):
     death_count: int | None = None
     hospitalization_count: int | None = None
     top_reactions: list[str] = Field(default_factory=list)
+
+
+class TherapeuticGroupItem(BaseModel):
+    id: str
+    uri: str
+    label: str
+    drug_count: int = 0
+
+
+class InteractionAskData(BaseModel):
+    drug_a: str
+    drug_b: str
+    has_recorded_interaction: bool
+    open_world_note: str
+
+
+class DrugReasoningSummary(BaseModel):
+    drug_id: str
+    drug_uri: str
+    drug_name: str
+    asserted_facts: dict[str, Any] = Field(default_factory=dict)
+    inferred_relations: dict[str, Any] = Field(default_factory=dict)
+    axioms_applied: list[str] = Field(default_factory=list)
+
+
+class QualityAnalyticsData(BaseModel):
+    total_drugs: int = 0
+    ioni_curated_count: int = 0
+    fda_spl_localized_count: int = 0
+    openfda_count: int = 0
+    missing_atc_count: int = 0
+    missing_dosage_count: int = 0
+    missing_moa_id_ioni_count: int = 0
+    missing_interactions_count: int = 0
+    by_therapeutic_group: list[TherapeuticGroupItem] = Field(default_factory=list)

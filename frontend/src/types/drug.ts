@@ -72,11 +72,16 @@ export interface DosageInfo {
 export interface DublinCoreMetadata {
   title: string | null;
   creator: string | null;
+  subject?: string | null;
   publisher: string | null;
   source: string | null;
   date: string | null;
   language: string | null;
   description: string | null;
+  type?: string | null;
+  format?: string | null;
+  identifier?: string | null;
+  rights?: string | null;
 }
 
 export interface AtcLevelItem {
@@ -180,6 +185,7 @@ export interface DrugDetail {
   catalog_source: string | null;
   brand_names: string[];
   description: string | null;
+  mechanism_of_action_id?: string | null;
   active_ingredients: string[];
   therapeutic_class: string | null;
   dosage: DosageInfo;
@@ -238,17 +244,17 @@ export interface InteractionCheckResponseData {
 }
 
 export interface SchemaOrgDrugJsonLd {
-  "@context": string;
-  "@type": string;
+  "@context": string | unknown[] | Record<string, unknown>;
+  "@type": string | string[];
   "@id": string;
   name: string;
   alternateName?: string[];
   description?: string;
   activeIngredient?: string;
   administrationRoute?: string;
-  indication?: Array<{ "@type": string; name: string }>;
+  indication?: Array<{ "@type": string; "@id"?: string; name: string }>;
   warning?: string;
-  interactingDrug?: Array<{ "@type": string; name: string }>;
+  interactingDrug?: Array<{ "@type": string; "@id"?: string; name: string }>;
 }
 
 export interface ReferencedDrug {
@@ -262,8 +268,41 @@ export interface ReferencedDrug {
 export interface ChatResponseData {
   answer: string;
   intent_detected?: string;
+  retrieval_mode?: string;
+  guard_status?: string;
+  source_iris?: string[];
   referenced_drugs: ReferencedDrug[];
   recommended_drugs?: ReferencedDrug[];
   avoided_drugs?: ReferencedDrug[];
   model_used: string;
+}
+
+export interface TherapeuticGroupItem {
+  id: string;
+  uri: string;
+  label: string;
+  drug_count: number;
+}
+
+export interface InteractionAskData {
+  drug_a: string;
+  drug_b: string;
+  has_recorded_interaction: boolean;
+  open_world_note: string;
+}
+
+export interface DrugReasoningSummary {
+  drug_id: string;
+  drug_uri: string;
+  drug_name: string;
+  asserted_facts: Record<string, unknown>;
+  inferred_relations: {
+    superclass_entailment?: string[];
+    skos_top_groups_property_path?: string[];
+    inverse_diobatiOleh_indications?: string[];
+    symmetric_berinteraksiDengan_targets?: string[];
+    transitive_memilikiEfekSamaDengan?: string[];
+    atc_skos_broader_ancestors?: string[];
+  };
+  axioms_applied: string[];
 }

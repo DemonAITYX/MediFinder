@@ -15,10 +15,12 @@
     <xs:sequence>
       <xs:element name="drug_id" type="NonEmptyString"/>
       <xs:element name="generic_name" type="NonEmptyString"/>
+      <xs:element name="catalog_source" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="brand_names" type="BrandNamesType"/>
       <xs:element name="active_ingredients" type="ActiveIngredientsType"/>
       <xs:element name="therapeutic_class" type="NonEmptyString"/>
       <xs:element name="description" type="NonEmptyString"/>
+      <xs:element name="mechanism_of_action_id" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="indications" type="IndicationsType"/>
       <xs:element name="dosage" type="DosageType"/>
       <xs:element name="side_effects" type="SideEffectsType"/>
@@ -58,7 +60,7 @@
 
   <xs:simpleType name="AtcCodeValueType">
     <xs:restriction base="xs:string">
-      <xs:pattern value="[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}"/>
+      <xs:pattern value="[A-Z][0-9]{2}[A-Z]{1,2}([0-9]{2})?"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -142,10 +144,17 @@
   <xs:complexType name="DublinCoreType">
     <xs:sequence>
       <xs:element name="dc_title" type="NonEmptyString"/>
+      <xs:element name="dc_creator" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_subject" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_description" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="dc_source" type="NonEmptyString"/>
       <xs:element name="dc_publisher" type="NonEmptyString"/>
       <xs:element name="dc_date" type="xs:date"/>
+      <xs:element name="dc_type" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_format" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="dc_identifier" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="dc_language" type="NonEmptyString"/>
+      <xs:element name="dc_rights" type="NonEmptyString" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 
@@ -154,22 +163,22 @@
       <xs:element name="drug_category" type="NonEmptyString"/>
       <xs:element name="dosage_form" type="NonEmptyString"/>
       <xs:element name="packaging" type="NonEmptyString"/>
-      <xs:element name="het_price_idr" type="xs:nonNegativeInteger"/>
+      <xs:element name="het_price_idr" type="xs:nonNegativeInteger" minOccurs="0"/>
       <xs:element name="requires_prescription" type="xs:boolean"/>
     </xs:sequence>
   </xs:complexType>
 
   <xs:complexType name="ExternalLinksType">
     <xs:sequence>
-      <xs:element name="dbpedia_uri" type="NonEmptyString"/>
-      <xs:element name="drugbank_id" type="DrugBankIdType"/>
-      <xs:element name="drugbank_url" type="NonEmptyString"/>
-      <xs:element name="atc_code" type="AtcCodeValueType"/>
-      <xs:element name="cas_number" type="NonEmptyString"/>
+      <xs:element name="dbpedia_uri" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="drugbank_id" type="DrugBankIdType" minOccurs="0"/>
+      <xs:element name="drugbank_url" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="atc_code" type="AtcCodeValueType" minOccurs="0"/>
+      <xs:element name="cas_number" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="unii" type="NonEmptyString" minOccurs="0"/>
       <xs:element name="rxcui" type="NonEmptyString" minOccurs="0"/>
-      <xs:element name="bioavailability" type="NonEmptyString"/>
-      <xs:element name="elimination_half_life" type="NonEmptyString"/>
+      <xs:element name="bioavailability" type="NonEmptyString" minOccurs="0"/>
+      <xs:element name="elimination_half_life" type="NonEmptyString" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 

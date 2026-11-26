@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     """Konfigurasi aplikasi MediFinder yang dibaca dari file .env."""
 
     app_name: str = "MediFinder Semantic Drug API"
-    app_version: str = "0.1.0"
+    app_version: str = "0.3.0"
 
     fuseki_url: str = "http://localhost:3030"
     fuseki_dataset: str = "obat"
@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     fuseki_timeout: float = 10.0
 
     gemini_api_key: str = ""
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    ollama_base_url: str = ""
+    ollama_model: str = "llama3.1"
 
     model_config = SettingsConfigDict(
         env_file=(ROOT_DIR / ".env", ".env"),

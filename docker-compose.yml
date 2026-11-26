@@ -31,6 +31,16 @@ services:
       - FUSEKI_USER=${FUSEKI_USER:-admin}
       - FUSEKI_PASSWORD=${FUSEKI_PASSWORD:-admin}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1}
+    volumes:
+      - ./data:/app/data:ro
+      - ./ontology:/app/ontology:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       fuseki:
         condition: service_healthy

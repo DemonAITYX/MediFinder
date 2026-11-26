@@ -90,6 +90,41 @@ class SparqlClient:
             rows.append(row)
         return rows
 
+    async def ask(self, query: str) -> bool:
+        """Menjalankan query SPARQL ASK dan mengembalikan nilai boolean (Open World Assumption)."""
+        headers = {
+            "Accept": "application/sparql-results+json",
+            "Content-Type": "application/sparql-query; charset=utf-8",
+        }
+        try:
+            async with httpx.AsyncClient(
+                timeout=self.settings.fuseki_timeout,
+                auth=self._get_auth(),
+            ) as client:
+                response = await client.post(
+                    self.settings.fuseki_query_endpoint,
+                    content=query.encode("utf-8"),
+                    headers=headers,
+                )
+                response.raise_for_status()
+                payload: dict[str, Any] = response.json()
+        except httpx.ConnectError as exc:
+            raise FusekiConnectionError(
+                "Tidak dapat terhubung ke server Apache Jena Fuseki. Pastikan layanan Fuseki sudah berjalan."
+            ) from exc
+        except httpx.TimeoutException as exc:
+            raise FusekiConnectionError(
+                "Koneksi ke Apache Jena Fuseki melebihi batas waktu (timeout)."
+            ) from exc
+        except httpx.HTTPStatusError as exc:
+            raise FusekiQueryError(
+                f"Fuseki menolak query ASK (HTTP {exc.response.status_code}): {exc.response.text}"
+            ) from exc
+        except (httpx.HTTPError, ValueError) as exc:
+            raise FusekiQueryError(f"Gagal memproses respons ASK dari Fuseki: {exc}") from exc
+
+        return bool(payload.get("boolean", False))
+
     async def construct(
         self,
         query: str,

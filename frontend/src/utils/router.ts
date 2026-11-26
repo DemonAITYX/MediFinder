@@ -5,6 +5,7 @@ export interface CatalogRouteParams {
   q: string;
   indication: string;
   atc: string;
+  group: string;
   category: string;
   source: string;
   sort: string;
@@ -21,8 +22,9 @@ export const DEFAULT_SEARCH_PARAMS: CatalogRouteParams = {
   q: "",
   indication: "",
   atc: "",
+  group: "",
   category: "Semua Golongan",
-  source: "ALL",
+  source: "ID",
   sort: "source_then_name",
   page: 1,
   pageSize: 36,
@@ -64,6 +66,7 @@ export function parseLocation(pathname: string, search: string): AppRoute {
       q: sp.get("q") ?? "",
       indication: sp.get("indication") ?? "",
       atc: sp.get("atc") ?? "",
+      group: sp.get("group") ?? "",
       category: sp.get("category") || DEFAULT_SEARCH_PARAMS.category,
       source: sp.get("source") || DEFAULT_SEARCH_PARAMS.source,
       sort: sp.get("sort") || DEFAULT_SEARCH_PARAMS.sort,
@@ -91,6 +94,9 @@ export function buildRouteUrl(route: AppRoute): string {
   }
   if (params.atc.trim()) {
     sp.set("atc", params.atc.trim());
+  }
+  if (params.group.trim()) {
+    sp.set("group", params.group.trim());
   }
   if (params.category && params.category !== DEFAULT_SEARCH_PARAMS.category) {
     sp.set("category", params.category);

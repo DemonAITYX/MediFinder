@@ -10,15 +10,19 @@ import {
   Table2,
 } from "lucide-react";
 import {
+  askDrugInteraction,
   checkMultiDrugInteractions,
+  getTaxonomyGroups,
   searchByReaction,
   searchDrugs,
 } from "../services/api";
 import type {
   DrugSearchItem,
+  InteractionAskData,
   InteractionCheckFinding,
   PaginationMeta,
   ReactionDrugHit,
+  TherapeuticGroupItem,
 } from "../types/drug";
 import {
   DEFAULT_SEARCH_PARAMS,
@@ -46,11 +50,14 @@ const DRUG_CATEGORIES = [
 
 const QUICK_INDICATIONS = [
   "Demam",
+  "Batuk Berdahak",
+  "Batuk Kering",
+  "Sakit Maag",
   "Hipertensi",
   "Diabetes Melitus Tipe 2",
+  "Asam Urat",
+  "Vertigo",
   "Rinitis Alergi",
-  "GERD",
-  "Nyeri Sendi",
 ];
 
 const QUICK_REACTIONS = [
@@ -87,6 +94,7 @@ export function SearchPage({
 }: SearchPageProps) {
   const mode = routeParams.mode;
   const atcPrefix = routeParams.atc;
+  const selectedGroup = routeParams.group;
   const selectedCategory = routeParams.category;
   const selectedSource = routeParams.source;
   const sortBy = routeParams.sort;
@@ -96,6 +104,8 @@ export function SearchPage({
   // State input teks lokal (disinkronkan dengan routeParams saat Back/Forward/Reset)
   const [queryText, setQueryText] = useState(routeParams.q);
   const [indicationFilter, setIndicationFilter] = useState(routeParams.indication);
+  const [taxonomyGroups, setTaxonomyGroups] = useState<TherapeuticGroupItem[]>([]);
+  const [showAllGroups, setShowAllGroups] = useState(false);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
@@ -111,16 +121,32 @@ export function SearchPage({
   const [reactionLoading, setReactionLoading] = useState(false);
   const [reactionError, setReactionError] = useState<string | null>(null);
 
-  // State Mode 3: Multi-Drug Interaction & Polypharmacy Checker
+  // State Mode 3: Multi-Drug Interaction & Polypharmacy Checker + SPARQL ASK (OWA)
   const [checkerInput, setCheckerInput] = useState("");
   const [checkerDrugs, setCheckerDrugs] = useState<string[]>([
     "ibuprofen-400mg",
     "captopril-25mg",
   ]);
   const [checkerFindings, setCheckerFindings] = useState<InteractionCheckFinding[]>([]);
+  const [checkerAskResult, setCheckerAskResult] = useState<InteractionAskData | null>(null);
   const [checkerLoading, setCheckerLoading] = useState(false);
   const [checkerError, setCheckerError] = useState<string | null>(null);
   const [checkerHasRun, setCheckerHasRun] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const grpSrc = selectedSource === "OpenFDA" ? "ID" : selectedSource;
+    getTaxonomyGroups(grpSrc)
+      .then((res) => {
+        if (!cancelled) setTaxonomyGroups(res.data);
+      })
+      .catch(() => {
+        // Biarkan kosong jika gagal memuat grup taksonomi
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSource]);
 
   useEffect(() => {
     setQueryText(routeParams.q);
@@ -144,6 +170,7 @@ export function SearchPage({
           category: selectedCategory === "Semua Golongan" ? undefined : selectedCategory,
           source: selectedSource === "ALL" ? undefined : selectedSource,
           atcPrefix: atcPrefix || undefined,
+          therapeuticGroup: selectedGroup || undefined,
           sortBy,
           limit: pageSize,
           offset: (page - 1) * pageSize,
@@ -178,6 +205,7 @@ export function SearchPage({
     selectedCategory,
     selectedSource,
     atcPrefix,
+    selectedGroup,
     sortBy,
     page,
     pageSize,
@@ -219,15 +247,23 @@ export function SearchPage({
     }
     setCheckerLoading(true);
     setCheckerError(null);
+    setCheckerAskResult(null);
     try {
-      const res = await checkMultiDrugInteractions(ids);
+      const [res, askRes] = await Promise.all([
+        checkMultiDrugInteractions(ids),
+        ids.length >= 2
+          ? askDrugInteraction(ids[0], ids[1]).catch(() => null)
+          : Promise.resolve(null),
+      ]);
       setCheckerFindings(res.data.findings);
+      setCheckerAskResult(askRes ? askRes.data : null);
       setCheckerHasRun(true);
     } catch (err) {
       setCheckerError(
         err instanceof Error ? err.message : "Gagal memeriksa interaksi obat."
       );
       setCheckerFindings([]);
+      setCheckerAskResult(null);
     } finally {
       setCheckerLoading(false);
     }
@@ -326,16 +362,48 @@ export function SearchPage({
       {mode === "catalog" && (
         <>
           <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-            <div className="mb-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
-                Portal Pengetahuan Obat Semantik
-              </p>
-              <h2 className="mt-1 text-xl font-semibold text-[#0F172A]">
-                Cari Obat, Kode ATC, Mekanisme Kerja, Interaksi & Skor Keamanan FAERS
-              </h2>
-              <p className="mt-1 text-sm text-[#475569]">
-                Menggabungkan monograf lokal Indonesia (IONI BPOM & Farmaplus), standar skema DrugBank, OpenFDA Drug Label, dan laporan keamanan FAERS.
-              </p>
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
+                  DrugBank Versi Indonesia &bull; Web Semantik & OWL 2 RL
+                </p>
+                <h2 className="mt-1 text-xl font-semibold text-[#0F172A]">
+                  Katalog Obat Esensial Indonesia, Taksonomi SKOS, Interaksi & Farmakovigilans
+                </h2>
+                <p className="mt-1 text-sm text-[#475569]">
+                  1.000+ monograf obat lengkap berbahasa Indonesia (100 kurasi IONI BPOM + HET Farmaplus &amp; 900+ lokalisasi terverifikasi OpenFDA Drug Label SPL &amp; FAERS).
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-1">
+                {[
+                  { value: "ID", label: "Katalog Indonesia (1.000+)" },
+                  { value: "IONI-ID", label: "Kurasi IONI + HET (100)" },
+                  { value: "FDA-SPL-ID", label: "Lokalisasi SPL (900+)" },
+                  { value: "ALL", label: "Semua Katalog" },
+                ].map((srcOpt) => (
+                  <button
+                    key={srcOpt.value}
+                    type="button"
+                    onClick={() =>
+                      onRouteParamsChange({
+                        ...routeParams,
+                        q: queryText.trim(),
+                        indication: indicationFilter.trim(),
+                        source: srcOpt.value,
+                        group: srcOpt.value === "OpenFDA" ? "" : routeParams.group,
+                        page: 1,
+                      })
+                    }
+                    className={`rounded px-2.5 py-1 text-xs font-medium ${
+                      selectedSource === srcOpt.value
+                        ? "bg-[#0F766E] text-[#FFFFFF]"
+                        : "text-[#475569] hover:text-[#0F172A]"
+                    }`}
+                  >
+                    {srcOpt.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <form
@@ -394,9 +462,11 @@ export function SearchPage({
                   }
                   className="w-full rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
                 >
-                  <option value="ALL">Semua (IONI + OpenFDA)</option>
-                  <option value="IONI-ID">Katalog Indonesia (IONI-ID)</option>
-                  <option value="OpenFDA">OpenFDA Global</option>
+                  <option value="ID">Katalog Indonesia (1.000+)</option>
+                  <option value="IONI-ID">Kurasi IONI + HET (100)</option>
+                  <option value="FDA-SPL-ID">Lokalisasi OpenFDA SPL (900+)</option>
+                  <option value="OpenFDA">OpenFDA Global (EN)</option>
+                  <option value="ALL">Semua Katalog</option>
                 </select>
               </div>
 
@@ -505,6 +575,64 @@ export function SearchPage({
                   </button>
                 </div>
               </div>
+
+              {taxonomyGroups.length > 0 && selectedSource !== "OpenFDA" && (
+                <div className="border-t border-[#E2E8F0] pt-3 md:col-span-6">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-xs font-medium text-[#475569]">
+                      Grup Terapi SKOS (Property Path):
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onRouteParamsChange({
+                          ...routeParams,
+                          group: "",
+                          page: 1,
+                        })
+                      }
+                      className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                        !selectedGroup
+                          ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
+                          : "border-[#E2E8F0] bg-[#FAFAFA] text-[#475569] hover:border-[#0F766E]"
+                      }`}
+                    >
+                      Semua Grup
+                    </button>
+                    {(showAllGroups ? taxonomyGroups : taxonomyGroups.slice(0, 8)).map((grp) => (
+                      <button
+                        key={grp.id}
+                        type="button"
+                        onClick={() =>
+                          onRouteParamsChange({
+                            ...routeParams,
+                            group: selectedGroup === grp.id ? "" : grp.id,
+                            page: 1,
+                          })
+                        }
+                        className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                          selectedGroup === grp.id
+                            ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
+                            : "border-[#E2E8F0] bg-[#FAFAFA] text-[#475569] hover:border-[#0F766E] hover:text-[#0F766E]"
+                        }`}
+                      >
+                        {grp.label} ({grp.drug_count})
+                      </button>
+                    ))}
+                    {taxonomyGroups.length > 8 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllGroups((prev) => !prev)}
+                        className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-medium text-[#0F766E] hover:border-[#0F766E]"
+                      >
+                        {showAllGroups
+                          ? "Ringkas"
+                          : `Lihat semua (${taxonomyGroups.length})`}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </form>
           </section>
 
@@ -986,6 +1114,28 @@ export function SearchPage({
           </div>
 
           {checkerError && <p className="text-sm text-[#B91C1C]">{checkerError}</p>}
+
+          {checkerAskResult && (
+            <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono font-semibold text-[#0F172A]">
+                  SPARQL ASK ({checkerAskResult.drug_a} &harr; {checkerAskResult.drug_b}):
+                </span>
+                <span
+                  className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                    checkerAskResult.has_recorded_interaction
+                      ? "border-[#B91C1C] bg-[#FFFFFF] text-[#B91C1C]"
+                      : "border-[#0F766E] bg-[#FFFFFF] text-[#0F766E]"
+                  }`}
+                >
+                  {checkerAskResult.has_recorded_interaction ? "TRUE (Tercatat)" : "FALSE (Belum Tercatat)"}
+                </span>
+              </div>
+              <p className="mt-1.5 leading-relaxed text-[#475569]">
+                {checkerAskResult.open_world_note}
+              </p>
+            </div>
+          )}
 
           {checkerHasRun && !checkerLoading && checkerFindings.length === 0 && (
             <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-4 text-sm text-[#0F766E]">

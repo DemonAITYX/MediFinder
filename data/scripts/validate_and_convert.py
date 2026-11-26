@@ -25,7 +25,9 @@ XSD_PATH = BASE_DIR / "data" / "schema" / "drug_catalog.xsd"
 DRUGBANK_XSD_PATH = BASE_DIR / "data" / "schema" / "drugbank.xsd"
 
 DRUGBANK_NS = "http://www.drugbank.ca"
-DRUGBANK_ID_RE = re.compile(r"^DB[0-9]{5}$")
+DRUGBANK_ID_RE = re.compile(r"^(DB|APRD|BIOD|BTD|EXPT|NUTR)[0-9]{5}$|^DBSALT[0-9]{6}$")
+ATC_RELAXED_RE = re.compile(r"^[A-Z][0-9]{2}[A-Z]{1,2}([0-9]{2})?$")
+VALID_SEVERITIES = {"Ringan", "Sedang", "Berat", "Kontraindikasi"}
 
 REQUIRED_TOP_FIELDS = {
     "drug_id",
@@ -100,6 +102,10 @@ def validate_json_structure(drugs: Any) -> list[dict[str, Any]]:
                 raise ValueError(
                     f"{drug_id}: setiap interaction wajib memiliki interacting_drug_or_ingredient, severity, dan description."
                 )
+            if inter["severity"] not in VALID_SEVERITIES:
+                raise ValueError(
+                    f"{drug_id}: severity interaksi tidak valid: {inter['severity']!r} (harus {sorted(VALID_SEVERITIES)})"
+                )
 
         dc = item["dublin_core"]
         if not isinstance(dc, dict) or (REQUIRED_DC_FIELDS - set(dc.keys())):
@@ -107,9 +113,9 @@ def validate_json_structure(drugs: Any) -> list[dict[str, Any]]:
 
         ext = item.get("external_links")
         if ext:
-            if not is_valid_atc_code(ext.get("atc_code")):
+            if ext.get("atc_code") and not ATC_RELAXED_RE.match(str(ext["atc_code"]).strip().upper()):
                 raise ValueError(f"{drug_id}: kode ATC tidak valid: {ext.get('atc_code')!r}")
-            if not DRUGBANK_ID_RE.match(str(ext.get("drugbank_id", ""))):
+            if ext.get("drugbank_id") and not DRUGBANK_ID_RE.match(str(ext["drugbank_id"]).strip()):
                 raise ValueError(f"{drug_id}: DrugBank ID tidak valid: {ext.get('drugbank_id')!r}")
 
     return drugs
@@ -135,10 +141,12 @@ def export_to_csv(drugs: list[dict[str, Any]], csv_path: Path) -> None:
             {
                 "drug_id": item["drug_id"],
                 "generic_name": item["generic_name"],
+                "catalog_source": item.get("catalog_source", "IONI-ID"),
                 "brand_names": "; ".join(item["brand_names"]),
                 "active_ingredients": ingredients_str,
                 "therapeutic_class": item["therapeutic_class"],
                 "description": item["description"],
+                "mechanism_of_action_id": item.get("mechanism_of_action_id", ""),
                 "indications": "; ".join(item["indications"]),
                 "dosage_adult": item["dosage"]["adult"],
                 "dosage_pediatric": item["dosage"]["pediatric"],
@@ -183,6 +191,8 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
         drug_el = etree.SubElement(root, "drug")
         etree.SubElement(drug_el, "drug_id").text = item["drug_id"]
         etree.SubElement(drug_el, "generic_name").text = item["generic_name"]
+        if item.get("catalog_source"):
+            etree.SubElement(drug_el, "catalog_source").text = str(item["catalog_source"])
 
         brands_el = etree.SubElement(drug_el, "brand_names")
         for brand in item["brand_names"]:
@@ -196,6 +206,8 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
 
         etree.SubElement(drug_el, "therapeutic_class").text = item["therapeutic_class"]
         etree.SubElement(drug_el, "description").text = item["description"]
+        if item.get("mechanism_of_action_id"):
+            etree.SubElement(drug_el, "mechanism_of_action_id").text = item["mechanism_of_action_id"]
 
         inds_el = etree.SubElement(drug_el, "indications")
         for ind in item["indications"]:
@@ -229,11 +241,26 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
                 etree.SubElement(fi_el, "food_interaction").text = fi
 
         dc_el = etree.SubElement(drug_el, "dublin_core")
-        etree.SubElement(dc_el, "dc_title").text = item["dublin_core"]["dc_title"]
-        etree.SubElement(dc_el, "dc_source").text = item["dublin_core"]["dc_source"]
-        etree.SubElement(dc_el, "dc_publisher").text = item["dublin_core"]["dc_publisher"]
-        etree.SubElement(dc_el, "dc_date").text = item["dublin_core"]["dc_date"]
-        etree.SubElement(dc_el, "dc_language").text = item["dublin_core"]["dc_language"]
+        dc_meta = item["dublin_core"]
+        etree.SubElement(dc_el, "dc_title").text = dc_meta["dc_title"]
+        if dc_meta.get("dc_creator"):
+            etree.SubElement(dc_el, "dc_creator").text = dc_meta["dc_creator"]
+        if dc_meta.get("dc_subject"):
+            etree.SubElement(dc_el, "dc_subject").text = dc_meta["dc_subject"]
+        if dc_meta.get("dc_description"):
+            etree.SubElement(dc_el, "dc_description").text = dc_meta["dc_description"]
+        etree.SubElement(dc_el, "dc_source").text = dc_meta["dc_source"]
+        etree.SubElement(dc_el, "dc_publisher").text = dc_meta["dc_publisher"]
+        etree.SubElement(dc_el, "dc_date").text = dc_meta["dc_date"]
+        if dc_meta.get("dc_type"):
+            etree.SubElement(dc_el, "dc_type").text = dc_meta["dc_type"]
+        if dc_meta.get("dc_format"):
+            etree.SubElement(dc_el, "dc_format").text = dc_meta["dc_format"]
+        if dc_meta.get("dc_identifier"):
+            etree.SubElement(dc_el, "dc_identifier").text = dc_meta["dc_identifier"]
+        etree.SubElement(dc_el, "dc_language").text = dc_meta["dc_language"]
+        if dc_meta.get("dc_rights"):
+            etree.SubElement(dc_el, "dc_rights").text = dc_meta["dc_rights"]
 
         fp = item.get("farmaplus_profile")
         if fp:
@@ -241,33 +268,39 @@ def export_to_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
             etree.SubElement(fp_el, "drug_category").text = str(fp["drug_category"])
             etree.SubElement(fp_el, "dosage_form").text = str(fp["dosage_form"])
             etree.SubElement(fp_el, "packaging").text = str(fp["packaging"])
-            etree.SubElement(fp_el, "het_price_idr").text = str(fp["het_price_idr"])
+            if fp.get("het_price_idr") is not None:
+                etree.SubElement(fp_el, "het_price_idr").text = str(int(fp["het_price_idr"]))
             etree.SubElement(fp_el, "requires_prescription").text = (
                 "true" if fp["requires_prescription"] else "false"
             )
 
         ext = item.get("external_links")
-        if ext:
+        if ext and any(ext.values()):
             ext_el = etree.SubElement(drug_el, "external_links")
-            etree.SubElement(ext_el, "dbpedia_uri").text = str(ext["dbpedia_uri"])
-            etree.SubElement(ext_el, "drugbank_id").text = str(ext["drugbank_id"])
-            etree.SubElement(ext_el, "drugbank_url").text = str(ext["drugbank_url"])
-            etree.SubElement(ext_el, "atc_code").text = str(ext["atc_code"])
-            etree.SubElement(ext_el, "cas_number").text = str(ext["cas_number"])
-            if ext.get("unii"):
-                etree.SubElement(ext_el, "unii").text = str(ext["unii"])
-            if ext.get("rxcui"):
-                etree.SubElement(ext_el, "rxcui").text = str(ext["rxcui"])
-            etree.SubElement(ext_el, "bioavailability").text = str(ext["bioavailability"])
-            etree.SubElement(ext_el, "elimination_half_life").text = str(ext["elimination_half_life"])
+            for ext_key in (
+                "dbpedia_uri",
+                "drugbank_id",
+                "drugbank_url",
+                "atc_code",
+                "cas_number",
+                "unii",
+                "rxcui",
+                "bioavailability",
+                "elimination_half_life",
+            ):
+                val = ext.get(ext_key)
+                if val is not None and str(val).strip():
+                    etree.SubElement(ext_el, ext_key).text = str(val).strip()
 
-            atc_parents = drugbank_atc_parent_levels(str(ext["atc_code"]))
-            if len(atc_parents) == 4:
-                atc_list_el = etree.SubElement(drug_el, "atc_codes")
-                atc_el = etree.SubElement(atc_list_el, "atc_code", code=str(ext["atc_code"]))
-                for parent in atc_parents:
-                    lvl_el = etree.SubElement(atc_el, "level", code=parent["code"])
-                    lvl_el.text = parent["label"]
+            atc_code_val = str(ext.get("atc_code") or "").strip().upper()
+            if is_valid_atc_code(atc_code_val):
+                atc_parents = drugbank_atc_parent_levels(atc_code_val)
+                if len(atc_parents) == 4:
+                    atc_list_el = etree.SubElement(drug_el, "atc_codes")
+                    atc_el = etree.SubElement(atc_list_el, "atc_code", code=atc_code_val)
+                    for parent in atc_parents:
+                        lvl_el = etree.SubElement(atc_el, "level", code=parent["code"])
+                        lvl_el.text = parent["label"]
 
         pc = item.get("pharmacologic_classes")
         if pc and any(pc.get(k) for k in ("epc", "moa", "pe", "cs")):
@@ -420,12 +453,16 @@ def export_to_drugbank_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
         attrib={"exported-on": export_date},
     )
 
+    exported_db_count = 0
     for item in drugs:
         ext = item.get("external_links") or {}
         fp = item.get("farmaplus_profile") or {}
         pc = item.get("pharmacologic_classes") or {}
         dc = item["dublin_core"]
-        dbid = ext.get("drugbank_id", "DB00000")
+        dbid = str(ext.get("drugbank_id") or "").strip()
+        if not DRUGBANK_ID_RE.match(dbid):
+            continue
+        exported_db_count += 1
         date_val = dc["dc_date"]
 
         drug_node = db_el(root, "drug", type="small molecule", created=date_val, updated=date_val)
@@ -451,7 +488,7 @@ def export_to_drugbank_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
         db_el(drug_node, "synthesis-reference", dc["dc_source"])
         db_el(drug_node, "indication", "; ".join(item["indications"]))
         db_el(drug_node, "pharmacodynamics", item["therapeutic_class"])
-        moa_text = "; ".join(pc.get("moa", [])) or item["description"]
+        moa_text = item.get("mechanism_of_action_id") or "; ".join(pc.get("moa", [])) or item["description"]
         db_el(drug_node, "mechanism-of-action", moa_text)
         db_el(
             drug_node,
@@ -521,12 +558,13 @@ def export_to_drugbank_xml(drugs: list[dict[str, Any]], xml_path: Path) -> None:
         )
 
         atc_codes_el = db_el(drug_node, "atc-codes")
-        atc_code = ext.get("atc_code", "")
-        atc_parents = drugbank_atc_parent_levels(atc_code)
-        if len(atc_parents) == 4:
-            ac_el = db_el(atc_codes_el, "atc-code", code=atc_code)
-            for parent in atc_parents:
-                db_el(ac_el, "level", parent["label"], code=parent["code"])
+        atc_code = str(ext.get("atc_code") or "").strip().upper()
+        if is_valid_atc_code(atc_code):
+            atc_parents = drugbank_atc_parent_levels(atc_code)
+            if len(atc_parents) == 4:
+                ac_el = db_el(atc_codes_el, "atc-code", code=atc_code)
+                for parent in atc_parents:
+                    db_el(ac_el, "level", parent["label"], code=parent["code"])
 
         db_el(drug_node, "ahfs-codes")
         db_el(drug_node, "pdb-entries")
@@ -604,10 +642,23 @@ def main() -> int:
         validate_xml_with_xsd(DRUGBANK_XML_PATH, DRUGBANK_XSD_PATH)
         drugbank_status = f"{DRUGBANK_XSD_PATH} (Valid)"
 
+    from collections import Counter
+
+    src_counts = Counter(d.get("catalog_source", "IONI-ID") for d in drugs)
+    moa_cnt = sum(1 for d in drugs if d.get("mechanism_of_action_id"))
+    atc_cnt = sum(1 for d in drugs if (d.get("external_links") or {}).get("atc_code"))
+    db_cnt = sum(
+        1
+        for d in drugs
+        if DRUGBANK_ID_RE.match(str((d.get("external_links") or {}).get("drugbank_id") or ""))
+    )
+
     print(f"VALIDASI SUKSES: {len(drugs)} obat divalidasi.")
-    print(f"  - CSV          : {CSV_PATH}")
-    print(f"  - XML Katalog  : {XML_PATH} -> {XSD_PATH} (Valid)")
-    print(f"  - XML DrugBank : {DRUGBANK_XML_PATH} -> {drugbank_status}")
+    print(f"  - Sumber Katalog : {dict(src_counts)}")
+    print(f"  - Cakupan Field  : MoA-ID={moa_cnt}/{len(drugs)}, ATC={atc_cnt}/{len(drugs)}, DrugBankID={db_cnt}/{len(drugs)}")
+    print(f"  - CSV            : {CSV_PATH}")
+    print(f"  - XML Katalog    : {XML_PATH} -> {XSD_PATH} (Valid)")
+    print(f"  - XML DrugBank   : {DRUGBANK_XML_PATH} ({db_cnt} obat ber-DrugBank ID) -> {drugbank_status}")
     return 0
 
 

@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { AlertTriangle, MessageSquare, Send, ShieldCheck, X } from "lucide-react";
+import {
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { sendChatMessage } from "../services/api";
 import type { ReferencedDrug } from "../types/drug";
 
@@ -16,7 +25,19 @@ interface ChatMessageItem {
   referencedDrugs?: ReferencedDrug[];
   recommendedDrugs?: ReferencedDrug[];
   avoidedDrugs?: ReferencedDrug[];
+  sourceIris?: string[];
+  retrievalMode?: string;
+  guardStatus?: string;
+  modelUsed?: string;
+  sparqlQueryUsed?: string;
 }
+
+const QUICK_PROMPTS = [
+  "Saya demam tapi rutin minum Captopril, obat apa yang aman?",
+  "Obat batuk berdahak tanpa resep untuk dewasa?",
+  "Apa efek samping ibuprofen yang sering terjadi pada lansia?",
+  "Daftar obat hipertensi dengan harga HET di bawah Rp 10.000",
+];
 
 export function ChatDrawer({
   isOpen,
@@ -25,18 +46,22 @@ export function ChatDrawer({
 }: ChatDrawerProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [expandedTraceIds, setExpandedTraceIds] = useState<Record<string, boolean>>({});
   const [messages, setMessages] = useState<ChatMessageItem[]>([
     {
       id: "welcome",
       role: "assistant",
       content:
-        "Silakan tanyakan saran obat sesuai keluhan (sertakan obat rutin jika ada untuk cek interaksi otomatis), efek samping pada kelompok usia tertentu, atau perbandingan obat.",
+        "Selamat datang di Asisten Obat MediFinder (GraphRAG + NL2SPARQL Guarded). Tanyakan rekomendasi obat sesuai gejala (sertakan obat rutin untuk cek interaksi otomatis), efek samping demografis, atau filter harga HET.",
     },
   ]);
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = input.trim();
+  const toggleTrace = (id: string) => {
+    setExpandedTraceIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const submitQuestion = async (rawQuestion: string) => {
+    const trimmed = rawQuestion.trim();
     if (!trimmed || loading) return;
 
     const history = messages
@@ -63,6 +88,11 @@ export function ChatDrawer({
         referencedDrugs: response.data.referenced_drugs,
         recommendedDrugs: response.data.recommended_drugs,
         avoidedDrugs: response.data.avoided_drugs,
+        sourceIris: response.data.source_iris,
+        retrievalMode: response.data.retrieval_mode,
+        guardStatus: response.data.guard_status,
+        modelUsed: response.data.model_used,
+        sparqlQueryUsed: response.sparql_query_used,
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -78,6 +108,11 @@ export function ChatDrawer({
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSend = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitQuestion(input);
   };
 
   if (!isOpen) {
@@ -123,8 +158,32 @@ export function ChatDrawer({
       </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto bg-[#FAFAFA] p-4">
+        {messages.length <= 1 && (
+          <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-3">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+              Contoh Pertanyaan Cepat
+            </p>
+            <div className="flex flex-col gap-1.5">
+              {QUICK_PROMPTS.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void submitQuestion(prompt)}
+                  className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1.5 text-left text-xs text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] disabled:opacity-50"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {messages.map((msg) => {
           const isUser = msg.role === "user";
+          const hasTrace = Boolean(
+            msg.sparqlQueryUsed || (msg.sourceIris && msg.sourceIris.length > 0)
+          );
+          const isTraceOpen = Boolean(expandedTraceIds[msg.id]);
 
           return (
             <div
@@ -218,6 +277,88 @@ export function ChatDrawer({
                     </div>
                   </div>
                 )}
+
+              {!isUser && hasTrace && (
+                <div className="mt-3 border-t border-[#E2E8F0] pt-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleTrace(msg.id)}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] hover:text-[#0F766E]"
+                  >
+                    <Code2 className="h-3.5 w-3.5" />
+                    Lihat Sumber IRI, Guard & Query SPARQL
+                    {isTraceOpen ? (
+                      <ChevronUp className="h-3 w-3" />
+                    ) : (
+                      <ChevronDown className="h-3 w-3" />
+                    )}
+                  </button>
+                  {isTraceOpen && (
+                    <div className="mt-2 space-y-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 text-[11px]">
+                      <div className="flex flex-wrap gap-1.5">
+                        {msg.retrievalMode && (
+                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#0F172A]">
+                            mode: {msg.retrievalMode}
+                          </span>
+                        )}
+                        {msg.guardStatus && (
+                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#0F766E]">
+                            guard: {msg.guardStatus}
+                          </span>
+                        )}
+                        {msg.modelUsed && (
+                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#475569]">
+                            model: {msg.modelUsed}
+                          </span>
+                        )}
+                      </div>
+                      {msg.sourceIris && msg.sourceIris.length > 0 && (
+                        <div>
+                          <p className="font-semibold text-[#475569]">
+                            Sumber IRI (ditempelkan oleh kode, bukan LLM):
+                          </p>
+                          <ul className="mt-1 space-y-0.5 font-mono text-[10px] text-[#0F766E]">
+                            {msg.sourceIris.slice(0, 8).map((iri) => {
+                              const slug = iri.split("/").pop() || iri;
+                              const isDrugIri =
+                                iri.includes("/resource/obat/") &&
+                                !slug.startsWith("zat_") &&
+                                !slug.startsWith("kelas_") &&
+                                !slug.startsWith("penyakit_");
+                              return (
+                                <li key={iri} className="truncate">
+                                  {isDrugIri ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        onSelectDrug(slug);
+                                        onToggle();
+                                      }}
+                                      className="hover:underline"
+                                    >
+                                      {iri}
+                                    </button>
+                                  ) : (
+                                    <span>{iri}</span>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
+                      {msg.sparqlQueryUsed && (
+                        <div>
+                          <p className="font-semibold text-[#475569]">Query SPARQL 1.1:</p>
+                          <pre className="mt-1 max-h-36 overflow-auto rounded border border-[#E2E8F0] bg-[#FFFFFF] p-2 font-mono text-[10px] text-[#0F172A]">
+                            {msg.sparqlQueryUsed}
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           );
         })}

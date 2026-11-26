@@ -29,6 +29,9 @@ class ReferencedDrugSchema(BaseModel):
 class ChatResponseData(BaseModel):
     answer: str
     intent_detected: str = "drug_info"
+    retrieval_mode: str = "hybrid_graphrag"
+    guard_status: str = "deterministic_template"
+    source_iris: list[str] = Field(default_factory=list)
     referenced_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
     recommended_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
     avoided_drugs: list[ReferencedDrugSchema] = Field(default_factory=list)
@@ -69,6 +72,9 @@ async def chat_with_graphrag(payload: ChatRequest) -> ChatAPIResponse:
         data=ChatResponseData(
             answer=result.answer,
             intent_detected=getattr(result, "intent_detected", "drug_info"),
+            retrieval_mode=getattr(result, "retrieval_mode", "hybrid_graphrag"),
+            guard_status=getattr(result, "guard_status", "deterministic_template"),
+            source_iris=list(getattr(result, "source_iris", []) or []),
             referenced_drugs=_to_schema(result.referenced_drugs),
             recommended_drugs=_to_schema(getattr(result, "recommended_drugs", [])),
             avoided_drugs=_to_schema(getattr(result, "avoided_drugs", [])),
