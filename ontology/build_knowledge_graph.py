@@ -586,25 +586,60 @@ def build_graph(
         g.add((drug_uri, OBAT.golonganObat, Literal("Obat Keras (FDA Rx)" if req_rx else "Obat Bebas (FDA OTC)")))
 
         lbl = sub.get("fda_label") or {}
-        desc_text = (
-            lbl.get("indications_and_usage")
-            or lbl.get("mechanism_of_action")
-            or (f"Zat aktif FDA ({', '.join(sub.get('pharmacologic_classes', {}).get('epc', [])[:2])})" if sub.get("pharmacologic_classes", {}).get("epc") else f"Monograf obat OpenFDA untuk {sub['substance_name']}.")
-        )
+        epc_list = (sub.get("pharmacologic_classes") or {}).get("epc") or []
+        ind_list = sub.get("indications") or []
+        route_str = ", ".join((sub.get("routes") or [])[:2])
+        if lbl.get("indications_and_usage"):
+            desc_text = lbl["indications_and_usage"]
+        elif lbl.get("mechanism_of_action"):
+            desc_text = lbl["mechanism_of_action"]
+        elif lbl.get("clinical_pharmacology"):
+            desc_text = lbl["clinical_pharmacology"]
+        else:
+            parts: list[str] = [f"Monograf zat aktif OpenFDA untuk {sub['substance_name']}"]
+            if epc_list:
+                parts.append(f"golongan {', '.join(epc_list[:2])}")
+            if route_str:
+                parts.append(f"rute pemberian {route_str}")
+            if ind_list:
+                parts.append(f"tercatat digunakan untuk {', '.join(ind_list[:3])}")
+            desc_text = "; ".join(parts) + "."
         g.add((drug_uri, SCHEMA.description, Literal(desc_text, lang="en")))
 
         if lbl.get("dosage_and_administration"):
             g.add((drug_uri, OBAT.dosisDewasa, Literal(lbl["dosage_and_administration"])))
-        if sub.get("routes"):
-            g.add((drug_uri, OBAT.rutePemberian, Literal(", ".join(sub["routes"][:2]))))
+        if lbl.get("pediatric_use"):
+            g.add((drug_uri, OBAT.dosisAnak, Literal(lbl["pediatric_use"])))
+        if lbl.get("max_daily_dose"):
+            g.add((drug_uri, OBAT.dosisMaksimalHarian, Literal(lbl["max_daily_dose"])))
+        if route_str:
+            g.add((drug_uri, OBAT.rutePemberian, Literal(route_str)))
         for b in (sub.get("brand_names") or [])[:5]:
             g.add((drug_uri, OBAT.namaDagang, Literal(b)))
         if sub.get("rxcui"):
             g.add((drug_uri, OBAT.kodeRxCUI, Literal(str(sub["rxcui"][0]))))
             g.add((zat_uri, OBAT.kodeRxCUI, Literal(str(sub["rxcui"][0]))))
+        if sub.get("cas_number"):
+            g.add((drug_uri, OBAT.nomorCAS, Literal(str(sub["cas_number"]))))
+            g.add((zat_uri, OBAT.nomorCAS, Literal(str(sub["cas_number"]))))
+        if sub.get("drugbank_id"):
+            db_id = str(sub["drugbank_id"])
+            db_url = str(sub.get("drugbank_url") or f"https://go.drugbank.com/drugs/{db_id}")
+            g.add((drug_uri, OBAT.drugbankId, Literal(db_id)))
+            g.add((zat_uri, OBAT.drugbankId, Literal(db_id)))
+            g.add((drug_uri, RDFS.seeAlso, URIRef(db_url)))
+            g.add((zat_uri, RDFS.seeAlso, URIRef(db_url)))
+        if sub.get("dbpedia_uri"):
+            deferred_same_as.append((zat_uri, URIRef(sub["dbpedia_uri"])))
+            deferred_same_as.append((drug_uri, URIRef(sub["dbpedia_uri"])))
+        bioavail = sub.get("bioavailability") or lbl.get("bioavailability")
+        if bioavail:
+            g.add((drug_uri, OBAT.bioavailabilitas, Literal(str(bioavail))))
+        half_life = sub.get("elimination_half_life") or lbl.get("elimination_half_life")
+        if half_life:
+            g.add((drug_uri, OBAT.waktuParuhEliminasi, Literal(str(half_life))))
 
         # Kelas terapi dari EPC utama
-        epc_list = (sub.get("pharmacologic_classes") or {}).get("epc") or []
         if epc_list:
             tclass_name = epc_list[0]
             tclass_uri = DATA[f"kelas_{slugify(tclass_name)}"]
@@ -617,13 +652,20 @@ def build_graph(
 
         _add_pharm_classes(g, sub.get("pharmacologic_classes"), zat_uri, drug_uri)
 
-        # ATC dari NIH RxClass
+        # ATC dari NIH RxClass / Wikidata
+        seen_atc_codes: set[str] = set()
         for ac in (sub.get("atc_classes") or [])[:2]:
             c_val = ac.get("code", "")
-            if c_val:
+            if c_val and c_val not in seen_atc_codes:
+                seen_atc_codes.add(c_val)
                 g.add((drug_uri, OBAT.kodeATC, Literal(c_val)))
                 g.add((zat_uri, OBAT.kodeATC, Literal(c_val)))
                 _add_atc_hierarchy(g, c_val, zat_uri, drug_uri)
+        if not seen_atc_codes and sub.get("atc_code"):
+            c_val = str(sub["atc_code"])
+            g.add((drug_uri, OBAT.kodeATC, Literal(c_val)))
+            g.add((zat_uri, OBAT.kodeATC, Literal(c_val)))
+            _add_atc_hierarchy(g, c_val, zat_uri, drug_uri)
 
         # Indikasi dari FAERS / Label
         for ind in (sub.get("indications") or [])[:5]:
