@@ -245,8 +245,10 @@ def build_nl2sparql_prompt(question: str, semantic_layer_text: str) -> str:
 
 
 def strip_sparql_fences(raw_text: str) -> str:
-    """Membersihkan markdown code fence (```sparql ... ```) dari output LLM."""
-    text = raw_text.strip()
+    """Membersihkan <think>, markdown code fence, dan teks pengantar sebelum PREFIX/SELECT."""
+    import re
+
+    text = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL | re.IGNORECASE).strip()
     if text.startswith("```"):
         lines = text.splitlines()
         if lines and lines[0].startswith("```"):
@@ -254,6 +256,10 @@ def strip_sparql_fences(raw_text: str) -> str:
         if lines and lines[-1].strip().startswith("```"):
             lines = lines[:-1]
         text = "\n".join(lines).strip()
+    # Jika ada narasi pengantar sebelum PREFIX/SELECT, potong mulai dari PREFIX/SELECT pertama
+    m = re.search(r"(?im)^\s*(PREFIX|SELECT|ASK|CONSTRUCT|DESCRIBE|DELETE|INSERT)\b", text)
+    if m and m.start() > 0:
+        text = text[m.start():].strip()
     return text
 
 

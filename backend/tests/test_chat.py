@@ -421,6 +421,12 @@ def test_detect_signals_does_not_misclassify_ibuprofen_as_female_or_tapi_as_enti
     sig_ht = detect_query_signals("AKU DARAH TINGGI")
     assert sig_ht["entities"] == ["hipertensi"]
 
+    from app.services.nl2sparql_guard import strip_sparql_fences
+
+    raw_with_prose = "<think>ok</think>\nBerikut query-nya:\n```sparql\nPREFIX schema: <https://schema.org/>\nSELECT ?o WHERE { ?o a schema:Drug } LIMIT 5\n```"
+    stripped = strip_sparql_fences(raw_with_prose)
+    assert stripped.startswith("PREFIX schema:")
+
 
 @pytest.mark.anyio
 async def test_graphrag_falls_back_gracefully_when_router_quota_exhausted() -> None:

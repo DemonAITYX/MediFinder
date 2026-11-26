@@ -472,6 +472,7 @@ class GraphRAGService:
     def _clean_llm_output(text: str) -> str:
         """Membersihkan blok <think>...</think> dari model reasoning seperti DeepSeek-R1."""
         cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+        cleaned = re.sub(r"<think>.*$", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
         return cleaned.strip()
 
     def _format_subgraph_context(
@@ -644,14 +645,21 @@ class GraphRAGService:
         last_model = models[-1]
         for model_name in models:
             try:
-                completion = await llm.chat.completions.create(
-                    model=model_name,
-                    messages=messages,  # type: ignore[arg-type]
-                    temperature=0.2,
-                    max_tokens=900,
-                )
+                kwargs: dict[str, Any] = {
+                    "model": model_name,
+                    "messages": messages,
+                    "temperature": 0.2,
+                    "max_tokens": 1500,
+                }
+                if "deepseek" in model_name.lower():
+                    kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+                completion = await llm.chat.completions.create(**kwargs)
                 content = completion.choices[0].message.content or ""
-                return self._clean_llm_output(content), model_name
+                cleaned = self._clean_llm_output(content)
+                if not cleaned:
+                    # Jika model menaruh teks setelah tag reasoning atau kosong, coba fallback/error agar tidak mengirim jawaban kosong
+                    raise RuntimeError("Respons LLM kosong setelah pembersihan reasoning.")
+                return cleaned, model_name
             except (
                 RateLimitError,
                 APITimeoutError,
