@@ -3,14 +3,27 @@ import {
   Activity,
   AlertTriangle,
   ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  Database,
   ExternalLink,
   FileText,
   GitFork,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { getDrugDetail, getDrugJsonLd } from "../services/api";
-import type { DrugDetail, SchemaOrgDrugJsonLd } from "../types/drug";
+import {
+  getDrugDetail,
+  getDrugJsonLd,
+  getDrugRdfUrl,
+  getDrugReasoning,
+  getDrugXmlUrl,
+} from "../services/api";
+import type {
+  DrugDetail,
+  DrugReasoningSummary,
+  SchemaOrgDrugJsonLd,
+} from "../types/drug";
 
 interface DrugDetailPageProps {
   drugId: string;
@@ -45,11 +58,16 @@ export function DrugDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<DetailTab>("overview");
   const [demoFilter, setDemoFilter] = useState<string>("all");
+  const [semanticOpen, setSemanticOpen] = useState(false);
+  const [reasoning, setReasoning] = useState<DrugReasoningSummary | null>(null);
+  const [reasoningLoading, setReasoningLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setActiveTab("overview");
     setDemoFilter("all");
+    setSemanticOpen(false);
+    setReasoning(null);
 
     const loadDrug = async () => {
       setLoading(true);
@@ -99,6 +117,61 @@ export function DrugDetailPage({
       if (node) node.remove();
     };
   }, [jsonLd]);
+
+  // Pertemuan 4: Injeksi dinamis <link rel="schema.DC"> & <meta name="DC.*"> ke <head>
+  useEffect(() => {
+    const cleanup = () => {
+      document
+        .querySelectorAll('[data-medifinder-dc="true"]')
+        .forEach((el) => el.remove());
+    };
+    cleanup();
+    if (!detail) return cleanup;
+
+    const dcLink = document.createElement("link");
+    dcLink.rel = "schema.DC";
+    dcLink.href = "http://purl.org/dc/elements/1.1/";
+    dcLink.setAttribute("data-medifinder-dc", "true");
+    document.head.appendChild(dcLink);
+
+    const dc = detail.dublin_core;
+    const metaPairs: Array<[string, string | null | undefined]> = [
+      ["DC.title", dc?.title || `Monograf Obat ${detail.name}`],
+      ["DC.creator", dc?.creator || "Tim Kurasi MediFinder"],
+      ["DC.subject", dc?.subject || detail.therapeutic_class],
+      ["DC.description", dc?.description || detail.description],
+      ["DC.publisher", dc?.publisher || "MediFinder Semantic Health Data"],
+      ["DC.date", dc?.date],
+      ["DC.type", dc?.type || "Dataset"],
+      ["DC.format", dc?.format || "application/ld+json"],
+      ["DC.identifier", dc?.identifier || detail.uri],
+      ["DC.source", dc?.source || detail.catalog_source],
+      ["DC.language", dc?.language || "id"],
+      ["DC.rights", dc?.rights],
+    ];
+    for (const [name, content] of metaPairs) {
+      if (!content) continue;
+      const meta = document.createElement("meta");
+      meta.name = name;
+      meta.content = content;
+      meta.setAttribute("data-medifinder-dc", "true");
+      document.head.appendChild(meta);
+    }
+
+    return cleanup;
+  }, [detail]);
+
+  const handleToggleSemanticPanel = () => {
+    const nextOpen = !semanticOpen;
+    setSemanticOpen(nextOpen);
+    if (nextOpen && !reasoning && !reasoningLoading) {
+      setReasoningLoading(true);
+      getDrugReasoning(drugId)
+        .then((res) => setReasoning(res.data))
+        .catch(() => setReasoning(null))
+        .finally(() => setReasoningLoading(false));
+    }
+  };
 
   if (loading) {
     return (
@@ -259,6 +332,16 @@ export function DrugDetailPage({
                 <p className="text-sm leading-relaxed text-[#475569]">
                   {detail.description || "Deskripsi klinis belum tersedia."}
                 </p>
+                {detail.mechanism_of_action_id && (
+                  <div className="mt-4 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
+                      Mekanisme Kerja (Bahasa Indonesia)
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#0F172A]">
+                      {detail.mechanism_of_action_id}
+                    </p>
+                  </div>
+                )}
                 <div className="mt-4 border-t border-[#E2E8F0] pt-4">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#475569]">
                     Komposisi Zat Aktif
@@ -292,7 +375,7 @@ export function DrugDetailPage({
                           Dosis Dewasa
                         </th>
                         <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.adult || "-"}
+                          {detail.dosage.adult || "Tidak tercantum pada label FDA (rujuk monograf klinis)"}
                         </td>
                       </tr>
                       <tr>
@@ -300,7 +383,7 @@ export function DrugDetailPage({
                           Dosis Anak
                         </th>
                         <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.child || "-"}
+                          {detail.dosage.child || "Tidak tercantum pada label FDA"}
                         </td>
                       </tr>
                       <tr>
@@ -308,7 +391,7 @@ export function DrugDetailPage({
                           Dosis Maksimal Harian
                         </th>
                         <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.max_daily || "-"}
+                          {detail.dosage.max_daily || "Tidak tercantum pada label FDA"}
                         </td>
                       </tr>
                       <tr>
@@ -316,7 +399,7 @@ export function DrugDetailPage({
                           Rute Pemberian
                         </th>
                         <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.route || "-"}
+                          {detail.dosage.route || "Tidak tercatat"}
                         </td>
                       </tr>
                     </tbody>
@@ -800,13 +883,13 @@ export function DrugDetailPage({
               <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
                 <dt className="font-semibold text-[#475569]">Bioavailabilitas</dt>
                 <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.external_links?.bioavailability || "-"}
+                  {detail.external_links?.bioavailability || "Tidak tercantum"}
                 </dd>
               </div>
               <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
                 <dt className="font-semibold text-[#475569]">Waktu Paruh</dt>
                 <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.external_links?.elimination_half_life || "-"}
+                  {detail.external_links?.elimination_half_life || "Tidak tercantum"}
                 </dd>
               </div>
               <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
@@ -840,6 +923,118 @@ export function DrugDetailPage({
                 </a>
               )}
             </div>
+          </section>
+
+          {/* Panel Interoperabilitas Standar Semantik (P2, P3, P4, P7, P11, P12) */}
+          <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5">
+            <button
+              type="button"
+              onClick={handleToggleSemanticPanel}
+              className="flex w-full items-center justify-between text-left"
+            >
+              <span className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+                <Database className="h-4 w-4 text-[#0F766E]" />
+                Standar Semantik & Inferensi OWL 2 RL
+              </span>
+              {semanticOpen ? (
+                <ChevronUp className="h-4 w-4 text-[#475569]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 text-[#475569]" />
+              )}
+            </button>
+            <p className="mt-1 text-xs text-[#475569]">
+              Ekspor DrugBank XML, JSON-LD, RDF (Turtle/RDF-XML/N-Triples), Dublin Core & jejak reasoning.
+            </p>
+
+            {semanticOpen && (
+              <div className="mt-4 space-y-4 border-t border-[#E2E8F0] pt-3 text-xs">
+                <div>
+                  <p className="mb-2 font-semibold text-[#475569]">
+                    Ekspor Multi-Format (XML / JSON-LD / SPARQL CONSTRUCT RDF)
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { label: "XML DrugBank", href: getDrugXmlUrl(detail.id) },
+                      { label: "JSON-LD", href: `/api/drugs/${encodeURIComponent(detail.id)}/jsonld` },
+                      { label: "Turtle (.ttl)", href: getDrugRdfUrl(detail.id, "turtle") },
+                      { label: "RDF/XML", href: getDrugRdfUrl(detail.id, "xml") },
+                      { label: "N-Triples (.nt)", href: getDrugRdfUrl(detail.id, "nt") },
+                    ].map((exp) => (
+                      <a
+                        key={exp.label}
+                        href={exp.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                        {exp.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-1.5 font-semibold text-[#475569]">
+                    Jejak Inferensi OWL 2 RL (Asserted vs Inferred)
+                  </p>
+                  {reasoningLoading ? (
+                    <p className="text-[#475569]">Memuat jejak inferensi...</p>
+                  ) : reasoning ? (
+                    <div className="space-y-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3">
+                      <div>
+                        <span className="font-semibold text-[#0F172A]">Grup Terapi SKOS (skos:broader+): </span>
+                        <span className="text-[#475569]">
+                          {reasoning.inferred_relations.skos_top_groups_property_path?.join(", ") || "-"}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#0F172A]">Invers (obat:diobatiOleh): </span>
+                        <span className="text-[#475569]">
+                          {reasoning.inferred_relations.inverse_diobatiOleh_indications?.slice(0, 6).join(", ") || "-"}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#0F172A]">Simetris (berinteraksiDengan): </span>
+                        <span className="text-[#475569]">
+                          {reasoning.inferred_relations.symmetric_berinteraksiDengan_targets?.slice(0, 6).join(", ") || "-"}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#0F172A]">Transitif (memilikiEfekSamaDengan): </span>
+                        <span className="text-[#475569]">
+                          {reasoning.inferred_relations.transitive_memilikiEfekSamaDengan?.slice(0, 5).join(", ") || "-"}
+                        </span>
+                      </div>
+                      <div className="border-t border-[#E2E8F0] pt-2">
+                        <p className="font-semibold text-[#0F766E]">Aksioma Aktif:</p>
+                        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] text-[#475569]">
+                          {reasoning.axioms_applied.map((ax) => (
+                            <li key={ax}>{ax}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[#475569]">Data jejak inferensi belum tersedia.</p>
+                  )}
+                </div>
+
+                {detail.dublin_core && (
+                  <div className="border-t border-[#E2E8F0] pt-2">
+                    <p className="mb-1 font-semibold text-[#475569]">Metadata Dublin Core (DCMES)</p>
+                    <p className="font-mono text-[11px] text-[#475569]">
+                      ID: {detail.dublin_core.identifier || detail.uri}
+                    </p>
+                    {detail.dublin_core.rights && (
+                      <p className="mt-0.5 text-[11px] text-[#475569]">
+                        Lisensi: {detail.dublin_core.rights}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           {[

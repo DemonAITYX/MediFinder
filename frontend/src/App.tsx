@@ -125,7 +125,7 @@ export function App() {
                 MediFinder
               </h1>
               <p className="text-xs text-[#475569]">
-                Portal Pengetahuan Obat Semantik & Farmakovigilans
+                DrugBank Indonesia &bull; Portal Pengetahuan Obat Semantik & Farmakovigilans
               </p>
             </div>
           </button>

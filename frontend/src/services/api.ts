@@ -1,11 +1,14 @@
 import type {
   ChatResponseData,
   DrugDetail,
+  DrugReasoningSummary,
   DrugSearchItem,
+  InteractionAskData,
   InteractionCheckResponseData,
   ReactionDrugHit,
   SchemaOrgDrugJsonLd,
   SparqlAPIResponse,
+  TherapeuticGroupItem,
 } from "../types/drug";
 
 const API_BASE = "/api";
@@ -41,6 +44,7 @@ export async function searchDrugs(params: {
   source?: string;
   atcPrefix?: string;
   pharmClass?: string;
+  therapeuticGroup?: string;
   sortBy?: string;
   limit?: number;
   offset?: number;
@@ -53,12 +57,51 @@ export async function searchDrugs(params: {
   if (params.source?.trim()) searchParams.set("source", params.source.trim());
   if (params.atcPrefix?.trim()) searchParams.set("atc_prefix", params.atcPrefix.trim());
   if (params.pharmClass?.trim()) searchParams.set("pharm_class", params.pharmClass.trim());
+  if (params.therapeuticGroup?.trim()) searchParams.set("therapeutic_group", params.therapeuticGroup.trim());
   if (params.sortBy?.trim()) searchParams.set("sort_by", params.sortBy.trim());
   if (params.limit) searchParams.set("limit", String(params.limit));
   if (params.offset) searchParams.set("offset", String(params.offset));
   const qs = searchParams.toString();
   const url = `${API_BASE}/drugs/search${qs ? `?${qs}` : ""}`;
   return requestJson<SparqlAPIResponse<DrugSearchItem[]>>(url);
+}
+
+export async function getTaxonomyGroups(
+  source?: string
+): Promise<SparqlAPIResponse<TherapeuticGroupItem[]>> {
+  const qs = source ? `?source=${encodeURIComponent(source)}` : "";
+  return requestJson<SparqlAPIResponse<TherapeuticGroupItem[]>>(
+    `${API_BASE}/taxonomy/groups${qs}`
+  );
+}
+
+export async function askDrugInteraction(
+  drugA: string,
+  drugB: string
+): Promise<SparqlAPIResponse<InteractionAskData>> {
+  const sp = new URLSearchParams({ drug_a: drugA, drug_b: drugB });
+  return requestJson<SparqlAPIResponse<InteractionAskData>>(
+    `${API_BASE}/interactions/ask?${sp.toString()}`
+  );
+}
+
+export async function getDrugReasoning(
+  drugId: string
+): Promise<SparqlAPIResponse<DrugReasoningSummary>> {
+  return requestJson<SparqlAPIResponse<DrugReasoningSummary>>(
+    `${API_BASE}/drugs/${encodeURIComponent(drugId)}/reasoning`
+  );
+}
+
+export function getDrugRdfUrl(
+  drugId: string,
+  format: "turtle" | "jsonld" | "xml" | "nt"
+): string {
+  return `${API_BASE}/drugs/${encodeURIComponent(drugId)}/rdf?format=${format}`;
+}
+
+export function getDrugXmlUrl(drugId: string): string {
+  return `${API_BASE}/drugs/${encodeURIComponent(drugId)}/xml`;
 }
 
 export async function searchByReaction(params: {
