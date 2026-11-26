@@ -516,7 +516,7 @@ async def run_ingest(args: argparse.Namespace) -> int:
         return 1
 
     contributor_slug = slugify(args.contributor)
-    out_path = args.output or (CONTRIBUTIONS_DIR / f"{contributor_slug}_{part_tag}.jsonl")
+    out_path = (args.output or (CONTRIBUTIONS_DIR / f"{contributor_slug}_{part_tag}.jsonl")).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     shard_idx, shard_total = parse_shard(args.shard)
