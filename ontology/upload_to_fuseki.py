@@ -26,7 +26,7 @@ def upload_turtle_to_fuseki(ttl_path: Path) -> None:
     auth = httpx.BasicAuth(user, password) if user and password else None
     headers = {"Content-Type": "text/turtle; charset=utf-8"}
 
-    with httpx.Client(timeout=180.0, auth=auth) as client:
+    with httpx.Client(timeout=600.0, auth=auth) as client:
         response = client.put(endpoint, content=data_bytes, headers=headers)
         response.raise_for_status()
 
