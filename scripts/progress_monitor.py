@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 import time
 from datetime import datetime
@@ -45,11 +46,29 @@ def get_baseline_count() -> int:
     return int(_BASELINE_CACHE["count"])
 
 
-def summarize_contributions(target_per_file: int) -> dict[str, Any]:
+KNOWN_FILE_TARGETS: dict[str, int] = {
+    "yopal_extra_part10.jsonl": 56,
+    "yopal_extra_part11.jsonl": 100,
+    "yopal_extra_part04.jsonl": 54,
+    "yopal_extra_part14.jsonl": 38,
+}
+
+
+def extract_dynamic_targets(log_lines: list[str]) -> dict[str, int]:
+    targets = dict(KNOWN_FILE_TARGETS)
+    for ln in log_lines:
+        m = re.search(r"Progres:\s*\+?\d+/(\d+)\s+obat tersimpan ke\s+(\S+\.jsonl)", ln)
+        if m:
+            targets[m.group(2)] = int(m.group(1))
+    return targets
+
+
+def summarize_contributions(target_per_file: int, dynamic_targets: dict[str, int] | None = None) -> dict[str, Any]:
     files = sorted(CONTRIB_DIR.glob("*.jsonl")) if CONTRIB_DIR.exists() else []
     items: list[dict[str, Any]] = []
     total_added = 0
     latest_all: list[dict[str, Any]] = []
+    target_map = dynamic_targets or KNOWN_FILE_TARGETS
 
     for fp in files:
         lines = [ln for ln in fp.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -73,18 +92,27 @@ def summarize_contributions(target_per_file: int) -> dict[str, Any]:
                 continue
 
         latest_all.extend(tail_records[-5:])
-        pct = min(100.0, round((count / target_per_file) * 100.0, 1)) if target_per_file > 0 else 0.0
+        file_target = max(count, target_map.get(fp.name, target_per_file))
+        pct = min(100.0, round((count / file_target) * 100.0, 1)) if file_target > 0 else 0.0
         owner_tag = ""
         stem = fp.stem.lower()
-        if stem.startswith("yopal_part0") and stem[-2:] in ("04", "05", "06"):
+        if stem == "yopal_extra_faers":
+            owner_tag = "Gelombang 2: FAERS"
+        elif stem == "yopal_extra_combo_rx":
+            owner_tag = "Gelombang 3: Kombinasi Rx"
+        elif stem.startswith("yopal_extra_part"):
+            owner_tag = "Gelombang 1: Ekspansi Sisa"
+        elif stem.startswith("yopal_part0") and stem[-2:] in ("04", "05", "06"):
             owner_tag = "Ambil Alih @vshndrr"
         elif stem.startswith("yopal_part") and stem[-2:] in ("10", "11"):
             owner_tag = "Tugas Utama @yopalll"
+        elif stem.startswith("bayu_"):
+            owner_tag = "@byuubub"
         items.append(
             {
                 "name": fp.name,
                 "count": count,
-                "target": target_per_file,
+                "target": file_target,
                 "percent": pct,
                 "updated_at": datetime.fromtimestamp(st.st_mtime).strftime("%H:%M:%S"),
                 "idle_seconds": round(max(0.0, time.time() - st.st_mtime), 1),
@@ -113,7 +141,7 @@ def read_latest_log(log_file: Path | None, log_dir: Path | None) -> dict[str, An
                 txt = p.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            if "ingest_fda_partition.py" in txt or "yopal_part" in txt or "OpenFDA Manifest" in txt:
+            if "ingest_fda_partition.py" in txt or "ingest_extra_sources.py" in txt or "yopal_" in txt or "OpenFDA Manifest" in txt:
                 candidates.append((p, txt))
                 break
         if candidates:
@@ -324,9 +352,11 @@ def build_status_payload(
     log_file: Path | None,
     log_dir: Path | None,
 ) -> dict[str, Any]:
-    summary = summarize_contributions(target_per_file)
+    log_info = read_latest_log(log_file, log_dir)
+    dyn_targets = extract_dynamic_targets(log_info.get("tail") or [])
+    summary = summarize_contributions(target_per_file, dynamic_targets=dyn_targets)
     model, base_url = read_env_model()
-    effective_goal = max(total_goal, len(summary["files"]) * target_per_file)
+    effective_goal = max(total_goal, sum(int(f["target"]) for f in summary["files"]))
     return {
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "baseline_count": get_baseline_count(),
@@ -336,7 +366,7 @@ def build_status_payload(
         "env_base_url": base_url,
         "files": summary["files"],
         "latest_drugs": summary["latest_drugs"],
-        "log": read_latest_log(log_file, log_dir),
+        "log": log_info,
     }
 
 
