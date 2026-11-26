@@ -6,7 +6,7 @@ services:
     environment:
       - ADMIN_PASSWORD=${FUSEKI_PASSWORD:-admin}
       - FUSEKI_DATASET_1=${FUSEKI_DATASET:-obat}
-      - JVM_ARGS=-Xmx1g
+      - JVM_ARGS=${FUSEKI_JVM_ARGS:--Xmx1g}
     volumes:
       - ./fuseki-data:/fuseki
     ports:
