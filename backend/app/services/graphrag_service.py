@@ -253,7 +253,7 @@ WHERE {{
       OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
       {filter_clause}
     }}
-    ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, 1) DESC(COALESCE(?safetyScore, 0)) ?label
+    ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, IF(STR(?catalogSource) = "FDA-SPL-ID", 1, 2)) DESC(COALESCE(?safetyScore, 0)) ?label
     LIMIT 12
   }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
@@ -946,11 +946,52 @@ class GraphRAGService:
             f"Pertanyaan Pengguna: {question}"
         )
 
-        raw_answer, model_used = await self._call_gemini_with_fallback(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            history=history,
-        )
+        raw_answer: str
+        model_used: str
+        try:
+            raw_answer, model_used = await self._call_gemini_with_fallback(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                history=history,
+            )
+        except RuntimeError as exc:
+            err_msg = str(exc)
+            if any(k in err_msg.lower() for k in ("kuota", "saldo", "429", "rate limit", "insufficient")):
+                drug_names = ", ".join(d.name for d in referenced_drugs[:8])
+                fallback_parts = [
+                    f"Ditemukan data relevan pada graf pengetahuan MediFinder untuk: {drug_names}."
+                ]
+                if recommended_drugs:
+                    fallback_parts.append(
+                        "Opsi kandidat: "
+                        + ", ".join(
+                            f"{d.name} ({'Wajib Resep' if d.requires_prescription else 'Bebas/Bebas Terbatas'})"
+                            for d in recommended_drugs[:4]
+                        )
+                        + "."
+                    )
+                if avoided_drugs:
+                    fallback_parts.append(
+                        "Peringatan interaksi (hindari kombinasi): "
+                        + "; ".join(f"{d.name} ({d.reason})" for d in avoided_drugs[:4])
+                        + "."
+                    )
+                fallback_parts.append(
+                    "Ringkasan naratif LLM tidak dapat dibuat karena kuota API key router sedang habis; data klinis & sumber IRI di atas diambil langsung secara deterministik dari Knowledge Graph."
+                )
+                return GraphRAGResult(
+                    answer="\n\n".join(fallback_parts) + f"\n\n{MEDICAL_DISCLAIMER}",
+                    referenced_drugs=referenced_drugs,
+                    sparql_query_used=sparql_query,
+                    model_used="none (quota_fallback)",
+                    intent_detected=intent,
+                    recommended_drugs=recommended_drugs,
+                    avoided_drugs=avoided_drugs,
+                    source_iris=source_iris,
+                    retrieval_mode="hybrid_graphrag_quota_fallback",
+                    guard_status=guard_status,
+                )
+            raise
 
         if MEDICAL_DISCLAIMER not in raw_answer:
             raw_answer = f"{raw_answer}\n\n{MEDICAL_DISCLAIMER}"

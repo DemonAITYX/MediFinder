@@ -417,3 +417,45 @@ def test_detect_signals_does_not_misclassify_ibuprofen_as_female_or_tapi_as_enti
     assert "tapi" not in sig_rec["entities"]
     assert "demam" in sig_rec["entities"]
     assert "captopril" in sig_rec["entities"]
+
+
+@pytest.mark.anyio
+async def test_graphrag_falls_back_gracefully_when_router_quota_exhausted() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/semaglutide",
+            "label": "Semaglutide",
+            "indications": "Diabetes Melitus Tipe 2",
+            "requiresPrescription": "true",
+        }
+    ]
+    mock_sparql = MagicMock()
+    mock_sparql.select = AsyncMock(return_value=mock_rows)
+
+    dummy_request = httpx.Request("POST", "https://example.com")
+    dummy_response = httpx.Response(429, request=dummy_request)
+    quota_err = RateLimitError(
+        message="Kuota API key sudah habis.",
+        response=dummy_response,
+        body=None,
+    )
+    mock_create = AsyncMock(side_effect=quota_err)
+    mock_llm = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=mock_create))
+    )
+
+    service = GraphRAGService(
+        settings=Settings(
+            _env_file=None,
+            llm_base_url="http://host.docker.internal:4000/v1",
+            llm_api_key="exhausted-key",
+            llm_model="deepseek-v4.1-flash",
+        ),
+        client_sparql=mock_sparql,
+    )
+    with patch.object(service, "_create_llm_client", return_value=mock_llm):
+        result = await service.answer_question("Apa kegunaan Semaglutide?")
+
+    assert result.retrieval_mode == "hybrid_graphrag_quota_fallback"
+    assert result.referenced_drugs[0].id == "semaglutide"
+    assert MEDICAL_DISCLAIMER in result.answer
