@@ -8,7 +8,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-import owlrl
+try:
+    import owlrl
+except ImportError:  # pragma: no cover - fallback when only fast mode is used
+    owlrl = None  # type: ignore[assignment]
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DC, OWL, RDF, RDFS, SKOS, XSD
 
@@ -456,6 +459,7 @@ def build_graph(
             ind_uri = DATA[f"penyakit_{slugify(ind)}"]
             g.add((ind_uri, RDF.type, OBAT.Penyakit))
             g.add((ind_uri, RDF.type, SKOS.Concept))
+            g.add((ind_uri, SKOS.inScheme, DATA.SkemaTaksonomiMediFinder))
             g.add((ind_uri, RDFS.label, Literal(ind, lang="id")))
             g.add((ind_uri, SKOS.prefLabel, Literal(ind, lang="id")))
             g.add((drug_uri, OBAT.mengobatiPenyakit, ind_uri))
@@ -626,6 +630,7 @@ def build_graph(
             ind_uri = DATA[f"penyakit_{slugify(ind)}"]
             g.add((ind_uri, RDF.type, OBAT.Penyakit))
             g.add((ind_uri, RDF.type, SKOS.Concept))
+            g.add((ind_uri, SKOS.inScheme, DATA.SkemaTaksonomiMediFinder))
             g.add((ind_uri, RDFS.label, Literal(ind, lang="en")))
             g.add((ind_uri, SKOS.prefLabel, Literal(ind, lang="en")))
             g.add((drug_uri, OBAT.mengobatiPenyakit, ind_uri))
@@ -724,6 +729,8 @@ def run_reasoning(graph: Graph, mode: str = "fast") -> Graph:
     - mode='fast' : materialisasi deterministik ekuivalen OWL 2 RL (skala ratusan-ribuan obat tanpa OOM).
     """
     if mode == "owlrl":
+        if owlrl is None:
+            raise RuntimeError("Library 'owlrl' belum terpasang. Jalankan 'pip install owlrl' untuk mode owlrl.")
         owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(graph)
         invalid_triples = [
             t
@@ -737,12 +744,17 @@ def run_reasoning(graph: Graph, mode: str = "fast") -> Graph:
             graph.remove(t)
         return graph
 
-    # Fast deterministic OWL 2 RL closure (superclass, inverseOf, symmetric, propertyChain)
+    # Fast deterministic OWL 2 RL closure (superclass, inverseOf, equivalentProperty, symmetric, transitive, propertyChain)
     to_add: list[tuple[Any, Any, Any]] = []
     # 1. Superclass closure
     subclass_map = {
         OBAT.Obat: SCHEMA.Drug,
         OBAT.ZatAktif: SCHEMA.Substance,
+        OBAT.Penyakit: SKOS.Concept,
+        OBAT.EfekSamping: SKOS.Concept,
+        OBAT.KelasTerapi: SKOS.Concept,
+        OBAT.KodeATC: SKOS.Concept,
+        OBAT.KelasFarmakologi: SKOS.Concept,
         OBAT.KelasEPC: OBAT.KelasFarmakologi,
         OBAT.MekanismeKerja: OBAT.KelasFarmakologi,
         OBAT.EfekFisiologis: OBAT.KelasFarmakologi,
@@ -752,20 +764,62 @@ def run_reasoning(graph: Graph, mode: str = "fast") -> Graph:
     for sub_cls, sup_cls in subclass_map.items():
         for s in graph.subjects(RDF.type, sub_cls):
             to_add.append((s, RDF.type, sup_cls))
+            if sup_cls == OBAT.KelasFarmakologi:
+                to_add.append((s, RDF.type, SKOS.Concept))
 
-    # 2. InverseOf: mengobatiPenyakit <-> diobatiOleh & skos:broader <-> skos:narrower
+    # 2. InverseOf & EquivalentProperty:
+    #    mengobatiPenyakit <-> diobatiOleh, mengobatiPenyakit <-> memilikiIndikasi,
+    #    skos:broader <-> skos:narrower, skos:topConceptOf <-> skos:hasTopConcept
     for s, o in graph.subject_objects(OBAT.mengobatiPenyakit):
         to_add.append((o, OBAT.diobatiOleh, s))
         to_add.append((s, OBAT.memilikiIndikasi, o))
+    for s, o in graph.subject_objects(OBAT.diobatiOleh):
+        to_add.append((o, OBAT.mengobatiPenyakit, s))
+        to_add.append((o, OBAT.memilikiIndikasi, s))
+    for s, o in graph.subject_objects(OBAT.memilikiIndikasi):
+        to_add.append((s, OBAT.mengobatiPenyakit, o))
+        to_add.append((o, OBAT.diobatiOleh, s))
     for s, o in graph.subject_objects(SKOS.broader):
         to_add.append((o, SKOS.narrower, s))
+    for s, o in graph.subject_objects(SKOS.narrower):
+        to_add.append((o, SKOS.broader, s))
+    for s, o in graph.subject_objects(SKOS.topConceptOf):
+        to_add.append((o, SKOS.hasTopConcept, s))
+    for s, o in graph.subject_objects(SKOS.hasTopConcept):
+        to_add.append((o, SKOS.topConceptOf, s))
 
     # 3. SymmetricProperty: berinteraksiDengan (hanya antar ZatAktif)
     for s, o in graph.subject_objects(OBAT.berinteraksiDengan):
         if s != o:
             to_add.append((o, OBAT.berinteraksiDengan, s))
 
-    # 4. PropertyChainAxiom: Obat -> KomposisiZat -> ZatAktif => mengandungZatAktif
+    # 4. Symmetric + TransitiveProperty: memilikiEfekSamaDengan (tanpa self-loop)
+    equiv_adj: dict[URIRef, set[URIRef]] = {}
+    for s, o in graph.subject_objects(OBAT.memilikiEfekSamaDengan):
+        if isinstance(s, URIRef) and isinstance(o, URIRef) and s != o:
+            equiv_adj.setdefault(s, set()).add(o)
+            equiv_adj.setdefault(o, set()).add(s)
+    visited_equiv: set[URIRef] = set()
+    for node in list(equiv_adj.keys()):
+        if node in visited_equiv:
+            continue
+        comp: list[URIRef] = []
+        stack = [node]
+        visited_equiv.add(node)
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for nxt in equiv_adj.get(cur, ()):
+                if nxt not in visited_equiv:
+                    visited_equiv.add(nxt)
+                    stack.append(nxt)
+        if len(comp) > 1:
+            for a in comp:
+                for b in comp:
+                    if a != b:
+                        to_add.append((a, OBAT.memilikiEfekSamaDengan, b))
+
+    # 5. PropertyChainAxiom: Obat -> KomposisiZat -> ZatAktif => mengandungZatAktif
     for obat_u, komp_u in graph.subject_objects(OBAT.memilikiKomposisi):
         for zat_u in graph.objects(komp_u, OBAT.merujukZatAktif):
             to_add.append((obat_u, OBAT.mengandungZatAktif, zat_u))
@@ -776,6 +830,17 @@ def run_reasoning(graph: Graph, mode: str = "fast") -> Graph:
 
     for triple in to_add:
         graph.add(triple)
+
+    # Pastikan tidak ada generalized RDF triple atau self-loop yang melanggar Fuseki
+    invalid_triples = [
+        t
+        for t in graph
+        if not isinstance(t[0], (URIRef, BNode))
+        or not isinstance(t[1], URIRef)
+        or (t[1] == OBAT.memilikiEfekSamaDengan and t[0] == t[2])
+    ]
+    for t in invalid_triples:
+        graph.remove(t)
     return graph
 
 
