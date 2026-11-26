@@ -12,6 +12,7 @@ from app.schemas.drug import (
     DetailedInteractionItem,
     DosageInfo,
     DrugDetail,
+    DrugReasoningSummary,
     DrugSearchItem,
     DublinCoreMetadata,
     ExternalLinkedData,
@@ -20,16 +21,20 @@ from app.schemas.drug import (
     FarmaplusProfile,
     FdaLabelMonograph,
     HealthData,
+    InteractionAskData,
     InteractionCheckFinding,
     InteractionCheckRequest,
     PaginationMeta,
     PharmacologicClasses,
     PolypharmacyRiskItem,
+    QualityAnalyticsData,
     ReactionDrugHit,
     RelatedDrugItem,
     RelatedDrugs,
     SparqlAPIResponse,
+    TherapeuticGroupItem,
 )
+from app.services.nl2sparql_guard import resolve_project_file
 from app.services.sparql_client import (
     FusekiConnectionError,
     FusekiQueryError,
@@ -43,8 +48,11 @@ PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:    <http://www.w3.org/2002/07/owl#>
 PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
 PREFIX dc:     <http://purl.org/dc/elements/1.1/>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
 PREFIX schema: <https://schema.org/>
 PREFIX obat:   <http://medifinder.org/ontology/obat#>
+PREFIX data:   <http://medifinder.org/resource/obat/>
 """
 
 SEVERITY_RANK = {
@@ -160,6 +168,10 @@ async def search_drugs(
     pharm_class: str | None = Query(
         default=None, description="Filter kelas farmakologi FDA (EPC / MoA / PE / CS)"
     ),
+    therapeutic_group: str | None = Query(
+        default=None,
+        description="Filter grup terapi SKOS Top Concept menggunakan Property Path skos:broader* (mis. kelas_top_antibiotik)",
+    ),
     sort_by: str = Query(
         default="source_then_name",
         description="Urutan hasil: source_then_name | name | safety_score | faers_reports",
@@ -167,8 +179,19 @@ async def search_drugs(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> SparqlAPIResponse:
-    """Mencari obat dengan subquery berpaginasi (anti Cartesian truncation) & urutan Skor Keamanan Empiris."""
+    """Mencari obat dengan subquery berpaginasi (anti Cartesian truncation), SKOS Property Path, & urutan Skor Keamanan Empiris."""
     filters: list[str] = []
+    extra_patterns: list[str] = []
+
+    if therapeutic_group:
+        safe_grp = _escape_sparql_literal(therapeutic_group)
+        if safe_grp.startswith("http://") or safe_grp.startswith("https://"):
+            grp_iri = f"<{safe_grp}>"
+        else:
+            grp_iri = f"<http://medifinder.org/resource/obat/{safe_grp}>"
+        extra_patterns.append(
+            f"?obat obat:termasukKelasTerapi/skos:broader* {grp_iri} ."
+        )
 
     if q:
         safe_q = _escape_sparql_literal(q)
@@ -203,8 +226,8 @@ async def search_drugs(
 
     if source:
         safe_src = _escape_sparql_literal(source)
-        filters.append(
-            f'FILTER(BOUND(?catalogSource) && LCASE(STR(?catalogSource)) = LCASE("{safe_src}"))'
+        extra_patterns.append(
+            f'?obat obat:sumberKatalog ?catalogSource .\n      FILTER(LCASE(STR(?catalogSource)) = LCASE("{safe_src}"))'
         )
 
     if atc_prefix:
@@ -219,7 +242,34 @@ async def search_drugs(
             f'FILTER(BOUND(?pharmLabel) && CONTAINS(LCASE(STR(?pharmLabel)), LCASE("{safe_pc}")))'
         )
 
-    filter_block = "\n    ".join(filters)
+    early_pattern_block = "\n      ".join(extra_patterns)
+    filter_block = "\n      ".join(filters)
+
+    # Hanya sertakan OPTIONAL penyaring yang benar-benar diperlukan pada subquery agar bebas ledakan Cartesian di Jena ARQ
+    inner_optionals: list[str] = []
+    if not source:
+        inner_optionals.append("OPTIONAL { ?obat obat:sumberKatalog ?catalogSource . }")
+    if q:
+        inner_optionals.append("OPTIONAL { ?obat obat:namaDagang ?brandName . }")
+    if active_ingredient:
+        inner_optionals.append(
+            "OPTIONAL { ?obat obat:mengandungZatAktif ?ingredient . OPTIONAL { ?ingredient rdfs:label ?ingredientLabel . } }"
+        )
+    if q or indication:
+        inner_optionals.append(
+            "OPTIONAL { ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode . OPTIONAL { ?indNode rdfs:label ?indicationLabel . } OPTIONAL { ?indNode skos:altLabel ?indicationAltLabel . } }"
+        )
+    if category:
+        inner_optionals.append("OPTIONAL { ?obat obat:golonganObat ?drugCategory . }")
+    if q or atc_prefix:
+        inner_optionals.append("OPTIONAL { ?obat obat:kodeATC ?atcCode . }")
+    if q:
+        inner_optionals.append("OPTIONAL { ?obat obat:kodeUNII ?unii . }")
+    if q or pharm_class:
+        inner_optionals.append(
+            "OPTIONAL { ?obat obat:tergolongFarmakologi ?pharmNode . OPTIONAL { ?pharmNode rdfs:label ?pharmLabel . } }"
+        )
+    inner_opt_block = "\n      ".join(inner_optionals)
 
     if sort_by == "safety_score":
         order_clause = "ORDER BY DESC(COALESCE(?safetyScore, 0)) ?label"
@@ -247,26 +297,10 @@ WHERE {{
     WHERE {{
       ?obat a schema:Drug ;
             rdfs:label ?label .
-      OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
-      OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
-      OPTIONAL {{
-        ?obat obat:mengandungZatAktif ?ingredient .
-        OPTIONAL {{ ?ingredient rdfs:label ?ingredientLabel . }}
-      }}
-      OPTIONAL {{
-        ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
-        OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
-        OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
-      }}
-      OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
-      OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
-      OPTIONAL {{ ?obat obat:kodeUNII ?unii . }}
+      {early_pattern_block}
+      {inner_opt_block}
       OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
       OPTIONAL {{ ?obat obat:jumlahLaporanFAERS ?faersReports . }}
-      OPTIONAL {{
-        ?obat obat:tergolongFarmakologi ?pharmNode .
-        OPTIONAL {{ ?pharmNode rdfs:label ?pharmLabel . }}
-      }}
       {filter_block}
     }}
     {order_clause}
@@ -317,24 +351,8 @@ SELECT (COUNT(DISTINCT ?obat) AS ?total)
 WHERE {{
   ?obat a schema:Drug ;
         rdfs:label ?label .
-  OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
-  OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
-  OPTIONAL {{
-    ?obat obat:mengandungZatAktif ?ingredient .
-    OPTIONAL {{ ?ingredient rdfs:label ?ingredientLabel . }}
-  }}
-  OPTIONAL {{
-    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
-    OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
-    OPTIONAL {{ ?indNode skos:altLabel ?indicationAltLabel . }}
-  }}
-  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
-  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
-  OPTIONAL {{ ?obat obat:kodeUNII ?unii . }}
-  OPTIONAL {{
-    ?obat obat:tergolongFarmakologi ?pharmNode .
-    OPTIONAL {{ ?pharmNode rdfs:label ?pharmLabel . }}
-  }}
+  {early_pattern_block}
+  {inner_opt_block}
   {filter_block}
 }}
 """
@@ -640,6 +658,202 @@ WHERE {{
     )
 
 
+@router.get("/taxonomy/groups", response_model=SparqlAPIResponse)
+async def get_therapeutic_groups(
+    source: str | None = Query(default="IONI-ID", description="Filter sumber katalog (IONI-ID | OpenFDA | ALL)"),
+) -> SparqlAPIResponse:
+    """Mengambil 12 grup terapi SKOS Top Concept beserta jumlah obat via SPARQL 1.1 Property Path skos:broader* & GROUP BY."""
+    src_filter = ""
+    if source and source.upper() != "ALL":
+        safe_src = _escape_sparql_literal(source)
+        src_filter = f'?obat obat:sumberKatalog ?catSrc . FILTER(LCASE(STR(?catSrc)) = LCASE("{safe_src}"))'
+
+    query = f"""{SPARQL_PREFIXES}
+SELECT ?group ?groupLabel (COUNT(DISTINCT ?obat) AS ?drugCount)
+WHERE {{
+  ?group skos:topConceptOf data:SkemaTaksonomiMediFinder ;
+         skos:prefLabel ?groupLabel .
+  OPTIONAL {{
+    ?obat a schema:Drug ;
+          obat:termasukKelasTerapi/skos:broader* ?group .
+    {src_filter}
+  }}
+}}
+GROUP BY ?group ?groupLabel
+ORDER BY DESC(?drugCount) ?groupLabel
+"""
+    try:
+        rows = await sparql_client.select(query)
+    except FusekiConnectionError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except FusekiQueryError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    groups = [
+        TherapeuticGroupItem(
+            id=_extract_id(r.get("group", "")),
+            uri=r.get("group", ""),
+            label=r.get("groupLabel", _extract_id(r.get("group", ""))),
+            drug_count=_parse_int(r.get("drugCount")) or 0,
+        )
+        for r in rows
+        if r.get("group")
+    ]
+    return SparqlAPIResponse(
+        status="success",
+        data=[g.model_dump() for g in groups],
+        sparql_query_used=query,
+    )
+
+
+@router.get("/interactions/ask", response_model=SparqlAPIResponse)
+async def ask_drug_interaction(
+    drug_a: str = Query(..., min_length=2, description="ID atau nama obat pertama"),
+    drug_b: str = Query(..., min_length=2, description="ID atau nama obat kedua"),
+) -> SparqlAPIResponse:
+    """Pengecekan cepat interaksi dua obat dengan SPARQL ASK (Pertemuan 9: Open World Assumption)."""
+    safe_a = _escape_sparql_literal(drug_a)
+    safe_b = _escape_sparql_literal(drug_b)
+
+    query = f"""{SPARQL_PREFIXES}
+ASK {{
+  ?obatA a schema:Drug ; rdfs:label ?labelA ; obat:mengandungZatAktif ?zatA .
+  FILTER(
+    LCASE(REPLACE(STR(?obatA), "^.*[/#]", "")) = LCASE("{safe_a}")
+    || CONTAINS(LCASE(STR(?labelA)), LCASE("{safe_a}"))
+  )
+  ?obatB a schema:Drug ; rdfs:label ?labelB ; obat:mengandungZatAktif ?zatB .
+  FILTER(
+    LCASE(REPLACE(STR(?obatB), "^.*[/#]", "")) = LCASE("{safe_b}")
+    || CONTAINS(LCASE(STR(?labelB)), LCASE("{safe_b}"))
+  )
+  FILTER(?zatA != ?zatB)
+  {{
+    ?zatA obat:berinteraksiDengan ?zatB .
+  }}
+  UNION
+  {{
+    ?inter a obat:InteraksiObat ;
+           obat:melibatkanZat ?zatA ;
+           obat:melibatkanZat ?zatB .
+  }}
+}}
+"""
+    try:
+        has_inter = await sparql_client.ask(query)
+    except FusekiConnectionError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except FusekiQueryError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    note = (
+        "Ditemukan catatan interaksi obat pada Knowledge Graph (IONI BPOM / OpenFDA SPL). Gunakan tab Cek Interaksi untuk melihat tingkat keparahan dan mekanismenya."
+        if has_inter
+        else "Berdasarkan Open World Assumption (OWA), hasil ASK=false berarti interaksi antara kedua obat belum tercatat di Knowledge Graph saat ini, bukan jaminan klinis bebas interaksi."
+    )
+    data = InteractionAskData(
+        drug_a=drug_a,
+        drug_b=drug_b,
+        has_recorded_interaction=has_inter,
+        open_world_note=note,
+    )
+    return SparqlAPIResponse(
+        status="success",
+        data=data.model_dump(),
+        sparql_query_used=query,
+    )
+
+
+@router.get("/analytics/quality", response_model=SparqlAPIResponse)
+async def get_quality_analytics() -> SparqlAPIResponse:
+    """Audit kelengkapan Knowledge Graph menggunakan FILTER NOT EXISTS, GROUP BY, dan COUNT(DISTINCT) (Pertemuan 10)."""
+    summary_query = f"""{SPARQL_PREFIXES}
+SELECT
+  (COUNT(DISTINCT ?allDrug) AS ?totalDrugs)
+  (COUNT(DISTINCT ?ioniDrug) AS ?ioniCount)
+  (COUNT(DISTINCT ?fdaDrug) AS ?openfdaCount)
+  (COUNT(DISTINCT ?noAtc) AS ?missingAtc)
+  (COUNT(DISTINCT ?noDose) AS ?missingDosage)
+  (COUNT(DISTINCT ?noMoaId) AS ?missingMoaIdIoni)
+  (COUNT(DISTINCT ?noInter) AS ?missingInter)
+WHERE {{
+  {{ ?allDrug a schema:Drug . }}
+  UNION
+  {{ ?ioniDrug a schema:Drug ; obat:sumberKatalog "IONI-ID" . }}
+  UNION
+  {{ ?fdaDrug a schema:Drug ; obat:sumberKatalog "OpenFDA" . }}
+  UNION
+  {{
+    ?noAtc a schema:Drug .
+    FILTER NOT EXISTS {{ ?noAtc obat:kodeATC ?c . }}
+  }}
+  UNION
+  {{
+    ?noDose a schema:Drug .
+    FILTER NOT EXISTS {{ ?noDose obat:dosisDewasa ?d . }}
+  }}
+  UNION
+  {{
+    ?noMoaId a schema:Drug ; obat:sumberKatalog "IONI-ID" .
+    FILTER NOT EXISTS {{ ?noMoaId obat:mekanismeKerjaID ?m . }}
+  }}
+  UNION
+  {{
+    ?noInter a schema:Drug ; obat:mengandungZatAktif ?z .
+    FILTER NOT EXISTS {{ ?z obat:berinteraksiDengan ?other . }}
+  }}
+}}
+"""
+    groups_query = f"""{SPARQL_PREFIXES}
+SELECT ?group ?groupLabel (COUNT(DISTINCT ?obat) AS ?drugCount)
+WHERE {{
+  ?group skos:topConceptOf data:SkemaTaksonomiMediFinder ;
+         skos:prefLabel ?groupLabel .
+  ?obat a schema:Drug ;
+        obat:sumberKatalog "IONI-ID" ;
+        obat:termasukKelasTerapi/skos:broader* ?group .
+}}
+GROUP BY ?group ?groupLabel
+HAVING (COUNT(DISTINCT ?obat) > 0)
+ORDER BY DESC(?drugCount) ?groupLabel
+"""
+    try:
+        sum_rows, grp_rows = await asyncio.gather(
+            sparql_client.select(summary_query),
+            sparql_client.select(groups_query),
+        )
+    except FusekiConnectionError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except FusekiQueryError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    srow = sum_rows[0] if sum_rows else {}
+    analytics = QualityAnalyticsData(
+        total_drugs=_parse_int(srow.get("totalDrugs")) or 0,
+        ioni_curated_count=_parse_int(srow.get("ioniCount")) or 0,
+        openfda_count=_parse_int(srow.get("openfdaCount")) or 0,
+        missing_atc_count=_parse_int(srow.get("missingAtc")) or 0,
+        missing_dosage_count=_parse_int(srow.get("missingDosage")) or 0,
+        missing_moa_id_ioni_count=_parse_int(srow.get("missingMoaIdIoni")) or 0,
+        missing_interactions_count=_parse_int(srow.get("missingInter")) or 0,
+        by_therapeutic_group=[
+            TherapeuticGroupItem(
+                id=_extract_id(r.get("group", "")),
+                uri=r.get("group", ""),
+                label=r.get("groupLabel", ""),
+                drug_count=_parse_int(r.get("drugCount")) or 0,
+            )
+            for r in grp_rows
+            if r.get("group")
+        ],
+    )
+    return SparqlAPIResponse(
+        status="success",
+        data=analytics.model_dump(),
+        sparql_query_used=summary_query,
+    )
+
+
 @router.get("/drugs/export/xml")
 async def export_drugs_xml(
     xpath: str | None = Query(
@@ -844,6 +1058,317 @@ ORDER BY ?ageGroup ?sexVal DESC(?reportCount)
     )
 
 
+@router.get("/drugs/{drug_id}/rdf")
+async def get_drug_rdf(
+    drug_id: str,
+    format: str = Query(
+        default="turtle",
+        description="Format serialisasi RDF: turtle | jsonld | xml | nt",
+    ),
+) -> Response:
+    """Mengekspor graf RDF satu obat via SPARQL CONSTRUCT dalam 4 format serialisasi (Pertemuan 7 & 11)."""
+    fmt_key = format.strip().lower()
+    format_map = {
+        "turtle": ("turtle", "text/turtle; charset=utf-8", "ttl"),
+        "ttl": ("turtle", "text/turtle; charset=utf-8", "ttl"),
+        "jsonld": ("json-ld", "application/ld+json; charset=utf-8", "jsonld"),
+        "json-ld": ("json-ld", "application/ld+json; charset=utf-8", "jsonld"),
+        "xml": ("xml", "application/rdf+xml; charset=utf-8", "rdf"),
+        "rdfxml": ("xml", "application/rdf+xml; charset=utf-8", "rdf"),
+        "nt": ("nt", "application/n-triples; charset=utf-8", "nt"),
+        "ntriples": ("nt", "application/n-triples; charset=utf-8", "nt"),
+    }
+    if fmt_key not in format_map:
+        raise HTTPException(
+            status_code=400,
+            detail="Format RDF tidak didukung. Pilih: turtle, jsonld, xml, atau nt.",
+        )
+
+    safe_id = _escape_sparql_literal(drug_id)
+    construct_query = f"""{SPARQL_PREFIXES}
+CONSTRUCT {{
+  ?obat a schema:Drug, obat:Obat ;
+        rdfs:label ?label ;
+        schema:description ?description ;
+        obat:sumberKatalog ?catalogSource ;
+        obat:mekanismeKerjaID ?moaId ;
+        obat:namaDagang ?brandName ;
+        obat:golonganObat ?drugCategory ;
+        obat:hargaHET ?hetPrice ;
+        obat:wajibResep ?requiresPrescription ;
+        obat:dosisDewasa ?adultDose ;
+        obat:dosisAnak ?childDose ;
+        obat:dosisMaksimalHarian ?maxDailyDose ;
+        obat:rutePemberian ?route ;
+        obat:kodeATC ?atcCode ;
+        obat:kodeUNII ?unii ;
+        obat:drugbankId ?drugbankId ;
+        obat:mengandungZatAktif ?ing ;
+        obat:mengobatiPenyakit ?indNode ;
+        obat:termasukKelasTerapi ?classNode ;
+        dc:title ?dcTitle ;
+        dc:source ?dcSource ;
+        dc:publisher ?dcPublisher ;
+        dc:creator ?dcCreator ;
+        dc:date ?dcDate ;
+        dc:language ?dcLanguage ;
+        dct:identifier ?dctId ;
+        prov:wasDerivedFrom ?provSrc ;
+        owl:sameAs ?dbpediaUri ;
+        rdfs:seeAlso ?seeAlsoUri .
+  ?ing a obat:ZatAktif ; rdfs:label ?ingLabel .
+  ?indNode a obat:Penyakit ; rdfs:label ?indLabel .
+  ?classNode a obat:KelasTerapi ; rdfs:label ?classLabel ; skos:broader ?broaderClass .
+}}
+WHERE {{
+  ?obat a schema:Drug ;
+        rdfs:label ?label .
+  FILTER(
+    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
+    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
+  )
+  OPTIONAL {{ ?obat schema:description ?description . }}
+  OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
+  OPTIONAL {{ ?obat obat:mekanismeKerjaID ?moaId . }}
+  OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:hargaHET ?hetPrice . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{ ?obat obat:dosisDewasa ?adultDose . }}
+  OPTIONAL {{ ?obat obat:dosisAnak ?childDose . }}
+  OPTIONAL {{ ?obat obat:dosisMaksimalHarian ?maxDailyDose . }}
+  OPTIONAL {{ ?obat obat:rutePemberian ?route . }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
+  OPTIONAL {{ ?obat obat:kodeUNII ?unii . }}
+  OPTIONAL {{ ?obat obat:drugbankId ?drugbankId . }}
+  OPTIONAL {{
+    ?obat obat:mengandungZatAktif ?ing .
+    OPTIONAL {{ ?ing rdfs:label ?ingLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat obat:mengobatiPenyakit ?indNode .
+    OPTIONAL {{ ?indNode rdfs:label ?indLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat obat:termasukKelasTerapi ?classNode .
+    OPTIONAL {{ ?classNode rdfs:label ?classLabel . }}
+    OPTIONAL {{ ?classNode skos:broader ?broaderClass . }}
+  }}
+  OPTIONAL {{ ?obat dc:title ?dcTitle . }}
+  OPTIONAL {{ ?obat dc:source ?dcSource . }}
+  OPTIONAL {{ ?obat dc:publisher ?dcPublisher . }}
+  OPTIONAL {{ ?obat dc:creator ?dcCreator . }}
+  OPTIONAL {{ ?obat dc:date ?dcDate . }}
+  OPTIONAL {{ ?obat dc:language ?dcLanguage . }}
+  OPTIONAL {{ ?obat dct:identifier ?dctId . }}
+  OPTIONAL {{ ?obat prov:wasDerivedFrom ?provSrc . }}
+  OPTIONAL {{ ?obat owl:sameAs ?dbpediaUri . }}
+  OPTIONAL {{ ?obat rdfs:seeAlso ?seeAlsoUri . }}
+}}
+"""
+    try:
+        graph = await sparql_client.construct(construct_query)
+    except FusekiConnectionError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except FusekiQueryError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    if len(graph) == 0:
+        raise HTTPException(status_code=404, detail=f"Graf RDF untuk obat '{drug_id}' tidak ditemukan.")
+
+    graph.bind("obat", "http://medifinder.org/ontology/obat#")
+    graph.bind("data", "http://medifinder.org/resource/obat/")
+    graph.bind("schema", "https://schema.org/")
+    graph.bind("skos", "http://www.w3.org/2004/02/skos/core#")
+    graph.bind("dc", "http://purl.org/dc/elements/1.1/")
+    graph.bind("dct", "http://purl.org/dc/terms/")
+    graph.bind("prov", "http://www.w3.org/ns/prov#")
+
+    rdflib_fmt, media_type, ext = format_map[fmt_key]
+    serialized = graph.serialize(format=rdflib_fmt)
+    content = serialized.encode("utf-8") if isinstance(serialized, str) else serialized
+    return Response(
+        content=content,
+        media_type=media_type,
+        headers={"Content-Disposition": f'inline; filename="{drug_id}.{ext}"'},
+    )
+
+
+@router.get("/drugs/{drug_id}/xml")
+async def get_single_drug_drugbank_xml(drug_id: str) -> Response:
+    """Mengekspor 1 obat dalam format XML terstandar DrugBank (drugbank.xsd) menggunakan XPath lxml (Pertemuan 2)."""
+    db_xml_path = resolve_project_file("data/processed/drugs_drugbank.xml")
+    if db_xml_path and db_xml_path.exists():
+        try:
+            tree = etree.parse(str(db_xml_path))
+            ns = {"db": "http://www.drugbank.ca"}
+            matches = tree.xpath(
+                "//db:drug[db:medifinder-id=$target or db:drugbank-id=$target or translate(db:name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
+                namespaces=ns,
+                target=drug_id,
+                low=drug_id.lower(),
+            )
+            if isinstance(matches, list) and matches:
+                xml_bytes = etree.tostring(
+                    matches[0],
+                    xml_declaration=True,
+                    encoding="UTF-8",
+                    pretty_print=True,
+                )
+                return Response(
+                    content=xml_bytes,
+                    media_type="application/xml; charset=utf-8",
+                    headers={"Content-Disposition": f'inline; filename="{drug_id}.xml"'},
+                )
+        except Exception:
+            pass
+
+    # Fallback: bangun XML DrugBank dari SPARQL Fuseki (mis. untuk obat OpenFDA Global)
+    detail_resp = await get_drug_detail(drug_id)
+    d = detail_resp.data
+    drug_el = etree.Element(
+        "drug",
+        nsmap={None: "http://www.drugbank.ca"},
+        type="small molecule",
+    )
+    etree.SubElement(drug_el, "drugbank-id", primary="true").text = (
+        d.get("external_links", {}).get("drugbank_id") or d["id"]
+    )
+    etree.SubElement(drug_el, "name").text = d["name"]
+    if d.get("description"):
+        etree.SubElement(drug_el, "description").text = d["description"]
+    if d.get("external_links", {}).get("cas_number"):
+        etree.SubElement(drug_el, "cas-number").text = d["external_links"]["cas_number"]
+    if d.get("external_links", {}).get("unii"):
+        etree.SubElement(drug_el, "unii").text = d["external_links"]["unii"]
+    if d.get("indications"):
+        etree.SubElement(drug_el, "indication").text = "; ".join(d["indications"])
+    moa = d.get("mechanism_of_action_id") or d.get("fda_label", {}).get("mechanism_of_action")
+    if moa:
+        etree.SubElement(drug_el, "mechanism-of-action").text = moa
+    if d.get("external_links", {}).get("elimination_half_life"):
+        etree.SubElement(drug_el, "half-life").text = d["external_links"]["elimination_half_life"]
+    xml_bytes = etree.tostring(
+        drug_el,
+        xml_declaration=True,
+        encoding="UTF-8",
+        pretty_print=True,
+    )
+    return Response(
+        content=xml_bytes,
+        media_type="application/xml; charset=utf-8",
+        headers={"Content-Disposition": f'inline; filename="{drug_id}.xml"'},
+    )
+
+
+@router.get("/drugs/{drug_id}/reasoning", response_model=SparqlAPIResponse)
+async def get_drug_reasoning_trace(drug_id: str) -> SparqlAPIResponse:
+    """Menampilkan jejak fakta Asserted vs hasil Inferensi OWL 2 RL untuk 1 obat (Pertemuan 12)."""
+    safe_id = _escape_sparql_literal(drug_id)
+    query = f"""{SPARQL_PREFIXES}
+SELECT DISTINCT
+  ?obat ?label ?tclassLabel ?topGroupLabel
+  ?indLabel ?symTargetLabel ?equivDrugLabel ?atcCode ?atcLabel
+WHERE {{
+  ?obat a schema:Drug ;
+        rdfs:label ?label .
+  FILTER(
+    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
+    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
+  )
+  OPTIONAL {{
+    ?obat obat:termasukKelasTerapi ?tc .
+    OPTIONAL {{ ?tc rdfs:label ?tclassLabel . }}
+    OPTIONAL {{
+      ?tc skos:broader+ ?topG .
+      ?topG skos:topConceptOf data:SkemaTaksonomiMediFinder ;
+            skos:prefLabel ?topGroupLabel .
+    }}
+  }}
+  OPTIONAL {{
+    ?ind obat:diobatiOleh ?obat ;
+         rdfs:label ?indLabel .
+  }}
+  OPTIONAL {{
+    ?obat obat:mengandungZatAktif ?zat .
+    ?zat obat:berinteraksiDengan ?symTarget .
+    FILTER(?symTarget != ?zat)
+    OPTIONAL {{ ?symTarget rdfs:label ?symTargetLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat obat:memilikiEfekSamaDengan ?eqDrug .
+    FILTER(?eqDrug != ?obat)
+    OPTIONAL {{ ?eqDrug rdfs:label ?equivDrugLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat obat:memilikiKelasATC ?leafAtc .
+    ?leafAtc skos:broader* ?atcNode .
+    ?atcNode obat:kodeATC ?atcCode ;
+             skos:prefLabel ?atcLabel .
+  }}
+}}
+LIMIT 120
+"""
+    try:
+        rows = await sparql_client.select(query)
+    except FusekiConnectionError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except FusekiQueryError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    if not rows:
+        raise HTTPException(status_code=404, detail=f"Obat '{drug_id}' tidak ditemukan.")
+
+    first = rows[0]
+    uri = first.get("obat", "")
+    tclasses: list[str] = []
+    top_groups: list[str] = []
+    inverse_indications: list[str] = []
+    symmetric_interactions: list[str] = []
+    transitive_equivalents: list[str] = []
+    atc_ancestors: list[str] = []
+
+    for r in rows:
+        _append_unique(tclasses, r.get("tclassLabel"))
+        _append_unique(top_groups, r.get("topGroupLabel"))
+        _append_unique(inverse_indications, r.get("indLabel"))
+        _append_unique(symmetric_interactions, r.get("symTargetLabel"))
+        _append_unique(transitive_equivalents, r.get("equivDrugLabel"))
+        if r.get("atcCode") and r.get("atcLabel"):
+            _append_unique(atc_ancestors, f"{r['atcCode']} ({r['atcLabel']})")
+
+    summary = DrugReasoningSummary(
+        drug_id=_extract_id(uri) or drug_id,
+        drug_uri=uri,
+        drug_name=first.get("label", drug_id),
+        asserted_facts={
+            "rdf_type_asserted": "obat:Obat",
+            "therapeutic_classes": tclasses,
+        },
+        inferred_relations={
+            "superclass_entailment": ["schema:Drug (via obat:Obat rdfs:subClassOf schema:Drug)"],
+            "skos_top_groups_property_path": top_groups,
+            "inverse_diobatiOleh_indications": inverse_indications,
+            "symmetric_berinteraksiDengan_targets": symmetric_interactions[:15],
+            "transitive_memilikiEfekSamaDengan": transitive_equivalents[:12],
+            "atc_skos_broader_ancestors": atc_ancestors,
+        },
+        axioms_applied=[
+            "rdfs:subClassOf (obat:Obat -> schema:Drug)",
+            "owl:inverseOf (obat:mengobatiPenyakit <-> obat:diobatiOleh)",
+            "owl:SymmetricProperty (obat:berinteraksiDengan)",
+            "owl:SymmetricProperty + owl:TransitiveProperty (obat:memilikiEfekSamaDengan)",
+            "owl:propertyChainAxiom (memilikiKomposisi o merujukZatAktif -> mengandungZatAktif)",
+            "SPARQL 1.1 Property Path (skos:broader* / skos:broader+)",
+        ],
+    )
+    return SparqlAPIResponse(
+        status="success",
+        data=summary.model_dump(),
+        sparql_query_used=query,
+    )
+
+
 @router.get("/drugs/{drug_id}", response_model=SparqlAPIResponse)
 async def get_drug_detail(drug_id: str) -> SparqlAPIResponse:
     """Mengambil DrugCard lengkap bergaya DrugBank: monograf, SPL, hierarki ATC, MoA/EPC, interaksi reified, FAERS & demografi."""
@@ -851,11 +1376,11 @@ async def get_drug_detail(drug_id: str) -> SparqlAPIResponse:
 
     core_query = f"""{SPARQL_PREFIXES}
 SELECT DISTINCT
-  ?obat ?label ?catalogSource ?brandName ?description
+  ?obat ?label ?catalogSource ?brandName ?description ?moaId
   ?ingredientLabel ?therapeuticClass
   ?adultDose ?childDose ?maxDailyDose ?route
   ?indicationLabel ?sideEffect ?secondarySideEffect ?foodInteraction
-  ?dcTitle ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription
+  ?dcTitle ?dcCreator ?dcSubject ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription ?dcType ?dcFormat ?dcIdentifier ?dcRights
   ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
   ?dbpediaUri ?drugbankId ?drugbankUrl ?atcCode ?casNumber ?unii ?rxcui
   ?bioavailability ?halfLife
@@ -875,6 +1400,7 @@ WHERE {{
   OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
   OPTIONAL {{ ?obat schema:description ?description . }}
+  OPTIONAL {{ ?obat obat:mekanismeKerjaID ?moaId . }}
   OPTIONAL {{
     ?obat obat:mengandungZatAktif ?ing .
     OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
@@ -911,11 +1437,16 @@ WHERE {{
   }}
   OPTIONAL {{ ?obat dc:title ?dcTitle . }}
   OPTIONAL {{ ?obat dc:creator ?dcCreator . }}
+  OPTIONAL {{ ?obat dc:subject ?dcSubject . }}
   OPTIONAL {{ ?obat dc:publisher ?dcPublisher . }}
   OPTIONAL {{ ?obat dc:source ?dcSource . }}
   OPTIONAL {{ ?obat dc:date ?dcDate . }}
   OPTIONAL {{ ?obat dc:language ?dcLanguage . }}
   OPTIONAL {{ ?obat dc:description ?dcDescription . }}
+  OPTIONAL {{ ?obat dc:type ?dcType . }}
+  OPTIONAL {{ ?obat dc:format ?dcFormat . }}
+  OPTIONAL {{ ?obat dc:identifier ?dcIdentifier . }}
+  OPTIONAL {{ ?obat dc:rights ?dcRights . }}
   OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
   OPTIONAL {{ ?obat obat:bentukSediaan ?dosageForm . }}
   OPTIONAL {{ ?obat obat:kemasan ?packaging . }}
@@ -1100,6 +1631,7 @@ LIMIT 30
         name=first.get("label", drug_id),
         catalog_source=first.get("catalogSource") or None,
         description=first.get("description") or None,
+        mechanism_of_action_id=first.get("moaId") or None,
         therapeutic_class=first.get("therapeuticClass") or None,
         dosage=DosageInfo(
             adult=first.get("adultDose") or None,
@@ -1127,11 +1659,16 @@ LIMIT 30
         dublin_core=DublinCoreMetadata(
             title=first.get("dcTitle") or None,
             creator=first.get("dcCreator") or None,
+            subject=first.get("dcSubject") or None,
             publisher=first.get("dcPublisher") or None,
             source=first.get("dcSource") or None,
             date=first.get("dcDate") or None,
             language=first.get("dcLanguage") or None,
             description=first.get("dcDescription") or None,
+            type=first.get("dcType") or None,
+            format=first.get("dcFormat") or None,
+            identifier=first.get("dcIdentifier") or None,
+            rights=first.get("dcRights") or None,
         ),
         farmaplus_profile=FarmaplusProfile(
             drug_category=first.get("drugCategory") or None,
@@ -1333,11 +1870,16 @@ LIMIT 30
 
 @router.get("/drugs/{drug_id}/jsonld")
 async def get_drug_jsonld(drug_id: str) -> JSONResponse:
-    """Mengembalikan representasi JSON-LD (application/ld+json) sesuai kosakata https://schema.org/Drug."""
+    """Mengembalikan representasi JSON-LD (application/ld+json) multi-kosakata (schema.org + dct + obat + prov, Pertemuan 3 & 4)."""
     safe_id = _escape_sparql_literal(drug_id)
 
     query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT ?obat ?label ?brandName ?description ?ingredientLabel ?route ?indicationLabel ?sideEffect ?interactionLabel ?dosageForm ?requiresPrescription ?atcCode ?unii ?dbpediaUri ?drugbankUrl
+SELECT DISTINCT
+  ?obat ?label ?catalogSource ?brandName ?description ?moaId
+  ?ing ?ingredientLabel ?route ?indNode ?indicationLabel ?sideEffect
+  ?targetZat ?interactionLabel ?dosageForm ?requiresPrescription
+  ?atcCode ?unii ?dbpediaUri ?drugbankUrl
+  ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcRights ?dcIdentifier ?provSrc
 WHERE {{
   ?obat a schema:Drug ;
         rdfs:label ?label .
@@ -1347,8 +1889,10 @@ WHERE {{
     || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
   )
 
+  OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
   OPTIONAL {{ ?obat schema:description ?description . }}
+  OPTIONAL {{ ?obat obat:mekanismeKerjaID ?moaId . }}
   OPTIONAL {{
     ?obat obat:mengandungZatAktif ?ing .
     OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
@@ -1378,6 +1922,14 @@ WHERE {{
     OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
   }}
   OPTIONAL {{ ?obat obat:efekSamping ?sideEffect . }}
+  OPTIONAL {{ ?obat dc:creator ?dcCreator . }}
+  OPTIONAL {{ ?obat dc:publisher ?dcPublisher . }}
+  OPTIONAL {{ ?obat dc:source ?dcSource . }}
+  OPTIONAL {{ ?obat dc:date ?dcDate . }}
+  OPTIONAL {{ ?obat dc:language ?dcLanguage . }}
+  OPTIONAL {{ ?obat dc:rights ?dcRights . }}
+  OPTIONAL {{ ?obat dc:identifier ?dcIdentifier . }}
+  OPTIONAL {{ ?obat prov:wasDerivedFrom ?provSrc . }}
 }}
 """
 
@@ -1393,22 +1945,54 @@ WHERE {{
 
     first = rows[0]
     uri = first.get("obat", f"http://medifinder.org/resource/obat/{drug_id}")
+    lang = first.get("dcLanguage") or ("id" if first.get("catalogSource") == "IONI-ID" else "en")
     brand_names: list[str] = []
     ingredients: list[str] = []
-    indications: list[str] = []
+    ingredient_nodes: list[dict[str, str]] = []
+    seen_ing_iris: set[str] = set()
+    indications: list[dict[str, str]] = []
+    seen_ind_names: set[str] = set()
     warnings: list[str] = []
-    interactions: list[str] = []
+    interactions: list[dict[str, str]] = []
+    seen_inter_names: set[str] = set()
+    prov_sources: list[str] = []
 
     for row in rows:
         _append_unique(brand_names, row.get("brandName"))
         _append_unique(ingredients, row.get("ingredientLabel"))
-        _append_unique(indications, row.get("indicationLabel"))
+        if row.get("ing") and row.get("ingredientLabel") and row["ing"] not in seen_ing_iris:
+            seen_ing_iris.add(row["ing"])
+            ingredient_nodes.append(
+                {"@id": row["ing"], "@type": "Substance", "name": row["ingredientLabel"]}
+            )
+        ind_lbl = row.get("indicationLabel")
+        if ind_lbl and ind_lbl not in seen_ind_names:
+            seen_ind_names.add(ind_lbl)
+            ind_obj: dict[str, str] = {"@type": "MedicalIndication", "name": ind_lbl}
+            if row.get("indNode"):
+                ind_obj["@id"] = row["indNode"]
+            indications.append(ind_obj)
         _append_unique(warnings, row.get("sideEffect"))
-        _append_unique(interactions, row.get("interactionLabel"))
+        inter_lbl = row.get("interactionLabel")
+        if inter_lbl and inter_lbl not in seen_inter_names:
+            seen_inter_names.add(inter_lbl)
+            inter_obj: dict[str, str] = {"@type": "Drug", "name": inter_lbl}
+            if row.get("targetZat"):
+                inter_obj["@id"] = row["targetZat"]
+            interactions.append(inter_obj)
+        _append_unique(prov_sources, row.get("provSrc"))
 
     jsonld_payload: dict[str, Any] = {
-        "@context": "https://schema.org",
-        "@type": "Drug",
+        "@context": [
+            "https://schema.org",
+            {
+                "@language": lang,
+                "dct": "http://purl.org/dc/terms/",
+                "obat": "http://medifinder.org/ontology/obat#",
+                "prov": "http://www.w3.org/ns/prov#",
+            },
+        ],
+        "@type": ["Drug", "obat:Obat"],
         "@id": uri,
         "name": first.get("label", drug_id),
     }
@@ -1417,8 +2001,15 @@ WHERE {{
         jsonld_payload["alternateName"] = brand_names
     if first.get("description"):
         jsonld_payload["description"] = first["description"]
+    if first.get("moaId"):
+        jsonld_payload["obat:mekanismeKerjaID"] = {
+            "@value": first["moaId"],
+            "@language": "id",
+        }
     if ingredients:
         jsonld_payload["activeIngredient"] = ", ".join(ingredients)
+    if ingredient_nodes:
+        jsonld_payload["obat:mengandungZatAktif"] = ingredient_nodes
     if first.get("route"):
         jsonld_payload["administrationRoute"] = first["route"]
     if first.get("dosageForm"):
@@ -1448,15 +2039,27 @@ WHERE {{
     if same_as_links:
         jsonld_payload["sameAs"] = same_as_links
     if indications:
-        jsonld_payload["indication"] = [
-            {"@type": "MedicalIndication", "name": ind} for ind in indications
-        ]
+        jsonld_payload["indication"] = indications
     if warnings:
         jsonld_payload["warning"] = "; ".join(warnings)
     if interactions:
-        jsonld_payload["interactingDrug"] = [
-            {"@type": "Drug", "name": name} for name in interactions
-        ]
+        jsonld_payload["interactingDrug"] = interactions
+
+    # Metadata Dublin Core & Provenance (Pertemuan 4 & 7)
+    if first.get("dcCreator"):
+        jsonld_payload["dct:creator"] = first["dcCreator"]
+    if first.get("dcPublisher"):
+        jsonld_payload["dct:publisher"] = first["dcPublisher"]
+    if first.get("dcSource"):
+        jsonld_payload["dct:source"] = first["dcSource"]
+    if first.get("dcDate"):
+        jsonld_payload["dct:modified"] = first["dcDate"]
+    if first.get("dcIdentifier"):
+        jsonld_payload["dct:identifier"] = first["dcIdentifier"]
+    if first.get("dcRights"):
+        jsonld_payload["dct:license"] = first["dcRights"]
+    if prov_sources:
+        jsonld_payload["prov:wasDerivedFrom"] = [{"@id": s} for s in prov_sources]
 
     return JSONResponse(
         content=jsonld_payload,

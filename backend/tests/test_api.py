@@ -76,8 +76,10 @@ def test_drug_jsonld_schema_org_structure() -> None:
     assert response.headers["content-type"].startswith("application/ld+json")
 
     payload = response.json()
-    assert payload["@context"] == "https://schema.org"
-    assert payload["@type"] == "Drug"
+    assert isinstance(payload["@context"], list)
+    assert payload["@context"][0] == "https://schema.org"
+    assert payload["@context"][1]["@language"] in ("id", "en")
+    assert "Drug" in payload["@type"]
     assert payload["@id"] == "http://medifinder.org/resource/obat/paracetamol"
     assert payload["name"] == "Paracetamol"
     assert payload["activeIngredient"] == "Paracetamol 500 mg"
@@ -328,3 +330,161 @@ def test_drug_safety_demographics_endpoint() -> None:
     assert body["status"] == "success"
     assert body["data"][0]["stratum_value"] == "lansia"
     assert body["data"][0]["effect"] == "Acute kidney injury"
+
+
+def test_taxonomy_groups_property_path_endpoint() -> None:
+    mock_rows = [
+        {
+            "group": "http://medifinder.org/resource/obat/kelas_top_antibiotik",
+            "groupLabel": "Antibiotik & Antiinfeksi Bakteri",
+            "drugCount": "12",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.get("/api/taxonomy/groups", params={"source": "IONI-ID"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "success"
+    assert body["data"][0]["id"] == "kelas_top_antibiotik"
+    assert body["data"][0]["drug_count"] == 12
+    assert "skos:broader*" in body["sparql_query_used"]
+
+
+def test_search_with_therapeutic_group_uses_skos_property_path() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/amoxicillin-500mg",
+            "label": "Amoxicillin",
+            "catalogSource": "IONI-ID",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        response = client.get(
+            "/api/drugs/search",
+            params={"therapeutic_group": "kelas_top_antibiotik", "source": "IONI-ID"},
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert "obat:termasukKelasTerapi/skos:broader*" in body["sparql_query_used"]
+    assert body["data"][0]["name"] == "Amoxicillin"
+
+
+def test_interactions_ask_open_world_assumption() -> None:
+    with patch(
+        "app.routers.drugs.sparql_client.ask",
+        new=AsyncMock(return_value=False),
+    ):
+        response = client.get(
+            "/api/interactions/ask",
+            params={"drug_a": "paracetamol-500mg", "drug_b": "cetirizine-10mg"},
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["data"]["has_recorded_interaction"] is False
+    assert "Open World Assumption" in body["data"]["open_world_note"]
+    assert "ASK" in body["sparql_query_used"]
+
+
+def test_drug_rdf_construct_multi_format() -> None:
+    from rdflib import Graph, Literal, Namespace
+    from rdflib.namespace import RDF, RDFS
+
+    g = Graph()
+    data_ns = Namespace("http://medifinder.org/resource/obat/")
+    schema_ns = Namespace("https://schema.org/")
+    g.add((data_ns["paracetamol-500mg"], RDF.type, schema_ns.Drug))
+    g.add((data_ns["paracetamol-500mg"], RDFS.label, Literal("Paracetamol", lang="id")))
+
+    with patch(
+        "app.routers.drugs.sparql_client.construct",
+        new=AsyncMock(return_value=g),
+    ):
+        for fmt, expected_ct in [
+            ("turtle", "text/turtle"),
+            ("jsonld", "application/ld+json"),
+            ("xml", "application/rdf+xml"),
+            ("nt", "application/n-triples"),
+        ]:
+            resp = client.get(f"/api/drugs/paracetamol-500mg/rdf?format={fmt}")
+            assert resp.status_code == 200
+            assert resp.headers["content-type"].startswith(expected_ct)
+            assert "Paracetamol" in resp.text
+
+        bad = client.get("/api/drugs/paracetamol-500mg/rdf?format=yaml")
+        assert bad.status_code == 400
+
+
+def test_single_drug_drugbank_xml_endpoint() -> None:
+    resp = client.get("/api/drugs/paracetamol-500mg/xml")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("application/xml")
+    tree = etree.fromstring(resp.content)
+    assert tree.tag.endswith("drug")
+
+
+def test_quality_analytics_filter_not_exists_endpoint() -> None:
+    sum_rows = [
+        {
+            "totalDrugs": "1443",
+            "ioniCount": "100",
+            "openfdaCount": "1343",
+            "missingAtc": "12",
+            "missingDosage": "20",
+            "missingMoaIdIoni": "0",
+            "missingInter": "15",
+        }
+    ]
+    grp_rows = [
+        {
+            "group": "http://medifinder.org/resource/obat/kelas_top_kardiovaskular",
+            "groupLabel": "Kardiovaskular",
+            "drugCount": "15",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(side_effect=[sum_rows, grp_rows]),
+    ):
+        resp = client.get("/api/analytics/quality")
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["data"]["ioni_curated_count"] == 100
+    assert body["data"]["missing_moa_id_ioni_count"] == 0
+    assert "FILTER NOT EXISTS" in body["sparql_query_used"]
+
+
+def test_drug_reasoning_trace_endpoint() -> None:
+    mock_rows = [
+        {
+            "obat": "http://medifinder.org/resource/obat/amoxicillin-500mg",
+            "label": "Amoxicillin",
+            "tclassLabel": "Antibiotik Penisilin",
+            "topGroupLabel": "Antibiotik & Antiinfeksi Bakteri",
+            "indLabel": "Infeksi Saluran Pernapasan Atas",
+            "symTargetLabel": "Warfarin",
+            "equivDrugLabel": "Ampicillin",
+            "atcCode": "J01CA04",
+            "atcLabel": "Amoxicillin",
+        }
+    ]
+    with patch(
+        "app.routers.drugs.sparql_client.select",
+        new=AsyncMock(return_value=mock_rows),
+    ):
+        resp = client.get("/api/drugs/amoxicillin-500mg/reasoning")
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["data"]["drug_name"] == "Amoxicillin"
+    assert "Antibiotik & Antiinfeksi Bakteri" in body["data"]["inferred_relations"]["skos_top_groups_property_path"]
+    assert "Warfarin" in body["data"]["inferred_relations"]["symmetric_berinteraksiDengan_targets"]
