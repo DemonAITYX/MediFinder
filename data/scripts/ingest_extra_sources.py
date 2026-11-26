@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import sys
@@ -116,8 +117,10 @@ def collect_combo_candidates(
     data_dir: Path,
     existing_names: set[str],
     existing_sigs: set[tuple[str, ...]],
+    min_score: int = 14,
+    include_otc: bool = False,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Memindai partisi non-teman untuk produk kombinasi Rx penting (2-3 zat aktif) yang terlewat filter tunggal."""
+    """Memindai partisi non-teman untuk produk kombinasi penting (2-4 zat aktif) yang terlewat filter tunggal."""
     best_by_sig: dict[tuple[str, ...], tuple[int, dict[str, Any]]] = {}
     scanned = 0
 
@@ -131,11 +134,14 @@ def collect_combo_candidates(
             openfda = doc.get("openfda") or {}
             subs = [clean_title(str(x)) for x in (openfda.get("substance_name") or []) if str(x).strip()]
             uniis = [str(x).strip().upper() for x in (openfda.get("unii") or []) if UNII_RE.match(str(x).strip().upper())]
-            if not (2 <= len(subs) <= 3):
+            max_subs = 4 if include_otc else 3
+            if not (2 <= len(subs) <= max_subs):
                 continue
             if any(len(s) < 3 for s in subs):
                 continue
-            if not any("PRESCRIPTION" in str(pt).upper() for pt in (openfda.get("product_type") or [])):
+            pt_list = [str(pt).upper() for pt in (openfda.get("product_type") or [])]
+            is_rx = any("PRESCRIPTION" in pt for pt in pt_list)
+            if not include_otc and not is_rx:
                 continue
             if not doc.get("indications_and_usage") or not doc.get("dosage_and_administration"):
                 continue
@@ -148,7 +154,7 @@ def collect_combo_candidates(
                 continue
 
             score = _label_richness_score(doc)
-            if score < 14:
+            if score < min_score:
                 continue
             prev = best_by_sig.get(sig)
             if prev is None or score > prev[0]:
@@ -165,7 +171,7 @@ def collect_combo_candidates(
                     "brand_names": lbl.get("brand_names") or [],
                     "generic_names": [combo_name] + (lbl.get("generic_names") or []),
                     "routes": lbl.get("routes") or ["Oral"],
-                    "requires_prescription": True,
+                    "requires_prescription": is_rx,
                     "pharmacologic_classes": {
                         "epc": lbl.get("pharm_class_epc") or [],
                         "moa": lbl.get("pharm_class_moa") or [],
@@ -243,9 +249,10 @@ async def localize_list(
         base_url = base_url.replace("host.docker.internal", "127.0.0.1")
 
     if is_combo:
-        # Pastikan key temporary unik per kombinasi untuk build_batch_prompt / parse_llm_json
+        # Pastikan key temporary unik per kombinasi (prefix 4 karakter ikut unik untuk antisipasi slug panjang terpotong)
         for idx, c in enumerate(candidates, start=1):
-            c["unii"] = f"CMB{idx:07d}"
+            tag = hashlib.sha1(c["substance_name"].encode("utf-8")).hexdigest()[:4].upper()
+            c["unii"] = f"{tag}{idx:06d}"
         wd_cache: dict[str, dict[str, str]] = {}
         mega_regex = build_interaction_regex(known_substances)
         for sub in candidates:
@@ -359,7 +366,13 @@ async def run_main(args: argparse.Namespace) -> int:
 
     out_path = (args.output or (CONTRIBUTIONS_DIR / "yopal_extra_combo_rx.jsonl")).resolve()
     sigs = load_existing_combo_signatures(DRUGS_JSON, CONTRIBUTIONS_DIR)
-    cands, scanned = collect_combo_candidates(args.data_dir, existing_names, sigs)
+    cands, scanned = collect_combo_candidates(
+        args.data_dir,
+        existing_names,
+        sigs,
+        min_score=args.min_score,
+        include_otc=args.include_otc,
+    )
     if args.limit > 0:
         cands = cands[: args.limit]
     print(f"Hasil scan Kombinasi Rx ({scanned} label non-teman): {len(cands)} kandidat kombinasi unik siap dilokalisasi.")
@@ -386,6 +399,8 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument("--delay", type=float, default=0.3)
+    parser.add_argument("--min-score", type=int, default=14)
+    parser.add_argument("--include-otc", action="store_true")
     parser.add_argument("--skip-remote-check", action="store_true")
     args = parser.parse_args()
     return asyncio.run(run_main(args))
