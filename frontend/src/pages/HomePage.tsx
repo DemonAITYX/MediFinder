@@ -430,30 +430,46 @@ export function HomePage({
         </div>
       </section>
 
-      {/* MODUL */}
+      {/* MODUL: APA SAJA YANG BISA DILAKUKAN */}
       <section
         aria-labelledby="h-modul"
         className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-6 pb-6 pt-[72px]"
       >
-        <h2
-          id="h-modul"
-          className="text-[clamp(26px,3.6vw,36px)] font-bold leading-[1.15] tracking-[-0.01em] text-[#1A4B36]"
-        >
-          Empat cara menelusuri obat
-        </h2>
+        <div className="flex flex-col gap-2.5">
+          <h2
+            id="h-modul"
+            className="text-[clamp(26px,3.6vw,36px)] font-bold leading-[1.15] tracking-[-0.01em] text-[#1A4B36]"
+          >
+            Apa saja yang bisa dilakukan di MediFinder
+          </h2>
+          <p className="max-w-[760px] text-base leading-[1.6] text-[#475569]">
+            Mulai dari mencari obat dan membaca monograf klinis lengkap, melacak
+            pemicu efek samping, memeriksa kombinasi obat, hingga bertanya
+            langsung ke Asisten Obat.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article className="flex flex-col gap-3.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-7">
             <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#E3EEE8] text-[#1A4B36]">
               <Pill className="h-6 w-6" />
             </span>
-            <h3 className="text-[22px] font-bold leading-[1.25] text-[#123826]">
-              Katalog Obat
+            <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
+              Cari Obat &amp; Baca Monograf
             </h3>
-            <p className="text-[15px] leading-[1.65] text-[#334155]">
-              Cari berdasarkan nama, merek, kode UNII dan ATC, mekanisme kerja,
-              atau indikasi. Saring menurut golongan dan sumber katalog.
-            </p>
+            <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
+              <li>
+                Telusuri 3.500+ obat lewat nama, merek, keluhan, atau kode
+                ATC/UNII.
+              </li>
+              <li>
+                Saring menurut golongan obat, grup terapi, dan sumber katalog.
+              </li>
+              <li>
+                Lihat dosis, mekanisme kerja, estimasi HET, dan skor keamanan
+                FAERS.
+              </li>
+            </ul>
             <button
               type="button"
               onClick={() => onOpenMode("catalog")}
@@ -468,13 +484,22 @@ export function HomePage({
             <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#9A3412]">
               <Activity className="h-6 w-6" />
             </span>
-            <h3 className="text-[22px] font-bold leading-[1.25] text-[#7C2D12]">
-              Cari Pemicu Efek Samping
+            <h3 className="text-[21px] font-bold leading-[1.25] text-[#7C2D12]">
+              Lacak Pemicu Efek Samping
             </h3>
-            <p className="text-[15px] leading-[1.65] text-[#334155]">
-              Telusuri balik dari keluhan seperti mual atau susah tidur ke obat
-              yang dilaporkan memicunya, per kelompok usia dan jenis kelamin.
-            </p>
+            <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
+              <li>
+                Telusuri balik keluhan seperti mual, pusing, atau insomnia ke
+                obat pemicunya.
+              </li>
+              <li>
+                Saring laporan berdasarkan kelompok usia (anak, dewasa, lansia)
+                dan jenis kelamin.
+              </li>
+              <li>
+                Bandingkan jumlah laporan serius/fatal beserta istilah MedDRA.
+              </li>
+            </ul>
             <button
               type="button"
               onClick={() => onOpenMode("reaction")}
@@ -489,13 +514,22 @@ export function HomePage({
             <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#1A4B36]">
               <ArrowLeftRight className="h-6 w-6" />
             </span>
-            <h3 className="text-[22px] font-bold leading-[1.25] text-[#123826]">
-              Cek Interaksi dan Polifarmasi
+            <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
+              Periksa Interaksi Multi-Obat
             </h3>
-            <p className="text-[15px] leading-[1.65] text-[#334155]">
-              Periksa semua kombinasi dari daftar obat Anda, lengkap dengan
-              tingkat keparahan, sumber bukti, dan sinyal laporan serius.
-            </p>
+            <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
+              <li>
+                Masukkan dua atau lebih obat sekaligus untuk mengecek seluruh
+                kombinasi silang.
+              </li>
+              <li>
+                Ketahui tingkat keparahan interaksi (kontraindikasi hingga
+                ringan) dan sumber buktinya.
+              </li>
+              <li>
+                Pantau sinyal polifarmasi serius dari laporan dunia nyata FAERS.
+              </li>
+            </ul>
             <button
               type="button"
               onClick={() => onOpenMode("checker")}
@@ -510,13 +544,23 @@ export function HomePage({
             <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#F2784B] text-[#FFFFFF]">
               <MessageSquare className="h-6 w-6" />
             </span>
-            <h3 className="text-[22px] font-bold leading-[1.25] text-[#FFFFFF]">
-              Asisten Obat
+            <h3 className="text-[21px] font-bold leading-[1.25] text-[#FFFFFF]">
+              Tanya Asisten Obat Cerdas
             </h3>
-            <p className="text-[15px] leading-[1.65] text-[#D5E8DD]">
-              Tanyakan keluhan Anda. Asisten menjawab dari Knowledge Graph,
-              memeriksa interaksi, dan menautkan ke DrugCard.
-            </p>
+            <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#D5E8DD]">
+              <li>
+                Tanyakan rekomendasi obat sesuai gejala sekaligus obat rutin
+                yang sedang diminum.
+              </li>
+              <li>
+                Dapatkan peringatan otomatis untuk kombinasi obat yang perlu
+                dihindari.
+              </li>
+              <li>
+                Buka langsung halaman DrugCard terverifikasi dari tiap obat yang
+                dirujuk.
+              </li>
+            </ul>
             <button
               type="button"
               onClick={onOpenAsisten}
