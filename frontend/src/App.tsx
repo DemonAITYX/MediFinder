@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { MessageSquare, Pill } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { ChatDrawer } from "./components/ChatDrawer";
 import { DrugDetailPage } from "./pages/DrugDetailPage";
+import { HomePage } from "./pages/HomePage";
 import { SearchPage } from "./pages/SearchPage";
 import {
   DEFAULT_SEARCH_PARAMS,
@@ -10,6 +11,7 @@ import {
   type AppRoute,
   type CatalogRouteParams,
   type HistoryNavState,
+  type SearchMode,
 } from "./utils/router";
 
 export function App() {
@@ -102,48 +104,129 @@ export function App() {
   );
 
   const handleGoHome = useCallback(() => {
-    navigate(
-      { kind: "search", params: { ...DEFAULT_SEARCH_PARAMS } },
-      { scrollTop: true }
-    );
+    navigate({ kind: "home" }, { scrollTop: true });
   }, [navigate]);
 
+  const handleOpenMode = useCallback(
+    (mode: SearchMode) => {
+      navigate(
+        {
+          kind: "search",
+          params: { ...DEFAULT_SEARCH_PARAMS, mode },
+        },
+        { scrollTop: true }
+      );
+    },
+    [navigate]
+  );
+
+  const handleSearchFromHome = useCallback(
+    (opts?: { q?: string; indication?: string }) => {
+      navigate(
+        {
+          kind: "search",
+          params: {
+            ...DEFAULT_SEARCH_PARAMS,
+            mode: "catalog",
+            q: opts?.q ?? "",
+            indication: opts?.indication ?? "",
+          },
+        },
+        { scrollTop: true }
+      );
+    },
+    [navigate]
+  );
+
+  const activeNav =
+    route.kind === "home"
+      ? "home"
+      : route.kind === "search"
+        ? route.params.mode
+        : "none";
+
+  const navItems: Array<{
+    id: "home" | SearchMode;
+    label: string;
+    onClick: () => void;
+  }> = [
+    { id: "home", label: "Beranda", onClick: handleGoHome },
+    { id: "catalog", label: "Katalog Obat", onClick: () => handleOpenMode("catalog") },
+    { id: "reaction", label: "Efek Samping", onClick: () => handleOpenMode("reaction") },
+    { id: "checker", label: "Cek Interaksi", onClick: () => handleOpenMode("checker") },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#F2F6F3] text-[#0F172A]">
       <header className="border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <button
-            type="button"
-            onClick={handleGoHome}
-            className="flex items-center gap-2.5 text-left"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded border border-[#E2E8F0] bg-[#FAFAFA] text-[#0F766E]">
-              <Pill className="h-4 w-4" />
-            </div>
-            <div>
-              <h1 className="text-base font-semibold tracking-tight text-[#0F172A]">
-                MediFinder
-              </h1>
-              <p className="text-xs text-[#475569]">
-                DrugBank Indonesia &bull; Portal Pengetahuan Obat Semantik & Farmakovigilans
-              </p>
-            </div>
-          </button>
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto flex min-h-[72px] w-full max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-3">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-2">
             <button
               type="button"
-              onClick={() => setIsChatOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded border border-[#0F766E] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+              onClick={handleGoHome}
+              aria-label="MediFinder Beranda"
+              className="inline-flex min-h-[48px] items-center text-left"
             >
-              <MessageSquare className="h-3.5 w-3.5" />
-              {isChatOpen ? "Tutup Asisten" : "Asisten Obat"}
+              <span className="relative block h-[48px] w-[185px] overflow-hidden">
+                <img
+                  src="/logo-medifinder-light.jpg"
+                  alt="MediFinder, Medicine and Pharmacy Search"
+                  className="absolute block max-w-none"
+                  style={{ width: "224.5px", left: "-19.6px", top: "-44px" }}
+                />
+              </span>
             </button>
+
+            <nav
+              aria-label="Menu utama"
+              className="flex flex-wrap gap-x-6 gap-y-1"
+            >
+              {navItems.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={item.onClick}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex min-h-[44px] items-center border-b-2 px-1 text-[15px] ${
+                      isActive
+                        ? "border-[#F2784B] font-semibold text-[#1A4B36] hover:text-[#123826]"
+                        : "border-transparent font-medium text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
           </div>
+
+          <button
+            type="button"
+            aria-expanded={isChatOpen}
+            onClick={() => setIsChatOpen((prev) => !prev)}
+            className={`inline-flex h-[44px] items-center gap-2 rounded-md border border-[#1A4B36] px-4 text-sm font-semibold ${
+              isChatOpen
+                ? "bg-[#1A4B36] text-[#FFFFFF] hover:bg-[#123826]"
+                : "bg-[#FFFFFF] text-[#1A4B36] hover:bg-[#EDF4F0]"
+            }`}
+          >
+            <MessageSquare className="h-[18px] w-[18px]" />
+            {isChatOpen ? "Tutup Asisten" : "Asisten Obat"}
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        {route.kind === "drug" ? (
+      <div className="flex-1">
+        {route.kind === "home" ? (
+          <HomePage
+            onSearchCatalog={handleSearchFromHome}
+            onOpenMode={handleOpenMode}
+            onSelectDrug={handleSelectDrug}
+            onOpenAsisten={() => setIsChatOpen(true)}
+          />
+        ) : route.kind === "drug" ? (
           <DrugDetailPage
             drugId={route.drugId}
             onBack={handleBackToCatalog}
@@ -158,7 +241,7 @@ export function App() {
             onSelectDrug={handleSelectDrug}
           />
         )}
-      </main>
+      </div>
 
       <ChatDrawer
         isOpen={isChatOpen}

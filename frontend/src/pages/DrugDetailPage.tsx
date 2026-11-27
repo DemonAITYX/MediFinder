@@ -1,29 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  Activity,
-  AlertTriangle,
-  ArrowLeft,
-  ChevronDown,
-  ChevronUp,
-  Database,
-  ExternalLink,
-  FileText,
-  GitFork,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
-import {
-  getDrugDetail,
-  getDrugJsonLd,
-  getDrugRdfUrl,
-  getDrugReasoning,
-  getDrugXmlUrl,
-} from "../services/api";
-import type {
-  DrugDetail,
-  DrugReasoningSummary,
-  SchemaOrgDrugJsonLd,
-} from "../types/drug";
+import { ArrowLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { getDrugDetail, getDrugJsonLd } from "../services/api";
+import type { DrugDetail, SchemaOrgDrugJsonLd } from "../types/drug";
 
 interface DrugDetailPageProps {
   drugId: string;
@@ -35,14 +13,31 @@ interface DrugDetailPageProps {
 
 type DetailTab = "overview" | "pharmacology" | "interactions" | "safety";
 
+function formatNum(value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return "0";
+  return value.toLocaleString("id-ID");
+}
+
+function getCategoryBadgeClass(category: string | null): string {
+  if (!category) return "bg-[#F1F5F9] text-[#334155]";
+  if (category.includes("FDA Rx")) return "bg-[#FEF3C7] text-[#92400E]";
+  if (category.includes("FDA OTC")) return "bg-[#D5E8DD] text-[#123826]";
+  if (category.includes("Terbatas")) return "bg-[#DBEAFE] text-[#1E40AF]";
+  if (category.includes("Obat Bebas")) return "bg-[#DCFCE7] text-[#166534]";
+  if (category.includes("Obat Keras")) return "bg-[#FEE2E2] text-[#991B1B]";
+  return "bg-[#F1F5F9] text-[#334155]";
+}
+
 function getSeverityBadgeClass(severity: string): string {
-  if (severity === "Kontraindikasi" || severity === "Berat") {
-    return "border-[#B91C1C] text-[#B91C1C] bg-[#FFFFFF]";
+  const s = severity.toLowerCase();
+  if (s.includes("kontra")) return "bg-[#991B1B] text-[#FFFFFF]";
+  if (s.includes("berat") || s.includes("mayor") || s.includes("major")) {
+    return "border border-[#FDBA74] bg-[#FFEDD5] text-[#9A3412]";
   }
-  if (severity === "Sedang") {
-    return "border-[#B45309] text-[#B45309] bg-[#FFFFFF]";
+  if (s.includes("sedang") || s.includes("moderat")) {
+    return "border border-[#FDE047] bg-[#FEF9C3] text-[#854D0E]";
   }
-  return "border-[#0F766E] text-[#0F766E] bg-[#FFFFFF]";
+  return "border border-[#CBD5E1] bg-[#F1F5F9] text-[#475569]";
 }
 
 export function DrugDetailPage({
@@ -58,16 +53,11 @@ export function DrugDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<DetailTab>("overview");
   const [demoFilter, setDemoFilter] = useState<string>("all");
-  const [semanticOpen, setSemanticOpen] = useState(false);
-  const [reasoning, setReasoning] = useState<DrugReasoningSummary | null>(null);
-  const [reasoningLoading, setReasoningLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setActiveTab("overview");
     setDemoFilter("all");
-    setSemanticOpen(false);
-    setReasoning(null);
 
     const loadDrug = async () => {
       setLoading(true);
@@ -101,6 +91,7 @@ export function DrugDetailPage({
     };
   }, [drugId]);
 
+  // Injeksi senyap schema.org/Drug JSON-LD ke <head> (tidak ditampilkan sebagai kode di halaman)
   useEffect(() => {
     const existing = document.getElementById("medifinder-jsonld");
     if (existing) existing.remove();
@@ -118,7 +109,7 @@ export function DrugDetailPage({
     };
   }, [jsonLd]);
 
-  // Pertemuan 4: Injeksi dinamis <link rel="schema.DC"> & <meta name="DC.*"> ke <head>
+  // Injeksi senyap metadata Dublin Core <meta name="DC.*"> ke <head>
   useEffect(() => {
     const cleanup = () => {
       document
@@ -161,40 +152,32 @@ export function DrugDetailPage({
     return cleanup;
   }, [detail]);
 
-  const handleToggleSemanticPanel = () => {
-    const nextOpen = !semanticOpen;
-    setSemanticOpen(nextOpen);
-    if (nextOpen && !reasoning && !reasoningLoading) {
-      setReasoningLoading(true);
-      getDrugReasoning(drugId)
-        .then((res) => setReasoning(res.data))
-        .catch(() => setReasoning(null))
-        .finally(() => setReasoningLoading(false));
-    }
-  };
-
   if (loading) {
     return (
-      <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center text-sm text-[#475569]">
-        Memuat monograf klinis obat...
+      <div className="mx-auto max-w-[1200px] px-6 py-12">
+        <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center text-[15px] text-[#475569]">
+          Memuat monograf klinis obat...
+        </div>
       </div>
     );
   }
 
   if (error || !detail) {
     return (
-      <div className="space-y-4 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F766E]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Kembali ke Katalog
-        </button>
-        <p className="text-sm text-[#B91C1C]">
-          {error || "Data obat tidak ditemukan."}
-        </p>
+      <div className="mx-auto max-w-[1200px] px-6 py-12">
+        <div className="space-y-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1A4B36] hover:text-[#123826]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Kembali ke Katalog Obat
+          </button>
+          <p className="text-sm font-medium text-[#991B1B]">
+            {error || "Data obat tidak ditemukan."}
+          </p>
+        </div>
       </div>
     );
   }
@@ -209,352 +192,468 @@ export function DrugDetailPage({
   const polyRisks = detail.faers_safety?.polypharmacy_risks ?? [];
   const safetyScore = detail.faers_safety?.empirical_safety_score;
 
+  const tabs: Array<{ id: DetailTab; label: string }> = [
+    { id: "overview", label: "Ringkasan dan Dosis" },
+    { id: "pharmacology", label: "Farmakologi, ATC, dan FDA Label" },
+    {
+      id: "interactions",
+      label: `Interaksi dan Polifarmasi (${detailedInteractions.length + polyRisks.length})`,
+    },
+    {
+      id: "safety",
+      label: `Keamanan FAERS dan Demografi (${formatNum(
+        detail.faers_safety?.primary_suspect_reports ?? 0
+      )})`,
+    },
+  ];
+
+  const identitasRows = [
+    { label: "Kode ATC", value: detail.external_links?.atc_code || "-", mono: true },
+    { label: "FDA UNII", value: detail.external_links?.unii || "-", mono: true },
+    { label: "RxCUI", value: detail.external_links?.rxcui || "-", mono: true },
+    { label: "Nomor CAS", value: detail.external_links?.cas_number || "-", mono: true },
+    {
+      label: "Bioavailabilitas",
+      value: detail.external_links?.bioavailability || "Tidak tercantum",
+      mono: false,
+    },
+    {
+      label: "Waktu paruh",
+      value: detail.external_links?.elimination_half_life || "Tidak tercantum",
+      mono: false,
+    },
+    {
+      label: "Sumber data",
+      value: detail.dublin_core?.source || "IONI BPOM, OpenFDA SPL, FAERS",
+      mono: false,
+    },
+  ];
+
+  const relatedGroups = [
+    {
+      title: "Obat dalam cabang ATC sama",
+      items: detail.related_drugs.same_atc_class,
+      empty: "Belum ada obat lain pada cabang ATC yang sama.",
+    },
+    {
+      title: "Obat dengan mekanisme atau kelas FDA sama",
+      items: detail.related_drugs.same_pharmacologic_class,
+      empty: "Belum ada obat lain dengan mekanisme atau kelas FDA yang sama.",
+    },
+    {
+      title: "Obat dengan zat aktif sama",
+      items: detail.related_drugs.same_active_ingredient,
+      empty: "Belum ada sediaan lain dengan zat aktif sama.",
+    },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-sm font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Kembali ke Katalog
-        </button>
-      </div>
+    <div className="flex flex-col bg-[#F2F6F3] text-[#0F172A]">
+      {/* HERO HEADER DRUGCARD (Desain Albariqi) */}
+      <div className="border-b-4 border-[#F2784B] bg-[#1A4B36]">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pb-8 pt-4">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-[44px] items-center gap-1.5 self-start text-sm font-semibold text-[#FFFFFF] hover:text-[#D5E8DD]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Kembali ke Katalog Obat
+          </button>
 
-      {/* Header DrugCard bergaya DrugBank */}
-      <header className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
-                {detail.therapeutic_class || "Monograf Klinis Obat"}
-              </p>
-              {detail.catalog_source && (
-                <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
-                  {detail.catalog_source === "IONI-ID"
-                    ? "IONI-ID (Kurasi IONI & Farmaplus)"
-                    : detail.catalog_source === "FDA-SPL-ID"
-                      ? "FDA-SPL-ID (Lokalisasi OpenFDA SPL)"
-                      : detail.catalog_source}
-                </span>
-              )}
-              {detail.farmaplus_profile?.drug_category && (
-                <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#0F172A]">
-                  {detail.farmaplus_profile.drug_category}
-                </span>
-              )}
-              {detail.farmaplus_profile?.requires_prescription !== null &&
-                detail.farmaplus_profile?.requires_prescription !== undefined && (
-                  <span className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
-                    {detail.farmaplus_profile.requires_prescription
-                      ? "Wajib Resep Dokter"
-                      : "Tanpa Resep Dokter"}
+          <header className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FFFFFF]">
+            <div className="flex flex-wrap items-start justify-between gap-6 px-6 pb-5 pt-6">
+              <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1.5 text-xs font-bold leading-none text-[#334155]">
+                    {detail.therapeutic_class || "Monograf Klinis Obat"}
                   </span>
-                )}
-            </div>
-            <h2 className="text-2xl font-semibold text-[#0F172A]">
-              {detail.name}
-            </h2>
-            {detail.brand_names.length > 0 && (
-              <p className="text-sm text-[#475569]">
-                Merek dagang: {detail.brand_names.join(", ")}
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            {safetyScore !== null && safetyScore !== undefined && (
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-3.5 py-2 text-right">
-                <p className="flex items-center justify-end gap-1 text-[11px] font-medium text-[#475569]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#0F766E]" />
-                  Skor Keamanan FAERS
-                </p>
-                <p className="text-lg font-semibold text-[#0F172A]">
-                  {safetyScore}
-                  <span className="text-xs font-normal text-[#475569]">/100</span>
-                </p>
-              </div>
-            )}
-            {detail.farmaplus_profile?.het_price_idr ? (
-              <div className="text-right">
-                <p className="text-xs text-[#475569]">
-                  Estimasi HET ({detail.farmaplus_profile.packaging || "Per Kemasan"})
-                </p>
-                <p className="text-xl font-semibold text-[#0F172A]">
-                  {new Intl.NumberFormat("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                    maximumFractionDigits: 0,
-                  }).format(detail.farmaplus_profile.het_price_idr)}
-                </p>
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Tab Navigasi Monograf DrugCard */}
-        <nav className="mt-5 flex flex-wrap gap-2 border-t border-[#E2E8F0] pt-4">
-          {[
-            { id: "overview" as DetailTab, label: "Ringkasan & Dosis" },
-            { id: "pharmacology" as DetailTab, label: "Farmakologi, ATC & FDA Label" },
-            {
-              id: "interactions" as DetailTab,
-              label: `Interaksi & Polifarmasi (${detailedInteractions.length + polyRisks.length})`,
-            },
-            {
-              id: "safety" as DetailTab,
-              label: `Keamanan FAERS & Demografi (${detail.faers_safety?.primary_suspect_reports ?? 0})`,
-            },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`rounded border px-3 py-1.5 text-xs font-medium ${
-                activeTab === tab.id
-                  ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
-                  : "border-[#E2E8F0] bg-[#FAFAFA] text-[#475569] hover:border-[#0F766E] hover:text-[#0F766E]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </nav>
-      </header>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Kolom Utama */}
-        <div className="space-y-6 lg:col-span-8">
-          {activeTab === "overview" && (
-            <>
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                  <FileText className="h-4 w-4 text-[#0F766E]" />
-                  Deskripsi Klinis & Zat Aktif
-                </h3>
-                <p className="text-sm leading-relaxed text-[#475569]">
-                  {detail.description || "Deskripsi klinis belum tersedia."}
-                </p>
-                {detail.mechanism_of_action_id && (
-                  <div className="mt-4 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
-                      Mekanisme Kerja (Bahasa Indonesia)
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#0F172A]">
-                      {detail.mechanism_of_action_id}
-                    </p>
-                  </div>
-                )}
-                <div className="mt-4 border-t border-[#E2E8F0] pt-4">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#475569]">
-                    Komposisi Zat Aktif
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {detail.active_ingredients.length > 0 ? (
-                      detail.active_ingredients.map((ing) => (
-                        <span
-                          key={ing}
-                          className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0F172A]"
-                        >
-                          {ing}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-xs text-[#475569]">Tidak tercatat</span>
-                    )}
-                  </div>
-                </div>
-              </section>
-
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-                  Informasi Dosis & Rute Pemberian
-                </h3>
-                <div className="overflow-hidden rounded border border-[#E2E8F0]">
-                  <table className="w-full border-collapse text-sm">
-                    <tbody className="divide-y divide-[#E2E8F0]">
-                      <tr>
-                        <th className="w-44 bg-[#FAFAFA] px-4 py-2.5 text-left text-xs font-semibold text-[#475569]">
-                          Dosis Dewasa
-                        </th>
-                        <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.adult || "Tidak tercantum pada label FDA (rujuk monograf klinis)"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="bg-[#FAFAFA] px-4 py-2.5 text-left text-xs font-semibold text-[#475569]">
-                          Dosis Anak
-                        </th>
-                        <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.child || "Tidak tercantum pada label FDA"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="bg-[#FAFAFA] px-4 py-2.5 text-left text-xs font-semibold text-[#475569]">
-                          Dosis Maksimal Harian
-                        </th>
-                        <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.max_daily || "Tidak tercantum pada label FDA"}
-                        </td>
-                      </tr>
-                      <tr>
-                        <th className="bg-[#FAFAFA] px-4 py-2.5 text-left text-xs font-semibold text-[#475569]">
-                          Rute Pemberian
-                        </th>
-                        <td className="px-4 py-2.5 text-[#0F172A]">
-                          {detail.dosage.route || "Tidak tercatat"}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-                  Indikasi Penyakit (Klik untuk Filter Katalog)
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {detail.indications.length > 0 ? (
-                    detail.indications.map((ind) => (
-                      <button
-                        key={ind}
-                        type="button"
-                        onClick={() => onFilterByIndication(ind)}
-                        className="rounded border border-[#0F766E] bg-[#FFFFFF] px-3 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
-                      >
-                        {ind}
-                      </button>
-                    ))
-                  ) : (
-                    <span className="text-xs text-[#475569]">
-                      Belum ada indikasi tercatat.
+                  {detail.catalog_source && (
+                    <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1.5 text-xs font-bold leading-none text-[#334155]">
+                      {detail.catalog_source === "IONI-ID"
+                        ? "Katalog Indonesia (IONI-ID)"
+                        : detail.catalog_source === "FDA-SPL-ID"
+                          ? "Lokalisasi OpenFDA SPL"
+                          : detail.catalog_source}
                     </span>
                   )}
-                </div>
-              </section>
-
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-                  Efek Samping Klinis (Monograf)
-                </h3>
-                <ul className="list-disc space-y-1 pl-5 text-sm text-[#475569]">
-                  {detail.side_effects.map((eff) => (
-                    <li key={eff}>{eff}</li>
-                  ))}
-                  {detail.secondary_side_effects.map((eff) => (
-                    <li key={eff}>{eff} (sekunder)</li>
-                  ))}
-                  {detail.side_effects.length === 0 &&
-                    detail.secondary_side_effects.length === 0 && (
-                      <li>Lihat tab Keamanan FAERS untuk profil reaksi pasca-pemasaran MedDRA.</li>
-                    )}
-                </ul>
-              </section>
-            </>
-          )}
-
-          {activeTab === "pharmacology" && (
-            <>
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-4">
-                <h3 className="text-sm font-semibold text-[#0F172A]">
-                  Hierarki Klasifikasi WHO ATC (5-Level SKOS)
-                </h3>
-                {detail.atc_hierarchy.length > 0 ? (
-                  <ol className="space-y-2">
-                    {detail.atc_hierarchy.map((lvl) => (
-                      <li
-                        key={lvl.code}
-                        className="flex items-center justify-between rounded border border-[#E2E8F0] bg-[#FAFAFA] px-3 py-2 text-xs"
-                        style={{ marginLeft: `${(lvl.level - 1) * 12}px` }}
+                  {detail.farmaplus_profile?.drug_category && (
+                    <span
+                      className={`inline-block rounded px-2 py-1.5 text-xs font-bold leading-none ${getCategoryBadgeClass(
+                        detail.farmaplus_profile.drug_category
+                      )}`}
+                    >
+                      {detail.farmaplus_profile.drug_category}
+                    </span>
+                  )}
+                  {detail.farmaplus_profile?.requires_prescription !== null &&
+                    detail.farmaplus_profile?.requires_prescription !==
+                      undefined && (
+                      <span
+                        className={`inline-block rounded border px-2 py-1.5 text-xs font-bold leading-none ${
+                          detail.farmaplus_profile.requires_prescription
+                            ? "border-[#991B1B] bg-[#FFFFFF] text-[#991B1B]"
+                            : "border-[#1A4B36] bg-[#EDF4F0] text-[#1A4B36]"
+                        }`}
                       >
-                        <div>
-                          <span className="font-mono font-semibold text-[#0F766E]">
-                            L{lvl.level} • {lvl.code}
+                        {detail.farmaplus_profile.requires_prescription
+                          ? "Wajib Resep Dokter"
+                          : "Tanpa Resep Dokter"}
+                      </span>
+                    )}
+                </div>
+
+                <h1 className="text-[clamp(26px,4vw,34px)] font-bold leading-[1.15] tracking-[-0.01em] text-[#0F172A]">
+                  {detail.name}
+                </h1>
+
+                {detail.brand_names.length > 0 && (
+                  <p className="text-[15px] leading-[1.6] text-[#475569]">
+                    <span className="font-semibold text-[#0F172A]">
+                      Merek dagang:
+                    </span>{" "}
+                    {detail.brand_names.join(", ")}
+                  </p>
+                )}
+              </div>
+
+              {(safetyScore != null || detail.farmaplus_profile?.het_price_idr) && (
+                <div className="flex flex-wrap gap-8 rounded-lg border border-[#D5E8DD] bg-[#EDF4F0] px-5 py-4">
+                  {safetyScore != null && (
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs text-[#475569]">
+                        Skor Keamanan FAERS
+                      </span>
+                      <span className="text-[34px] font-bold leading-none text-[#0F172A]">
+                        {safetyScore}
+                        <span className="text-base font-medium text-[#475569]">
+                          /100
+                        </span>
+                      </span>
+                    </div>
+                  )}
+                  {detail.farmaplus_profile?.het_price_idr ? (
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs text-[#475569]">
+                        Estimasi HET (
+                        {detail.farmaplus_profile.packaging || "Per Kemasan"})
+                      </span>
+                      <span className="text-2xl font-bold leading-tight text-[#123826]">
+                        {new Intl.NumberFormat("id-ID", {
+                          style: "currency",
+                          currency: "IDR",
+                          maximumFractionDigits: 0,
+                        }).format(detail.farmaplus_profile.het_price_idr)}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+              )}
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Bagian monograf"
+              className="flex gap-1 overflow-x-auto border-t border-[#E2E8F0] px-4"
+            >
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`min-h-[48px] whitespace-nowrap border-b-2 px-4 text-[15px] ${
+                      active
+                        ? "border-[#F2784B] font-semibold text-[#1A4B36]"
+                        : "border-transparent font-medium text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </header>
+        </div>
+      </div>
+
+      {/* KONTEN UTAMA 2 KOLOM */}
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-16 pt-8">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          {/* KOLOM KIRI: TAB MONOGRAF */}
+          <div className="flex flex-col gap-6 lg:col-span-8">
+            {activeTab === "overview" && (
+              <>
+                <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Deskripsi klinis
+                  </h2>
+                  <p className="max-w-[720px] text-[15px] leading-[1.7] text-[#1E293B]">
+                    {detail.description || "Deskripsi klinis belum tersedia."}
+                  </p>
+
+                  {detail.mechanism_of_action_id && (
+                    <div className="mt-1 rounded-md border border-[#D5E8DD] bg-[#EDF4F0] p-4">
+                      <p className="text-xs font-bold uppercase tracking-[0.04em] text-[#1A4B36]">
+                        Mekanisme kerja
+                      </p>
+                      <p className="mt-1 text-[15px] leading-[1.65] text-[#0F172A]">
+                        {detail.mechanism_of_action_id}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="mt-1 flex flex-col gap-1.5">
+                    <span className="text-[13px] font-semibold text-[#475569]">
+                      Komposisi zat aktif
+                    </span>
+                    {detail.active_ingredients.length > 0 ? (
+                      <p className="text-[15px] text-[#0F172A]">
+                        {detail.active_ingredients.join(", ")}
+                      </p>
+                    ) : (
+                      <p className="text-sm text-[#475569]">Tidak tercatat</p>
+                    )}
+                  </div>
+                </section>
+
+                <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="mb-2 text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Informasi dosis
+                  </h2>
+                  {[
+                    {
+                      k: "Dosis dewasa",
+                      v:
+                        detail.dosage.adult ||
+                        "Tidak tercantum pada label (rujuk monograf klinis)",
+                    },
+                    {
+                      k: "Dosis anak",
+                      v: detail.dosage.child || "Tidak tercantum pada label",
+                    },
+                    {
+                      k: "Dosis maksimal harian",
+                      v:
+                        detail.dosage.max_daily || "Tidak tercantum pada label",
+                    },
+                    {
+                      k: "Rute pemberian",
+                      v: detail.dosage.route || "Tidak tercatat",
+                    },
+                  ].map((row) => (
+                    <div
+                      key={row.k}
+                      className="flex flex-wrap gap-x-6 gap-y-1 border-t border-[#E2E8F0] py-3.5"
+                    >
+                      <span className="w-[200px] flex-none text-sm font-semibold text-[#475569]">
+                        {row.k}
+                      </span>
+                      <span className="min-w-0 flex-1 text-[15px] leading-[1.6] text-[#0F172A]">
+                        {row.v}
+                      </span>
+                    </div>
+                  ))}
+                </section>
+
+                <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Indikasi
+                  </h2>
+                  <div className="flex flex-wrap gap-2">
+                    {detail.indications.length > 0 ? (
+                      detail.indications.map((ind) => (
+                        <button
+                          key={ind}
+                          type="button"
+                          onClick={() => onFilterByIndication(ind)}
+                          className="inline-flex min-h-[44px] items-center rounded-full border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#0F172A] hover:border-[#1A4B36] hover:bg-[#EDF4F0] hover:text-[#1A4B36]"
+                        >
+                          {ind}
+                        </button>
+                      ))
+                    ) : (
+                      <span className="text-sm text-[#475569]">
+                        Belum ada indikasi tercatat.
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[13px] text-[#475569]">
+                    Pilih indikasi untuk kembali ke katalog dengan filter
+                    indikasi tersebut.
+                  </p>
+                </section>
+
+                <section className="flex flex-wrap gap-6 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <div className="flex min-w-[240px] flex-1 flex-col gap-2.5">
+                    <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                      Efek samping primer
+                    </h2>
+                    {detail.side_effects.length > 0 ? (
+                      <ul className="list-disc space-y-1 pl-5 text-[15px] leading-[1.8] text-[#0F172A]">
+                        {detail.side_effects.map((eff) => (
+                          <li key={eff}>{eff}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm text-[#475569]">
+                        Lihat tab Keamanan FAERS untuk profil reaksi
+                        pasca-pemasaran MedDRA.
+                      </p>
+                    )}
+                  </div>
+                  {detail.secondary_side_effects.length > 0 && (
+                    <div className="flex min-w-[240px] flex-1 flex-col gap-2.5">
+                      <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                        Efek samping sekunder
+                      </h2>
+                      <ul className="list-disc space-y-1 pl-5 text-[15px] leading-[1.8] text-[#0F172A]">
+                        {detail.secondary_side_effects.map((eff) => (
+                          <li key={eff}>{eff}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
+
+            {activeTab === "pharmacology" && (
+              <>
+                <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Klasifikasi WHO ATC
+                  </h2>
+                  <p className="mb-3 text-sm text-[#475569]">
+                    Hierarki lima tingkat. Filter Kelas menelusuri obat lain
+                    pada cabang yang sama.
+                  </p>
+                  {detail.atc_hierarchy.length > 0 ? (
+                    detail.atc_hierarchy.map((lvl) => (
+                      <div
+                        key={lvl.code}
+                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#E2E8F0] py-2"
+                      >
+                        <div
+                          className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1"
+                          style={{
+                            paddingLeft: `${Math.max(0, lvl.level - 1) * 18}px`,
+                          }}
+                        >
+                          <span className="w-6 text-xs font-bold text-[#475569]">
+                            L{lvl.level}
                           </span>
-                          <span className="ml-2 text-[#0F172A]">{lvl.label}</span>
+                          <span className="font-mono text-sm font-medium text-[#0F172A]">
+                            {lvl.code}
+                          </span>
+                          <span className="text-[15px] text-[#0F172A]">
+                            {lvl.label}
+                          </span>
                         </div>
                         {onFilterByAtc && lvl.level <= 4 && (
                           <button
                             type="button"
                             onClick={() => onFilterByAtc(lvl.code)}
-                            className="text-[11px] font-medium text-[#0F766E] hover:underline"
+                            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
                           >
                             Filter Kelas
                           </button>
                         )}
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="text-xs text-[#475569]">
-                    Hierarki kode ATC belum tersedia untuk entitas ini.
-                  </p>
-                )}
-              </section>
-
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-4">
-                <h3 className="text-sm font-semibold text-[#0F172A]">
-                  Taksonomi Farmakologi Terstandar FDA (OpenFDA)
-                </h3>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-                  {[
-                    { title: "Established Pharmacologic Class (EPC)", items: detail.pharmacologic_classes.epc },
-                    { title: "Mechanism of Action (MoA)", items: detail.pharmacologic_classes.moa },
-                    { title: "Physiologic Effect (PE)", items: detail.pharmacologic_classes.pe },
-                    { title: "Chemical Structure (CS)", items: detail.pharmacologic_classes.cs },
-                  ].map((group) => (
-                    <div key={group.title} className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3">
-                      <p className="font-semibold text-[#475569]">{group.title}</p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {group.items.length > 0 ? (
-                          group.items.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-0.5 text-[#0F172A]"
-                            >
-                              {item}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="text-[#94A3B8]">-</span>
-                        )}
                       </div>
+                    ))
+                  ) : (
+                    <p className="text-sm text-[#475569]">
+                      Hierarki kode ATC belum tersedia untuk entitas ini.
+                    </p>
+                  )}
+                </section>
+
+                <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="mb-2 text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Taksonomi farmakologi terstandar FDA
+                  </h2>
+                  {[
+                    {
+                      k: "Established Pharmacologic Class (EPC)",
+                      items: detail.pharmacologic_classes.epc,
+                    },
+                    {
+                      k: "Mechanism of Action (MoA)",
+                      items: detail.pharmacologic_classes.moa,
+                    },
+                    {
+                      k: "Physiologic Effect (PE)",
+                      items: detail.pharmacologic_classes.pe,
+                    },
+                    {
+                      k: "Chemical Structure (CS)",
+                      items: detail.pharmacologic_classes.cs,
+                    },
+                  ].map((row) => (
+                    <div
+                      key={row.k}
+                      className="flex flex-wrap gap-x-6 gap-y-1 border-t border-[#E2E8F0] py-3.5"
+                    >
+                      <span className="w-[240px] flex-none text-sm font-semibold text-[#475569]">
+                        {row.k}
+                      </span>
+                      <span className="min-w-0 flex-1 text-[15px] text-[#0F172A]">
+                        {row.items.length > 0 ? row.items.join(", ") : "-"}
+                      </span>
                     </div>
                   ))}
-                </div>
-              </section>
+                </section>
 
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-[#0F172A]">
-                    Monograf Resmi OpenFDA Drug Label (SPL)
-                  </h3>
-                  {detail.fda_label?.fda_label_url && (
-                    <a
-                      href={detail.fda_label.fda_label_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
-                    >
-                      <ExternalLink className="h-3 w-3" />
-                      DailyMed SPL
-                    </a>
-                  )}
-                </div>
-                <dl className="space-y-3 text-xs">
+                <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                      Monograf resmi OpenFDA Drug Label (SPL)
+                    </h2>
+                    {detail.fda_label?.fda_label_url && (
+                      <a
+                        href={detail.fda_label.fda_label_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
+                      >
+                        DailyMed SPL
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                   {[
-                    { label: "Mekanisme Kerja (MoA)", val: detail.fda_label?.mechanism_of_action },
-                    { label: "Farmakologi Klinis", val: detail.fda_label?.clinical_pharmacology },
-                    { label: "Kontraindikasi", val: detail.fda_label?.contraindications },
-                    { label: "Peringatan Klinis", val: detail.fda_label?.warnings },
-                    { label: "Ringkasan Interaksi Label FDA", val: detail.fda_label?.drug_interactions_summary },
+                    {
+                      h: "Mekanisme kerja",
+                      t: detail.fda_label?.mechanism_of_action,
+                    },
+                    {
+                      h: "Farmakologi klinis",
+                      t: detail.fda_label?.clinical_pharmacology,
+                    },
+                    {
+                      h: "Kontraindikasi",
+                      t: detail.fda_label?.contraindications,
+                    },
+                    { h: "Peringatan klinis", t: detail.fda_label?.warnings },
+                    {
+                      h: "Ringkasan interaksi pada label FDA",
+                      t: detail.fda_label?.drug_interactions_summary,
+                    },
                   ].map((row) =>
-                    row.val ? (
-                      <div key={row.label} className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3">
-                        <dt className="font-semibold text-[#0F172A]">{row.label}</dt>
-                        <dd className="mt-1 leading-relaxed text-[#475569]">{row.val}</dd>
+                    row.t ? (
+                      <div
+                        key={row.h}
+                        className="flex flex-col gap-1 border-t border-[#E2E8F0] pt-3.5"
+                      >
+                        <h3 className="text-sm font-semibold text-[#475569]">
+                          {row.h}
+                        </h3>
+                        <p className="max-w-[760px] text-[15px] leading-[1.7] text-[#1E293B]">
+                          {row.t}
+                        </p>
                       </div>
                     ) : null
                   )}
@@ -562,199 +661,247 @@ export function DrugDetailPage({
                     !detail.fda_label?.clinical_pharmacology &&
                     !detail.fda_label?.contraindications &&
                     !detail.fda_label?.warnings && (
-                      <p className="text-[#475569]">
+                      <p className="text-sm text-[#475569]">
                         Teks monograf SPL FDA belum tersedia untuk sediaan ini.
                       </p>
                     )}
-                </dl>
-              </section>
-            </>
-          )}
+                </section>
+              </>
+            )}
 
-          {activeTab === "interactions" && (
-            <>
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                  <AlertTriangle className="h-4 w-4 text-[#0F766E]" />
-                  Interaksi Obat Klinis (IONI BPOM & OpenFDA Drug Label SPL)
-                </h3>
-                {detailedInteractions.length > 0 ? (
-                  <ul className="space-y-2.5">
-                    {detailedInteractions.map((inter) => (
-                      <li
+            {activeTab === "interactions" && (
+              <>
+                <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Interaksi obat klinis
+                  </h2>
+                  <p className="mb-3 text-sm text-[#475569]">
+                    IONI BPOM dan OpenFDA SPL
+                  </p>
+                  {detailedInteractions.length > 0 ? (
+                    detailedInteractions.map((inter) => (
+                      <div
                         key={`${inter.target_uri}-${inter.source}`}
-                        className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3.5 text-sm"
+                        className="flex flex-col gap-2 border-t border-[#E2E8F0] py-4"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[#0F172A]">
-                              {inter.target_name}
-                            </span>
-                            <span
-                              className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getSeverityBadgeClass(
-                                inter.severity
-                              )}`}
-                            >
-                              {inter.severity}
-                            </span>
-                            <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#475569]">
-                              {inter.source}
-                            </span>
-                          </div>
-                          {inter.target_drug_id && (
-                            <button
-                              type="button"
-                              onClick={() => onSelectDrug(inter.target_drug_id!)}
-                              className="text-xs font-medium text-[#0F766E] hover:underline"
-                            >
-                              Buka Monograf
-                            </button>
-                          )}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <strong className="text-base text-[#0F172A]">
+                            {inter.target_name}
+                          </strong>
+                          <span
+                            className={`inline-block rounded px-2 py-1 text-xs font-bold leading-none ${getSeverityBadgeClass(
+                              inter.severity
+                            )}`}
+                          >
+                            {inter.severity}
+                          </span>
+                          <span className="text-[13px] text-[#475569]">
+                            {inter.source}
+                          </span>
                         </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                        <p className="max-w-[760px] text-[15px] leading-[1.65] text-[#1E293B]">
                           {inter.description}
                         </p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-[#475569]">
-                    Tidak ada interaksi klinis yang tercatat saat ini.
-                  </p>
-                )}
-              </section>
+                        {inter.target_drug_id && (
+                          <button
+                            type="button"
+                            onClick={() => onSelectDrug(inter.target_drug_id!)}
+                            className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-semibold text-[#1A4B36] hover:text-[#123826]"
+                          >
+                            Buka Monograf
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-sm text-[#475569]">
+                      Tidak ada interaksi klinis yang tercatat saat ini.
+                    </p>
+                  )}
+                </section>
 
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-                  Interaksi Makanan & Minuman (Standar DrugBank)
-                </h3>
-                {detail.food_interactions.length > 0 ? (
-                  <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#475569]">
-                    {detail.food_interactions.map((fi) => (
-                      <li key={fi}>{fi}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-xs text-[#475569]">
-                    Tidak ada catatan interaksi makanan khusus.
-                  </p>
-                )}
-              </section>
+                <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Interaksi makanan dan minuman
+                  </h2>
+                  {detail.food_interactions.length > 0 ? (
+                    <ul className="max-w-[760px] list-disc space-y-1 pl-5 text-[15px] leading-[1.8] text-[#0F172A]">
+                      {detail.food_interactions.map((fi) => (
+                        <li key={fi}>{fi}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-[#475569]">
+                      Tidak ada catatan interaksi makanan khusus.
+                    </p>
+                  )}
+                </section>
 
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                  <Activity className="h-4 w-4 text-[#0F766E]" />
-                  Pola Polifarmasi Berisiko Dunia Nyata (OpenFDA FAERS)
-                </h3>
-                <p className="mb-3 text-xs text-[#475569]">
-                  Kombinasi obat yang sering muncul bersamaan pada laporan kasus serius (rawat inap/fatal/interacting) di FAERS.
-                </p>
-                {polyRisks.length > 0 ? (
-                  <div className="space-y-2">
-                    {polyRisks.map((pr) => (
+                <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Pola polifarmasi berisiko dunia nyata (FAERS)
+                  </h2>
+                  <p className="mb-3 text-sm text-[#475569]">
+                    Pasangan obat dengan laporan serius bersamaan
+                  </p>
+                  {polyRisks.length > 0 ? (
+                    polyRisks.map((pr) => (
                       <div
                         key={pr.partner_uri}
-                        className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3 text-xs"
+                        className="flex flex-col gap-3 border-t border-[#E2E8F0] py-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[#0F172A]">
-                              {pr.partner_name}
-                            </span>
-                            <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#475569]">
-                              {pr.role_pattern}
-                            </span>
-                          </div>
+                          <strong className="text-base text-[#0F172A]">
+                            {detail.name} + {pr.partner_name}
+                          </strong>
                           {pr.partner_drug_id && (
                             <button
                               type="button"
                               onClick={() => onSelectDrug(pr.partner_drug_id!)}
-                              className="font-medium text-[#0F766E] hover:underline"
+                              className="text-sm font-semibold text-[#1A4B36] hover:underline"
                             >
                               Lihat Obat
                             </button>
                           )}
                         </div>
-                        <p className="mt-1 text-[#475569]">
-                          Co-report serius: {pr.co_report_count} | Rawat inap: {pr.hospitalization_count} | Fatal: {pr.death_count}
-                        </p>
-                        {pr.top_reactions.length > 0 && (
-                          <p className="mt-1 text-[#475569]">
-                            Reaksi MedDRA terbanyak: {pr.top_reactions.join(", ")}
-                          </p>
-                        )}
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-xs text-[#475569]">
+                              Co-report
+                            </span>
+                            <strong className="text-lg text-[#0F172A]">
+                              {formatNum(pr.co_report_count)}
+                            </strong>
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-xs text-[#475569]">
+                              Rawat inap
+                            </span>
+                            <strong className="text-lg text-[#0F172A]">
+                              {formatNum(pr.hospitalization_count)}
+                            </strong>
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-xs text-[#475569]">
+                              Kasus fatal
+                            </span>
+                            <strong className="text-lg text-[#0F172A]">
+                              {formatNum(pr.death_count)}
+                            </strong>
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-xs text-[#475569]">
+                              Reaksi MedDRA terbanyak
+                            </span>
+                            <span className="text-sm font-semibold leading-[1.5] text-[#0F172A]">
+                              {pr.top_reactions.length > 0
+                                ? pr.top_reactions.join(", ")
+                                : "-"}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-[#475569]">
-                    Belum ada pola polifarmasi serius yang melampaui ambang laporan pada shard FAERS ini.
-                  </p>
-                )}
-              </section>
-            </>
-          )}
+                    ))
+                  ) : (
+                    <p className="text-sm text-[#475569]">
+                      Belum ada pola polifarmasi serius yang melampaui ambang
+                      laporan pada data FAERS saat ini.
+                    </p>
+                  )}
+                </section>
+              </>
+            )}
 
-          {activeTab === "safety" && (
-            <>
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                  <ShieldCheck className="h-4 w-4 text-[#0F766E]" />
-                  Ringkasan Farmakovigilans & Skor Keamanan Empiris (OpenFDA FAERS)
-                </h3>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 text-xs">
+            {activeTab === "safety" && (
+              <>
+                <section
+                  aria-label="Ringkasan farmakovigilans"
+                  className="grid grid-cols-2 gap-3 sm:grid-cols-5"
+                >
                   {[
-                    { label: "Skor Keamanan", value: safetyScore != null ? `${safetyScore}/100` : "-" },
-                    { label: "Laporan Suspect", value: detail.faers_safety.primary_suspect_reports },
-                    { label: "Kasus Serius", value: detail.faers_safety.serious_reports },
-                    { label: "Rawat Inap", value: detail.faers_safety.hospitalization_reports },
-                    { label: "Kasus Fatal", value: detail.faers_safety.death_reports },
-                  ].map((stat) => (
-                    <div key={stat.label} className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5">
-                      <p className="text-[#475569]">{stat.label}</p>
-                      <p className="mt-1 text-base font-semibold text-[#0F172A]">{stat.value}</p>
+                    {
+                      k: "Skor Keamanan",
+                      v: safetyScore != null ? String(safetyScore) : "-",
+                      unit: safetyScore != null ? "/100" : "",
+                    },
+                    {
+                      k: "Laporan Suspect",
+                      v: formatNum(detail.faers_safety.primary_suspect_reports),
+                      unit: "",
+                    },
+                    {
+                      k: "Kasus Serius",
+                      v: formatNum(detail.faers_safety.serious_reports),
+                      unit: "",
+                    },
+                    {
+                      k: "Rawat Inap",
+                      v: formatNum(detail.faers_safety.hospitalization_reports),
+                      unit: "",
+                    },
+                    {
+                      k: "Kasus Fatal",
+                      v: formatNum(detail.faers_safety.death_reports),
+                      unit: "",
+                    },
+                  ].map((m) => (
+                    <div
+                      key={m.k}
+                      className="flex flex-col gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4"
+                    >
+                      <span className="text-[13px] text-[#475569]">{m.k}</span>
+                      <span className="text-[26px] font-bold leading-none text-[#0F172A]">
+                        {m.v}
+                        {m.unit && (
+                          <span className="text-sm font-medium text-[#475569]">
+                            {m.unit}
+                          </span>
+                        )}
+                      </span>
                     </div>
                   ))}
-                </div>
+                </section>
 
-                <div className="mt-5">
-                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#475569]">
-                    Reaksi Efek Samping Terbanyak (Tertaut MedDRA & Wikidata)
-                  </h4>
+                <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Reaksi efek samping terbanyak
+                  </h2>
                   {detail.faers_safety.top_reactions.length > 0 ? (
-                    <div className="overflow-x-auto rounded border border-[#E2E8F0]">
-                      <table className="w-full border-collapse text-left text-xs">
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                         <thead>
-                          <tr className="border-b border-[#E2E8F0] bg-[#FAFAFA] text-[#475569]">
-                            <th className="px-3 py-2">Istilah MedDRA PT</th>
-                            <th className="px-3 py-2">Laporan</th>
-                            <th className="px-3 py-2">Serius / Fatal</th>
-                            <th className="px-3 py-2">Ontologi Medis</th>
+                          <tr className="border-b border-[#E2E8F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
+                            <th className="py-2.5 pr-4">Istilah MedDRA</th>
+                            <th className="px-3 py-2.5">Laporan</th>
+                            <th className="px-3 py-2.5">Serius / Fatal</th>
+                            <th className="py-2.5 pl-3">Tautan ontologi</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0]">
                           {detail.faers_safety.top_reactions.map((rxn) => (
-                            <tr key={rxn.effect}>
-                              <td className="px-3 py-2 font-medium text-[#0F172A]">
+                            <tr key={rxn.effect} className="hover:bg-[#F8FAFC]">
+                              <td className="py-3 pr-4 text-[15px] text-[#0F172A]">
                                 {rxn.effect}
-                                {rxn.id_label && (
-                                  <span className="ml-1.5 text-[#475569]">({rxn.id_label})</span>
-                                )}
+                                {rxn.id_label ? ` (${rxn.id_label})` : ""}
                               </td>
-                              <td className="px-3 py-2 font-mono">{rxn.report_count}</td>
-                              <td className="px-3 py-2 font-mono text-[#475569]">
-                                {rxn.serious_count} / {rxn.death_count}
+                              <td className="px-3 py-3 font-semibold text-[#0F172A]">
+                                {formatNum(rxn.report_count)}
                               </td>
-                              <td className="px-3 py-2">
-                                <div className="flex flex-wrap gap-2">
+                              <td className="px-3 py-3 text-[#475569]">
+                                {formatNum(rxn.serious_count)} /{" "}
+                                {formatNum(rxn.death_count)}
+                              </td>
+                              <td className="py-3 pl-3">
+                                <div className="flex flex-wrap gap-4">
                                   {rxn.meddra_uri && (
                                     <a
                                       href={rxn.meddra_uri}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="text-[#0F766E] hover:underline"
+                                      className="font-semibold text-[#1A4B36] hover:underline"
                                     >
-                                      MedDRA{rxn.meddra_code ? `:${rxn.meddra_code}` : ""}
+                                      MedDRA
                                     </a>
                                   )}
                                   {rxn.wikidata_uri && (
@@ -762,7 +909,7 @@ export function DrugDetailPage({
                                       href={rxn.wikidata_uri}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="text-[#475569] hover:text-[#0F766E] hover:underline"
+                                      className="font-semibold text-[#1A4B36] hover:underline"
                                     >
                                       Wikidata
                                     </a>
@@ -775,20 +922,22 @@ export function DrugDetailPage({
                       </table>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#475569]">
-                      Belum ada laporan reaksi klinis MedDRA untuk obat ini pada shard FAERS.
+                    <p className="text-sm text-[#475569]">
+                      Belum ada laporan reaksi klinis MedDRA untuk obat ini pada
+                      data FAERS.
                     </p>
                   )}
-                </div>
-              </section>
+                </section>
 
-              <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                    <Users className="h-4 w-4 text-[#0F766E]" />
-                    Profil Demografis Pasien (Usia & Jenis Kelamin)
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
+                <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
+                  <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
+                    Profil demografis pasien
+                  </h2>
+                  <div
+                    role="group"
+                    aria-label="Filter demografi"
+                    className="flex flex-wrap gap-2"
+                  >
                     {[
                       { k: "all", label: "Semua" },
                       { k: "anak", label: "Anak (<18)" },
@@ -800,294 +949,163 @@ export function DrugDetailPage({
                       <button
                         key={opt.k}
                         type="button"
+                        aria-pressed={demoFilter === opt.k}
                         onClick={() => setDemoFilter(opt.k)}
-                        className={`rounded border px-2 py-0.5 text-[11px] font-medium ${
+                        className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                           demoFilter === opt.k
-                            ? "border-[#0F766E] bg-[#0F766E] text-[#FFFFFF]"
-                            : "border-[#E2E8F0] bg-[#FAFAFA] text-[#475569]"
+                            ? "border-[#1A4B36] bg-[#1A4B36] text-[#FFFFFF]"
+                            : "border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F1F5F9]"
                         }`}
                       >
                         {opt.label}
                       </button>
                     ))}
                   </div>
-                </div>
-                {filteredDemographics.length > 0 ? (
-                  <div className="overflow-x-auto rounded border border-[#E2E8F0]">
-                    <table className="w-full border-collapse text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-[#E2E8F0] bg-[#FAFAFA] text-[#475569]">
-                          <th className="px-3 py-2">Strata Pasien</th>
-                          <th className="px-3 py-2">Efek Samping (MedDRA)</th>
-                          <th className="px-3 py-2">Laporan</th>
-                          <th className="px-3 py-2">Kasus Serius</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#E2E8F0]">
-                        {filteredDemographics.map((item, idx) => (
-                          <tr key={`${item.stratum_value}-${item.effect}-${idx}`}>
-                            <td className="px-3 py-2 font-medium capitalize text-[#0F172A]">
-                              {item.stratum_value}
-                              <span className="ml-1 text-[11px] text-[#475569]">
-                                (n={item.strata_total_reports})
-                              </span>
-                            </td>
-                            <td className="px-3 py-2 text-[#0F172A]">
-                              {item.effect}
-                              {item.id_label ? ` (${item.id_label})` : ""}
-                            </td>
-                            <td className="px-3 py-2 font-mono">{item.report_count}</td>
-                            <td className="px-3 py-2 font-mono text-[#475569]">{item.serious_count}</td>
+
+                  {filteredDemographics.length > 0 ? (
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-[#E2E8F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
+                            <th className="py-2.5 pr-4">Strata pasien</th>
+                            <th className="px-3 py-2.5">
+                              Efek samping (MedDRA)
+                            </th>
+                            <th className="px-3 py-2.5">Laporan</th>
+                            <th className="py-2.5 pl-3">Kasus serius</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <p className="text-xs text-[#475569]">
-                    Tidak ada laporan pada filter demografis yang dipilih.
-                  </p>
-                )}
-              </section>
-            </>
-          )}
-        </div>
-
-        {/* Kolom Kanan: Identifier Global & Relasi Graf Multi-Dimensi */}
-        <div className="space-y-6 lg:col-span-4">
-          <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-            <h3 className="mb-3 text-sm font-semibold text-[#0F172A]">
-              Identitas Global & Farmakokinetik
-            </h3>
-            <dl className="grid grid-cols-2 gap-2 text-xs">
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">Kode ATC</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
-                  {detail.external_links?.atc_code || "-"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">FDA UNII</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
-                  {detail.external_links?.unii || "-"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">RxCUI</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
-                  {detail.external_links?.rxcui || "-"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">Nomor CAS</dt>
-                <dd className="mt-0.5 font-mono text-[#0F172A]">
-                  {detail.external_links?.cas_number || "-"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">Bioavailabilitas</dt>
-                <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.external_links?.bioavailability || "Tidak tercantum"}
-                </dd>
-              </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">Waktu Paruh</dt>
-                <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.external_links?.elimination_half_life || "Tidak tercantum"}
-                </dd>
-              </div>
-              <div className="col-span-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2">
-                <dt className="font-semibold text-[#475569]">Sumber Data</dt>
-                <dd className="mt-0.5 text-[#0F172A]">
-                  {detail.dublin_core?.source || "IONI BPOM & OpenFDA"}
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {detail.external_links?.dbpedia_uri && (
-                <a
-                  href={detail.external_links.dbpedia_uri}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
-                >
-                  <ExternalLink className="h-3 w-3" />
-                  DBpedia
-                </a>
-              )}
-              {detail.external_links?.drugbank_url && (
-                <a
-                  href={detail.external_links.drugbank_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-                >
-                  <ExternalLink className="h-3 w-3" />
-                  DrugBank ({detail.external_links.drugbank_id})
-                </a>
-              )}
-            </div>
-          </section>
-
-          {/* Panel Interoperabilitas Standar Semantik (P2, P3, P4, P7, P11, P12) */}
-          <section className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5">
-            <button
-              type="button"
-              onClick={handleToggleSemanticPanel}
-              className="flex w-full items-center justify-between text-left"
-            >
-              <span className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                <Database className="h-4 w-4 text-[#0F766E]" />
-                Standar Semantik & Inferensi OWL 2 RL
-              </span>
-              {semanticOpen ? (
-                <ChevronUp className="h-4 w-4 text-[#475569]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-[#475569]" />
-              )}
-            </button>
-            <p className="mt-1 text-xs text-[#475569]">
-              Ekspor DrugBank XML, JSON-LD, RDF (Turtle/RDF-XML/N-Triples), Dublin Core & jejak reasoning.
-            </p>
-
-            {semanticOpen && (
-              <div className="mt-4 space-y-4 border-t border-[#E2E8F0] pt-3 text-xs">
-                <div>
-                  <p className="mb-2 font-semibold text-[#475569]">
-                    Ekspor Multi-Format (XML / JSON-LD / SPARQL CONSTRUCT RDF)
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { label: "XML DrugBank", href: getDrugXmlUrl(detail.id) },
-                      { label: "JSON-LD", href: `/api/drugs/${encodeURIComponent(detail.id)}/jsonld` },
-                      { label: "Turtle (.ttl)", href: getDrugRdfUrl(detail.id, "turtle") },
-                      { label: "RDF/XML", href: getDrugRdfUrl(detail.id, "xml") },
-                      { label: "N-Triples (.nt)", href: getDrugRdfUrl(detail.id, "nt") },
-                    ].map((exp) => (
-                      <a
-                        key={exp.label}
-                        href={exp.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E]"
-                      >
-                        <ExternalLink className="h-3 w-3" />
-                        {exp.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="mb-1.5 font-semibold text-[#475569]">
-                    Jejak Inferensi OWL 2 RL (Asserted vs Inferred)
-                  </p>
-                  {reasoningLoading ? (
-                    <p className="text-[#475569]">Memuat jejak inferensi...</p>
-                  ) : reasoning ? (
-                    <div className="space-y-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-3">
-                      <div>
-                        <span className="font-semibold text-[#0F172A]">Grup Terapi SKOS (skos:broader+): </span>
-                        <span className="text-[#475569]">
-                          {reasoning.inferred_relations.skos_top_groups_property_path?.join(", ") || "-"}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="font-semibold text-[#0F172A]">Invers (obat:diobatiOleh): </span>
-                        <span className="text-[#475569]">
-                          {reasoning.inferred_relations.inverse_diobatiOleh_indications?.slice(0, 6).join(", ") || "-"}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="font-semibold text-[#0F172A]">Simetris (berinteraksiDengan): </span>
-                        <span className="text-[#475569]">
-                          {reasoning.inferred_relations.symmetric_berinteraksiDengan_targets?.slice(0, 6).join(", ") || "-"}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="font-semibold text-[#0F172A]">Transitif (memilikiEfekSamaDengan): </span>
-                        <span className="text-[#475569]">
-                          {reasoning.inferred_relations.transitive_memilikiEfekSamaDengan?.slice(0, 5).join(", ") || "-"}
-                        </span>
-                      </div>
-                      <div className="border-t border-[#E2E8F0] pt-2">
-                        <p className="font-semibold text-[#0F766E]">Aksioma Aktif:</p>
-                        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] text-[#475569]">
-                          {reasoning.axioms_applied.map((ax) => (
-                            <li key={ax}>{ax}</li>
+                        </thead>
+                        <tbody className="divide-y divide-[#E2E8F0]">
+                          {filteredDemographics.map((item, idx) => (
+                            <tr
+                              key={`${item.stratum_value}-${item.effect}-${idx}`}
+                              className="hover:bg-[#F8FAFC]"
+                            >
+                              <td className="py-3 pr-4 font-semibold capitalize text-[#0F172A]">
+                                {item.stratum_value}
+                                <span className="ml-1.5 text-xs font-normal text-[#475569]">
+                                  (n={formatNum(item.strata_total_reports)})
+                                </span>
+                              </td>
+                              <td className="px-3 py-3 text-[#334155]">
+                                {item.effect}
+                                {item.id_label ? ` (${item.id_label})` : ""}
+                              </td>
+                              <td className="px-3 py-3 font-medium text-[#0F172A]">
+                                {formatNum(item.report_count)}
+                              </td>
+                              <td className="py-3 pl-3 text-[#475569]">
+                                {formatNum(item.serious_count)}
+                              </td>
+                            </tr>
                           ))}
-                        </ul>
-                      </div>
+                        </tbody>
+                      </table>
                     </div>
                   ) : (
-                    <p className="text-[#475569]">Data jejak inferensi belum tersedia.</p>
+                    <p className="text-sm text-[#475569]">
+                      Tidak ada laporan pada filter demografis yang dipilih.
+                    </p>
+                  )}
+                </section>
+              </>
+            )}
+          </div>
+
+          {/* KOLOM KANAN: SIDEBAR IDENTITAS & RELASI */}
+          <aside
+            aria-label="Panel samping"
+            className="flex flex-col gap-6 lg:col-span-4"
+          >
+            <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5">
+              <h2 className="mb-2 text-lg font-bold tracking-[-0.01em] text-[#1A4B36]">
+                Identitas global dan farmakokinetik
+              </h2>
+              {identitasRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex justify-between gap-4 border-t border-[#E2E8F0] py-2.5 text-sm"
+                >
+                  <span className="text-[#475569]">{row.label}</span>
+                  <span
+                    className={`text-right font-medium text-[#0F172A] ${
+                      row.mono ? "font-mono" : ""
+                    }`}
+                  >
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+              {(detail.external_links?.dbpedia_uri ||
+                detail.external_links?.drugbank_url) && (
+                <div className="flex flex-wrap gap-x-5 border-t border-[#E2E8F0] pt-1.5">
+                  {detail.external_links?.dbpedia_uri && (
+                    <a
+                      href={detail.external_links.dbpedia_uri}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
+                    >
+                      DBpedia
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {detail.external_links?.drugbank_url && (
+                    <a
+                      href={detail.external_links.drugbank_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
+                    >
+                      DrugBank ({detail.external_links.drugbank_id})
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
                   )}
                 </div>
-
-                {detail.dublin_core && (
-                  <div className="border-t border-[#E2E8F0] pt-2">
-                    <p className="mb-1 font-semibold text-[#475569]">Metadata Dublin Core (DCMES)</p>
-                    <p className="font-mono text-[11px] text-[#475569]">
-                      ID: {detail.dublin_core.identifier || detail.uri}
-                    </p>
-                    {detail.dublin_core.rights && (
-                      <p className="mt-0.5 text-[11px] text-[#475569]">
-                        Lisensi: {detail.dublin_core.rights}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
-
-          {[
-            {
-              title: "Obat dalam Cabang ATC Sama (SKOS)",
-              items: detail.related_drugs.same_atc_class,
-              empty: "Belum ada obat lain pada cabang ATC yang sama.",
-            },
-            {
-              title: "Obat dengan Mekanisme / Kelas FDA Sama",
-              items: detail.related_drugs.same_pharmacologic_class,
-              empty: "Belum ada obat lain dengan MoA/EPC FDA yang sama.",
-            },
-            {
-              title: "Obat dengan Zat Aktif Sama",
-              items: detail.related_drugs.same_active_ingredient,
-              empty: "Belum ada sediaan lain dengan zat aktif sama.",
-            },
-          ].map((panel) => (
-            <section
-              key={panel.title}
-              className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5"
-            >
-              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                <GitFork className="h-4 w-4 text-[#0F766E]" />
-                {panel.title}
-              </h3>
-              {panel.items.length > 0 ? (
-                <ul className="space-y-1.5">
-                  {panel.items.slice(0, 8).map((rel) => (
-                    <li key={rel.uri}>
-                      <button
-                        type="button"
-                        onClick={() => onSelectDrug(rel.id)}
-                        className="flex w-full items-center justify-between rounded border border-[#E2E8F0] bg-[#FAFAFA] px-3 py-2 text-left text-xs font-medium text-[#0F172A] hover:border-[#0F766E]"
-                      >
-                        <span>{rel.name}</span>
-                        <span className="text-[#0F766E]">Buka</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-xs text-[#475569]">{panel.empty}</p>
               )}
             </section>
-          ))}
+
+            <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5">
+              <h2 className="text-lg font-bold tracking-[-0.01em] text-[#1A4B36]">
+                Relasi Knowledge Graph
+              </h2>
+              {relatedGroups.map((group) => (
+                <div
+                  key={group.title}
+                  className="flex flex-col gap-2 border-t border-[#E2E8F0] pt-3.5"
+                >
+                  <h3 className="text-[13px] font-semibold text-[#475569]">
+                    {group.title}
+                  </h3>
+                  {group.items.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.slice(0, 8).map((rel) => (
+                        <button
+                          key={rel.uri}
+                          type="button"
+                          onClick={() => onSelectDrug(rel.id)}
+                          className="inline-flex min-h-[40px] items-center rounded-full border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-left text-sm font-medium text-[#0F172A] hover:border-[#1A4B36] hover:bg-[#EDF4F0] hover:text-[#1A4B36]"
+                        >
+                          {rel.name}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-[#475569]">{group.empty}</p>
+                  )}
+                </div>
+              ))}
+            </section>
+          </aside>
         </div>
-      </div>
+
+        <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
+          Ringkasan klinis dan profil keamanan FAERS pada halaman ini bersumber
+          dari IONI BPOM, Farmaplus Kemenkes, OpenFDA Drug Label (SPL), dan
+          OpenFDA FAERS. Rujuk monograf resmi dan konsultasikan dengan tenaga
+          kesehatan sebelum menggunakan obat.
+        </footer>
+      </main>
     </div>
   );
 }

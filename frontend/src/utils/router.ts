@@ -14,6 +14,7 @@ export interface CatalogRouteParams {
 }
 
 export type AppRoute =
+  | { kind: "home" }
   | { kind: "drug"; drugId: string }
   | { kind: "search"; params: CatalogRouteParams };
 
@@ -32,6 +33,18 @@ export const DEFAULT_SEARCH_PARAMS: CatalogRouteParams = {
 
 const VALID_MODES = new Set<SearchMode>(["catalog", "reaction", "checker"]);
 const VALID_PAGE_SIZES = new Set<number>([24, 36, 72]);
+const SEARCH_QUERY_KEYS = [
+  "tab",
+  "q",
+  "indication",
+  "atc",
+  "group",
+  "category",
+  "source",
+  "sort",
+  "page",
+  "pageSize",
+];
 
 export function parseLocation(pathname: string, search: string): AppRoute {
   const drugMatch = pathname.match(/^\/drugs\/([^/?#]+)\/?$/);
@@ -47,9 +60,20 @@ export function parseLocation(pathname: string, search: string): AppRoute {
   }
 
   const sp = new URLSearchParams(search);
+  const hasSearchParam = SEARCH_QUERY_KEYS.some((key) => sp.has(key));
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+
+  if (normalizedPath === "/" && !hasSearchParam) {
+    return { kind: "home" };
+  }
+
   const rawMode = sp.get("tab") as SearchMode | null;
-  const mode: SearchMode =
+  let mode: SearchMode =
     rawMode && VALID_MODES.has(rawMode) ? rawMode : DEFAULT_SEARCH_PARAMS.mode;
+  if (!rawMode) {
+    if (normalizedPath === "/efek-samping") mode = "reaction";
+    else if (normalizedPath === "/interaksi") mode = "checker";
+  }
 
   const parsedPage = Number.parseInt(sp.get("page") ?? "", 10);
   const page = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
@@ -77,6 +101,9 @@ export function parseLocation(pathname: string, search: string): AppRoute {
 }
 
 export function buildRouteUrl(route: AppRoute): string {
+  if (route.kind === "home") {
+    return "/";
+  }
   if (route.kind === "drug") {
     return `/drugs/${encodeURIComponent(route.drugId)}`;
   }
@@ -115,7 +142,7 @@ export function buildRouteUrl(route: AppRoute): string {
   }
 
   const qs = sp.toString();
-  return qs ? `/?${qs}` : "/";
+  return qs ? `/?${qs}` : "/?tab=catalog";
 }
 
 export interface HistoryNavState {
