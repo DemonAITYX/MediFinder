@@ -147872,4 +147872,1429 @@
     <carriers/>
     <transporters/>
   </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB14910</drugbank-id>
+    <name>Mirikizumab</name>
+    <description>Antibodi monoklonal IgG4 untuk kolitis ulseratif dan penyakit Crohn aktif sedang hingga berat pada dewasa.</description>
+    <cas-number>1884201-71-1</cas-number>
+    <unii>Z7HVY03PHP</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Mirikizumab</title>
+          <url>https://go.drugbank.com/drugs/DB14910</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Kolitis Ulseratif; Penyakit Crohn</indication>
+    <pharmacodynamics>Antagonis Interleukin-23</pharmacodynamics>
+    <mechanism-of-action>Mengikat secara selektif subunit p19 IL-23 manusia dan menghambat interaksinya dengan reseptor IL-23, sehingga menghambat jalur inflamasi mukosa.</mechanism-of-action>
+    <toxicity>Data efek samping tidak dirinci dalam teks SPL yang diberikan (Frekuensi tidak tersedia); Data efek samping tambahan tidak dirinci dalam teks SPL yang diberikan (Frekuensi tidak tersedia)</toxicity>
+    <metabolism></metabolism>
+    <absorption>OMVOH 900 mg Intravenous Infusion a Geometric mean (CV%) OMVOH 300 mg Subcutaneous Injection b Geometric mean (CV%) C max, ss (μg/mL) c 332 (21%) 13.6 (48%) AUC tau, ss (μg*day/mL) c 1820 (38%) 220...</absorption>
+    <half-life>In subjects with ulcerative colitis, the geometric mean (CV%) clearance was 0.0229 L/hours (34%) and the geometric mean (CV%) elimination half-life was 9.3 days (40%).</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Omvoh</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Omvoh</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Mirikizumab</name>
+        <ingredients>Mirikizumab Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Antagonis Interleukin-23</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Interleukin-23 Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Intravena</route>
+        <strength>Mirikizumab Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472cbe04-263e-433d-9a0f-58c1b50b715a</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada informasi interaksi makanan atau alkohol dalam teks SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2668391</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Mirikizumab</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB05336</drugbank-id>
+    <name>Obiltoxaximab</name>
+    <description>Antibodi monoklonal untuk pengobatan antraks inhalasi dan profilaksis bila terapi alternatif tidak tersedia atau tidak sesuai, bersama obat antibakteri yang tepat.</description>
+    <cas-number>1351337-07-9</cas-number>
+    <unii>29Z5DNL48C</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Obiltoxaximab</title>
+          <url>https://go.drugbank.com/drugs/DB05336</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Antraks Inhalasi; Profilaksis Antraks Inhalasi</indication>
+    <pharmacodynamics>Antibodi Monoklonal Antiantraks</pharmacodynamics>
+    <mechanism-of-action>Mengikat antigen protektif Bacillus anthracis.</mechanism-of-action>
+    <toxicity>Data efek samping tidak dirinci dalam teks SPL yang diberikan (Frekuensi tidak tersedia); Data efek samping tambahan tidak dirinci dalam teks SPL yang diberikan (Frekuensi tidak tersedia)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life></half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Anthim</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Anthim</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Obiltoxaximab</name>
+        <ingredients>Obiltoxaximab Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Antibodi Monoklonal Antiantraks</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Anthrax Protective Antigen-directed Antibody</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Intravena</route>
+        <strength>Obiltoxaximab Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="J06BB22">
+        <level code="J06BB">ATC Level 4 (J06BB)</level>
+        <level code="J06B">ATC Level 3 (J06B)</level>
+        <level code="J06">ATC Level 2 (J06)</level>
+        <level code="J">Antiinfectives for systemic use</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39ad8799-00a4-4fc8-9852-c0536350c474</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada informasi interaksi makanan atau alkohol dalam teks SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1746910</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Obiltoxaximab</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB08860</drugbank-id>
+    <name>Pitavastatin</name>
+    <description>Pitavastatin adalah statin oral sebagai tambahan diet untuk menurunkan kolesterol LDL pada orang dewasa dengan hiperlipidemia primer.</description>
+    <cas-number>147511-69-1</cas-number>
+    <unii>M5681Q5F9P</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Pitavastatin</title>
+          <url>https://go.drugbank.com/drugs/DB08860</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Hiperlipidemia Primer</indication>
+    <pharmacodynamics>Penghambat Reduktase HMG-CoA</pharmacodynamics>
+    <mechanism-of-action>Menghambat reduktase HMG-CoA, enzim pembatas laju sintesis kolesterol. Hal ini meningkatkan ekspresi reseptor LDL dan pengambilan LDL dari darah ke hati.</mechanism-of-action>
+    <toxicity>Miopati dan rabdomiolisis (Tidak disebutkan dalam teks SPL yang diberikan); Efek samping lain (Tidak disebutkan dalam teks SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption>The absolute bioavailability of pitavastatin oral solution is 51%.</absorption>
+    <half-life>The mean plasma elimination half-life is approximately 12 hours.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Zypitamag</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Zypitamag</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Pitavastatin</name>
+        <ingredients>Pitavastatin Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Penghambat Reduktase HMG-CoA</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>HMG-CoA Reductase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Pitavastatin Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="C10AA08">
+        <level code="C10AA">HMG CoA reductase inhibitors</level>
+        <level code="C10A">Lipid modifying agents, plain</level>
+        <level code="C10">Lipid modifying agents</level>
+        <level code="C">Cardiovascular system</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8c50e03-5cb8-43f4-bdef-8edd12f1945f</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat diminum dengan atau tanpa makanan pada waktu yang sama setiap hari.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2001262</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Pitavastatin</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB04938</drugbank-id>
+    <name>Ospemifene</name>
+    <description>Ospemifene adalah agonis/antagonis estrogen dengan efek selektif jaringan untuk gejala atrofi vulvovagina akibat menopause.</description>
+    <cas-number>128607-22-7</cas-number>
+    <unii>B0P231ILBK</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Ospemifene</title>
+          <url>https://go.drugbank.com/drugs/DB04938</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Dispareunia Menopause; Kekeringan Vagina Menopause</indication>
+    <pharmacodynamics>Modulator Reseptor Estrogen</pharmacodynamics>
+    <mechanism-of-action>Mengikat reseptor estrogen dan mengaktifkan jalur estrogenik pada jaringan tertentu, serta menghambatnya pada jaringan lain.</mechanism-of-action>
+    <toxicity>Efek samping tidak dirinci dalam SPL yang diberikan (Tidak ditentukan dalam SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption>Figure 2: Mean Serum Concentration Profile of Ospemifene Following a Single Oral Administration of OSPHENA 60 mg Tablet in Postmenopausal Women Under Fed (N=28) and Fasted (N=91) Conditions Figure 2...</absorption>
+    <half-life>Excretion The apparent terminal half-life of ospemifene in postmenopausal women is approximately 26 hours.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Osphena</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Osphena</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Ospemifene</name>
+        <ingredients>Ospemifene Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Modulator Reseptor Estrogen</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Estrogen Agonist/Antagonist</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Ospemifene Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="G03XC05">
+        <level code="G03XC">ATC Level 4 (G03XC)</level>
+        <level code="G03X">ATC Level 3 (G03X)</level>
+        <level code="G03">ATC Level 2 (G03)</level>
+        <level code="G">Genito-urinary system and sex hormones</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9accbcc9-78ee-4f84-9b7e-704f2ab1c413</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Informasi interaksi makanan tidak disebutkan dalam SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1370976</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Ospemifene</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB09161</drugbank-id>
+    <name>Technetium Tc-99M Sestamibi</name>
+    <description>Agen perfusi miokard untuk pencitraan jantung dan deteksi penyakit arteri koroner, iskemia miokard, serta infark.</description>
+    <cas-number>109581-73-9</cas-number>
+    <unii>971Z4W1S09</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Technetium Tc-99M Sestamibi</title>
+          <url>https://go.drugbank.com/drugs/DB09161</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Penyakit Arteri Koroner; Iskemia Miokard; Infark Miokard; Pencitraan Payudara</indication>
+    <pharmacodynamics>Agen Diagnostik Radioaktif</pharmacodynamics>
+    <mechanism-of-action>Kompleks kationik teknesium Tc-99m terakumulasi pada jaringan miokard yang viabel, serupa dengan talium klorida Tl-201, sehingga menghasilkan citra skintigrafi.</mechanism-of-action>
+    <toxicity>Tidak ditentukan dalam SPL yang diberikan (Tidak ditentukan)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life>The biological half-life for the liver is approximately 30 minutes after a rest or exercise injection.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Kit for the Preparation of Technetium Tc99m Sestamibi</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Kit for the Preparation of Technetium Tc99m Sestamibi</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Technetium Tc-99M Sestamibi</name>
+        <ingredients>Technetium Tc-99M Sestamibi Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Agen Diagnostik Radioaktif</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Radioactive Diagnostic Agent</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Intravena</route>
+        <strength>Technetium Tc-99M Sestamibi Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="V09GA01">
+        <level code="V09GA">ATC Level 4 (V09GA)</level>
+        <level code="V09G">ATC Level 3 (V09G)</level>
+        <level code="V09">ATC Level 2 (V09)</level>
+        <level code="V">Various</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8626e756-767a-4a14-9188-658b58185254</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Catatan interaksi dengan makanan atau alkohol tidak disebutkan dalam SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Technetium_(99mTc)_sestamibi</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB18762</drugbank-id>
+    <name>Zongertinib</name>
+    <description>Zongertinib adalah penghambat kinase HER2 untuk pasien dewasa dengan kanker paru non-sel kecil nonskuamosa yang tidak dapat direseksi atau bermetastasis dan memiliki mutasi pengaktif domain tirosin kinase HER2.</description>
+    <cas-number>2728667-27-2</cas-number>
+    <unii>DRH7R67UVL</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Zongertinib</title>
+          <url>https://go.drugbank.com/drugs/DB18762</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Kanker Paru Metastatik; Kanker Paru HER2 Positif</indication>
+    <pharmacodynamics>Penghambat Tirosin Kinase</pharmacodynamics>
+    <mechanism-of-action>Zongertinib menghambat fosforilasi HER2, pensinyalan hilir HER2, dan proliferasi sel kanker paru yang memiliki mutasi pengaktif domain tirosin kinase HER2.</mechanism-of-action>
+    <toxicity>Efek samping tidak dirinci (Frekuensi tidak dinyatakan dalam teks SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption>Zongertinib absolute oral bioavailability is 76%.</absorption>
+    <half-life>Elimination Zongertinib effective half-life is 12 hours (21%) with an apparent (oral) clearance of 115 mL/min (31%).</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Hernexeos</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Hernexeos</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Zongertinib</name>
+        <ingredients>Zongertinib Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Penghambat Tirosin Kinase</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Kinase Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Sediaan oral</form>
+        <route>Oral</route>
+        <strength>Zongertinib Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3fabf12-354e-4e5c-b5de-20fdb579b783</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat dikonsumsi dengan atau tanpa makanan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2721609</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Zongertinib</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB01307</drugbank-id>
+    <name>Insulin Detemir</name>
+    <description>Insulin detemir adalah analog insulin manusia kerja panjang untuk memperbaiki kendali glikemik pada pasien dewasa dan anak dengan diabetes melitus. Tidak direkomendasikan untuk ketoasidosis diabetik.</description>
+    <cas-number>169148-63-4</cas-number>
+    <unii>4FT78T86XV</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Insulin Detemir</title>
+          <url>https://go.drugbank.com/drugs/DB01307</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Diabetes Melitus</indication>
+    <pharmacodynamics>Analog Insulin Kerja Panjang</pharmacodynamics>
+    <mechanism-of-action>Insulin detemir menurunkan glukosa darah dengan merangsang pengambilan glukosa perifer, terutama oleh otot rangka dan lemak, serta menghambat produksi glukosa hati. Insulin juga menghambat lipolisis dan proteolisis serta meningkatkan sintesis protein.</mechanism-of-action>
+    <toxicity>Lipodistrofi (Tidak diketahui); Amiloidosis kulit lokal (Tidak diketahui)</toxicity>
+    <metabolism></metabolism>
+    <absorption>The absolute bioavailability of insulin detemir is approximately 60%.</absorption>
+    <half-life>Elimination After subcutaneous administration in patients with type 1 diabetes, insulin detemir has a terminal half-life of 5 to 7 hours depending on dose.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Levemir</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Levemir</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Insulin Detemir</name>
+        <ingredients>Insulin Detemir Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Analog Insulin Kerja Panjang</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Insulin Analog</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Insulin [Chemical/Ingredient]</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Subkutan</route>
+        <strength>Insulin Detemir Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="A10AE05">
+        <level code="A10AE">ATC Level 4 (A10AE)</level>
+        <level code="A10A">ATC Level 3 (A10A)</level>
+        <level code="A10">Drugs used in diabetes</level>
+        <level code="A">Alimentary tract and metabolism</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82192527-99aa-4b53-8ce9-9173668d309c</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>484322</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Insulin_detemir</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB01024</drugbank-id>
+    <name>Mycophenolic Acid</name>
+    <description>Imunosupresan antimetabolit untuk mencegah penolakan organ pada pasien dewasa dan anak setelah transplantasi ginjal, digunakan bersama siklosporin dan kortikosteroid.</description>
+    <cas-number>24280-93-1</cas-number>
+    <unii>HU9DX48N0T</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Mycophenolic Acid</title>
+          <url>https://go.drugbank.com/drugs/DB01024</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Penolakan Transplantasi Ginjal</indication>
+    <pharmacodynamics>Imunosupresan Antimetabolit</pharmacodynamics>
+    <mechanism-of-action>Asam mikofenolat menghambat IMPDH secara kompetitif tidak sempurna dan reversibel, sehingga menghambat sintesis de novo nukleotida guanosin. Proliferasi limfosit T dan B menjadi terhambat.</mechanism-of-action>
+    <toxicity>Data efek samping tidak tercantum dalam SPL yang diberikan (Tidak tercantum)</toxicity>
+    <metabolism></metabolism>
+    <absorption>The absolute bioavailability of mycophenolic acid delayed-release tablets in stable renal transplant patients on cyclosporine was 72%.</absorption>
+    <half-life>The mean elimination half-life of MPA and MPAG ranged between 8 and 16 hours, and 13 and 17 hours, respectively.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Mycophenolic Acid</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Mycophenolic Acid</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Mycophenolic Acid</name>
+        <ingredients>Mycophenolic Acid Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Imunosupresan Antimetabolit</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Antimetabolite Immunosuppressant</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet salut enterik</form>
+        <route>Oral</route>
+        <strength>Mycophenolic Acid Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="L04AA06">
+        <level code="L04AA">ATC Level 4 (L04AA)</level>
+        <level code="L04A">ATC Level 3 (L04A)</level>
+        <level code="L04">Immunosuppressants</level>
+        <level code="L">Antineoplastic and immunomodulating agents</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30cb1078-929b-4c0f-be1d-49ef352dfab9</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Minum saat perut kosong, 1 jam sebelum atau 2 jam setelah makan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>485020</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Mycophenolic_acid</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB13140</drugbank-id>
+    <name>Bezlotoxumab</name>
+    <description>Bezlotoxumab adalah antibodi monoklonal manusia yang diberikan bersama terapi antibakteri untuk mengurangi kekambuhan infeksi Clostridioides difficile pada pasien berisiko tinggi.</description>
+    <cas-number>1246264-45-8</cas-number>
+    <unii>4H5YMK1H2E</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Bezlotoxumab</title>
+          <url>https://go.drugbank.com/drugs/DB13140</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Kekambuhan Infeksi C. difficile</indication>
+    <pharmacodynamics>Antibodi Monoklonal Antiinfective</pharmacodynamics>
+    <mechanism-of-action>Bezlotoxumab mengikat toksin B Clostridioides difficile dan menetralkan efeknya. Obat ini menghambat pengikatan toksin B serta mencegah efeknya pada sel mamalia.</mechanism-of-action>
+    <toxicity>Efek samping tidak dirinci dalam teks SPL yang diberikan (Tidak tersedia)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life>Based on a population PK analysis, the geometric mean (%CV) clearance of bezlotoxumab was 0.317 L/day (41%), with a mean volume of distribution of 7.33 L (16%), and elimination half-life (t½) of...</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Zinplava</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Zinplava</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Bezlotoxumab</name>
+        <ingredients>Bezlotoxumab Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Antibodi Monoklonal Antiinfective</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Intravena</route>
+        <strength>Bezlotoxumab Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes>
+      <atc-code code="J06BB21">
+        <level code="J06BB">ATC Level 4 (J06BB)</level>
+        <level code="J06B">ATC Level 3 (J06B)</level>
+        <level code="J06">ATC Level 2 (J06)</level>
+        <level code="J">Antiinfectives for systemic use</level>
+      </atc-code>
+    </atc-codes>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f479bfe-2bfa-4cc5-9aee-1357364480b0</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada interaksi makanan atau alkohol yang disebutkan dalam SPL.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1855052</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Bezlotoxumab</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB14712</drugbank-id>
+    <name>Elapegademase</name>
+    <description>Elapegademase adalah adenosin deaminase rekombinan untuk terapi defisiensi adenosin deaminase pada severe combined immunodeficiency (ADA-SCID) pasien anak dan dewasa.</description>
+    <cas-number>1709806-75-6</cas-number>
+    <unii>9R3D3Y0UHS</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Elapegademase</title>
+          <url>https://go.drugbank.com/drugs/DB14712</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Defisiensi Imun Gabungan Berat; ADA-SCID</indication>
+    <pharmacodynamics>Enzim Pengganti Imun</pharmacodynamics>
+    <mechanism-of-action>Adenosin deaminase mengatalisis deaminasi hidrolitik ireversibel adenosin atau deoksiadenosin menjadi inosin atau deoksiinosin. Terapi ini membantu mempertahankan kadar 2'-deoksiadenosin dan adenosin tetap rendah.</mechanism-of-action>
+    <toxicity>Data efek samping tidak dicantumkan (Frekuensi tidak tersedia); Data keamanan tidak dicantumkan (Frekuensi tidak tersedia)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life></half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Revcovi</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Revcovi</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Elapegademase</name>
+        <ingredients>Elapegademase Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Enzim Pengganti Imun</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Injeksi</form>
+        <route>Intramuskular</route>
+        <strength>Elapegademase Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c073f84-cdd0-40e4-b3a9-172687267f28</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2059223</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Elapegademase</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB08872</drugbank-id>
+    <name>Gabapentin Enacarbil</name>
+    <description>Gabapentin enacarbil diindikasikan untuk sindrom kaki gelisah primer sedang hingga berat dan neuralgia pascaherpes pada orang dewasa.</description>
+    <cas-number>478296-72-9</cas-number>
+    <unii>75OCL1SPBQ</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Gabapentin Enacarbil</title>
+          <url>https://go.drugbank.com/drugs/DB08872</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Sindrom Kaki Gelisah; Neuralgia Pascaherpes</indication>
+    <pharmacodynamics>Antikonvulsan Analog GABA</pharmacodynamics>
+    <mechanism-of-action>Gabapentin enacarbil adalah prodrug gabapentin. Efek terapinya pada sindrom kaki gelisah dan neuralgia pascaherpes dikaitkan dengan gabapentin, tetapi mekanisme pastinya tidak diketahui.</mechanism-of-action>
+    <toxicity>Efek samping tidak dirinci (Tidak dirinci dalam SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption>Mean bioavailability of gabapentin (based on urinary recovery of gabapentin) for HORIZANT in the fed state is about 75%.</absorption>
+    <half-life>The elimination half-life (t ½ ) of gabapentin ranges from 5.1 to 6.0 hours and is unaltered by dose or following multiple doses of HORIZANT.</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Horizant</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Horizant</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Gabapentin Enacarbil</name>
+        <ingredients>Gabapentin Enacarbil Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Antikonvulsan Analog GABA</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet Lepas Diperpanjang</form>
+        <route>Oral</route>
+        <strength>Gabapentin Enacarbil Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c486fc7-c8c4-4c6c-b30c-366dabaeaadd</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Diminum bersama makanan. Konsumsi alkohol tidak dianjurkan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1101338</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Gabapentin_enacarbil</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB06788</drugbank-id>
+    <name>Histrelin Acetate</name>
+    <description>Implan histrelin asetat untuk terapi anak dengan pubertas prekoks sentral. Implan melepaskan histrelin secara kontinu selama 12 bulan.</description>
+    <cas-number>220810-26-4</cas-number>
+    <unii>QMG7HLD1ZE</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Histrelin Acetate</title>
+          <url>https://go.drugbank.com/drugs/DB06788</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Pubertas Prekoks Sentral</indication>
+    <pharmacodynamics>Agonis GnRH</pharmacodynamics>
+    <mechanism-of-action>Histrelin adalah agonis GnRH yang diberikan kontinu dan menghambat sekresi gonadotropin. Setelah fase stimulasi awal, pemberian kronis menurunkan respons gonadotropin hipofisis.</mechanism-of-action>
+    <toxicity>Data efek samping tidak tercantum (Frekuensi tidak tercantum dalam SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life></half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Supprelin La</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Supprelin La</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Histrelin Acetate</name>
+        <ingredients>Histrelin Acetate Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Agonis GnRH</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Implan subkutan</form>
+        <route>Subkutan</route>
+        <strength>Histrelin Acetate Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8fb000e-3cc9-4803-b71d-2cc597661977</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada studi interaksi obat-makanan formal yang dilakukan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>1294641</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Histrelin_acetate</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB14975</drugbank-id>
+    <name>Voxelotor</name>
+    <description>Voxelotor digunakan untuk pengobatan penyakit sel sabit pada orang dewasa dan pasien anak berusia 4 tahun atau lebih. Persetujuan indikasi ini didasarkan pada peningkatan hemoglobin dan bersifat dipercepat.</description>
+    <cas-number>1446321-46-5</cas-number>
+    <unii>3ZO554A4Q8</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Voxelotor</title>
+          <url>https://go.drugbank.com/drugs/DB14975</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Penyakit Sel Sabit</indication>
+    <pharmacodynamics>Penghambat Polimerisasi HbS</pharmacodynamics>
+    <mechanism-of-action>Voxelotor mengikat hemoglobin S dengan stoikiometri 1:1 dan meningkatkan afinitas hemoglobin terhadap oksigen. Mekanisme ini menghambat polimerisasi hemoglobin S secara bergantung dosis.</mechanism-of-action>
+    <toxicity>Peningkatan hemoglobin (Tidak diketahui dari SPL yang diberikan); Perubahan polimerisasi hemoglobin S (Tidak diketahui dari SPL yang diberikan)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life>PK Parameter Voxelotor 1,500 mg Geometric Mean (%CV) Plasma PK AUC 0-24h (μg∙hr/mL) 278 (28.4) C max (µg/mL) 14 (24.5) Half-life (hours) 38.7 (30.2) Whole Blood PK AUC 0-24h (μg∙hr/mL) 3,830 (33.5) C...</half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Oxbryta</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Oxbryta</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Voxelotor</name>
+        <ingredients>Voxelotor Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Penghambat Polimerisasi HbS</category>
+        <mesh-id></mesh-id>
+      </category>
+      <category>
+        <category>Hemoglobin S Polymerization Inhibitor</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Tablet</form>
+        <route>Oral</route>
+        <strength>Voxelotor Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c557fac-29ec-483f-b691-8a935d4decc3</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Dapat dikonsumsi dengan atau tanpa makanan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2265683</identifier>
+      </external-identifier>
+      <external-identifier>
+        <resource>Wikipedia</resource>
+        <identifier>Voxelotor</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
+  <drug type="small molecule" created="2026-11-27" updated="2026-11-27">
+    <drugbank-id primary="true">DB15071</drugbank-id>
+    <name>Omidenepag Isopropyl</name>
+    <description>Agonis reseptor prostaglandin E2 EP2 oftalmik untuk menurunkan tekanan intraokular pada glaukoma sudut terbuka atau hipertensi okular.</description>
+    <cas-number>1187451-19-9</cas-number>
+    <unii>G0G0H52U6K</unii>
+    <groups>
+      <group>approved</group>
+    </groups>
+    <general-references>
+      <articles/>
+      <textbooks/>
+      <links>
+        <link>
+          <title>DrugBank Monograph - Omidenepag Isopropyl</title>
+          <url>https://go.drugbank.com/drugs/DB15071</url>
+        </link>
+      </links>
+      <attachments/>
+    </general-references>
+    <synthesis-reference>OpenFDA Drug Label (SPL) &amp; FAERS (Lokalisasi Bahasa Indonesia)</synthesis-reference>
+    <indication>Glaukoma Sudut Terbuka; Hipertensi Okular</indication>
+    <pharmacodynamics>Agonis Reseptor EP2</pharmacodynamics>
+    <mechanism-of-action>Omidenepag merupakan agonis reseptor EP2 yang relatif selektif dan menurunkan tekanan intraokular. Mekanisme kerjanya yang tepat belum diketahui.</mechanism-of-action>
+    <toxicity>Data efek samping tidak tercantum (Tidak tercantum)</toxicity>
+    <metabolism></metabolism>
+    <absorption></absorption>
+    <half-life></half-life>
+    <protein-binding></protein-binding>
+    <route-of-elimination></route-of-elimination>
+    <volume-of-distribution></volume-of-distribution>
+    <clearance></clearance>
+    <salts/>
+    <synonyms>
+      <synonym language="Indonesian" coder="IONI-BPOM">Omlonti</synonym>
+    </synonyms>
+    <products/>
+    <international-brands>
+      <international-brand>
+        <name>Omlonti</name>
+        <company>Farmaplus Kemenkes RI</company>
+      </international-brand>
+    </international-brands>
+    <mixtures>
+      <mixture>
+        <name>Omidenepag Isopropyl</name>
+        <ingredients>Omidenepag Isopropyl Sesuai kekuatan sediaan pada label resmi</ingredients>
+      </mixture>
+    </mixtures>
+    <packagers/>
+    <manufacturers/>
+    <prices/>
+    <categories>
+      <category>
+        <category>Agonis Reseptor EP2</category>
+        <mesh-id></mesh-id>
+      </category>
+    </categories>
+    <affected-organisms/>
+    <dosages>
+      <dosage>
+        <form>Larutan oftalmik</form>
+        <route>Topikal</route>
+        <strength>Omidenepag Isopropyl Sesuai kekuatan sediaan pada label resmi</strength>
+      </dosage>
+    </dosages>
+    <atc-codes/>
+    <ahfs-codes/>
+    <pdb-entries/>
+    <fda-label>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4258e437-7e92-4b09-baf1-01cb158cfc05</fda-label>
+    <patents/>
+    <food-interactions>
+      <food-interaction>Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan.</food-interaction>
+    </food-interactions>
+    <drug-interactions/>
+    <experimental-properties/>
+    <external-identifiers>
+      <external-identifier>
+        <resource>RxCUI</resource>
+        <identifier>2612702</identifier>
+      </external-identifier>
+    </external-identifiers>
+    <external-links/>
+    <pathways/>
+    <reactions/>
+    <snp-effects/>
+    <snp-adverse-drug-reactions/>
+    <targets/>
+    <enzymes/>
+    <carriers/>
+    <transporters/>
+  </drug>
 </drugbank>

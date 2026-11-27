@@ -588977,5 +588977,2359 @@
       "drug_interactions_summary": "7 DRUG INTERACTIONS Strong or moderate CYP3A inducers: Avoid concomitant use. ( 7.1 ) OATP1B1/1B3 inhibitors: Avoid concomitant use. ( 7.1 ) 7.1 Effect of Other Drugs on VANRAFIA Strong or Moderate CYP3A Inducers Avoid concomitant use with a strong or moderate CYP3A inducer. Atrasentan is a CYP3A substrate [see Clinical Pharmacology (12.3)] . Concomitant use with a strong and moderate CYP3A inducer is expected to decrease atrasentan exposure [see Clinical Pharmacology...",
       "label_interactions": []
     }
+  },
+  {
+    "drug_id": "mirikizumab",
+    "generic_name": "Mirikizumab",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Omvoh"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Mirikizumab",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antagonis Interleukin-23",
+    "description": "Antibodi monoklonal IgG4 untuk kolitis ulseratif dan penyakit Crohn aktif sedang hingga berat pada dewasa.",
+    "mechanism_of_action_id": "Mengikat secara selektif subunit p19 IL-23 manusia dan menghambat interaksinya dengan reseptor IL-23, sehingga menghambat jalur inflamasi mukosa.",
+    "indications": [
+      "Kolitis Ulseratif",
+      "Penyakit Crohn"
+    ],
+    "dosage": {
+      "adult": "Induksi: infus 300 mg intravena pada minggu ke-0, ke-4, dan ke-8; regimen lanjutan tidak lengkap dalam teks SPL.",
+      "pediatric": "Keamanan dan efektivitas belum ditetapkan pada pasien pediatrik.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Frekuensi tidak tersedia"
+      },
+      {
+        "effect": "Data efek samping tambahan tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Frekuensi tidak tersedia"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Substrat CYP450",
+        "severity": "Sedang",
+        "description": "Inflamasi kronis dapat menekan pembentukan enzim CYP450; perubahan kadar sitokin selama terapi dapat memengaruhi substrat CYP450."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam teks SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Mirikizumab (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antagonis Interleukin-23; Kolitis Ulseratif, Penyakit Crohn",
+      "dc_description": "Antibodi monoklonal IgG4 untuk kolitis ulseratif dan penyakit Crohn aktif sedang hingga berat pada dewasa.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:mirikizumab",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "Z7HVY03PHP",
+      "dbpedia_uri": "http://dbpedia.org/resource/Mirikizumab",
+      "drugbank_id": "DB14910",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB14910",
+      "atc_code": "L04AC",
+      "cas_number": "1884201-71-1",
+      "rxcui": "2668391",
+      "bioavailability": "OMVOH 900 mg Intravenous Infusion a Geometric mean (CV%) OMVOH 300 mg Subcutaneous Injection b Geometric mean (CV%) C max, ss (μg/mL) c 332 (21%) 13.6 (48%) AUC tau, ss (μg*day/mL) c 1820 (38%) 220...",
+      "elimination_half_life": "In subjects with ulcerative colitis, the geometric mean (CV%) clearance was 0.0229 L/hours (34%) and the geometric mean (CV%) elimination half-life was 9.3 days (40%)."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Interleukin-23 Antagonist"
+      ],
+      "moa": [
+        "Interleukin-23 Antagonists"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "472cbe04-263e-433d-9a0f-58c1b50b715a",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472cbe04-263e-433d-9a0f-58c1b50b715a",
+      "indications_and_usage": "1 INDICATIONS AND USAGE OMVOH is indicated for the treatment of: moderately to severely active ulcerative colitis in adults. moderately to severely active Crohn's disease in adults. OMVOH TM is an interleukin-23 antagonist indicated for the treatment of: moderately to severely active ulcerative colitis in adults ( 1 ) moderately to severely active Crohn's disease in adults ( 1 )",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Prior to Treatment Initiation Evaluate patients for tuberculosis (TB) infection. ( 2.1 , 5.3 ) Obtain liver enzymes and bilirubin levels. ( 2.1 , 5.4 ) Complete all age-appropriate vaccinations according to current immunization guidelines. ( 2.1 , 5.5 ) Recommended Dosage for Ulcerative Colitis Induction Dosage : Week 0, Week 4, and Week 8: Infuse 300 mg intravenously...",
+      "pediatric_use": "The safety and effectiveness of OMVOH have not been established in pediatric patients",
+      "max_daily_dose": null,
+      "elimination_half_life": "In subjects with ulcerative colitis, the geometric mean (CV%) clearance was 0.0229 L/hours (34%) and the geometric mean (CV%) elimination half-life was 9.3 days (40%).",
+      "bioavailability": "OMVOH 900 mg Intravenous Infusion a Geometric mean (CV%) OMVOH 300 mg Subcutaneous Injection b Geometric mean (CV%) C max, ss (μg/mL) c 332 (21%) 13.6 (48%) AUC tau, ss (μg*day/mL) c 1820 (38%) 220...",
+      "mechanism_of_action": "12.1 Mechanism of Action Mirikizumab-mrkz is a humanized IgG4 monoclonal antibody that selectively binds to the p19 subunit of human IL-23 cytokine and inhibits its interaction with the IL-23 receptor. IL-23 is involved in mucosal inflammation and affects the differentiation, expansion, and survival of T cell subsets, and innate immune cell subsets, which represent sources of pro-inflammatory cytokines. Research in animal models has shown that...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Mirikizumab-mrkz is a humanized IgG4 monoclonal antibody that selectively binds to the p19 subunit of human IL-23 cytokine and inhibits its interaction with the IL-23 receptor. IL-23 is involved in mucosal inflammation and affects the differentiation, expansion, and survival of T cell subsets, and innate immune cell subsets, which represent sources of pro-inflammatory cytokines. Research in...",
+      "contraindications": "4 CONTRAINDICATIONS OMVOH is contraindicated in patients with a history of serious hypersensitivity reaction to mirikizumab-mrkz or any of the excipients [see Warnings and Precautions ( 5.1 )] . History of serious hypersensitivity reaction to mirikizumab-mrkz or any of the excipients. ( 4 , 5.1 ).",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Hypersensitivity Reactions : Serious hypersensitivity reactions, including anaphylaxis and infusion-related reactions, have been reported. If a severe hypersensitivity reaction occurs, discontinue and initiate appropriate treatment. ( 5.1 ) Infections : OMVOH may increase the risk of infection. Do not initiate treatment with OMVOH in patients with a clinically important...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS 7.1 CYP450 Substrates Increased concentrations of cytokines (e.g., IL-1, IL-6, IL-10, TNFα, IFN) during chronic inflammation associated with certain diseases including Crohn's disease may suppress the formation of CYP450 enzymes. Therapeutic proteins, including mirikizumab-mrkz, that decrease the concentrations of these pro-inflammatory cytokines may increase the formation of CYP450 enzymes resulting in decreased CYP450 substrate exposure. Upon initiation...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "obiltoxaximab",
+    "generic_name": "Obiltoxaximab",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Anthim"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Obiltoxaximab",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antibodi Monoklonal Antiantraks",
+    "description": "Antibodi monoklonal untuk pengobatan antraks inhalasi dan profilaksis bila terapi alternatif tidak tersedia atau tidak sesuai, bersama obat antibakteri yang tepat.",
+    "mechanism_of_action_id": "Mengikat antigen protektif Bacillus anthracis.",
+    "indications": [
+      "Antraks Inhalasi",
+      "Profilaksis Antraks Inhalasi"
+    ],
+    "dosage": {
+      "adult": "16 mg/kg secara intravena; berikan pramedikasi difenhidramin dan encerkan dalam natrium klorida 0,9% sebelum infus.",
+      "pediatric": "Lebih dari 40 kg: 16 mg/kg; >15–40 kg: 24 mg/kg; ≤15 kg: 32 mg/kg secara intravena.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Frekuensi tidak tersedia"
+      },
+      {
+        "effect": "Data efek samping tambahan tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Frekuensi tidak tersedia"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Siprofloksasin",
+        "severity": "Ringan",
+        "description": "Pemberian bersama siprofloksasin intravena atau oral tidak mengubah farmakokinetik siprofloksasin maupun obiltoxaximab."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam teks SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Obiltoxaximab (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antibodi Monoklonal Antiantraks; Antraks Inhalasi, Profilaksis Antraks Inhalasi",
+      "dc_description": "Antibodi monoklonal untuk pengobatan antraks inhalasi dan profilaksis bila terapi alternatif tidak tersedia atau tidak sesuai, bersama obat antibakteri yang tepat.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:obiltoxaximab",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "29Z5DNL48C",
+      "dbpedia_uri": "http://dbpedia.org/resource/Obiltoxaximab",
+      "drugbank_id": "DB05336",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB05336",
+      "atc_code": "J06BB22",
+      "cas_number": "1351337-07-9",
+      "rxcui": "1746910"
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Anthrax Protective Antigen-directed Antibody"
+      ],
+      "moa": [
+        "Anthrax Protective Antigen-directed Antibody Interactions"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "39ad8799-00a4-4fc8-9852-c0536350c474",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39ad8799-00a4-4fc8-9852-c0536350c474",
+      "indications_and_usage": "1 INDICATIONS AND USAGE ANTHIM ® is a monoclonal antibody directed against the protective antigen of Bacillus anthracis . It is indicated in adult and pediatric patients for treatment of inhalational anthrax due to B. anthracis in combination with appropriate antibacterial drugs and, for prophylaxis of inhalational anthrax when alternative therapies are not available or are not appropriate. ( 1.1 ) Limitations of Use ANTHIM should only be used...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Pre-medicate with diphenhydramine. ( 2.1 , 5.1 ) Recommended Dosage of ANTHIM: Adult Patients: 16 mg/kg. ( 2.1 ) Pediatric Patients: ( 2.2 ) ➢ Greater than 40 kg: 16 mg/kg ➢ Greater than 15 kg to 40 kg: 24 mg/kg ➢ Less than or equal to 15 kg: 32 mg/kg Dilute the injection in 0.9% Sodium Chloride Injection, USP, before administering as an intravenous (IV) infusion over...",
+      "pediatric_use": "As in adults, the effectiveness of ANTHIM in pediatric patients is based solely on efficacy studies in animal models of inhalational anthrax. As exposure of healthy children to ANTHIM is not ethical, a population PK approach was used to derive intravenous dosing regimens that are predicted to provide",
+      "max_daily_dose": null,
+      "elimination_half_life": null,
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Obiltoxaximab is a monoclonal antibody that binds the PA of B. anthracis [see Microbiology ( 12.4 )] .",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Obiltoxaximab is a monoclonal antibody that binds the PA of B. anthracis [see Microbiology ( 12.4 )] . 12.3 Pharmacokinetics The PK of obiltoxaximab are linear over the dose range of 4 mg/kg (0.25 times the lowest recommended dose) to 16 mg/kg following single IV administration in healthy subjects. Following single IV administration of ANTHIM 16 mg/kg in healthy, male and female human subjects,...",
+      "contraindications": "4 CONTRAINDICATIONS None. None ( 4 )",
+      "warnings": "WARNING: HYPERSENSITIVITY and ANAPHYLAXIS Hypersensitivity and anaphylaxis have been reported during the intravenous infusion of ANTHIM. Due to the risk of hypersensitivity and anaphylaxis, ANTHIM should be administered in monitored settings by personnel trained and equipped to manage anaphylaxis. Monitor individuals who receive ANTHIM closely for signs and symptoms of hypersensitivity reactions...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS 7.1 Ciprofloxacin Co-administration of 16 mg/kg ANTHIM intravenously with intravenous or oral ciprofloxacin in human subjects did not alter the PK of either ciprofloxacin or obiltoxaximab [see Clinical Pharmacology ( 12.3 )] .",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "pitavastatin",
+    "generic_name": "Pitavastatin",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Zypitamag"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Pitavastatin",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat Reduktase HMG-CoA",
+    "description": "Pitavastatin adalah statin oral sebagai tambahan diet untuk menurunkan kolesterol LDL pada orang dewasa dengan hiperlipidemia primer.",
+    "mechanism_of_action_id": "Menghambat reduktase HMG-CoA, enzim pembatas laju sintesis kolesterol. Hal ini meningkatkan ekspresi reseptor LDL dan pengambilan LDL dari darah ke hati.",
+    "indications": [
+      "Hiperlipidemia Primer"
+    ],
+    "dosage": {
+      "adult": "Diminum sekali sehari, dengan atau tanpa makanan, pada waktu yang sama setiap hari; penyesuaian dilakukan sesuai respons LDL-C.",
+      "pediatric": "Keamanan dan efektivitas pada pasien anak belum ditetapkan; lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Tidak disebutkan dalam teks SPL yang diberikan; sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Miopati dan rabdomiolisis",
+        "frequency": "Tidak disebutkan dalam teks SPL yang diberikan"
+      },
+      {
+        "effect": "Efek samping lain",
+        "frequency": "Tidak disebutkan dalam teks SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Obat yang meningkatkan risiko miopati",
+        "severity": "Berat",
+        "description": "Penggunaan bersamaan dapat meningkatkan risiko miopati dan rabdomiolisis."
+      }
+    ],
+    "food_interactions": [
+      "Dapat diminum dengan atau tanpa makanan pada waktu yang sama setiap hari."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Pitavastatin (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat Reduktase HMG-CoA; Hiperlipidemia Primer",
+      "dc_description": "Pitavastatin adalah statin oral sebagai tambahan diet untuk menurunkan kolesterol LDL pada orang dewasa dengan hiperlipidemia primer.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:pitavastatin",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "M5681Q5F9P",
+      "dbpedia_uri": "http://dbpedia.org/resource/Pitavastatin",
+      "drugbank_id": "DB08860",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB08860",
+      "atc_code": "C10AA08",
+      "cas_number": "147511-69-1",
+      "rxcui": "2001262",
+      "bioavailability": "The absolute bioavailability of pitavastatin oral solution is 51%.",
+      "elimination_half_life": "The mean plasma elimination half-life is approximately 12 hours."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "HMG-CoA Reductase Inhibitor"
+      ],
+      "moa": [
+        "Hydroxymethylglutaryl-CoA Reductase Inhibitors"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "c8c50e03-5cb8-43f4-bdef-8edd12f1945f",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8c50e03-5cb8-43f4-bdef-8edd12f1945f",
+      "indications_and_usage": "1 INDICATIONS AND USAGE ZYPITAMAG is indicated as an adjunct to diet to reduce low-density lipoprotein cholesterol (LDL-C) in adults with primary hyperlipidemia. Pediatric use information is approved for Kowa Co Ltd LIVALO (pitavastatin) tablets. However, due to Kowa Co Ltd marketing exclusivity rights, this drug product is not labeled with that information. ZYPITAMAG is a HMG-CoA reductase inhibitor (statin) indicated as an adjunct to diet to...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Take orally once daily with or without food at the same time each day. ( 2.1 ). For patients requiring a high-intensity statin or are unable to achieve their LDL-C goal receiving ZYPITAMAG 4 mg daily, prescribe alternative LDL-C-lowering treatment. ( 2.1 ) Assess LDL-C when clinically appropriate, as early as 4 weeks after initiation of ZYPITAMAG, and adjust the dosage...",
+      "pediatric_use": "The safety and effectiveness of ZYPITAMAG in pediatric patients have not been established. Pediatric use information is approved for Kowa Co Ltd LIVALO (pitavastatin) tablets. However, due to Kowa Co Ltd marketing exclusivity rights, this drug product is not labeled with that information",
+      "max_daily_dose": "Maximum recommended dosage is 4 mg once daily.",
+      "elimination_half_life": "The mean plasma elimination half-life is approximately 12 hours.",
+      "bioavailability": "The absolute bioavailability of pitavastatin oral solution is 51%.",
+      "mechanism_of_action": "12.1 Mechanism of Action Pitavastatin is an inhibitor of 3-hydroxy-3-methylglutaryl-coenzyme A (HMG-CoA) reductase, the enzyme that catalyzes the conversion of HMG-CoA to mevalonate, a rate-limiting step in the biosynthetic pathway for cholesterol. As a result, the expression of LDL-receptors followed by the uptake of LDL from blood to liver is accelerated and then the plasma TC decreases. Sustained inhibition of cholesterol synthesis in the...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Pitavastatin is an inhibitor of 3-hydroxy-3-methylglutaryl-coenzyme A (HMG-CoA) reductase, the enzyme that catalyzes the conversion of HMG-CoA to mevalonate, a rate-limiting step in the biosynthetic pathway for cholesterol. As a result, the expression of LDL-receptors followed by the uptake of LDL from blood to liver is accelerated and then the plasma TC decreases. Sustained inhibition of...",
+      "contraindications": "4 CONTRAINDICATIONS ZYPITAMAG is contraindicated in the following conditions: Concomitant use of cyclosporine [see Drug Interactions ( 7 )] . Acute liver failure or decompensated cirrhosis [see Warnings and Precautions ( 5.3 )] Hypersensitivity to pitavastatin or any excipients in ZYPITAMAG. Hypersensitivity reactions including angioedema, rash, pruritus, and urticaria have been reported with...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Myopathy and Rhabdomyolysis: Risk factors include age 65 or greater, uncontrolled hypothyroidism, renal impairment, concomitant use with certain other drugs, and higher ZYPITAMAG dosage. Discontinue ZYPITAMAG if markedly elevated CK levels occur or myopathy is diagnosed or suspected. Temporarily discontinue ZYPITAMAG in patients experiencing an acute or serious...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS See full prescribing information for details regarding concomitant use of ZYPITAMAG with other drugs that increase the risk of myopathy and rhabdomyolysis. ( 2.4 , 7 ). Table 2 includes a list of drugs that increase the risk of myopathy and rhabdomyolysis when administered concomitantly with ZYPITAMAG and instructions for preventing or managing drug interactions [see Warnings and Precautions ( 5.1 ), Clinical Pharmacology ( 12.3 )] . Table 2. Drug...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "ospemifene",
+    "generic_name": "Ospemifene",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Osphena"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Ospemifene",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Modulator Reseptor Estrogen",
+    "description": "Ospemifene adalah agonis/antagonis estrogen dengan efek selektif jaringan untuk gejala atrofi vulvovagina akibat menopause.",
+    "mechanism_of_action_id": "Mengikat reseptor estrogen dan mengaktifkan jalur estrogenik pada jaringan tertentu, serta menghambatnya pada jaringan lain.",
+    "indications": [
+      "Dispareunia Menopause",
+      "Kekeringan Vagina Menopause"
+    ],
+    "dosage": {
+      "adult": "Satu tablet diminum; gunakan selama durasi tersingkat yang sesuai dengan tujuan dan risiko pasien.",
+      "pediatric": "Tidak diindikasikan untuk pasien pediatri; studi klinis belum dilakukan.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci dalam SPL yang diberikan",
+        "frequency": "Tidak ditentukan dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Estrogen",
+        "severity": "Kontraindikasi",
+        "description": "Jangan digunakan bersamaan dengan estrogen atau agonis/antagonis estrogen."
+      }
+    ],
+    "food_interactions": [
+      "Informasi interaksi makanan tidak disebutkan dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Ospemifene (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Modulator Reseptor Estrogen; Dispareunia Menopause, Kekeringan Vagina Menopause",
+      "dc_description": "Ospemifene adalah agonis/antagonis estrogen dengan efek selektif jaringan untuk gejala atrofi vulvovagina akibat menopause.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:ospemifene",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "B0P231ILBK",
+      "dbpedia_uri": "http://dbpedia.org/resource/Ospemifene",
+      "drugbank_id": "DB04938",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB04938",
+      "atc_code": "G03XC05",
+      "cas_number": "128607-22-7",
+      "rxcui": "1370976",
+      "bioavailability": "Figure 2: Mean Serum Concentration Profile of Ospemifene Following a Single Oral Administration of OSPHENA 60 mg Tablet in Postmenopausal Women Under Fed (N=28) and Fasted (N=91) Conditions Figure 2...",
+      "elimination_half_life": "Excretion The apparent terminal half-life of ospemifene in postmenopausal women is approximately 26 hours."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Estrogen Agonist/Antagonist"
+      ],
+      "moa": [
+        "Selective Estrogen Receptor Modulators"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "9accbcc9-78ee-4f84-9b7e-704f2ab1c413",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9accbcc9-78ee-4f84-9b7e-704f2ab1c413",
+      "indications_and_usage": "1 INDICATIONS AND USAGE OSPHENA is indicated for: OSPHENA is an estrogen agonist/antagonist indicated for: The treatment of moderate to severe dyspareunia, a symptom of vulvar and vaginal atrophy, due to menopause. ( 1.1 ) The treatment of moderate to severe vaginal dryness, a symptom of vulvar and vaginal atrophy, due to menopause. ( 1.2 ) 1.1 The Treatment of Moderate to Severe Dyspareunia, a Symptom of Vulvar and Vaginal Atrophy, due to...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION OSPHENA is an estrogen agonist/antagonist which has agonistic effects on the endometrium [see Warnings and Precautions (5.2) ]. Use OSPHENA for the shortest duration consistent with treatment goals and risks for the individual woman. Reevaluate postmenopausal women periodically as clinically appropriate to determine if treatment is still necessary. One tablet taken...",
+      "pediatric_use": "OSPHENA is not indicated in pediatric patients. Clinical studies have not been conducted in the pediatric population",
+      "max_daily_dose": null,
+      "elimination_half_life": "Excretion The apparent terminal half-life of ospemifene in postmenopausal women is approximately 26 hours.",
+      "bioavailability": "Figure 2: Mean Serum Concentration Profile of Ospemifene Following a Single Oral Administration of OSPHENA 60 mg Tablet in Postmenopausal Women Under Fed (N=28) and Fasted (N=91) Conditions Figure 2...",
+      "mechanism_of_action": "12.1 Mechanism of Action OSPHENA is an estrogen receptor agonist/antagonist with tissue selective effects. Its biological actions are mediated through binding to estrogen receptors. This binding results in activation of estrogenic pathways in some tissues (agonism) and blockade of estrogenic pathways in others (antagonism).",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action OSPHENA is an estrogen receptor agonist/antagonist with tissue selective effects. Its biological actions are mediated through binding to estrogen receptors. This binding results in activation of estrogenic pathways in some tissues (agonism) and blockade of estrogenic pathways in others (antagonism). 12.2 Pharmacodynamics Generally, a serum estrogen concentration does not predict an individual...",
+      "contraindications": "4 CONTRAINDICATIONS OSPHENA is contraindicated in women with any of the following conditions: Undiagnosed abnormal genital bleeding. Estrogen-dependent neoplasia. Active DVT, PE, or a history of these conditions. Active arterial thromboembolic disease (for example, stroke and MI), or a history of these conditions. Hypersensitivity (for example, angioedema, urticaria, rash, pruritus) to OSPHENA or...",
+      "warnings": "WARNING: ENDOMETRIAL CANCER and CARDIOVASCULAR DISORDERS WARNING: ENDOMETRIAL CANCER and CARDIOVASCULAR DISORDERS See full prescribing information for complete boxed warning. OSPHENA is an estrogen agonist/antagonist with tissue selective effects. In the endometrium, OSPHENA has estrogen agonistic effects. There is an increased risk of endometrial cancer in a woman with a uterus who uses...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS OSPHENA is primarily metabolized by CYP3A4 and CYP2C9. CYP2C19 and other pathways contribute to the metabolism of ospemifene. Do not use estrogens or estrogen agonist/antagonist concomitantly with OSPHENA. ( 7.1 , 12.3 ) Do not use fluconazole concomitantly with OSPHENA. Fluconazole increases serum concentrations of OSPHENA. ( 7.2 , 12.3 ) Do not use rifampin concomitantly with OSPHENA. Rifampin decreases serum concentration of OSPHENA. ( 7.2 , 12.3 ) 7.1...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "technetium-tc-99m-sestamibi",
+    "generic_name": "Technetium Tc-99M Sestamibi",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Kit for the Preparation of Technetium Tc99m Sestamibi"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Technetium Tc-99M Sestamibi",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Agen Diagnostik Radioaktif",
+    "description": "Agen perfusi miokard untuk pencitraan jantung dan deteksi penyakit arteri koroner, iskemia miokard, serta infark.",
+    "mechanism_of_action_id": "Kompleks kationik teknesium Tc-99m terakumulasi pada jaringan miokard yang viabel, serupa dengan talium klorida Tl-201, sehingga menghasilkan citra skintigrafi.",
+    "indications": [
+      "Penyakit Arteri Koroner",
+      "Iskemia Miokard",
+      "Infark Miokard",
+      "Pencitraan Payudara"
+    ],
+    "dosage": {
+      "adult": "Pencitraan miokard: 370–1110 MBq (10–30 mCi) IV dosis tunggal. Pencitraan payudara: 740–1110 MBq (20–30 mCi) IV dosis tunggal.",
+      "pediatric": "Keamanan dan efektivitas pada anak belum ditetapkan; lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Tidak ditetapkan dalam SPL; sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Tidak ditentukan dalam SPL yang diberikan",
+        "frequency": "Tidak ditentukan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Interaksi obat spesifik",
+        "severity": "Ringan",
+        "description": "Interaksi obat-obat spesifik belum diteliti dalam SPL."
+      }
+    ],
+    "food_interactions": [
+      "Catatan interaksi dengan makanan atau alkohol tidak disebutkan dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Technetium Tc-99M Sestamibi (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Agen Diagnostik Radioaktif; Penyakit Arteri Koroner, Iskemia Miokard, Infark Miokard",
+      "dc_description": "Agen perfusi miokard untuk pencitraan jantung dan deteksi penyakit arteri koroner, iskemia miokard, serta infark.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:technetium-tc-99m-sestamibi",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "971Z4W1S09",
+      "dbpedia_uri": "http://dbpedia.org/resource/Technetium_(99mTc)_sestamibi",
+      "drugbank_id": "DB09161",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB09161",
+      "atc_code": "V09GA01",
+      "cas_number": "109581-73-9",
+      "elimination_half_life": "The biological half-life for the liver is approximately 30 minutes after a rest or exercise injection."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Radioactive Diagnostic Agent"
+      ],
+      "moa": [
+        "Radiopharmaceutical Activity"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "8626e756-767a-4a14-9188-658b58185254",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8626e756-767a-4a14-9188-658b58185254",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Myocardial Imaging: Technetium Tc 99m Sestamibi Injection is a myocardial perfusion agent that is indicated for detecting coronary artery disease by localizing myocardial ischemia (reversible defects) and infarction (non-reversible defects), in evaluating myocardial function and developing information for use in patient management decisions. Technetium Tc 99m Sestamibi evaluation of myocardial ischemia can be accomplished...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION • For Myocardial Imaging: The suggested dose range for I.V. administration of Technetium Tc 99m Sestamibi in a single dose to be employed in the average patient (70 Kg) is 370–1110 MBq (10–30 mCi). ( 2 ) • For Breast imaging: The recommended dose range for I.V. administration of Technetium Tc 99m Sestamibi is a single dose of 740–1110 MBq (20–30 mCi). ( 2 ) For...",
+      "pediatric_use": "Safety and effectiveness in the pediatric population have not been established. No evidence of diagnostic efficacy or clinical utility of Technetium Tc 99m Sestamibi scan was found in clinical studies of children and adolescents with Kawasaki disease. A prospective study of 445 pediatric patients",
+      "max_daily_dose": null,
+      "elimination_half_life": "The biological half-life for the liver is approximately 30 minutes after a rest or exercise injection.",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Technetium Tc 99m Sestamibi is a cationic Tc 99m complex which has been found to accumulate in viable myocardial tissue in a manner analogous to that of thallous chloride Tl-201. Scintigraphic images obtained in humans after the intravenous administration of the drug have been comparable to those obtained with thallous chloride Tl-201 in normal and abnormal myocardial tissue. Animal studies have shown that myocardial...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Technetium Tc 99m Sestamibi is a cationic Tc 99m complex which has been found to accumulate in viable myocardial tissue in a manner analogous to that of thallous chloride Tl-201. Scintigraphic images obtained in humans after the intravenous administration of the drug have been comparable to those obtained with thallous chloride Tl-201 in normal and abnormal myocardial tissue. Animal studies have...",
+      "contraindications": "4 CONTRAINDICATIONS None known. • None known. ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS • Pharmacologic induction of cardiovascular stress may be associated with serious adverse events such as myocardial infarction, arrhythmia, hypotension, bronchoconstriction and cerebrovascular events ( 5.1 ). • Technetium Tc 99m Sestamibi has been rarely associated with acute severe allergic and anaphylactic events of angioedema and generalized urticaria. In some...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Specific drug-drug interactions have not been studied. • Specific drug-drug interactions have not been studied ( 7 ).",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "zongertinib",
+    "generic_name": "Zongertinib",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Hernexeos"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Zongertinib",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat Tirosin Kinase",
+    "description": "Zongertinib adalah penghambat kinase HER2 untuk pasien dewasa dengan kanker paru non-sel kecil nonskuamosa yang tidak dapat direseksi atau bermetastasis dan memiliki mutasi pengaktif domain tirosin kinase HER2.",
+    "mechanism_of_action_id": "Zongertinib menghambat fosforilasi HER2, pensinyalan hilir HER2, dan proliferasi sel kanker paru yang memiliki mutasi pengaktif domain tirosin kinase HER2.",
+    "indications": [
+      "Kanker Paru Metastatik",
+      "Kanker Paru HER2 Positif"
+    ],
+    "dosage": {
+      "adult": "Berat badan <90 kg: 120 mg oral sekali sehari; ≥90 kg: 180 mg oral sekali sehari, dengan atau tanpa makanan, hingga terjadi perkembangan penyakit atau toksisitas.",
+      "pediatric": "Keamanan dan efektivitas pada pasien anak belum ditetapkan.",
+      "max_daily_dose": "Dosis maksimal harian tidak dinyatakan dalam teks SPL yang diberikan; lihat monograf klinis / atas anjuran dokter.",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci",
+        "frequency": "Frekuensi tidak dinyatakan dalam teks SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Penginduksi kuat CYP3A",
+        "severity": "Berat",
+        "description": "Hindari penggunaan bersamaan. Jika tidak dapat dihindari, dosis HERNEXEOS perlu ditingkatkan sesuai SPL."
+      },
+      {
+        "interacting_drug_or_ingredient": "Substrat BCRP tertentu",
+        "severity": "Berat",
+        "description": "Hindari penggunaan bersamaan dengan substrat BCRP tertentu yang memiliki rentang konsentrasi minimal."
+      }
+    ],
+    "food_interactions": [
+      "Dapat dikonsumsi dengan atau tanpa makanan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Zongertinib (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat Tirosin Kinase; Kanker Paru Metastatik, Kanker Paru HER2 Positif",
+      "dc_description": "Zongertinib adalah penghambat kinase HER2 untuk pasien dewasa dengan kanker paru non-sel kecil nonskuamosa yang tidak dapat direseksi atau bermetastasis dan memiliki mutasi pengaktif domain tirosin kinase HER2.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:zongertinib",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Sediaan oral",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "DRH7R67UVL",
+      "dbpedia_uri": "http://dbpedia.org/resource/Zongertinib",
+      "drugbank_id": "DB18762",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB18762",
+      "atc_code": "L01EH",
+      "cas_number": "2728667-27-2",
+      "rxcui": "2721609",
+      "bioavailability": "Zongertinib absolute oral bioavailability is 76%.",
+      "elimination_half_life": "Elimination Zongertinib effective half-life is 12 hours (21%) with an apparent (oral) clearance of 115 mL/min (31%)."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Kinase Inhibitor"
+      ],
+      "moa": [
+        "Breast Cancer Resistance Protein Inhibitors",
+        "HER2/Neu/cerbB2 Antagonists"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "d3fabf12-354e-4e5c-b5de-20fdb579b783",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3fabf12-354e-4e5c-b5de-20fdb579b783",
+      "indications_and_usage": "1 INDICATIONS AND USAGE HERNEXEOS is indicated for the treatment of adult patients with unresectable or metastatic non-squamous non-small cell lung cancer (NSCLC) whose tumors have HER2 (ERBB2) tyrosine kinase domain activating mutations, as detected by an FDA-authorized test [see Dosage and Administration (2.1) ] . This indication is approved under accelerated approval based on objective response rate and duration of response [see Clinical...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Select patients for treatment with HERNEXEOS based on the presence of HER2 (ERBB2) tyrosine kinase domain activating mutations. ( 2.1 ) The recommended dosage of HERNEXEOS is based on body weight: ( 2.2 ) Patients weighing less than 90 kg: 120 mg ( 2.2 ) Patients weighing 90 kg or greater: 180 mg ( 2.2 ) Take HERNEXEOS orally once daily with or without food until...",
+      "pediatric_use": "The safety and effectiveness of HERNEXEOS have not been established in pediatric patients",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination Zongertinib effective half-life is 12 hours (21%) with an apparent (oral) clearance of 115 mL/min (31%).",
+      "bioavailability": "Zongertinib absolute oral bioavailability is 76%.",
+      "mechanism_of_action": "12.1 Mechanism of Action Zongertinib is a kinase inhibitor of human epidermal growth factor receptor 2 (HER2). In vitro, zongertinib inhibited phosphorylation of HER2, downstream signaling of HER2 (phosphorylation of ERK), and proliferation of lung cancer cells harboring HER2 tyrosine kinase domain activating mutations. In vivo, zongertinib demonstrated anti-tumor activity in mouse xenograft models of NSCLC harboring HER2 tyrosine kinase domain...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Zongertinib is a kinase inhibitor of human epidermal growth factor receptor 2 (HER2). In vitro, zongertinib inhibited phosphorylation of HER2, downstream signaling of HER2 (phosphorylation of ERK), and proliferation of lung cancer cells harboring HER2 tyrosine kinase domain activating mutations. In vivo, zongertinib demonstrated anti-tumor activity in mouse xenograft models of NSCLC harboring...",
+      "contraindications": "4 CONTRAINDICATIONS None. None. ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Hepatotoxicity : Monitor liver function tests including ALT, AST, and total bilirubin at baseline prior to administration, every 2 weeks during the first 12 weeks, and then monthly thereafter as clinically indicated, with more frequent testing in patients who develop transaminase elevations. Interrupt, reduce the dose, or permanently discontinue HERNEXEOS based on...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Strong CYP3A Inducers : Avoid concomitant use with strong CYP3A inducers. If concomitant use cannot be avoided, increase HERNEXEOS dose. ( 7.1 ) BCRP Substrates : Avoid concomitant use with certain BCRP substrates where minimal concentration increase may lead to serious adverse reactions and consider alternative therapies. If concomitant use cannot be avoided, monitor patients closely for adverse reactions and follow recommendations provided in the BCRP...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "insulin-detemir",
+    "generic_name": "Insulin Detemir",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Levemir"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Insulin Detemir",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Analog Insulin Kerja Panjang",
+    "description": "Insulin detemir adalah analog insulin manusia kerja panjang untuk memperbaiki kendali glikemik pada pasien dewasa dan anak dengan diabetes melitus. Tidak direkomendasikan untuk ketoasidosis diabetik.",
+    "mechanism_of_action_id": "Insulin detemir menurunkan glukosa darah dengan merangsang pengambilan glukosa perifer, terutama oleh otot rangka dan lemak, serta menghambat produksi glukosa hati. Insulin juga menghambat lipolisis dan proteolisis serta meningkatkan sintesis protein.",
+    "indications": [
+      "Diabetes Melitus"
+    ],
+    "dosage": {
+      "adult": "Suntikkan secara subkutan; dosis diindividualisasi dan dititrasi berdasarkan kebutuhan metabolik serta pemantauan glukosa darah.",
+      "pediatric": "Dosis anak sesuai SPL atau Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Subkutan"
+    },
+    "side_effects": [
+      {
+        "effect": "Lipodistrofi",
+        "frequency": "Tidak diketahui"
+      },
+      {
+        "effect": "Amiloidosis kulit lokal",
+        "frequency": "Tidak diketahui"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Obat antidiabetes",
+        "severity": "Berat",
+        "description": "Dapat meningkatkan risiko hipoglikemia bila digunakan bersama insulin detemir."
+      },
+      {
+        "interacting_drug_or_ingredient": "Penghambat ACE",
+        "severity": "Berat",
+        "description": "Dapat meningkatkan risiko hipoglikemia bila digunakan bersama insulin detemir."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Insulin Detemir (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Analog Insulin Kerja Panjang; Diabetes Melitus",
+      "dc_description": "Insulin detemir adalah analog insulin manusia kerja panjang untuk memperbaiki kendali glikemik pada pasien dewasa dan anak dengan diabetes melitus. Tidak direkomendasikan untuk ketoasidosis diabetik.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:insulin-detemir",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "4FT78T86XV",
+      "dbpedia_uri": "http://dbpedia.org/resource/Insulin_detemir",
+      "drugbank_id": "DB01307",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01307",
+      "atc_code": "A10AE05",
+      "cas_number": "169148-63-4",
+      "rxcui": "484322",
+      "bioavailability": "The absolute bioavailability of insulin detemir is approximately 60%.",
+      "elimination_half_life": "Elimination After subcutaneous administration in patients with type 1 diabetes, insulin detemir has a terminal half-life of 5 to 7 hours depending on dose."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Insulin Analog"
+      ],
+      "moa": [],
+      "pe": [],
+      "cs": [
+        "Insulin [Chemical/Ingredient]"
+      ]
+    },
+    "fda_label": {
+      "spl_set_id": "82192527-99aa-4b53-8ce9-9173668d309c",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82192527-99aa-4b53-8ce9-9173668d309c",
+      "indications_and_usage": "1 INDICATIONS AND USAGE LEVEMIR is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus. Limitations of Use LEVEMIR is not recommended for the treatment of diabetic ketoacidosis. LEVEMIR is a long-acting human insulin analog indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus ( 1 ). Limitations of Use: Not recommended for the treatment of diabetic ketoacidosis.",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION • See Full Prescribing Information for important administration instructions ( 2.1 ). • Inject subcutaneously into the thigh, upper arm, or abdomen ( 2.1 ). • Rotate injection sites to reduce risk of lipodystrophy and localized cutaneous amyloidosis ( 2.1 ). • Individualize and titrate the dose of LEVEMIR based on the patient’s metabolic needs, blood glucose monitoring...",
+      "pediatric_use": "The safety and effectiveness of LEVEMIR to improve glycemic control in pediatric patients with diabetes mellitus have been established. The use of LEVEMIR for this indication is supported by evidence from adequate and well-controlled trials (Studies D and I) in 694 pediatric patients aged 2 to 17",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination After subcutaneous administration in patients with type 1 diabetes, insulin detemir has a terminal half-life of 5 to 7 hours depending on dose.",
+      "bioavailability": "The absolute bioavailability of insulin detemir is approximately 60%.",
+      "mechanism_of_action": "12.1 Mechanism of Action The primary activity of insulin, including LEVEMIR, is regulation of glucose metabolism. Insulins and its analogs lower blood glucose by stimulating peripheral glucose uptake, especially by skeletal muscle and fat, and by inhibiting hepatic glucose production. Insulin also inhibits lipolysis and proteolysis, and enhances protein synthesis.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action The primary activity of insulin, including LEVEMIR, is regulation of glucose metabolism. Insulins and its analogs lower blood glucose by stimulating peripheral glucose uptake, especially by skeletal muscle and fat, and by inhibiting hepatic glucose production. Insulin also inhibits lipolysis and proteolysis, and enhances protein synthesis. 12.2 Pharmacodynamics Insulin detemir is a soluble,...",
+      "contraindications": "4 CONTRAINDICATIONS LEVEMIR is contraindicated: • During episodes of hypoglycemia [see Warnings and Precautions (5.3)] • In patients with hypersensitivity to insulin detemir or any of the excipients in LEVEMIR. Reactions have included anaphylaxis [ see Warnings and Precautions (5.5) and Adverse Reactions (6.1) ] . • During episodes of hypoglycemia ( 4 ) • Hypersensitivity to insulin detemir or...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS • Never Share a LEVEMIR FlexPen, insulin syringe, or needle between patients, even if the needle is changed ( 5.1 ). • Hyperglycemia or hypoglycemia with changes in insulin regimen: Make changes to a patient’s insulin regimen (e.g., insulin strength, manufacturer, type, injection site or method of administration) under close medical supervision with increased frequency...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Table 6 includes clinically significant drug interactions with LEVEMIR. Table 6: Clinically Significant Drug Interactions with LEVEMIR Drugs That May Increase the Risk of Hypoglycemia Drugs: Antidiabetic agents, ACE inhibitors, angiotensin II receptor blocking agents, disopyramide, fibrates, fluoxetine, monoamine oxidase inhibitors, pentoxifylline, pramlintide, salicylates, somatostatin analogs (e.g., octreotide), and sulfonamide antibiotics, GLP-1...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "mycophenolic-acid",
+    "generic_name": "Mycophenolic Acid",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Mycophenolic Acid"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Mycophenolic Acid",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Imunosupresan Antimetabolit",
+    "description": "Imunosupresan antimetabolit untuk mencegah penolakan organ pada pasien dewasa dan anak setelah transplantasi ginjal, digunakan bersama siklosporin dan kortikosteroid.",
+    "mechanism_of_action_id": "Asam mikofenolat menghambat IMPDH secara kompetitif tidak sempurna dan reversibel, sehingga menghambat sintesis de novo nukleotida guanosin. Proliferasi limfosit T dan B menjadi terhambat.",
+    "indications": [
+      "Penolakan Transplantasi Ginjal"
+    ],
+    "dosage": {
+      "adult": "720 mg oral dua kali sehari, total 1.440 mg per hari, saat perut kosong; 1 jam sebelum atau 2 jam setelah makan.",
+      "pediatric": "Usia ≥5 tahun dan ≥6 bulan pascatransplantasi: 400 mg/m² oral dua kali sehari.",
+      "max_daily_dose": "Anak: maksimal 720 mg dua kali sehari; dewasa: 1.440 mg per hari sesuai SPL.",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak tercantum dalam SPL yang diberikan",
+        "frequency": "Tidak tercantum"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Antasida magnesium dan aluminium hidroksida",
+        "severity": "Sedang",
+        "description": "Menurunkan konsentrasi asam mikofenolat; penggunaan bersamaan tidak direkomendasikan."
+      },
+      {
+        "interacting_drug_or_ingredient": "Azatioprin",
+        "severity": "Sedang",
+        "description": "Berkompetisi dalam metabolisme purin; pemberian bersamaan tidak direkomendasikan."
+      }
+    ],
+    "food_interactions": [
+      "Minum saat perut kosong, 1 jam sebelum atau 2 jam setelah makan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Mycophenolic Acid (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Imunosupresan Antimetabolit; Penolakan Transplantasi Ginjal",
+      "dc_description": "Imunosupresan antimetabolit untuk mencegah penolakan organ pada pasien dewasa dan anak setelah transplantasi ginjal, digunakan bersama siklosporin dan kortikosteroid.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:mycophenolic-acid",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet salut enterik",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "HU9DX48N0T",
+      "dbpedia_uri": "http://dbpedia.org/resource/Mycophenolic_acid",
+      "drugbank_id": "DB01024",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB01024",
+      "atc_code": "L04AA06",
+      "cas_number": "24280-93-1",
+      "rxcui": "485020",
+      "bioavailability": "The absolute bioavailability of mycophenolic acid delayed-release tablets in stable renal transplant patients on cyclosporine was 72%.",
+      "elimination_half_life": "The mean elimination half-life of MPA and MPAG ranged between 8 and 16 hours, and 13 and 17 hours, respectively."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Antimetabolite Immunosuppressant"
+      ],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "30cb1078-929b-4c0f-be1d-49ef352dfab9",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30cb1078-929b-4c0f-be1d-49ef352dfab9",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Mycophenolic acid delayed-release tablets are an antimetabolite immunosuppressant indicated for prophylaxis of organ rejection in adult patients receiving kidney transplants and in pediatric patients at least 5 years of age and older who are at least 6 months post kidney transplant. ( 1.1 ) Use in combination with cyclosporine and corticosteroids. ( 1.1 ) Limitations of Use: Mycophenolic acid delayed-release tablets and...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION In adults: 720 mg by mouth, twice daily (1440 mg total daily dose) on an empty stomach, 1 hour before or 2 hours after food intake. ( 2.1 ) In children: 5 years of age and older (who are at least 6 months post kidney transplant), 400 mg/m 2 by mouth, twice daily (up to a maximum of 720 mg twice daily). ( 2.2 ) Do not crush, chew, or cut tablet prior to ingestion. ( 2.3...",
+      "pediatric_use": "The safety and effectiveness of mycophenolic acid delayed-release tablets have been established in pediatric kidney transplant patients 5 to 16 years of age who were initiated on mycophenolic acid delayed-release tablets at least 6 months post-transplant. Use of mycophenolic acid delayed-release",
+      "max_daily_dose": "( 2.1 ) In children: 5 years of age and older (who are at least 6 months post kidney transplant), 400 mg/m 2 by mouth, twice daily (up to a maximum of 720 mg twice daily).",
+      "elimination_half_life": "The mean elimination half-life of MPA and MPAG ranged between 8 and 16 hours, and 13 and 17 hours, respectively.",
+      "bioavailability": "The absolute bioavailability of mycophenolic acid delayed-release tablets in stable renal transplant patients on cyclosporine was 72%.",
+      "mechanism_of_action": "12.1 Mechanism of Action Mycophenolic acid (MPA), an immunosuppressant, is an uncompetitive and reversible inhibitor of inosine monophosphate dehydrogenase (IMPDH), and therefore inhibits the de novo pathway of guanosine nucleotide synthesis without incorporation to DNA. T- and B-lymphocytes are critically dependent for their proliferation on de novo synthesis of purines, whereas other cell types can utilize salvage pathways. MPA has cytostatic...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Mycophenolic acid (MPA), an immunosuppressant, is an uncompetitive and reversible inhibitor of inosine monophosphate dehydrogenase (IMPDH), and therefore inhibits the de novo pathway of guanosine nucleotide synthesis without incorporation to DNA. T- and B-lymphocytes are critically dependent for their proliferation on de novo synthesis of purines, whereas other cell types can utilize salvage...",
+      "contraindications": "4 CONTRAINDICATIONS History of hypersensitivity, including anaphylaxis, to mycophenolate sodium, mycophenolic acid (MPA), mycophenolate mofetil, or to any of its excipients ( 4 ) Mycophenolic acid delayed-release tablets are contraindicated in patients with a history of hypersensitivity, including anaphylaxis, to mycophenolate sodium, mycophenolic acid (MPA), mycophenolate mofetil, or to any of...",
+      "warnings": "WARNING: EMBRYO-FETAL TOXICITY, MALIGNANCIES, AND SERIOUS INFECTIONS WARNING: EMBRYO-FETAL TOXICITY, MALIGNANCIES, AND SERIOUS INFECTIONS Use during pregnancy is associated with increased risks of pregnancy loss and congenital malformations. Avoid if safer treatment options are available. Females of reproductive potential must be counseled regarding pregnancy prevention and planning [see Warnings...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Antacids with Magnesium and Aluminum Hydroxides: Decreases concentrations of MPA; concomitant use is not recommended. ( 7.1 ) Azathioprine: Competition for purine metabolism; concomitant administration is not recommended. ( 7.2 ) Cholestyramine, Bile Acid Sequestrates, Oral Activated Charcoal, and Other Drugs that Interfere with Enterohepatic Recirculation: May decrease MPA concentrations; concomitant use is not recommended. ( 7.3 ) Sevelamer: May...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "bezlotoxumab",
+    "generic_name": "Bezlotoxumab",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Zinplava"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Bezlotoxumab",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antibodi Monoklonal Antiinfective",
+    "description": "Bezlotoxumab adalah antibodi monoklonal manusia yang diberikan bersama terapi antibakteri untuk mengurangi kekambuhan infeksi Clostridioides difficile pada pasien berisiko tinggi.",
+    "mechanism_of_action_id": "Bezlotoxumab mengikat toksin B Clostridioides difficile dan menetralkan efeknya. Obat ini menghambat pengikatan toksin B serta mencegah efeknya pada sel mamalia.",
+    "indications": [
+      "Kekambuhan Infeksi C. difficile"
+    ],
+    "dosage": {
+      "adult": "Dosis tunggal 10 mg/kg melalui infus intravena selama 60 menit, diberikan selama terapi antibakteri untuk CDI.",
+      "pediatric": "Dosis tunggal 10 mg/kg melalui infus intravena selama 60 menit pada pasien usia 1 tahun atau lebih.",
+      "max_daily_dose": "Dosis tunggal 10 mg/kg; batas dosis harian tidak ditetapkan dalam SPL.",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Tidak tersedia"
+      }
+    ],
+    "interactions": [],
+    "food_interactions": [
+      "Tidak ada interaksi makanan atau alkohol yang disebutkan dalam SPL."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Bezlotoxumab (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antibodi Monoklonal Antiinfective; Kekambuhan Infeksi C. difficile",
+      "dc_description": "Bezlotoxumab adalah antibodi monoklonal manusia yang diberikan bersama terapi antibakteri untuk mengurangi kekambuhan infeksi Clostridioides difficile pada pasien berisiko tinggi.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:bezlotoxumab",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "4H5YMK1H2E",
+      "dbpedia_uri": "http://dbpedia.org/resource/Bezlotoxumab",
+      "drugbank_id": "DB13140",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB13140",
+      "atc_code": "J06BB21",
+      "cas_number": "1246264-45-8",
+      "rxcui": "1855052",
+      "elimination_half_life": "Based on a population PK analysis, the geometric mean (%CV) clearance of bezlotoxumab was 0.317 L/day (41%), with a mean volume of distribution of 7.33 L (16%), and elimination half-life (t½) of..."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "8f479bfe-2bfa-4cc5-9aee-1357364480b0",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f479bfe-2bfa-4cc5-9aee-1357364480b0",
+      "indications_and_usage": "1 INDICATIONS AND USAGE ZINPLAVA™ is indicated to reduce recurrence of Clostridioides difficile infection (CDI) in adults and pediatric patients 1 year of age and older who are receiving antibacterial drug treatment for CDI and are at a high risk for CDI recurrence. ZINPLAVA is a human monoclonal antibody that binds to Clostridioides difficile toxin B, indicated to reduce recurrence of Clostridioides difficile infection (CDI) in adults and...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Administer ZINPLAVA during antibacterial drug treatment for CDI. ( 2.1 ) The recommended dose is a single dose of 10 mg/kg administered as an intravenous infusion over 60 minutes. ( 2.2 ) Dilute prior to intravenous infusion. Administer via a low-protein binding 0.2 micron to 5 micron in-line or add-on filter. See Full Prescribing Information for dilution and...",
+      "pediatric_use": "The safety and effectiveness of ZINPLAVA to reduce recurrence of CDI have been established in pediatric patients 1 year of age and older. Use of ZINPLAVA in pediatric patients 1 year of age and older is supported by evidence from adequate and well-controlled trials in adults with additional",
+      "max_daily_dose": null,
+      "elimination_half_life": "Based on a population PK analysis, the geometric mean (%CV) clearance of bezlotoxumab was 0.317 L/day (41%), with a mean volume of distribution of 7.33 L (16%), and elimination half-life (t½) of...",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action ZINPLAVA (bezlotoxumab) is a human monoclonal antibody that binds to C. difficile toxin B and neutralizes its effects [see Microbiology (12.4) ] . Mechanism of Action Bezlotoxumab is a human monoclonal antibody that binds C. difficile toxin B with an equilibrium dissociation constant (K d ) of <1×10 -9 M. Bezlotoxumab inhibits the binding of toxin B and prevents its effects on mammalian cells. Bezlotoxumab does not bind...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action ZINPLAVA (bezlotoxumab) is a human monoclonal antibody that binds to C. difficile toxin B and neutralizes its effects [see Microbiology (12.4) ] . 12.3 Pharmacokinetics The pharmacokinetics of bezlotoxumab were studied in 1515 adult CDI patients in two Phase 3 trials (Trial 1 and Trial 2). Based on a population PK analysis, the geometric mean (%CV) clearance of bezlotoxumab was 0.317 L/day (41%),...",
+      "contraindications": "4 CONTRAINDICATIONS None. None ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Heart Failure : Was reported more commonly in ZINPLAVA-treated patients with a history of congestive heart failure (CHF) in Trial 1 and Trial 2. In patients with a history of CHF, ZINPLAVA should be reserved for use when the benefit outweighs the risk. ( 5.1 ) 5.1 Heart Failure Heart failure was reported more commonly in Trial 1 and Trial 2 in ZINPLAVA-treated patients...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Since ZINPLAVA is eliminated by catabolism, no metabolic drug-drug interactions are expected [see Clinical Pharmacology (12.3) ] .",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "choline-fenofibrate",
+    "generic_name": "Choline Fenofibrate",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Fenofibric acid"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Choline Fenofibrate",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Fibrat Penurun Lipid",
+    "description": "Asam fenofibrat lepas tunda digunakan sebagai terapi tambahan diet untuk menurunkan trigliserida pada hipertrigliseridemia berat dan LDL-C pada hiperlipidemia primer bila terapi penurun LDL yang direkomendasikan tidak dapat digunakan.",
+    "mechanism_of_action_id": "Moietas aktifnya adalah asam fenofibrat. Efek modifikasi lipid dijelaskan melalui aktivasi pada model hepatosit manusia dan tikus transgenik, tetapi rincian mekanisme tidak lengkap dalam teks SPL yang diberikan.",
+    "indications": [
+      "Hipertrigliseridemia Berat",
+      "Hiperlipidemia Primer"
+    ],
+    "dosage": {
+      "adult": "Hipertrigliseridemia berat: 45–135 mg oral sekali sehari; hiperlipidemia primer: 135 mg sekali sehari, disesuaikan menurut respons.",
+      "pediatric": "Keamanan dan efektivitas belum ditetapkan pada pasien anak; lihat monograf klinis atau atas anjuran dokter.",
+      "max_daily_dose": "135 mg sekali sehari sesuai SPL.",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Miopati",
+        "frequency": "Frekuensi tidak dicantumkan dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Statin",
+        "severity": "Berat",
+        "description": "Fibrat dapat menyebabkan miopati bila diberikan bersama statin."
+      }
+    ],
+    "food_interactions": [
+      "Dapat diberikan sebagai dosis tunggal kapan saja, dengan atau tanpa makanan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Choline Fenofibrate (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Fibrat Penurun Lipid; Hipertrigliseridemia Berat, Hiperlipidemia Primer",
+      "dc_description": "Asam fenofibrat lepas tunda digunakan sebagai terapi tambahan diet untuk menurunkan trigliserida pada hipertrigliseridemia berat dan LDL-C pada hiperlipidemia primer bila terapi penurun LDL yang direkomendasikan tidak dapat digunakan.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:choline-fenofibrate",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kapsul",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "4BMH7IZT98",
+      "atc_code": "C10AB11",
+      "cas_number": "856676-23-8",
+      "rxcui": "828373",
+      "bioavailability": "The absolute bioavailability of fenofibric acid is approximately 81%.",
+      "elimination_half_life": "Elimination Fenofibric acid is eliminated with a half-life of approximately 20 hours, allowing once daily administration of fenofibric acid delayed-release capsules."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "af225492-73b0-49bb-b32f-5399c3c3ec6d",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af225492-73b0-49bb-b32f-5399c3c3ec6d",
+      "indications_and_usage": "1 INDICATIONS & USAGE Fenofibric acid delayed-release capsules is indicated as adjunctive therapy to diet: • to reduce triglyceride (TG) levels in adults with severe hypertriglyceridemia (TG greater than or equal to 500 mg/dL). • to reduce elevated low-density lipoprotein cholesterol (LDL-C) in adults with primary hyperlipidemia when use of recommended LDL-C lowering therapy is not possible. Limitations of Use • Markedly elevated levels of serum...",
+      "dosage_and_administration": "2 DOSAGE & ADMINISTRATION • Severe hypertriglyceridemia: 45 to 135 mg orally once daily; the dosage should be adjusted according to patient response ( 2.2 ). • Primary hyperlipidemia: 135 mg orally once daily ( 2.2 ). • Administer as a single dose, at any time of day, with or without food ( 2.2 ). • Assess TG when clinically appropriate, as early as 4 to 8 weeks after initiating fenofibric acid...",
+      "pediatric_use": "The safety and effectiveness of fenofibric acid delayed-release capsules have not been established in pediatric patients with severe hypertriglyceridemia or primary hyperlipidemia",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination Fenofibric acid is eliminated with a half-life of approximately 20 hours, allowing once daily administration of fenofibric acid delayed-release capsules.",
+      "bioavailability": "The absolute bioavailability of fenofibric acid is approximately 81%.",
+      "mechanism_of_action": "12.1 Mechanism of Action The active moiety of fenofibric acid delayed-release capsules is fenofibric acid. The pharmacological effects of fenofibric acid in both animals and humans have been studied through oral administration of fenofibrate. The lipid-modifying effects of fenofibric acid seen in clinical practice have been explained in vivo in transgenic mice and in vitro in human hepatocyte cultures by the activation of PPAR alpha receptor....",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action The active moiety of fenofibric acid delayed-release capsules is fenofibric acid. The pharmacological effects of fenofibric acid in both animals and humans have been studied through oral administration of fenofibrate. The lipid-modifying effects of fenofibric acid seen in clinical practice have been explained in vivo in transgenic mice and in vitro in human hepatocyte cultures by the activation...",
+      "contraindications": "4 CONTRAINDICATIONS Fenofibric acid delayed-release capsules are contraindicated in patients with: • Severe renal impairment, including those with end-stage renal disease (ESRD) and those receiving dialysis [see Clinical Pharmacology ( 12.3 )]. • Active liver disease, including those with unexplained persistent liver function abnormalities [see Warnings and Precautions ( 5.2 )]. • Pre-existing...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS • Hepatotoxicity : Serious drug-induced liver injury, including liver transplantation and death, has been reported with fenofibrates, including fenofibric acid delayed-release capsules. Monitor patient’s liver function, including serum ALT, AST, and total bilirubin, at baseline and periodically for the duration of therapy. Discontinue if signs or symptoms of liver...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Table 2 presents clinically important drug interactions with fenofibric acid. Table 2. Clinically Important Drug Interactions with fenofibric acid delayed-release capsules Statins Clinical Impact: Fibrates may cause myopathy when given alone. The risk of myopathy and rhabdomyolysis is increased with concomitant use of fibrates with statins. Intervention: Consider if the benefit of using fenofibric acid concomitantly with statin therapy outweighs the...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "dapagliflozin-2-3-butanediol-monohydrate",
+    "generic_name": "Dapagliflozin 2,3-Butanediol Monohydrate",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Dapagliflozin"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Dapagliflozin 2,3-Butanediol Monohydrate",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat SGLT2",
+    "description": "Dapagliflozin digunakan untuk memperbaiki kendali glikemik pada diabetes melitus tipe 2 dan mengurangi risiko rawat inap akibat gagal jantung pada orang dewasa dengan diabetes melitus tipe 2.",
+    "mechanism_of_action_id": "Dapagliflozin menghambat SGLT2 pada tubulus proksimal ginjal, sehingga mengurangi reabsorpsi glukosa tersaring dan meningkatkan ekskresi glukosa melalui urine. Obat ini juga mengurangi reabsorpsi natrium.",
+    "indications": [
+      "Diabetes Melitus Tipe 2",
+      "Rawat Inap Gagal Jantung"
+    ],
+    "dosage": {
+      "adult": "Untuk kendali glikemik: mulai 5 mg oral sekali sehari; dapat ditingkatkan menjadi 10 mg sekali sehari. Nilai fungsi ginjal dan koreksi kekurangan volume sebelum terapi.",
+      "pediatric": "Keamanan dan efektivitas untuk kendali glikemik pada diabetes melitus tipe 2 belum ditetapkan pada anak <10 tahun; Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Hipoglikemia",
+        "frequency": "Frekuensi tidak disebutkan dalam teks SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Hidroklorotiazid",
+        "severity": "Sedang",
+        "description": "Hidroklorotiazid tercantum sebagai pasangan interaksi dalam data yang diberikan; rincian klinis tidak dijelaskan dalam teks SPL tersebut."
+      }
+    ],
+    "food_interactions": [
+      "Informasi interaksi dengan makanan atau alkohol tidak disebutkan dalam teks SPL yang diberikan"
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Dapagliflozin 2,3-Butanediol Monohydrate (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat SGLT2; Diabetes Melitus Tipe 2, Rawat Inap Gagal Jantung",
+      "dc_description": "Dapagliflozin digunakan untuk memperbaiki kendali glikemik pada diabetes melitus tipe 2 dan mengurangi risiko rawat inap akibat gagal jantung pada orang dewasa dengan diabetes melitus tipe 2.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:dapagliflozin-2-3-butanediol-monohydrate",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "U289305BKG",
+      "atc_code": "A10BK",
+      "rxcui": "1488569",
+      "bioavailability": "The absolute oral bioavailability of dapagliflozin following the administration of a 10 mg dose is 78%.",
+      "elimination_half_life": "The mean plasma terminal half-life (t ½ ) for dapagliflozin is approximately 12.9 hours following a single oral dose of dapagliflozin 10 mg."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "828f1004-3647-9a13-8008-c4b3759ecfd0",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=828f1004-3647-9a13-8008-c4b3759ecfd0",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Dapagliflozin tablets are indicated: To reduce the risk of hospitalization for heart failure in adults with type 2 diabetes mellitus and either established CV disease or multiple CV risk factors. As an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. Limitations of Use Dapagliflozin tablets are not recommended for use to improve glycemic control in patients with type 1...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Assess renal function prior to initiation and then as clinically indicated. Assess volume status and correct volume depletion before initiating. ( 2.1 ) To improve glycemic control, the recommended starting dosage is 5 mg orally once daily. Dosage can be increased to 10 mg orally once daily for additional glycemic control. ( 2.2 ) To reduce the risk of hospitalization...",
+      "pediatric_use": "The safety and effectiveness of dapagliflozin for glycemic control in type 2 diabetes mellitus have not been established in pediatric patients less than 10 years of age. The safety and effectiveness of dapagliflozin have not been established in pediatric patients to reduce the risk of [see",
+      "max_daily_dose": null,
+      "elimination_half_life": "The mean plasma terminal half-life (t ½ ) for dapagliflozin is approximately 12.9 hours following a single oral dose of dapagliflozin 10 mg.",
+      "bioavailability": "The absolute oral bioavailability of dapagliflozin following the administration of a 10 mg dose is 78%.",
+      "mechanism_of_action": "12.1 Mechanism of Action Sodium-glucose cotransporter 2 (SGLT2), expressed in the proximal renal tubules, is responsible for the majority of the reabsorption of filtered glucose from the tubular lumen. Dapagliflozin is an inhibitor of SGLT2. By inhibiting SGLT2, dapagliflozin reduces reabsorption of filtered glucose and thereby promotes urinary glucose excretion. Dapagliflozin also reduces sodium reabsorption and increases the delivery of sodium...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Sodium-glucose cotransporter 2 (SGLT2), expressed in the proximal renal tubules, is responsible for the majority of the reabsorption of filtered glucose from the tubular lumen. Dapagliflozin is an inhibitor of SGLT2. By inhibiting SGLT2, dapagliflozin reduces reabsorption of filtered glucose and thereby promotes urinary glucose excretion. Dapagliflozin also reduces sodium reabsorption and...",
+      "contraindications": "4 CONTRAINDICATIONS Dapagliflozin tablets are contraindicated in patients with a history of a serious hypersensitivity reaction to dapagliflozin or any of the excipients in dapagliflozin tablets. Serious hypersensitivity reactions, including anaphylaxis and angioedema have been reported with dapagliflozin tablets [see Adverse Reactions (6.1) ] . History of serious hypersensitivity reaction to...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis: Consider ketone monitoring in patients with type 1 diabetes mellitus and consider ketone monitoring in others at risk for ketoacidosis, as indicated. Assess for ketoacidosis regardless of presenting blood glucose levels and discontinue dapagliflozin if ketoacidosis is suspected....",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Table 4: Clinically Relevant Interactions with Dapagliflozin Insulin or Insulin Secretagogues Clinical Impact The risk of hypoglycemia may be increased when dapagliflozin is used concomitantly with insulin or insulin secretagogues (e.g., sulfonylurea) [see Warnings and Precautions (5.4)] . Intervention Concomitant use may require lower doses of insulin or the insulin secretagogue to reduce the risk of hypoglycemia. Lithium Clinical Impact Concomitant use...",
+      "label_interactions": [
+        {
+          "interacting_substance": "Hydrochlorothiazide",
+          "interacting_unii": "0J48LPH2TH",
+          "severity": "Sedang",
+          "description": "No dosing adjustments required for the following: Oral Antidiabetic Agents Metformin (1000 mg) 20 mg ↔ ↔ Pioglitazone (45 mg) 50 mg ↔ ↔ Sitagliptin (100 mg) 20 mg ↔ ↔ Glimepiride (4 mg) 20 mg ↔ ↔ Voglibose (0.2 mg three times daily) 10 mg ↔ ↔ Other Medications...",
+          "source": "OpenFDA Drug Label (SPL)"
+        }
+      ]
+    }
+  },
+  {
+    "drug_id": "elagolix-sodium",
+    "generic_name": "Elagolix Sodium",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Orilissa"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Elagolix Sodium",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antagonis Reseptor GnRH",
+    "description": "Elagoliks natrium digunakan untuk menangani nyeri sedang hingga berat yang berhubungan dengan endometriosis.",
+    "mechanism_of_action_id": "Elagoliks adalah antagonis reseptor GnRH yang berikatan kompetitif dengan reseptor GnRH di hipofisis. Obat ini menekan LH dan FSH secara bergantung dosis sehingga menurunkan kadar estradiol dan progesteron ovarium.",
+    "indications": [
+      "Nyeri Endometriosis"
+    ],
+    "dosage": {
+      "adult": "Fungsi hati normal atau gangguan ringan: 150 mg sekali sehari hingga 24 bulan atau 200 mg dua kali sehari hingga 6 bulan. Gangguan sedang: 150 mg sekali sehari hingga 6 bulan.",
+      "pediatric": "Keamanan dan efektivitas pada pasien anak belum ditetapkan.",
+      "max_daily_dose": "400 mg per hari pada regimen 200 mg dua kali sehari; batas durasi bergantung dosis dan kondisi penyerta.",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak tercantum dalam cuplikan SPL",
+        "frequency": "Frekuensi tidak tercantum"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Substrat CYP3A",
+        "severity": "Sedang",
+        "description": "Elagoliks merupakan penginduksi lemah hingga sedang sitokrom P450 CYP3A dan dapat memengaruhi obat yang dimetabolisme melalui jalur tersebut."
+      }
+    ],
+    "food_interactions": [
+      "Rincian interaksi makanan atau alkohol tidak tercantum dalam cuplikan SPL."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Elagolix Sodium (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antagonis Reseptor GnRH; Nyeri Endometriosis",
+      "dc_description": "Elagoliks natrium digunakan untuk menangani nyeri sedang hingga berat yang berhubungan dengan endometriosis.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:elagolix-sodium",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "5948VUI423",
+      "atc_code": "H01CC",
+      "cas_number": "832720-36-2",
+      "rxcui": "2049852"
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "a86757b3-09c5-fd3b-1223-244e94f50a66",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a86757b3-09c5-fd3b-1223-244e94f50a66",
+      "indications_and_usage": "1 INDICATIONS AND USAGE ORILISSA is indicated for the management of moderate to severe pain associated with endometriosis. Limitation s of Use: Limit the duration of use based on the dose and coexisting condition (see Table 1 ) [see D osage and Administration ( 2.1 ) and Warnings and Precautions ( 5.1 ) ] . ORILISSA is a gonadotropin-releasing hormone (GnRH) receptor antagonist indicated for the management of moderate to severe pain associated...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Normal liver function or mild hepatic impairment : 150 mg once daily for up to 24 months or 200 mg twice daily for up to 6 months. ( 2.1 ) Moderate hepatic impairment : 150 mg once daily for up to 6 months. ( 2.1 ) 2.1 Important Dosing Information Exclude pregnancy before starting ORILISSA or start ORILISSA within 7 days from the onset of menses. Take ORILISSA at...",
+      "pediatric_use": "Safety and effectiveness of ORILISSA in pediatric patients have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": null,
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action ORILISSA is a GnRH receptor antagonist that inhibits endogenous GnRH signaling by binding competitively to GnRH receptors in the pituitary gland. Administration of ORILISSA results in dose-dependent suppression of luteinizing hormone (LH) and follicle-stimulating hormone (FSH), leading to decreased blood concentrations of the ovarian sex hormones, estradiol and progesterone.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action ORILISSA is a GnRH receptor antagonist that inhibits endogenous GnRH signaling by binding competitively to GnRH receptors in the pituitary gland. Administration of ORILISSA results in dose-dependent suppression of luteinizing hormone (LH) and follicle-stimulating hormone (FSH), leading to decreased blood concentrations of the ovarian sex hormones, estradiol and progesterone. 12.2 Pharmacodynamics...",
+      "contraindications": "4 CONTRAINDICATIONS ORILISSA is contraindicated in women: Who are pregnant [see Use in Specific Populations ( 8.1 )] . Exposure to ORILISSA early in pregnancy may increase the risk of early pregnancy loss. With known osteoporosis because of the risk of further bone loss [see Warnings and Precautions ( 5.1 )] With severe hepatic impairment [see Use in Specific Populations ( 8.7 ), Clinical...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Bone Loss : Dose- and duration-dependent decreases in bone mineral density (BMD) that may not be completely reversible. Assess BMD in women with additional risk factors for bone loss ( 5.1 ) Reduced Ability to Recognize Pregnancy : ORILISSA may alter menstrual bleeding, which may reduce the ability to recognize pregnancy. Perform testing if pregnancy is suspected....",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS See full prescribing information for a list of clinically important drug interactions ( 7 ). 7.1 Potential for ORILISSA to Affect Other Drugs Elagolix is: A weak to moderate inducer of cytochrome P450 (CYP) 3A. Co-administration with ORILISSA may decrease plasma concentrations of drugs that are substrates of CYP3A (see Table 7). A weak inhibitor of CYP 2C19. Co-administration with ORILISSA may increase plasma concentrations of drugs that are substrates of...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "elapegademase",
+    "generic_name": "Elapegademase",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Revcovi"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Elapegademase",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Enzim Pengganti Imun",
+    "description": "Elapegademase adalah adenosin deaminase rekombinan untuk terapi defisiensi adenosin deaminase pada severe combined immunodeficiency (ADA-SCID) pasien anak dan dewasa.",
+    "mechanism_of_action_id": "Adenosin deaminase mengatalisis deaminasi hidrolitik ireversibel adenosin atau deoksiadenosin menjadi inosin atau deoksiinosin. Terapi ini membantu mempertahankan kadar 2'-deoksiadenosin dan adenosin tetap rendah.",
+    "indications": [
+      "Defisiensi Imun Gabungan Berat",
+      "ADA-SCID"
+    ],
+    "dosage": {
+      "adult": "Pasien yang beralih dari Adagen: 0,2 mg/kg seminggu sekali secara intramuskular. Pasien tanpa pengalaman Adagen: mulai 0,4 mg/kg seminggu sekali.",
+      "pediatric": "Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intramuskular"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak dicantumkan",
+        "frequency": "Frekuensi tidak tersedia"
+      },
+      {
+        "effect": "Data keamanan tidak dicantumkan",
+        "frequency": "Frekuensi tidak tersedia"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Obat lain",
+        "severity": "Sedang",
+        "description": "Potensi interaksi obat REVCOVI belum diketahui dalam SPL yang diberikan."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Elapegademase (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Enzim Pengganti Imun; Defisiensi Imun Gabungan Berat, ADA-SCID",
+      "dc_description": "Elapegademase adalah adenosin deaminase rekombinan untuk terapi defisiensi adenosin deaminase pada severe combined immunodeficiency (ADA-SCID) pasien anak dan dewasa.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:elapegademase",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "9R3D3Y0UHS",
+      "dbpedia_uri": "http://dbpedia.org/resource/Elapegademase",
+      "drugbank_id": "DB14712",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB14712",
+      "atc_code": "L03AX",
+      "cas_number": "1709806-75-6",
+      "rxcui": "2059223"
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "8c073f84-cdd0-40e4-b3a9-172687267f28",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c073f84-cdd0-40e4-b3a9-172687267f28",
+      "indications_and_usage": "1 INDICATIONS AND USAGE REVCOVI is indicated for the treatment of adenosine deaminase severe combined immune deficiency (ADA-SCID) in pediatric and adult patients. REVCOVI is a recombinant adenosine deaminase indicated for the treatment of adenosine deaminase severe combined immune deficiency (ADA-SCID) in pediatric and adult patients. ( 1 )",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Patients transitioning from Adagen to REVCOVI : The starting dose of REVCOVI is 0.2 mg/kg weekly, intramuscularly. See Full Prescribing Information (FPI) for conversion formula from Adagen to REVCOVI. ( 2.1 ) Adagen-naïve patients : The starting dose of REVCOVI is 0.4 mg/kg weekly based on ideal body weight or actual weight whichever is greater, divided into two doses...",
+      "pediatric_use": "The safety and efficacy of REVCOVI have been established in pediatric patients [see Clinical Studies ( 14 )]",
+      "max_daily_dose": null,
+      "elimination_half_life": null,
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action SCID associated with a deficiency of ADA enzyme is a rare, inherited, and often fatal disease. ADA enzyme is involved in purine metabolism, catalyzing the irreversible hydrolytic deamination of adenosine or deoxyadenosine to inosine or deoxyinosine, respectively, as well as several naturally occurring methylated adenosine compounds. Maintaining a low level of 2'-deoxyadenosine and adenosine is crucial for proper number...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action SCID associated with a deficiency of ADA enzyme is a rare, inherited, and often fatal disease. ADA enzyme is involved in purine metabolism, catalyzing the irreversible hydrolytic deamination of adenosine or deoxyadenosine to inosine or deoxyinosine, respectively, as well as several naturally occurring methylated adenosine compounds. Maintaining a low level of 2'-deoxyadenosine and adenosine is...",
+      "contraindications": "4 CONTRAINDICATIONS None. None ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Injection Site Bleeding in Patients with Thrombocytopenia: Increased risk of local bleeding in patients with thrombocytopenia; should not be used if thrombocytopenia is severe. ( 5.1 ) Delay in Improvement of Immune Function: Protect immune deficient patients from infections until improvement in immune function. ( 5.2 ) 5.1 Injection Site Bleeding in Patients with...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS The drug interaction potential of REVCOVI is not known.",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "fedratinib-hydrochloride",
+    "generic_name": "Fedratinib Hydrochloride",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Inrebic"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Fedratinib Hydrochloride",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat Tirosin Kinase",
+    "description": "Fedratinib adalah penghambat kinase oral untuk pasien dewasa dengan mielofibrosis primer atau sekunder risiko menengah-2 atau tinggi.",
+    "mechanism_of_action_id": "Fedratinib menghambat JAK2 tipe liar dan mutan serta FLT3. Aktivitas penghambatan terhadap JAK2 lebih tinggi dibandingkan JAK1, JAK3, dan TYK2.",
+    "indications": [
+      "Mielofibrosis Primer",
+      "Mielofibrosis Sekunder"
+    ],
+    "dosage": {
+      "adult": "400 mg secara oral sekali sehari, dengan atau tanpa makanan, bila jumlah trombosit awal ≥50 × 10⁹/L.",
+      "pediatric": "Keamanan dan efektivitas pada pasien pediatri belum ditetapkan.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak tercantum dalam teks SPL yang diberikan",
+        "frequency": "Tidak disebutkan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Penghambat CYP3A4 kuat",
+        "severity": "Berat",
+        "description": "Dosis INREBIC perlu dikurangi sesuai rekomendasi."
+      },
+      {
+        "interacting_drug_or_ingredient": "Penginduksi CYP3A4 kuat atau sedang",
+        "severity": "Kontraindikasi",
+        "description": "Hindari penggunaan bersama INREBIC."
+      },
+      {
+        "interacting_drug_or_ingredient": "Substrat CYP3A4, CYP2C19, atau CYP2D6",
+        "severity": "Sedang",
+        "description": "Modifikasi dosis obat substrat mungkin diperlukan."
+      }
+    ],
+    "food_interactions": [
+      "Dapat dikonsumsi dengan atau tanpa makanan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Fedratinib Hydrochloride (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat Tirosin Kinase; Mielofibrosis Primer, Mielofibrosis Sekunder",
+      "dc_description": "Fedratinib adalah penghambat kinase oral untuk pasien dewasa dengan mielofibrosis primer atau sekunder risiko menengah-2 atau tinggi.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:fedratinib-hydrochloride",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Kapsul",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "UH9J2HBQWJ",
+      "atc_code": "L01EJ",
+      "rxcui": "2197495",
+      "elimination_half_life": "Elimination Fedratinib pharmacokinetics is characterized by a biphasic disposition with an effective half-life of 41 hours, a terminal half-life of approximately 114 hours, and apparent clearance..."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "f0f55a2a-4e0c-4cba-8571-03e1424486d7",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0f55a2a-4e0c-4cba-8571-03e1424486d7",
+      "indications_and_usage": "1 INDICATIONS AND USAGE INREBIC ® is indicated for the treatment of adult patients with intermediate-2 or high-risk primary or secondary (post-polycythemia vera or post-essential thrombocythemia) myelofibrosis (MF). INREBIC is a kinase inhibitor indicated for the treatment of adult patients with intermediate-2 or high-risk primary or secondary (post-polycythemia vera or post-essential thrombocythemia) myelofibrosis (MF) ( 1 ).",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION • Recommended Dosage: 400 mg orally once daily with or without food for patients with a baseline platelet count of greater than or equal to 50 × 10 9 /L ( 2.2 ). • For patients who have difficulty swallowing capsules whole or those with a nasogastric tube, the content of the capsule(s) may be dispersed in Ensure ® Plus ( 2.2 ). • Reduce dose for patients taking strong...",
+      "pediatric_use": "The safety and effectiveness of INREBIC in pediatric patients have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination Fedratinib pharmacokinetics is characterized by a biphasic disposition with an effective half-life of 41 hours, a terminal half-life of approximately 114 hours, and apparent clearance...",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Fedratinib is an oral kinase inhibitor with activity against wild type and mutationally activated Janus Associated Kinase 2 (JAK2) and FMS-like tyrosine kinase 3 (FLT3). Fedratinib is a JAK2-selective inhibitor with higher inhibitory activity for JAK2 over family members JAK1, JAK3 and TYK2. Abnormal activation of JAK2 is associated with myeloproliferative neoplasms (MPNs), including myelofibrosis and polycythemia vera....",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Fedratinib is an oral kinase inhibitor with activity against wild type and mutationally activated Janus Associated Kinase 2 (JAK2) and FMS-like tyrosine kinase 3 (FLT3). Fedratinib is a JAK2-selective inhibitor with higher inhibitory activity for JAK2 over family members JAK1, JAK3 and TYK2. Abnormal activation of JAK2 is associated with myeloproliferative neoplasms (MPNs), including...",
+      "contraindications": "4 CONTRAINDICATIONS None. None",
+      "warnings": "WARNING: ENCEPHALOPATHY INCLUDING WERNICKE'S Serious and fatal encephalopathy, including Wernicke's, has occurred in patients treated with INREBIC. Wernicke's encephalopathy is a neurologic emergency. Assess thiamine levels in all patients prior to starting INREBIC. Do not start INREBIC in patients with thiamine deficiency; replete thiamine prior to treatment initiation. While on treatment all...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS • Strong CYP3A4 Inhibitors: Reduce INREBIC dose as recommended ( 2.3 , 7.1 ). • Strong and Moderate CYP3A4 Inducers: Avoid use of INREBIC ( 7.1 ). • CYP3A4, CYP2C19, or CYP2D6 Substrates: Dose modifications of substrates drugs may be needed ( 7.2 ). • OCT2 and MATE1/2-K Substrates: Dose modifications of substrate drugs may be needed ( 7.2 ). 7.1 Effect of Other Drugs on INREBIC Strong CYP3A4 Inhibitors Coadministration of INREBIC with a strong CYP3A4...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "gabapentin-enacarbil",
+    "generic_name": "Gabapentin Enacarbil",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Horizant"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Gabapentin Enacarbil",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antikonvulsan Analog GABA",
+    "description": "Gabapentin enacarbil diindikasikan untuk sindrom kaki gelisah primer sedang hingga berat dan neuralgia pascaherpes pada orang dewasa.",
+    "mechanism_of_action_id": "Gabapentin enacarbil adalah prodrug gabapentin. Efek terapinya pada sindrom kaki gelisah dan neuralgia pascaherpes dikaitkan dengan gabapentin, tetapi mekanisme pastinya tidak diketahui.",
+    "indications": [
+      "Sindrom Kaki Gelisah",
+      "Neuralgia Pascaherpes"
+    ],
+    "dosage": {
+      "adult": "Sindrom kaki gelisah: 600 mg sekali sehari sekitar pukul 17.00, diminum bersama makanan dan tablet ditelan utuh.",
+      "pediatric": "Keamanan dan efektivitas pada pasien anak belum diteliti.",
+      "max_daily_dose": "Dosis 1.200 mg sekali sehari tidak memberi manfaat tambahan dibandingkan 600 mg dan meningkatkan efek samping.",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci",
+        "frequency": "Tidak dirinci dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Alkohol",
+        "severity": "Sedang",
+        "description": "Alkohol mempercepat pelepasan gabapentin enakarbil dari tablet lepas diperpanjang; konsumsi alkohol tidak dianjurkan."
+      },
+      {
+        "interacting_drug_or_ingredient": "Morfin",
+        "severity": "Sedang",
+        "description": "Morfin tercantum sebagai obat yang berinteraksi dengan gabapentin enakarbil dalam SPL."
+      }
+    ],
+    "food_interactions": [
+      "Diminum bersama makanan. Konsumsi alkohol tidak dianjurkan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Gabapentin Enacarbil (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antikonvulsan Analog GABA; Sindrom Kaki Gelisah, Neuralgia Pascaherpes",
+      "dc_description": "Gabapentin enacarbil diindikasikan untuk sindrom kaki gelisah primer sedang hingga berat dan neuralgia pascaherpes pada orang dewasa.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:gabapentin-enacarbil",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet Lepas Diperpanjang",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "75OCL1SPBQ",
+      "dbpedia_uri": "http://dbpedia.org/resource/Gabapentin_enacarbil",
+      "drugbank_id": "DB08872",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB08872",
+      "atc_code": "N02BF",
+      "cas_number": "478296-72-9",
+      "rxcui": "1101338",
+      "bioavailability": "Mean bioavailability of gabapentin (based on urinary recovery of gabapentin) for HORIZANT in the fed state is about 75%.",
+      "elimination_half_life": "The elimination half-life (t ½ ) of gabapentin ranges from 5.1 to 6.0 hours and is unaltered by dose or following multiple doses of HORIZANT."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "4c486fc7-c8c4-4c6c-b30c-366dabaeaadd",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c486fc7-c8c4-4c6c-b30c-366dabaeaadd",
+      "indications_and_usage": "1 INDICATIONS AND USAGE HORIZANT is indicated for: treatment of moderate-to-severe primary Restless Legs Syndrome (RLS) in adults. ( 1.1 ) management of postherpetic neuralgia (PHN) in adults. ( 1.2 ) 1.1 Treatment of Restless Legs Syndrome HORIZANT ® is indicated for the treatment of moderate-to-severe primary Restless Legs Syndrome (RLS) in adults. HORIZANT is not recommended for patients who are required to sleep during the daytime and remain...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Instruct patients to swallow tablets whole and not to cut, crush, or chew tablets. Take with food. ( 2.1 ) RLS: 600 mg once daily taken at about 5 PM. ( 2.2 ) A dose of 1,200 mg once daily provided no additional benefit compared with the 600-mg dose, but caused an increase in adverse reactions. ( 2.2 ) If the dose is not taken at the recommended time, the next dose...",
+      "pediatric_use": "Safety and effectiveness in pediatric patients have not been studied",
+      "max_daily_dose": null,
+      "elimination_half_life": "The elimination half-life (t ½ ) of gabapentin ranges from 5.1 to 6.0 hours and is unaltered by dose or following multiple doses of HORIZANT.",
+      "bioavailability": "Mean bioavailability of gabapentin (based on urinary recovery of gabapentin) for HORIZANT in the fed state is about 75%.",
+      "mechanism_of_action": "12.1 Mechanism of Action Gabapentin enacarbil is a prodrug of gabapentin and, accordingly, its therapeutic effects in RLS and PHN are attributable to gabapentin. The precise mechanism by which gabapentin is efficacious in RLS and PHN is unknown. The mechanism of action by which gabapentin is efficacious in PHN is unknown but in animal models of analgesia, gabapentin prevents allodynia (pain-related behavior in response to a normally innocuous...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Gabapentin enacarbil is a prodrug of gabapentin and, accordingly, its therapeutic effects in RLS and PHN are attributable to gabapentin. The precise mechanism by which gabapentin is efficacious in RLS and PHN is unknown. The mechanism of action by which gabapentin is efficacious in PHN is unknown but in animal models of analgesia, gabapentin prevents allodynia (pain-related behavior in response...",
+      "contraindications": "4 CONTRAINDICATIONS None. None. ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Driving impairment: Warn patients not to drive until they have gained sufficient experience with HORIZANT to assess whether it will impair their ability to drive. ( 5.1 ) Somnolence/sedation and dizziness: May impair the patient's ability to operate complex machinery. ( 5.2 ) HORIZANT is not substitutable with other gabapentin products. ( 5.3 ) Suicidal thoughts or...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Gabapentin enacarbil is released faster from HORIZANT Extended-Release tablets in the presence of alcohol. Consumption of alcohol is not recommended when taking HORIZANT [see Clinical Pharmacology (12.3) ] . Morphine: HORIZANT taken in conjunction with morphine causes increased somnolence/sedation, dizziness, and nausea when compared with either drug alone [see Clinical Pharmacology (12.3) ].",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "histrelin-acetate",
+    "generic_name": "Histrelin Acetate",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Supprelin La"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Histrelin Acetate",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Agonis GnRH",
+    "description": "Implan histrelin asetat untuk terapi anak dengan pubertas prekoks sentral. Implan melepaskan histrelin secara kontinu selama 12 bulan.",
+    "mechanism_of_action_id": "Histrelin adalah agonis GnRH yang diberikan kontinu dan menghambat sekresi gonadotropin. Setelah fase stimulasi awal, pemberian kronis menurunkan respons gonadotropin hipofisis.",
+    "indications": [
+      "Pubertas Prekoks Sentral"
+    ],
+    "dosage": {
+      "adult": "Tidak berlaku; penggunaan yang tercantum adalah pada anak dengan satu implan setiap 12 bulan.",
+      "pediatric": "Satu implan setiap 12 bulan; penggunaan pada anak di bawah 2 tahun tidak direkomendasikan.",
+      "max_daily_dose": "Tidak berlaku; implan melepaskan sekitar 65 mikrogram histrelin asetat per hari.",
+      "administration_route": "Subkutan"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak tercantum",
+        "frequency": "Frekuensi tidak tercantum dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Obat lain",
+        "severity": "Ringan",
+        "description": "Tidak ada studi interaksi obat-obat, obat-makanan, atau obat-herbal formal yang dilakukan."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada studi interaksi obat-makanan formal yang dilakukan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Histrelin Acetate (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Agonis GnRH; Pubertas Prekoks Sentral",
+      "dc_description": "Implan histrelin asetat untuk terapi anak dengan pubertas prekoks sentral. Implan melepaskan histrelin secara kontinu selama 12 bulan.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:histrelin-acetate",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Implan subkutan",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "QMG7HLD1ZE",
+      "dbpedia_uri": "http://dbpedia.org/resource/Histrelin_acetate",
+      "drugbank_id": "DB06788",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB06788",
+      "atc_code": "L02AE",
+      "cas_number": "220810-26-4",
+      "rxcui": "1294641"
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "d8fb000e-3cc9-4803-b71d-2cc597661977",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8fb000e-3cc9-4803-b71d-2cc597661977",
+      "indications_and_usage": "1 INDICATIONS AND USAGE SUPPRELIN LA (histrelin acetate) subcutaneous implant is indicated for the treatment of children with central precocious puberty (CPP). Children with CPP (neurogenic or idiopathic) have an early onset of secondary sexual characteristics (earlier than 8 years of age in females and 9 years of age in males). They also show a significantly advanced bone age that can result in diminished adult height attainment. Prior to...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION The recommended dose of SUPPRELIN LA is one implant every 12 months. The implant is inserted subcutaneously in the inner aspect of the upper arm and provides continuous release of histrelin for 12 months of hormonal therapy ( 2 ). 2.1 Recommended Dose The recommended dose of SUPPRELIN LA is one implant every 12 months. Each implant contains 50 mg histrelin acetate. The...",
+      "pediatric_use": "Safety and effectiveness in pediatric patients below the age of 2 years have not been established. The use of SUPPRELIN LA in children under 2 years is not recommended",
+      "max_daily_dose": null,
+      "elimination_half_life": null,
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action SUPPRELIN LA is a GnRH agonist and an inhibitor of gonadotropin secretion when given continuously. It delivers approximately 65 mcg histrelin acetate per day. Both animal and human studies indicate that following an initial stimulatory phase, chronic, subcutaneous administration of histrelin acetate desensitizes responsiveness of the pituitary gonadotropin which, in turn causes a reduction in ovarian and testicular...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action SUPPRELIN LA is a GnRH agonist and an inhibitor of gonadotropin secretion when given continuously. It delivers approximately 65 mcg histrelin acetate per day. Both animal and human studies indicate that following an initial stimulatory phase, chronic, subcutaneous administration of histrelin acetate desensitizes responsiveness of the pituitary gonadotropin which, in turn causes a reduction in...",
+      "contraindications": "4 CONTRAINDICATIONS SUPPRELIN LA is contraindicated in: Patients who are hypersensitive to gonadotropin releasing hormone (GnRH) or GnRH agonist analogs Pregnancy [see Use in Specific Populations ( 8.1 )] . History of hypersensitivity to gonadotropin releasing hormone (GnRH) or GnRH analogs ( 4 ). Pregnancy ( 4 ).",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Initial Agnostic Action: Initial transient increases of estradiol and/or testosterone may cause a temporary worsening of symptoms ( 5.1 ). Implant Breakage: Have been observed during implant removal. Monitor luteinizing hormone, follicle stimulating hormone or testosterone for suppression of CPP ( 5.2 , 5.6 ) Psychiatric Events: Have been reported in patients taking...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Overview: No formal drug-drug, drug-food, or drug-herb interaction studies were performed with SUPPRELIN LA. Drug-Laboratory Interactions: Therapy with SUPPRELIN LA results in suppression of the pituitary-gonadal system. Results of diagnostic tests of pituitary gonadotropic and gonadal functions conducted during and after SUPPRELIN LA therapy may be affected. SUPPRELIN LA decreased mean serum insulin like growth factor 1 (IGF 1) levels by approximately...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "voxelotor",
+    "generic_name": "Voxelotor",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Oxbryta"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Voxelotor",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat Polimerisasi HbS",
+    "description": "Voxelotor digunakan untuk pengobatan penyakit sel sabit pada orang dewasa dan pasien anak berusia 4 tahun atau lebih. Persetujuan indikasi ini didasarkan pada peningkatan hemoglobin dan bersifat dipercepat.",
+    "mechanism_of_action_id": "Voxelotor mengikat hemoglobin S dengan stoikiometri 1:1 dan meningkatkan afinitas hemoglobin terhadap oksigen. Mekanisme ini menghambat polimerisasi hemoglobin S secara bergantung dosis.",
+    "indications": [
+      "Penyakit Sel Sabit"
+    ],
+    "dosage": {
+      "adult": "Dewasa dan pasien anak berusia 12 tahun atau lebih: 1.500 mg secara oral sekali sehari, dengan atau tanpa makanan.",
+      "pediatric": "Usia 4 hingga kurang dari 12 tahun: dosis berdasarkan berat badan; lihat tabel rekomendasi dosis lengkap pada SPL.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Peningkatan hemoglobin",
+        "frequency": "Tidak diketahui dari SPL yang diberikan"
+      },
+      {
+        "effect": "Perubahan polimerisasi hemoglobin S",
+        "frequency": "Tidak diketahui dari SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Substrat CYP3A4 sensitif dengan indeks terapi sempit",
+        "severity": "Berat",
+        "description": "Hindari pemberian bersamaan."
+      },
+      {
+        "interacting_drug_or_ingredient": "Penginduksi CYP3A4 kuat atau sedang",
+        "severity": "Berat",
+        "description": "Hindari pemberian bersamaan; jika tidak dapat dihindari, ikuti informasi SPL."
+      }
+    ],
+    "food_interactions": [
+      "Dapat dikonsumsi dengan atau tanpa makanan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Voxelotor (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat Polimerisasi HbS; Penyakit Sel Sabit",
+      "dc_description": "Voxelotor digunakan untuk pengobatan penyakit sel sabit pada orang dewasa dan pasien anak berusia 4 tahun atau lebih. Persetujuan indikasi ini didasarkan pada peningkatan hemoglobin dan bersifat dipercepat.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:voxelotor",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "3ZO554A4Q8",
+      "dbpedia_uri": "http://dbpedia.org/resource/Voxelotor",
+      "drugbank_id": "DB14975",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB14975",
+      "atc_code": "B06AX",
+      "cas_number": "1446321-46-5",
+      "rxcui": "2265683",
+      "elimination_half_life": "PK Parameter Voxelotor 1,500 mg Geometric Mean (%CV) Plasma PK AUC 0-24h (μg∙hr/mL) 278 (28.4) C max (µg/mL) 14 (24.5) Half-life (hours) 38.7 (30.2) Whole Blood PK AUC 0-24h (μg∙hr/mL) 3,830 (33.5) C..."
+    },
+    "pharmacologic_classes": {
+      "epc": [
+        "Hemoglobin S Polymerization Inhibitor"
+      ],
+      "moa": [
+        "Cytochrome P450 3A4 Inhibitors",
+        "Hemoglobin S Polymerization Inhibitors"
+      ],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "3c557fac-29ec-483f-b691-8a935d4decc3",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c557fac-29ec-483f-b691-8a935d4decc3",
+      "indications_and_usage": "1 INDICATIONS AND USAGE OXBRYTA is indicated for the treatment of sickle cell disease (SCD) in adults and pediatric patients 4 years of age and older. This indication is approved under accelerated approval based on increase in hemoglobin (Hb) [see Clinical Studies (14) ] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in confirmatory trial(s). OXBRYTA is a hemoglobin S...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION OXBRYTA can be taken with or without food. ( 2.7 ) Recommended dosage: • Adults and pediatric patients 12 years and older: 1,500 mg orally once daily. ( 2.1 ) • Pediatric patients 4 to less than 12 years: Dosing with OXBRYTA is based on body weight. See Table 1 for complete dosing recommendations. ( 2.2 ) Recommended dosage for severe hepatic impairment (Child Pugh C)...",
+      "pediatric_use": "The safety and effectiveness of OXBRYTA for SCD have been established in pediatric patients aged 4 years and older. The safety and efficacy of OXBRYTA in pediatric patients with SCD below the age of 4 years have not been established. Use of OXBRYTA in pediatric patients 12 to <17 years for SCD is",
+      "max_daily_dose": null,
+      "elimination_half_life": "PK Parameter Voxelotor 1,500 mg Geometric Mean (%CV) Plasma PK AUC 0-24h (μg∙hr/mL) 278 (28.4) C max (µg/mL) 14 (24.5) Half-life (hours) 38.7 (30.2) Whole Blood PK AUC 0-24h (μg∙hr/mL) 3,830 (33.5) C...",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Voxelotor is a hemoglobin S (HbS) polymerization inhibitor that binds to HbS with a 1:1 stoichiometry and exhibits preferential partitioning to red blood cells (RBCs). By increasing the affinity of Hb for oxygen, voxelotor demonstrates dose-dependent inhibition of HbS polymerization. Nonclinical studies suggest that voxelotor may inhibit RBC sickling, improve RBC deformability, and reduce whole blood viscosity.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Voxelotor is a hemoglobin S (HbS) polymerization inhibitor that binds to HbS with a 1:1 stoichiometry and exhibits preferential partitioning to red blood cells (RBCs). By increasing the affinity of Hb for oxygen, voxelotor demonstrates dose-dependent inhibition of HbS polymerization. Nonclinical studies suggest that voxelotor may inhibit RBC sickling, improve RBC deformability, and reduce whole...",
+      "contraindications": "4 CONTRAINDICATIONS OXBRYTA is contraindicated in patients with a history of serious drug hypersensitivity reaction to voxelotor or excipients. Clinical manifestations may include generalized rash, urticaria, mild shortness of breath, mild facial swelling, and eosinophilia [see Warnings and Precautions (5.1) and Adverse Reactions (6.1) ]. Prior drug hypersensitivity to voxelotor or excipients. (...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS • Hypersensitivity Reactions: Observe for signs and symptoms and manage promptly. ( 5.1 ) • Laboratory Test Interference: Perform quantification of hemoglobin species when patient is not receiving OXBRYTA. ( 5.2 ) 5.1 Hypersensitivity Reactions Serious hypersensitivity reactions after administration of OXBRYTA have occurred in <1% of patients treated. Clinical...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS • Sensitive CYP3A4 Substrates: Avoid coadministration of sensitive CYP3A4 substrates with a narrow therapeutic index. ( 7.2 ) • Strong or moderate CYP3A4 Inducers: Avoid coadministration with strong or moderate CYP3A4 inducers. If unavoidable, increase the dose of OXBRYTA. ( 2.5 , 2.6 , 7.1 ) 7.1 Effect of Other Drugs on Voxelotor Strong or Moderate CYP3A4 Inducers Coadministration of strong or moderate CYP3A4 inducers may decrease voxelotor plasma and...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "epoprostenol-sodium",
+    "generic_name": "Epoprostenol Sodium",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "epoprostenol"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Epoprostenol Sodium",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Vasodilator Prostanoid",
+    "description": "Epoprostenol digunakan untuk mengobati hipertensi arteri pulmonal kelompok WHO 1 dan meningkatkan kapasitas latihan, terutama pada gejala kelas fungsional NYHA III-IV.",
+    "mechanism_of_action_id": "Epoprostenol menyebabkan vasodilatasi langsung pada pembuluh arteri pulmonal dan sistemik serta menghambat agregasi trombosit.",
+    "indications": [
+      "Hipertensi Arteri Pulmonal"
+    ],
+    "dosage": {
+      "adult": "Diberikan melalui infus setelah rekonstitusi sesuai petunjuk SPL; jangan mengencerkan larutan rekonstitusi atau mencampurkannya dengan obat parenteral lain.",
+      "pediatric": "Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Penurunan tekanan darah",
+        "frequency": "Tidak diketahui"
+      },
+      {
+        "effect": "Penghambatan agregasi trombosit",
+        "frequency": "Tidak diketahui"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Diuretik, antihipertensi, atau vasodilator lain",
+        "severity": "Sedang",
+        "description": "Penggunaan bersama dapat menyebabkan penurunan tekanan darah tambahan."
+      },
+      {
+        "interacting_drug_or_ingredient": "Antiplatelet atau antikoagulan",
+        "severity": "Sedang",
+        "description": "Penggunaan bersama dapat meningkatkan efek terhadap trombosit atau pembekuan darah."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada interaksi makanan yang disebutkan dalam SPL."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Epoprostenol Sodium (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Vasodilator Prostanoid; Hipertensi Arteri Pulmonal",
+      "dc_description": "Epoprostenol digunakan untuk mengobati hipertensi arteri pulmonal kelompok WHO 1 dan meningkatkan kapasitas latihan, terutama pada gejala kelas fungsional NYHA III-IV.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:epoprostenol-sodium",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "4K04IQ1OF4",
+      "atc_code": "B01AC",
+      "cas_number": "61849-14-7",
+      "rxcui": "562501",
+      "elimination_half_life": "Animal studies using tritium-labeled epoprostenol have indicated a high clearance (93 mL/kg/min), small volume of distribution (357 mL/kg), and a short half-life (2.7 minutes)."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "db57e498-db20-45e8-8298-b0cf0811d270",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db57e498-db20-45e8-8298-b0cf0811d270",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Epoprostenol for injection is indicated for the treatment of pulmonary arterial hypertension (PAH) (WHO Group 1) to improve exercise capacity. Studies establishing effectiveness included predominantly patients with NYHA Functional Class III-IV symptoms and etiologies of idiopathic or heritable PAH or PAH associated with connective tissue diseases. Epoprostenol sodium is a prostanoid vasodilator indicated for the treatment...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Important Note: Reconstitute epoprostenol for injection only as directed with Sterile Water for Injection, USP, or Sodium Chloride 0.9% Injection, USP. Do not dilute reconstituted solutions of epoprostenol for injection or administer it with other parenteral solutions or medications [see Dosage and Administration (2.4)] . Dosage Infusion of epoprostenol for injection...",
+      "pediatric_use": "Safety and effectiveness in pediatric patients have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": "Animal studies using tritium-labeled epoprostenol have indicated a high clearance (93 mL/kg/min), small volume of distribution (357 mL/kg), and a short half-life (2.7 minutes).",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Epoprostenol has 2 major pharmacological actions: (1) direct vasodilation of pulmonary and systemic arterial vascular beds, and (2) inhibition of platelet aggregation.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Epoprostenol has 2 major pharmacological actions: (1) direct vasodilation of pulmonary and systemic arterial vascular beds, and (2) inhibition of platelet aggregation. 12.2 Pharmacodynamics In animals, the vasodilatory effects reduce right- and left-ventricular afterload and increase cardiac output and stroke volume. The effect of epoprostenol on heart rate in animals varies with dose. At low...",
+      "contraindications": "4 CONTRAINDICATIONS A large study evaluating the effect of epoprostenol on survival in NYHA Class III and IV patients with congestive heart failure due to severe left ventricular systolic dysfunction was terminated after an interim analysis of 471 patients revealed a higher mortality in patients receiving epoprostenol plus conventional therapy than in those receiving conventional therapy alone....",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Do not abruptly lower the dose or withdraw dosing. All dosing initiation and changes should be closely monitored. (5.2, 5.3) 5.1 Dose Initiation Epoprostenol for injection is a potent pulmonary and systemic vasodilator. Initiate epoprostenol for injection in a setting with adequate personnel and equipment for physiologic monitoring and emergency care. Dose initiation...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Additional reductions in blood pressure may occur when epoprostenol for injection is administered with diuretics, antihypertensive agents, or other vasodilators. When other antiplatelet agents or anticoagulants are used concomitantly, there is the potential for epoprostenol for injection to increase the risk of bleeding. However, patients receiving infusions of epoprostenol in clinical trials were maintained on anticoagulants without evidence of increased...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "olodaterol-hydrochloride",
+    "generic_name": "Olodaterol Hydrochloride",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Striverdi Respimat"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Olodaterol Hydrochloride",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Agonis Beta-2 Kerja Panjang",
+    "description": "Olodaterol adalah agonis beta-2 adrenergik kerja panjang untuk terapi pemeliharaan bronkodilator sekali sehari pada penyakit paru obstruktif kronis, termasuk bronkitis kronis dan emfisema. Obat ini tidak diindikasikan untuk perburukan akut PPOK.",
+    "mechanism_of_action_id": "Olodaterol mengikat dan mengaktivasi reseptor beta-2 adrenergik setelah inhalasi. Aktivasi tersebut merangsang adenilat siklase intraseluler dan sintesis AMP siklik di saluran napas.",
+    "indications": [
+      "Penyakit Paru Obstruktif Kronis"
+    ],
+    "dosage": {
+      "adult": "Dua inhalasi sekali sehari pada waktu yang sama setiap hari; jangan melebihi dua inhalasi dalam 24 jam.",
+      "pediatric": "Tidak diindikasikan untuk anak; keamanan dan efektivitas pada populasi pediatrik belum ditetapkan.",
+      "max_daily_dose": "Maksimal dua inhalasi setiap 24 jam.",
+      "administration_route": "Inhalasi"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci dalam teks SPL yang diberikan",
+        "frequency": "Tidak ditentukan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Obat adrenergik lain",
+        "severity": "Sedang",
+        "description": "Dapat memperkuat efek adrenergik; gunakan dengan hati-hati."
+      },
+      {
+        "interacting_drug_or_ingredient": "Derivat xantin",
+        "severity": "Sedang",
+        "description": "Dapat memperkuat hipokalemia atau perubahan elektrokardiogram; gunakan dengan hati-hati."
+      },
+      {
+        "interacting_drug_or_ingredient": "Steroid atau diuretik",
+        "severity": "Sedang",
+        "description": "Dapat memperkuat hipokalemia atau perubahan elektrokardiogram; gunakan dengan hati-hati."
+      },
+      {
+        "interacting_drug_or_ingredient": "Penghambat monoamin oksidase",
+        "severity": "Sedang",
+        "description": "Tercantum dalam bagian interaksi obat SPL; rincian lengkap tidak tersedia pada teks yang diberikan."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada interaksi makanan atau alkohol yang disebutkan dalam teks SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Olodaterol Hydrochloride (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Agonis Beta-2 Kerja Panjang; Penyakit Paru Obstruktif Kronis",
+      "dc_description": "Olodaterol adalah agonis beta-2 adrenergik kerja panjang untuk terapi pemeliharaan bronkodilator sekali sehari pada penyakit paru obstruktif kronis, termasuk bronkitis kronis dan emfisema. Obat ini tidak diindikasikan untuk perburukan akut PPOK.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:olodaterol-hydrochloride",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Inhaler",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "65R445W3V9",
+      "atc_code": "R03AC",
+      "cas_number": "869477-96-3",
+      "rxcui": "1546082",
+      "bioavailability": "In healthy volunteers, the absolute bioavailability of olodaterol following inhalation was estimated to be approximately 30%, whereas the absolute bioavailability was below 1% when given as an oral...",
+      "elimination_half_life": "The terminal half-life following intravenous administration is 22 hours."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "5d9a5433-857e-44ea-b3d6-2a400ca0cef5",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d9a5433-857e-44ea-b3d6-2a400ca0cef5",
+      "indications_and_usage": "1 INDICATIONS AND USAGE STRIVERDI RESPIMAT Inhalation Spray is a long-acting beta 2 -adrenergic agonist (LABA) indicated for: The long-term, once-daily maintenance bronchodilator treatment of airflow obstruction in patients with chronic obstructive pulmonary disease (COPD), including chronic bronchitis and/or emphysema. ( 1.1 ) Important limitations: STRIVERDI RESPIMAT is NOT indicated to treat acute deterioration of COPD. ( 1.2 ) STRIVERDI...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION The recommended dosage of STRIVERDI RESPIMAT is two inhalations once-daily at the same time of the day. Do not use STRIVERDI RESPIMAT more than two inhalations every 24 hours. Prior to first use, the STRIVERDI RESPIMAT cartridge is inserted into the STRIVERDI RESPIMAT inhaler and the unit is primed. When using the unit for the first time, patients are to actuate the...",
+      "pediatric_use": "STRIVERDI RESPIMAT is not indicated for use in children. The safety and effectiveness of STRIVERDI RESPIMAT in the pediatric population have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": "The terminal half-life following intravenous administration is 22 hours.",
+      "bioavailability": "In healthy volunteers, the absolute bioavailability of olodaterol following inhalation was estimated to be approximately 30%, whereas the absolute bioavailability was below 1% when given as an oral...",
+      "mechanism_of_action": "12.1 Mechanism of Action Olodaterol is a long-acting beta 2 -adrenergic agonist (LABA). The compound exerts its pharmacological effects by binding and activation of beta 2 -adrenoceptors after topical administration by inhalation. Activation of these receptors in the airways results in a stimulation of intracellular adenyl cyclase, an enzyme that mediates the synthesis of cyclic-3', 5' adenosine monophosphate (cAMP). Elevated levels of cAMP...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Olodaterol is a long-acting beta 2 -adrenergic agonist (LABA). The compound exerts its pharmacological effects by binding and activation of beta 2 -adrenoceptors after topical administration by inhalation. Activation of these receptors in the airways results in a stimulation of intracellular adenyl cyclase, an enzyme that mediates the synthesis of cyclic-3', 5' adenosine monophosphate (cAMP)....",
+      "contraindications": "4 CONTRAINDICATIONS Use of a LABA, including STRIVERDI RESPIMAT, without an inhaled corticosteroid is contraindicated in patients with asthma [see Warnings and Precautions (5.1) ] . STRIVERDI RESPIMAT is not indicated for the treatment of asthma. Use of a LABA, including STRIVERDI RESPIMAT, without an inhaled corticosteroid is contraindicated in patients with asthma. ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS LABA as monotherapy (without an inhaled corticosteroid) for asthma increases the risk of serious asthma-related events. ( 5.1 ) Do not initiate STRIVERDI RESPIMAT in acutely deteriorating COPD patients. ( 5.2 ) Do not use for relief of acute symptoms. Concomitant short-acting beta 2 -agonists can be used as needed for acute relief. ( 5.2 ) Do not exceed the recommended...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS Other adrenergic drugs may potentiate effect. Use with caution. ( 5.3 , 7.1 ) Xanthine derivatives, steroids, diuretics or non-potassium sparing diuretics may potentiate hypokalemia or ECG changes. Use with caution. ( 7.2 , 7.3 ) MAO inhibitors, tricyclic antidepressants, and drugs that prolong QTc interval may potentiate effect on cardiovascular system. Use with extreme caution. ( 7.4 ) Beta-blockers may decrease effectiveness. Use with caution and only...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "saxagliptin-hydrochloride-dihydrate",
+    "generic_name": "Saxagliptin Hydrochloride Dihydrate",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Saxagliptin"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Saxagliptin Hydrochloride Dihydrate",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Penghambat DPP-4",
+    "description": "Saksagliptin adalah penghambat DPP-4 sebagai tambahan diet dan olahraga untuk memperbaiki kendali glikemik pada orang dewasa dengan diabetes melitus tipe 2.",
+    "mechanism_of_action_id": "Saksagliptin menghambat DPP-4 sehingga meningkatkan kadar hormon inkretin GLP-1 dan GIP. Hormon tersebut meningkatkan pelepasan insulin bergantung glukosa; GLP-1 juga menurunkan glukagon.",
+    "indications": [
+      "Diabetes Melitus Tipe 2"
+    ],
+    "dosage": {
+      "adult": "2,5 mg atau 5 mg secara oral sekali sehari, tanpa bergantung pada makanan. Jika eGFR <45 mL/menit/1,73 m², gunakan 2,5 mg sekali sehari.",
+      "pediatric": "Keamanan dan efektivitas pada pasien pediatri belum ditetapkan.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Oral"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak tercantum",
+        "frequency": "Tidak diketahui"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Penghambat kuat CYP3A4/5",
+        "severity": "Sedang",
+        "description": "Dapat meningkatkan konsentrasi saksagliptin secara bermakna; batasi dosis menjadi 2,5 mg sekali sehari."
+      }
+    ],
+    "food_interactions": [
+      "Dapat diminum tanpa bergantung pada makanan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Saxagliptin Hydrochloride Dihydrate (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Penghambat DPP-4; Diabetes Melitus Tipe 2",
+      "dc_description": "Saksagliptin adalah penghambat DPP-4 sebagai tambahan diet dan olahraga untuk memperbaiki kendali glikemik pada orang dewasa dengan diabetes melitus tipe 2.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:saxagliptin-hydrochloride-dihydrate",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tablet",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "4N19ON48ZN",
+      "atc_code": "A10BH",
+      "cas_number": "1073057-20-1",
+      "rxcui": "858036",
+      "elimination_half_life": "Following a single oral dose of saxagliptin tablets 5 mg to healthy subjects, the mean plasma terminal half-life (t 1/2 ) for saxagliptin and its active metabolite was 2.5 and 3.1 hours, respectively."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "6e8d8c4f-96eb-4b64-9c8c-4a5448a23a78",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e8d8c4f-96eb-4b64-9c8c-4a5448a23a78",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Saxagliptin tablets are a dipeptidyl peptidase-4 (DPP-4) inhibitor indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. ( 1.1 ) Limitations of use: • Not recommended for the treatment of type 1 diabetes mellitus or diabetic ketoacidosis. ( 1.2 ) 1.1 Monotherapy and Combination Therapy Saxagliptin tablets are indicated as an adjunct to diet and exercise to...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION • Recommended dosage is 2.5 mg or 5 mg orally once daily taken regardless of meals. ( 2.1 ) • Patients with an eGFR < 45 mL/min/1.73 m 2 (moderate or severe renal impairment, or end-stage renal disease): Recommended dosage is 2.5 mg once daily regardless of meals. ( 2.2 ) • Assess renal function before starting saxagliptin tablets and periodically thereafter. ( 2.2 ) •...",
+      "pediatric_use": "The safety and effectiveness of saxagliptin tablets as an adjunct to diet and exercise to improve glycemic control in patients with type 2 diabetes mellitus have not been established in pediatric patients. Effectiveness of saxagliptin tablets was not demonstrated in a 26-week, placebo-controlled,",
+      "max_daily_dose": null,
+      "elimination_half_life": "Following a single oral dose of saxagliptin tablets 5 mg to healthy subjects, the mean plasma terminal half-life (t 1/2 ) for saxagliptin and its active metabolite was 2.5 and 3.1 hours, respectively.",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Increased concentrations of the incretin hormones such as glucagon-like peptide-1 (GLP-1) and glucose-dependent insulinotropic polypeptide (GIP) are released into the bloodstream from the small intestine in response to meals. These hormones cause insulin release from the pancreatic beta cells in a glucose-dependent manner but are inactivated by the DPP-4 enzyme within minutes. GLP-1 also lowers glucagon secretion from...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Increased concentrations of the incretin hormones such as glucagon-like peptide-1 (GLP-1) and glucose-dependent insulinotropic polypeptide (GIP) are released into the bloodstream from the small intestine in response to meals. These hormones cause insulin release from the pancreatic beta cells in a glucose-dependent manner but are inactivated by the DPP-4 enzyme within minutes. GLP-1 also lowers...",
+      "contraindications": "4 CONTRAINDICATIONS Saxagliptin tablets are contraindicated in patients with a history of a serious hypersensitivity reaction to saxagliptin or any of the ingredients in saxagliptin tablets. Reactions such as anaphylaxis, angioedema, or exfoliative skin conditions have been reported with saxagliptin tablets [ see Warnings and Precautions (5.4) and Adverse Reactions (6.2) ]. • History of a serious...",
+      "warnings": "5 WARNINGS AND PRECAUTIONS • Pancreatitis: There have been postmarketing reports of acute pancreatitis. If pancreatitis is suspected, promptly discontinue saxagliptin tablets. ( 5.1 ) • Heart Failure: Consider the risks and benefits of saxagliptin tablets in patients who have known risk factors for heart failure. Monitor patients for signs and symptoms. ( 5.2 ) • Hypoglycemia with Concomitant Use...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS • Strong CYP3A4/5 inhibitors (e.g., ketoconazole): Coadministration with saxagliptin tablets significantly increases saxagliptin concentrations. Limit saxagliptin tablets dosage to 2.5 mg once daily when coadministered with a strong CYP3A4/5 inhibitor. ( 7.1 ) 7.1 Strong Inhibitors of CYP3A4/5 Enzymes Ketoconazole significantly increased saxagliptin exposure. Similar significant increases in plasma concentrations of saxagliptin are anticipated with other...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "telisotuzumab-vedotin",
+    "generic_name": "Telisotuzumab Vedotin",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Emrelis"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Telisotuzumab Vedotin",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Konjugat Antibodi Obat",
+    "description": "Telisotuzumab vedotin-tllv adalah konjugat antibodi-obat untuk pasien dewasa dengan kanker paru non-sel kecil nonskuamosa stadium lanjut lokal atau metastatik dengan ekspresi protein c-Met tinggi setelah terapi sistemik sebelumnya.",
+    "mechanism_of_action_id": "Antibodi terhumanisasi berikatan dengan reseptor c-Met pada permukaan sel. Setelah masuk ke sel, MMAE yang terikat melalui penghubung yang dapat diputus protease mengganggu mikrotubulus.",
+    "indications": [
+      "Kanker Paru Non-Sel Kecil"
+    ],
+    "dosage": {
+      "adult": "1,9 mg/kg melalui infus intravena setiap 2 minggu sampai penyakit progresif atau toksisitas tidak dapat diterima.",
+      "pediatric": "Keamanan dan efektivitas pada pasien pediatrik belum ditetapkan.",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Efek samping tidak dirinci",
+        "frequency": "Frekuensi tidak tersedia dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Penghambat CYP3A kuat",
+        "severity": "Sedang",
+        "description": "Penggunaan bersamaan dapat meningkatkan AUC MMAE; pantau peningkatan risiko reaksi merugikan."
+      }
+    ],
+    "food_interactions": [
+      "Catatan konsumsi makanan atau alkohol tidak dirinci dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Telisotuzumab Vedotin (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Konjugat Antibodi Obat; Kanker Paru Non-Sel Kecil",
+      "dc_description": "Telisotuzumab vedotin-tllv adalah konjugat antibodi-obat untuk pasien dewasa dengan kanker paru non-sel kecil nonskuamosa stadium lanjut lokal atau metastatik dengan ekspresi protein c-Met tinggi setelah terapi sistemik sebelumnya.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:telisotuzumab-vedotin",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "976X9VXC3Z",
+      "rxcui": "2714245",
+      "elimination_half_life": "Elimination The elimination half-life is approximately 3 days for the ADC and approximately 4 days for MMAE."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "bc04f980-3957-4e35-ab81-8ec2ffe87215",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc04f980-3957-4e35-ab81-8ec2ffe87215",
+      "indications_and_usage": "1 INDICATIONS AND USAGE EMRELIS is indicated for the treatment of adult patients with locally advanced or metastatic, non-squamous non-small cell lung cancer (NSCLC) with high c-Met protein overexpression [≥50% of tumor cells with strong (3+) staining], as determined by an FDA-approved test [see Dosage and Administration ( 2.1 )] , who have received a prior systemic therapy . This indication is approved under accelerated approval based on...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION For intravenous infusion only. ( 2.5 ) The recommended dosage of EMRELIS is 1.9 mg/kg administered intravenously every 2 weeks until disease progression or unacceptable toxicity. ( 2.2 ) Reconstitute and further dilute EMRELIS prior to intravenous infusion. ( 2.5 ) 2.1 Patient Selection Select patients for treatment with EMRELIS based on the presence of high c-Met...",
+      "pediatric_use": "Safety and effectiveness of EMRELIS have not been established in pediatric patients",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination The elimination half-life is approximately 3 days for the ADC and approximately 4 days for MMAE.",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Telisotuzumab vedotin-tllv is a c-Met-directed antibody drug conjugate (ADC). The antibody is a humanized IgG1κ directed against c-Met, the cell surface receptor for hepatocyte growth factor. The small molecule, MMAE, is a microtubule-disrupting agent, attached to the antibody via a protease cleavable linker. Following binding to c-Met-expressing cells, telisotuzumab vedotin-tllv undergoes internalization and...",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Telisotuzumab vedotin-tllv is a c-Met-directed antibody drug conjugate (ADC). The antibody is a humanized IgG1κ directed against c-Met, the cell surface receptor for hepatocyte growth factor. The small molecule, MMAE, is a microtubule-disrupting agent, attached to the antibody via a protease cleavable linker. Following binding to c-Met-expressing cells, telisotuzumab vedotin-tllv undergoes...",
+      "contraindications": "4 CONTRAINDICATIONS None. None. ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Peripheral Neuropathy : Monitor patients for new or worsening peripheral neuropathy. Withhold, reduce the dose, or permanently discontinue EMRELIS based on the severity. ( 5.1 ) I nterstitial Lung Disease (ILD)/ Pneumonitis : Severe, life-threatening or fatal ILD/pneumonitis may occur. Withhold or permanently discontinue EMRELIS based on the severity. ( 5.2 ) Ocular...",
+      "drug_interactions_summary": "7 DRUG INTERACTIONS S trong CYP3A I nhibitors : concomitant use with EMRELIS may increase the AUC of MMAE. Monitor for increased risk of adverse reactions to EMRELIS. ( 7.1 ) 7.1 Effect of Other Drugs on EMRELIS Strong CYP3A Inhibitors Concomitant use with strong CYP3A inhibitors may increase unconjugated MMAE AUC [see Clinical Pharmacology ( 12.3 ) ] , which may increase the risk of EMRELIS adverse reactions. Monitor patients for adverse reactions when EMRELIS is given...",
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "difelikefalin-acetate",
+    "generic_name": "Difelikefalin Acetate",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Korsuva"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Difelikefalin Acetate",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Agonis Reseptor Opioid Kappa",
+    "description": "Difelikefalin asetat adalah agonis reseptor opioid kappa untuk mengatasi pruritus sedang hingga berat terkait penyakit ginjal kronis pada orang dewasa yang menjalani hemodialisis.",
+    "mechanism_of_action_id": "Difelikefalin mengaktivasi reseptor opioid kappa. Kaitan aktivasi reseptor ini dengan efektivitas terapeutik belum diketahui.",
+    "indications": [
+      "Pruritus Penyakit Ginjal",
+      "Penyakit Ginjal Kronis"
+    ],
+    "dosage": {
+      "adult": "0,5 mcg/kg melalui bolus intravena ke jalur vena sirkuit dialisis pada akhir setiap terapi hemodialisis.",
+      "pediatric": "Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Intravena"
+    },
+    "side_effects": [
+      {
+        "effect": "Tidak ditentukan dalam SPL yang diberikan",
+        "frequency": "Frekuensi tidak ditentukan dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Tidak ada data interaksi",
+        "severity": "Ringan",
+        "description": "Tidak terdapat informasi interaksi obat dalam SPL yang diberikan."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Difelikefalin Acetate (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Agonis Reseptor Opioid Kappa; Pruritus Penyakit Ginjal, Penyakit Ginjal Kronis",
+      "dc_description": "Difelikefalin asetat adalah agonis reseptor opioid kappa untuk mengatasi pruritus sedang hingga berat terkait penyakit ginjal kronis pada orang dewasa yang menjalani hemodialisis.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:difelikefalin-acetate",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Injeksi",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "0P70AR5BYB",
+      "atc_code": "V03AX",
+      "rxcui": "2569094",
+      "elimination_half_life": "Elimination The half-life of difelikefalin in HD subjects prior to dialysis ranged between 23 and 31 hours."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "0c7b81f2-0fd3-47cb-8b0f-185e07f19c87",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c7b81f2-0fd3-47cb-8b0f-185e07f19c87",
+      "indications_and_usage": "1 INDICATIONS AND USAGE KORSUVA is indicated for the treatment of moderate-to-severe pruritus associated with chronic kidney disease (CKD-aP) in adults undergoing hemodialysis (HD). KORSUVA is a kappa opioid receptor agonist indicated for the treatment of moderate-to-severe pruritus associated with chronic kidney disease (CKD-aP) in adults undergoing hemodialysis (HD). ( 1 ) Limitation of Use Korsuva has not been studied in patients on...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Recommended dosage is 0.5 mcg/kg. ( 2.1 ) Administer by intravenous bolus injection into the venous line of the dialysis circuit at the end of each HD treatment. ( 2.1 ) Do not mix or dilute KORSUVA prior to administration. ( 2.2 ) Administer within 4 hours of syringe preparation. ( 2.3 ) See full prescribing information for additional recommendations on preparation...",
+      "pediatric_use": "The safety and effectiveness of KORSUVA in pediatric patients have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": "Elimination The half-life of difelikefalin in HD subjects prior to dialysis ranged between 23 and 31 hours.",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action KORSUVA is a kappa opioid receptor (KOR) agonist. The relevance of KOR activation to therapeutic effectiveness is not known.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action KORSUVA is a kappa opioid receptor (KOR) agonist. The relevance of KOR activation to therapeutic effectiveness is not known. 12.2 Pharmacodynamics Difelikefalin exposure-response relationships and the time course of pharmacodynamic response are unknown. Cardiac Electrophysiology At a dose 6 times the recommended dosage, difelikefalin does not prolong the QTc interval to any clinically relevant...",
+      "contraindications": "4 CONTRAINDICATIONS None None",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Dizziness, Somnolence, Mental Status Changes, and Gait Disturbances: Dizziness, somnolence, mental status changes, and gait disturbances, including falls, have occurred. Centrally-acting depressant medications, sedating antihistamines, and opioid analgesics should be used with caution during treatment with KORSUVA. ( 5.1 ) Risk of Driving and Operating Machinery: May...",
+      "drug_interactions_summary": null,
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "epinastine-hydrochloride",
+    "generic_name": "Epinastine Hydrochloride",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Epinastine Hydrochloride"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Epinastine Hydrochloride",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Antagonis Reseptor Histamin H1",
+    "description": "Epinastin hidroklorida adalah antagonis reseptor histamin H1 topikal untuk mencegah gatal yang terkait dengan konjungtivitis alergi.",
+    "mechanism_of_action_id": "Epinastin merupakan antagonis langsung reseptor H1 dan menghambat pelepasan histamin dari sel mast. Epinastin juga memiliki afinitas terhadap reseptor H2, alfa1, alfa2, dan 5-HT2.",
+    "indications": [
+      "Konjungtivitis Alergi",
+      "Gatal Mata Alergi"
+    ],
+    "dosage": {
+      "adult": "Satu tetes pada setiap mata dua kali sehari; lanjutkan selama paparan alergen berlangsung.",
+      "pediatric": "Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Topikal"
+    },
+    "side_effects": [
+      {
+        "effect": "Tidak ditentukan dalam SPL yang diberikan",
+        "frequency": "Frekuensi tidak ditentukan dalam SPL yang diberikan"
+      }
+    ],
+    "interactions": [
+      {
+        "interacting_drug_or_ingredient": "Tidak ada data interaksi",
+        "severity": "Ringan",
+        "description": "Tidak terdapat informasi interaksi obat dalam SPL yang diberikan."
+      }
+    ],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Epinastine Hydrochloride (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Antagonis Reseptor Histamin H1; Konjungtivitis Alergi, Gatal Mata Alergi",
+      "dc_description": "Epinastin hidroklorida adalah antagonis reseptor histamin H1 topikal untuk mencegah gatal yang terkait dengan konjungtivitis alergi.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:epinastine-hydrochloride",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Tetes Mata",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "GFM415S5XL",
+      "atc_code": "R06AX",
+      "cas_number": "108929-04-0",
+      "rxcui": "860654",
+      "elimination_half_life": "The total systemic clearance is approximately 56 L/hr and the terminal plasma elimination half-life is about 12 hours."
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "0d4ee45c-e58f-4b7c-b389-898f5c27f54d",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d4ee45c-e58f-4b7c-b389-898f5c27f54d",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Epinastine HCl ophthalmic solution is an H 1 histamine receptor antagonist indicated for the prevention of itching associated with allergic conjunctivitis. Epinastine HCl ophthalmic solution is indicated for the prevention of itching associated with allergic conjunctivitis.",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION The recommended dosage is one drop in each eye twice a day. The recommended dosage is one drop in each eye twice a day. Treatment should be continued throughout the period of exposure (i.e., until the pollen season is over or until exposure to the offending allergen is terminated), even when symptoms are absent.",
+      "pediatric_use": "Safety and effectiveness in pediatric patients below the age of 2 years have not been established",
+      "max_daily_dose": null,
+      "elimination_half_life": "The total systemic clearance is approximately 56 L/hr and the terminal plasma elimination half-life is about 12 hours.",
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Epinastine is a topically active, direct H 1 -receptor antagonist and an inhibitor of the release of histamine from the mast cell. Epinastine is selective for the histamine H 1 -receptor and has affinity for the histamine H 2 -receptor. Epinastine also possesses affinity for the ɑ 1 , ɑ 2 -, and 5-HT 2 -receptors.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Epinastine is a topically active, direct H 1 -receptor antagonist and an inhibitor of the release of histamine from the mast cell. Epinastine is selective for the histamine H 1 -receptor and has affinity for the histamine H 2 -receptor. Epinastine also possesses affinity for the ɑ 1 , ɑ 2 -, and 5-HT 2 -receptors. 12.3 Pharmacokinetics Fourteen subjects, with allergic conjunctivitis, received one...",
+      "contraindications": "4 CONTRAINDICATIONS None None",
+      "warnings": "5 WARNINGS AND PRECAUTIONS To minimize the risk of contamination, do not touch dropper tip to any surface. Keep bottle tightly closed when not in use. ( 5.1 ) Epinastine HCl should not be used to treat contact lens-related irritation. ( 5.2 ) Remove contact lenses prior to instillation of epinastine HCl.( 5.2 ) 5.1 Contamination of Tip and Solution Patients should be instructed to avoid allowing...",
+      "drug_interactions_summary": null,
+      "label_interactions": []
+    }
+  },
+  {
+    "drug_id": "omidenepag-isopropyl",
+    "generic_name": "Omidenepag Isopropyl",
+    "catalog_source": "FDA-SPL-ID",
+    "brand_names": [
+      "Omlonti"
+    ],
+    "active_ingredients": [
+      {
+        "name": "Omidenepag Isopropyl",
+        "strength": "Sesuai kekuatan sediaan pada label resmi"
+      }
+    ],
+    "therapeutic_class": "Agonis Reseptor EP2",
+    "description": "Agonis reseptor prostaglandin E2 EP2 oftalmik untuk menurunkan tekanan intraokular pada glaukoma sudut terbuka atau hipertensi okular.",
+    "mechanism_of_action_id": "Omidenepag merupakan agonis reseptor EP2 yang relatif selektif dan menurunkan tekanan intraokular. Mekanisme kerjanya yang tepat belum diketahui.",
+    "indications": [
+      "Glaukoma Sudut Terbuka",
+      "Hipertensi Okular"
+    ],
+    "dosage": {
+      "adult": "Teteskan 1 tetes pada mata yang terkena 1 kali sehari pada malam hari; kocok perlahan sebelum digunakan.",
+      "pediatric": "Lihat monograf klinis / atas anjuran dokter",
+      "max_daily_dose": "Sesuai anjuran dokter / batas toleransi klinis",
+      "administration_route": "Topikal"
+    },
+    "side_effects": [
+      {
+        "effect": "Data efek samping tidak tercantum",
+        "frequency": "Tidak tercantum"
+      }
+    ],
+    "interactions": [],
+    "food_interactions": [
+      "Tidak ada informasi interaksi makanan atau alkohol dalam SPL yang diberikan."
+    ],
+    "dublin_core": {
+      "dc_title": "Monograf Obat Omidenepag Isopropyl (Lokalisasi OpenFDA SPL)",
+      "dc_creator": "US FDA (OpenFDA SPL) & Tim Kurasi MediFinder",
+      "dc_subject": "Agonis Reseptor EP2; Glaukoma Sudut Terbuka, Hipertensi Okular",
+      "dc_description": "Agonis reseptor prostaglandin E2 EP2 oftalmik untuk menurunkan tekanan intraokular pada glaukoma sudut terbuka atau hipertensi okular.",
+      "dc_source": "OpenFDA Drug Label (SPL) & FAERS (Lokalisasi Bahasa Indonesia)",
+      "dc_publisher": "MediFinder Semantic Health Data",
+      "dc_date": "2026-11-27",
+      "dc_type": "Dataset",
+      "dc_format": "application/ld+json",
+      "dc_identifier": "urn:medifinder:drug:omidenepag-isopropyl",
+      "dc_language": "id",
+      "dc_rights": "Public Domain (OpenFDA) / CC BY-SA 4.0 (Lokalisasi MediFinder)"
+    },
+    "farmaplus_profile": {
+      "drug_category": "Obat Keras",
+      "dosage_form": "Larutan oftalmik",
+      "packaging": "Sesuai kemasan resmi produsen (non-HET Farmaplus)",
+      "requires_prescription": true
+    },
+    "external_links": {
+      "unii": "G0G0H52U6K",
+      "drugbank_id": "DB15071",
+      "drugbank_url": "https://go.drugbank.com/drugs/DB15071",
+      "atc_code": "S01EX",
+      "cas_number": "1187451-19-9",
+      "rxcui": "2612702"
+    },
+    "pharmacologic_classes": {
+      "epc": [],
+      "moa": [],
+      "pe": [],
+      "cs": []
+    },
+    "fda_label": {
+      "spl_set_id": "4258e437-7e92-4b09-baf1-01cb158cfc05",
+      "fda_label_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4258e437-7e92-4b09-baf1-01cb158cfc05",
+      "indications_and_usage": "1 INDICATIONS AND USAGE Omlonti (omidenepag isopropyl ophthalmic solution) 0.002%, is indicated for the reduction of elevated intraocular pressure (IOP) in patients with open-angle glaucoma or ocular hypertension. Omlonti (omidenepag isopropyl ophthalmic solution) 0.002%, is a relatively selective prostaglandin E2 (EP2) receptor agonist, indicated for the reduction of elevated intraocular pressure (IOP) in patients with open-angle glaucoma or...",
+      "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION The recommended dosage is one drop in the affected eye(s) once daily in the evening. ( 2.1 ) 2.1 Recommended Dosage The recommended dosage is one drop in the affected eye(s) once daily in the evening. 2.2 Administration Instructions Gently shake the bottle prior to administration. If more than one topical ophthalmic drug is being used, the drugs should be administered...",
+      "pediatric_use": "The safety and effectiveness of Omlonti have not been established in pediatric patients",
+      "max_daily_dose": null,
+      "elimination_half_life": null,
+      "bioavailability": null,
+      "mechanism_of_action": "12.1 Mechanism of Action Omidenepag is a relatively selective EP2 receptor agonist which decreases intraocular pressure (IOP). The exact mechanism of action is unknown at this time. Elevated IOP represents a major risk factor for glaucomatous field loss. The higher the level of IOP, the greater the likelihood of optic nerve damage and visual field loss.",
+      "clinical_pharmacology": "12 CLINICAL PHARMACOLOGY 12.1 Mechanism of Action Omidenepag is a relatively selective EP2 receptor agonist which decreases intraocular pressure (IOP). The exact mechanism of action is unknown at this time. Elevated IOP represents a major risk factor for glaucomatous field loss. The higher the level of IOP, the greater the likelihood of optic nerve damage and visual field loss. 12.3 Pharmacokinetics Absorption Omlonti is absorbed through the...",
+      "contraindications": "4 CONTRAINDICATIONS None. None ( 4 )",
+      "warnings": "5 WARNINGS AND PRECAUTIONS Pigmentation ( 5.1 ) Eyelash changes ( 5.2 ) Ocular Inflammation ( 5.3 ) Macular Edema ( 5.4 ) 5.1 Pigmentation Omlonti (omidenepag isopropyl ophthalmic solution) 0.002%, is a prodrug of omidenepag, a relatively selective EP2 receptor agonist. Pigmentation is expected to increase as long as omidenepag isopropyl ophthalmic solution is administered. The pigmentation...",
+      "drug_interactions_summary": null,
+      "label_interactions": []
+    }
   }
 ]
