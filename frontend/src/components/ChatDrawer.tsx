@@ -1,14 +1,5 @@
 import { useState } from "react";
-import {
-  AlertTriangle,
-  ChevronDown,
-  ChevronUp,
-  Code2,
-  MessageSquare,
-  Send,
-  ShieldCheck,
-  X,
-} from "lucide-react";
+import { AlertTriangle, MessageSquare, Send, X } from "lucide-react";
 import { sendChatMessage } from "../services/api";
 import type { ReferencedDrug } from "../types/drug";
 
@@ -25,11 +16,7 @@ interface ChatMessageItem {
   referencedDrugs?: ReferencedDrug[];
   recommendedDrugs?: ReferencedDrug[];
   avoidedDrugs?: ReferencedDrug[];
-  sourceIris?: string[];
-  retrievalMode?: string;
-  guardStatus?: string;
-  modelUsed?: string;
-  sparqlQueryUsed?: string;
+  showNote?: boolean;
 }
 
 const QUICK_PROMPTS = [
@@ -46,19 +33,14 @@ export function ChatDrawer({
 }: ChatDrawerProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [expandedTraceIds, setExpandedTraceIds] = useState<Record<string, boolean>>({});
   const [messages, setMessages] = useState<ChatMessageItem[]>([
     {
       id: "welcome",
       role: "assistant",
       content:
-        "Selamat datang di Asisten Obat MediFinder (GraphRAG + NL2SPARQL Guarded). Tanyakan rekomendasi obat sesuai gejala (sertakan obat rutin untuk cek interaksi otomatis), efek samping demografis, atau filter harga HET.",
+        "Selamat datang di Asisten Obat MediFinder. Tanyakan rekomendasi obat sesuai gejala (sertakan obat rutin Anda untuk cek interaksi otomatis), profil efek samping demografis, atau filter harga HET.",
     },
   ]);
-
-  const toggleTrace = (id: string) => {
-    setExpandedTraceIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const submitQuestion = async (rawQuestion: string) => {
     const trimmed = rawQuestion.trim();
@@ -88,11 +70,7 @@ export function ChatDrawer({
         referencedDrugs: response.data.referenced_drugs,
         recommendedDrugs: response.data.recommended_drugs,
         avoidedDrugs: response.data.avoided_drugs,
-        sourceIris: response.data.source_iris,
-        retrievalMode: response.data.retrieval_mode,
-        guardStatus: response.data.guard_status,
-        modelUsed: response.data.model_used,
-        sparqlQueryUsed: response.sparql_query_used,
+        showNote: true,
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -117,13 +95,13 @@ export function ChatDrawer({
 
   if (!isOpen) {
     return (
-      <div className="fixed bottom-5 right-5 z-40">
+      <div className="fixed bottom-6 right-6 z-40">
         <button
           type="button"
           onClick={onToggle}
-          className="inline-flex items-center gap-2 rounded border border-[#0F766E] bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#0D655E]"
+          className="inline-flex h-12 items-center gap-2.5 rounded-lg border border-[#1A4B36] bg-[#1A4B36] px-5 text-[15px] font-semibold text-[#FFFFFF] hover:bg-[#123826]"
         >
-          <MessageSquare className="h-4 w-4" />
+          <MessageSquare className="h-5 w-5" />
           Asisten Rekomendasi Obat
         </button>
       </div>
@@ -132,45 +110,47 @@ export function ChatDrawer({
 
   return (
     <aside
-      aria-label="Asisten Informasi Obat"
-      className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col border-l border-[#E2E8F0] bg-[#FFFFFF]"
+      aria-label="Asisten Rekomendasi Obat"
+      className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-[440px] flex-col border-l border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]"
     >
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5">
-        <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-[#0F766E]" />
-          <div>
-            <h2 className="text-sm font-semibold text-[#0F172A]">
-              Asisten Rekomendasi Obat
-            </h2>
-            <p className="text-xs text-[#475569]">
-              Berbasis Knowledge Graph, Cek Interaksi & FAERS
-            </p>
-          </div>
+      <div className="flex items-start justify-between gap-3 border-b-4 border-[#F2784B] bg-[#1A4B36] px-5 py-4">
+        <div className="flex flex-col gap-0.5">
+          <h2 className="text-lg font-bold text-[#FFFFFF]">
+            Asisten Rekomendasi Obat
+          </h2>
+          <p className="text-[13px] leading-[1.5] text-[#D5E8DD]">
+            GraphRAG di atas Knowledge Graph, pemeriksa interaksi, dan data
+            FAERS
+          </p>
         </div>
         <button
           type="button"
           onClick={onToggle}
-          aria-label="Tutup panel asisten"
-          className="rounded border border-[#E2E8F0] bg-[#FAFAFA] p-1.5 text-[#475569] hover:border-[#0F766E] hover:text-[#0F172A]"
+          aria-label="Tutup asisten"
+          className="inline-flex h-[44px] w-[44px] flex-none items-center justify-center rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#EDF4F0]"
         >
-          <X className="h-4 w-4" />
+          <X className="h-[18px] w-[18px]" />
         </button>
       </div>
 
-      <div className="flex-1 space-y-4 overflow-y-auto bg-[#FAFAFA] p-4">
+      <div
+        role="log"
+        aria-label="Percakapan"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-[#F2F6F3] p-5"
+      >
         {messages.length <= 1 && (
-          <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-3">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
-              Contoh Pertanyaan Cepat
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
+              Contoh pertanyaan cepat
             </p>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   disabled={loading}
                   onClick={() => void submitQuestion(prompt)}
-                  className="rounded border border-[#E2E8F0] bg-[#FAFAFA] px-2.5 py-1.5 text-left text-xs text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] disabled:opacity-50"
+                  className="rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-left text-sm text-[#0F172A] hover:border-[#1A4B36] hover:bg-[#EDF4F0] hover:text-[#1A4B36] disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -178,62 +158,64 @@ export function ChatDrawer({
             </div>
           </div>
         )}
+
         {messages.map((msg) => {
           const isUser = msg.role === "user";
-          const hasTrace = Boolean(
-            msg.sparqlQueryUsed || (msg.sourceIris && msg.sourceIris.length > 0)
-          );
-          const isTraceOpen = Boolean(expandedTraceIds[msg.id]);
+
+          if (isUser) {
+            return (
+              <div
+                key={msg.id}
+                className="max-w-[88%] self-end rounded-lg bg-[#1A4B36] px-3.5 py-3 text-[15px] leading-[1.55] text-[#FFFFFF]"
+              >
+                {msg.content}
+              </div>
+            );
+          }
 
           return (
             <div
               key={msg.id}
-              className={`rounded-md border p-3.5 text-sm ${
-                isUser
-                  ? "ml-6 border-[#0F766E] bg-[#FFFFFF] text-[#0F172A]"
-                  : "mr-4 border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]"
-              }`}
+              className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4"
             >
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
-                {isUser ? "Pertanyaan Anda" : "Asisten MediFinder"}
-              </p>
-              <p className="whitespace-pre-line leading-relaxed text-[#0F172A]">
+              <p className="whitespace-pre-line text-[15px] leading-[1.6] text-[#0F172A]">
                 {msg.content}
               </p>
 
-              {!isUser && msg.avoidedDrugs && msg.avoidedDrugs.length > 0 && (
-                <div className="mt-3 rounded border border-[#B91C1C] bg-[#FAFAFA] p-2.5">
-                  <p className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-[#B91C1C]">
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    Peringatan Interaksi (Hindari Kombinasi):
-                  </p>
-                  <ul className="space-y-1 text-xs text-[#475569]">
-                    {msg.avoidedDrugs.map((drug) => (
-                      <li key={drug.id}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onSelectDrug(drug.id);
-                            onToggle();
-                          }}
-                          className="font-semibold text-[#B91C1C] hover:underline"
-                        >
-                          {drug.name}
-                        </button>
-                        {drug.reason ? `: ${drug.reason}` : ""}
-                      </li>
-                    ))}
-                  </ul>
+              {msg.avoidedDrugs && msg.avoidedDrugs.length > 0 && (
+                <div className="flex flex-col gap-2.5 rounded-md border border-[#FECACA] bg-[#FEF2F2] p-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#991B1B]">
+                    <AlertTriangle className="h-[18px] w-[18px] flex-none" />
+                    Peringatan interaksi: hindari kombinasi
+                  </div>
+                  {msg.avoidedDrugs.map((drug) => (
+                    <div key={drug.id} className="flex flex-col gap-0.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelectDrug(drug.id);
+                          onToggle();
+                        }}
+                        className="self-start text-left text-sm font-bold text-[#7F1D1D] hover:underline"
+                      >
+                        {drug.name}
+                      </button>
+                      {drug.reason && (
+                        <span className="text-sm leading-[1.5] text-[#7F1D1D]">
+                          {drug.reason}
+                        </span>
+                      )}
+                    </div>
+                  ))}
                 </div>
               )}
 
-              {!isUser && msg.recommendedDrugs && msg.recommendedDrugs.length > 0 && (
-                <div className="mt-3 border-t border-[#E2E8F0] pt-2.5">
-                  <p className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-[#0F766E]">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    Opsi Obat Terverifikasi Graf:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
+              {msg.recommendedDrugs && msg.recommendedDrugs.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-semibold text-[#475569]">
+                    Opsi obat terverifikasi graf
+                  </span>
+                  <div className="flex flex-wrap gap-2">
                     {msg.recommendedDrugs.slice(0, 6).map((drug) => (
                       <button
                         key={drug.id}
@@ -242,7 +224,7 @@ export function ChatDrawer({
                           onSelectDrug(drug.id);
                           onToggle();
                         }}
-                        className="rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
+                        className="inline-flex min-h-[44px] items-center rounded-md border border-[#1A4B36] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#1A4B36] hover:bg-[#EDF4F0]"
                       >
                         {drug.name}
                         {drug.requires_prescription === false ? " (OTC)" : ""}
@@ -252,145 +234,77 @@ export function ChatDrawer({
                 </div>
               )}
 
-              {!isUser &&
-                (!msg.recommendedDrugs || msg.recommendedDrugs.length === 0) &&
-                msg.referencedDrugs &&
-                msg.referencedDrugs.length > 0 && (
-                  <div className="mt-3 border-t border-[#E2E8F0] pt-2.5">
-                    <p className="mb-1.5 text-xs font-semibold text-[#475569]">
-                      Obat yang Dirujuk:
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {msg.referencedDrugs.map((drug) => (
-                        <button
-                          key={drug.id}
-                          type="button"
-                          onClick={() => {
-                            onSelectDrug(drug.id);
-                            onToggle();
-                          }}
-                          className="rounded border border-[#0F766E] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:bg-[#0F766E] hover:text-[#FFFFFF]"
-                        >
-                          {drug.name}
-                        </button>
-                      ))}
-                    </div>
+              {msg.referencedDrugs && msg.referencedDrugs.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-semibold text-[#475569]">
+                    Obat yang dirujuk
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {msg.referencedDrugs.map((drug) => (
+                      <button
+                        key={drug.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectDrug(drug.id);
+                          onToggle();
+                        }}
+                        className="inline-flex min-h-[44px] items-center rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+                      >
+                        {drug.name}
+                      </button>
+                    ))}
                   </div>
-                )}
-
-              {!isUser && hasTrace && (
-                <div className="mt-3 border-t border-[#E2E8F0] pt-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleTrace(msg.id)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] hover:text-[#0F766E]"
-                  >
-                    <Code2 className="h-3.5 w-3.5" />
-                    Lihat Sumber IRI, Guard & Query SPARQL
-                    {isTraceOpen ? (
-                      <ChevronUp className="h-3 w-3" />
-                    ) : (
-                      <ChevronDown className="h-3 w-3" />
-                    )}
-                  </button>
-                  {isTraceOpen && (
-                    <div className="mt-2 space-y-2 rounded border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 text-[11px]">
-                      <div className="flex flex-wrap gap-1.5">
-                        {msg.retrievalMode && (
-                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#0F172A]">
-                            mode: {msg.retrievalMode}
-                          </span>
-                        )}
-                        {msg.guardStatus && (
-                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#0F766E]">
-                            guard: {msg.guardStatus}
-                          </span>
-                        )}
-                        {msg.modelUsed && (
-                          <span className="rounded border border-[#E2E8F0] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[#475569]">
-                            model: {msg.modelUsed}
-                          </span>
-                        )}
-                      </div>
-                      {msg.sourceIris && msg.sourceIris.length > 0 && (
-                        <div>
-                          <p className="font-semibold text-[#475569]">
-                            Sumber IRI (ditempelkan oleh kode, bukan LLM):
-                          </p>
-                          <ul className="mt-1 space-y-0.5 font-mono text-[10px] text-[#0F766E]">
-                            {msg.sourceIris.slice(0, 8).map((iri) => {
-                              const slug = iri.split("/").pop() || iri;
-                              const isDrugIri =
-                                iri.includes("/resource/obat/") &&
-                                !slug.startsWith("zat_") &&
-                                !slug.startsWith("kelas_") &&
-                                !slug.startsWith("penyakit_");
-                              return (
-                                <li key={iri} className="truncate">
-                                  {isDrugIri ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        onSelectDrug(slug);
-                                        onToggle();
-                                      }}
-                                      className="hover:underline"
-                                    >
-                                      {iri}
-                                    </button>
-                                  ) : (
-                                    <span>{iri}</span>
-                                  )}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      )}
-                      {msg.sparqlQueryUsed && (
-                        <div>
-                          <p className="font-semibold text-[#475569]">Query SPARQL 1.1:</p>
-                          <pre className="mt-1 max-h-36 overflow-auto rounded border border-[#E2E8F0] bg-[#FFFFFF] p-2 font-mono text-[10px] text-[#0F172A]">
-                            {msg.sparqlQueryUsed}
-                          </pre>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
+              )}
+
+              {msg.showNote && (
+                <p className="border-t border-[#E2E8F0] pt-2.5 text-xs leading-[1.5] text-[#475569]">
+                  Disusun dari IONI BPOM, OpenFDA SPL, dan FAERS. Bukan
+                  pengganti konsultasi dengan dokter atau apoteker.
+                </p>
               )}
             </div>
           );
         })}
 
         {loading && (
-          <div className="mr-4 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 text-xs text-[#475569]">
-            Menelusuri Knowledge Graph, mengecek interaksi, dan menyusun rekomendasi...
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4 text-sm text-[#475569]">
+            Menelusuri Knowledge Graph, mengecek interaksi, dan menyusun
+            rekomendasi...
           </div>
         )}
       </div>
 
       <form
         onSubmit={handleSend}
-        className="flex items-center gap-2 border-t border-[#E2E8F0] bg-[#FFFFFF] p-3"
+        className="flex flex-col gap-2 border-t border-[#E2E8F0] bg-[#FFFFFF] px-5 py-4"
       >
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Contoh: Saya demam tapi minum Captopril, obat apa yang aman?"
-          disabled={loading}
-          className="flex-1 rounded border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F766E] focus:outline-none disabled:bg-[#FAFAFA]"
-        />
-        <button
-          type="submit"
-          disabled={loading || !input.trim()}
-          aria-label="Kirim pertanyaan"
-          className="inline-flex items-center gap-1.5 rounded bg-[#0F766E] px-3.5 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#0D655E] disabled:opacity-50"
+        <label
+          htmlFor="asisten-pesan"
+          className="text-[13px] font-semibold text-[#475569]"
         >
-          <Send className="h-4 w-4" />
-          Kirim
-        </button>
+          Pertanyaan Anda
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="asisten-pesan"
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Saya demam tapi minum Captopril, obat apa yang aman?"
+            disabled={loading}
+            className="h-[44px] min-w-0 flex-1 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-[15px] text-[#0F172A] placeholder:text-[#64748B] disabled:bg-[#F2F6F3]"
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim()}
+            aria-label="Kirim pertanyaan"
+            className="inline-flex h-[44px] items-center gap-2 rounded-md border border-[#1A4B36] bg-[#1A4B36] px-4 text-[15px] font-semibold text-[#FFFFFF] hover:bg-[#123826] disabled:opacity-50"
+          >
+            <Send className="h-4 w-4" />
+            Kirim
+          </button>
+        </div>
       </form>
     </aside>
   );
