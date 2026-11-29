@@ -1,0 +1,314 @@
+[
+  {
+    "id": "openfda_label_partitions",
+    "name": "OpenFDA Drug Label SPL (Bulk 14 Partisi)",
+    "category": "new_drugs",
+    "adapter_type": "openfda_partition",
+    "mode": "new_drugs",
+    "endpoint": "https://api.fda.gov/download.json",
+    "format": "JSON / ZIP",
+    "license": "Public Domain (US FDA)",
+    "description_id": "14 arsip bulk resmi label obat FDA (SPL) untuk mengekstrak ribuan obat tunggal dan kombinasi beserta indikasi, dosis, mekanisme kerja, dan peringatan.",
+    "fields_enriched": [
+      "generic_name",
+      "brand_names",
+      "active_ingredients",
+      "indications",
+      "dosage",
+      "interactions",
+      "pharmacologic_classes"
+    ],
+    "default_params": {
+      "part": "1",
+      "limit": 100
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "openfda_label_api",
+    "name": "OpenFDA Drug Label Live REST API",
+    "category": "new_drugs",
+    "adapter_type": "openfda_api_query",
+    "mode": "new_drugs",
+    "endpoint": "https://api.fda.gov/drug/label.json",
+    "format": "JSON REST",
+    "license": "Public Domain (US FDA)",
+    "description_id": "Penarikan langsung obat terbaru dari REST API OpenFDA berdasarkan kata kunci kelas farmakologi, rute, atau zat aktif tanpa mengunduh arsip ZIP besar.",
+    "fields_enriched": [
+      "generic_name",
+      "brand_names",
+      "indications",
+      "dosage",
+      "interactions"
+    ],
+    "default_params": {
+      "search": "_exists_:openfda.substance_name AND _exists_:indications_and_usage",
+      "limit": 50
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "openfda_ndc_enrich",
+    "name": "OpenFDA NDC Directory (Kekuatan Bahan Aktif)",
+    "category": "active_ingredients",
+    "adapter_type": "openfda_ndc_enrich",
+    "mode": "enrich",
+    "endpoint": "https://api.fda.gov/drug/ndc.json",
+    "format": "JSON REST",
+    "license": "Public Domain (US FDA)",
+    "description_id": "Melengkapi kekuatan dosis eksak bahan aktif (mis. 500 mg/1, 10 mg/mL), bentuk sediaan, rute pemberian, dan kelas farmakologi EPC/MoA untuk obat yang sudah ada.",
+    "fields_enriched": [
+      "active_ingredients.strength",
+      "pharmacologic_classes",
+      "dosage_form",
+      "rute"
+    ],
+    "default_params": {
+      "limit": 100
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "dailymed_spl",
+    "name": "NIH DailyMed REST API v2 (Update Label Harian)",
+    "category": "new_drugs",
+    "adapter_type": "dailymed_spl",
+    "mode": "new_drugs",
+    "endpoint": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json",
+    "format": "JSON / XML",
+    "license": "Public Domain (US NLM/NIH)",
+    "description_id": "Menarik daftar SPL terbaru harian dari National Library of Medicine lengkap dengan SetID, judul produk, dan pencocokan silang monograf OpenFDA.",
+    "fields_enriched": [
+      "generic_name",
+      "brand_names",
+      "fda_label",
+      "active_ingredients"
+    ],
+    "default_params": {
+      "pagesize": 50,
+      "limit": 40
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "rxnav_atc_enrich",
+    "name": "NIH RxNorm & RxClass API (WHO ATC & RxCUI)",
+    "category": "active_ingredients",
+    "adapter_type": "rxnav_atc_enrich",
+    "mode": "enrich",
+    "endpoint": "https://rxnav.nlm.nih.gov/REST/",
+    "format": "JSON REST",
+    "license": "Public Domain (US NLM/NIH)",
+    "description_id": "Menutup celah ~48% obat yang belum memiliki kode hierarki WHO ATC dan RxCUI serta menormalisasi nama bahan aktif standar.",
+    "fields_enriched": [
+      "external_links.atc_code",
+      "external_links.rxcui",
+      "atc_classes"
+    ],
+    "default_params": {
+      "limit": 150
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "gsrs_substances",
+    "name": "FDA GSRS Substance Registration (UNII & Bahan Aktif)",
+    "category": "active_ingredients",
+    "adapter_type": "gsrs_substances",
+    "mode": "enrich",
+    "endpoint": "https://gsrs.ncats.nih.gov/api/v1/substances",
+    "format": "JSON REST",
+    "license": "Public Domain (NCATS/FDA)",
+    "description_id": "Mengambil identitas kimia standar bahan aktif berbasis UNII, rumus molekul, sinonim INN/USAN, dan tautan CAS/PubChem.",
+    "fields_enriched": [
+      "external_links.cas_number",
+      "external_links.pubchem_cid",
+      "active_ingredients"
+    ],
+    "default_params": {
+      "limit": 100
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "ema_medicines",
+    "name": "EMA Medicines Open Data (Katalog Obat Eropa)",
+    "category": "new_drugs",
+    "adapter_type": "ema_medicines",
+    "mode": "new_drugs",
+    "endpoint": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json",
+    "format": "JSON",
+    "license": "Open Data (European Medicines Agency)",
+    "description_id": "Menambahkan obat berizin resmi Eropa (non-US FDA) beserta INN zat aktif, kode ATC, indikasi terapeutik, dan pemilik izin edar.",
+    "fields_enriched": [
+      "generic_name",
+      "brand_names",
+      "active_ingredients",
+      "indications",
+      "external_links.atc_code"
+    ],
+    "default_params": {
+      "limit": 50
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "who_eeml_ioni_id",
+    "name": "WHO eEML & Kurasi IONI / FORNAS Indonesia",
+    "category": "new_drugs",
+    "adapter_type": "generic_json_upload",
+    "mode": "new_drugs",
+    "endpoint": "https://list.essentialmeds.org/",
+    "format": "JSON / CSV (Upload)",
+    "license": "Open Public Health Reference",
+    "description_id": "Template dan alur unggah batch JSON/CSV obat esensial WHO eEML, IONI BPOM, atau FORNAS Kemenkes RI untuk memperkaya Tier-1 Indonesia.",
+    "fields_enriched": [
+      "generic_name",
+      "catalog_source",
+      "farmaplus_profile",
+      "indications",
+      "dosage"
+    ],
+    "default_params": {
+      "limit": 100
+    },
+    "one_click_supported": false
+  },
+  {
+    "id": "ddinter_interactions",
+    "name": "DDInter 2.0 (Database Interaksi Obat-Obat)",
+    "category": "interactions",
+    "adapter_type": "ddinter_interactions",
+    "mode": "enrich",
+    "endpoint": "https://ddinter2.scbdd.com/download/",
+    "format": "CSV (URL / Upload)",
+    "license": "CC BY-NC 4.0 / Academic Open Access",
+    "description_id": "Lebih dari 236.000 pasangan interaksi obat-obat terkurasi lengkap tingkat keparahan (Major/Moderate/Minor), mekanisme farmakologis, dan saran klinis.",
+    "fields_enriched": [
+      "interactions"
+    ],
+    "default_params": {
+      "limit": 500
+    },
+    "one_click_supported": false
+  },
+  {
+    "id": "chembl_mechanisms",
+    "name": "EMBL-EBI ChEMBL REST API (Target & Mekanisme)",
+    "category": "interactions",
+    "adapter_type": "chembl_mechanisms",
+    "mode": "enrich",
+    "endpoint": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+    "format": "JSON REST",
+    "license": "CC BY-SA 3.0 (EMBL-EBI)",
+    "description_id": "Menambahkan ChEMBL ID, mekanisme kerja pada target reseptor/enzim molekuler, dan tautan indikasi klinis untuk bahan aktif.",
+    "fields_enriched": [
+      "external_links.chembl_id",
+      "mechanism_of_action_id",
+      "pharmacologic_classes"
+    ],
+    "default_params": {
+      "limit": 80
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "wikidata_biomed",
+    "name": "Wikidata Biomedical SPARQL (DrugBank, CAS, Relasi)",
+    "category": "interactions",
+    "adapter_type": "wikidata_biomed",
+    "mode": "enrich",
+    "endpoint": "https://query.wikidata.org/sparql",
+    "format": "SPARQL JSON",
+    "license": "CC0 1.0 Public Domain",
+    "description_id": "Menutup celah ~61% obat tanpa DrugBank ID sekaligus melengkapi nomor CAS, DBpedia URI, WHO ATC, dan relasi interaksi P769.",
+    "fields_enriched": [
+      "external_links.drugbank_id",
+      "external_links.cas_number",
+      "external_links.dbpedia_uri",
+      "external_links.atc_code",
+      "interactions"
+    ],
+    "default_params": {
+      "limit": 150
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "opentargets_graphql",
+    "name": "OpenTargets Platform GraphQL (Peringatan & Indikasi)",
+    "category": "interactions",
+    "adapter_type": "opentargets_graphql",
+    "mode": "enrich",
+    "endpoint": "https://api.platform.opentargets.org/api/v4/graphql",
+    "format": "GraphQL JSON",
+    "license": "Open Data (EMBL-EBI / Open Targets)",
+    "description_id": "Menyediakan relasi mekanisme aksi target, peringatan keamanan penarikan obat (drugWarnings), dan tautan penyakit.",
+    "fields_enriched": [
+      "mechanism_of_action_id",
+      "side_effects",
+      "external_links.chembl_id"
+    ],
+    "default_params": {
+      "limit": 80
+    },
+    "one_click_supported": true
+  },
+  {
+    "id": "onsides_ade",
+    "name": "OnSIDES (Efek Samping MedDRA dari Label FDA)",
+    "category": "side_effects",
+    "adapter_type": "onsides_ade",
+    "mode": "enrich",
+    "endpoint": "https://github.com/tatonetti-lab/onsides/releases",
+    "format": "CSV / TSV (URL / Upload)",
+    "license": "MIT / CC BY 4.0",
+    "description_id": "Ekstraksi efek samping bersih berstandar MedDRA langsung dari bagian Adverse Reactions & Boxed Warning label resmi FDA.",
+    "fields_enriched": [
+      "side_effects"
+    ],
+    "default_params": {
+      "limit": 500
+    },
+    "one_click_supported": false
+  },
+  {
+    "id": "sider_side_effects",
+    "name": "SIDER 4.1 (Frekuensi Efek Samping MedDRA)",
+    "category": "side_effects",
+    "adapter_type": "sider_side_effects",
+    "mode": "enrich",
+    "endpoint": "http://sideeffects.embl.de/download/",
+    "format": "TSV / GZ (URL / Upload)",
+    "license": "CC BY-NC-SA 4.0",
+    "description_id": "Dataset terkurasi hubungan obat dengan efek samping MedDRA lengkap persentase frekuensi kejadian klinis (Very Common s/d Rare).",
+    "fields_enriched": [
+      "side_effects"
+    ],
+    "default_params": {
+      "limit": 500
+    },
+    "one_click_supported": false
+  },
+  {
+    "id": "openfda_faers_multi",
+    "name": "OpenFDA FAERS & PubChem PUG-REST (Farmakovigilans)",
+    "category": "side_effects",
+    "adapter_type": "pubchem_faers_enrich",
+    "mode": "enrich",
+    "endpoint": "https://api.fda.gov/drug/event.json",
+    "format": "JSON REST",
+    "license": "Public Domain (US FDA / NCBI)",
+    "description_id": "Menutup celah ~73% obat tanpa skor keamanan empiris FAERS serta mengambil reaksi serius, pola polifarmasi, PubChem CID, dan interaksi makanan.",
+    "fields_enriched": [
+      "faers_safety_profile",
+      "side_effects",
+      "food_interactions",
+      "external_links.pubchem_cid"
+    ],
+    "default_params": {
+      "limit": 80
+    },
+    "one_click_supported": true
+  }
+]
