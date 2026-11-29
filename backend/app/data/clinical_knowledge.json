@@ -1,0 +1,184 @@
+{
+  "red_flags": [
+    {
+      "id": "anaphylaxis",
+      "title": "Dugaan Reaksi Alergi Berat (Anafilaksis)",
+      "patterns": [
+        "bengkak\\s+(?:di\\s+)?(?:bibir|wajah|mata|lidah|tenggorokan)",
+        "sesak\\s+napas.*(?:setelah|habis|usai)\\s+minum",
+        "mengi\\s+hebat|biduran\\s+seluruh\\s+tubuh.*sesak",
+        "anafilaksis"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Gejala pembengkakan bibir/lidah/wajah atau sesak napas mendadak setelah minum obat mengarah pada reaksi alergi berat (anafilaksis). Segera hentikan konsumsi obat tersebut dan bawa pasien ke IGD atau hubungi layanan darurat medis (112/119) sekarang juga."
+    },
+    {
+      "id": "cardiac_chest_pain",
+      "title": "Nyeri Dada Akut Berisiko Kardiovaskular",
+      "patterns": [
+        "nyeri\\s+dada.*(?:menjalar|lengan|rahang|punggung|keringat\\s+dingin)",
+        "dada\\s+(?:seperti\\s+)?ditekan.*sesak",
+        "serangan\\s+jantung"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Nyeri dada terasa menekan yang menjalar ke lengan, leher, rahang, atau punggung disertai keringat dingin atau sesak napas merupakan tanda bahaya kegawatdaruratan jantung. Jangan ditunda dengan obat pereda nyeri atau obat maag; segera ke IGD terdekat."
+    },
+    {
+      "id": "gi_bleeding",
+      "title": "Dugaan Perdarahan Saluran Cerna",
+      "patterns": [
+        "muntah\\s+darah",
+        "muntah\\s+(?:hitam|seperti\\s+kopi)",
+        "bab\\s+hitam\\s+pekat|tinja\\s+hitam|melena",
+        "bab\\s+berdarah\\s+banyak"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Muntah darah/berwarna hitam atau BAB hitam pekat merupakan tanda dugaan perdarahan saluran cerna yang membutuhkan evaluasi IGD segera, terutama bila pasien mengonsumsi OAINS (seperti ibuprofen/diklofenak) atau pengencer darah."
+    },
+    {
+      "id": "neurological_emergency",
+      "title": "Kegawatdaruratan Saraf / Stroke / Kejang",
+      "patterns": [
+        "kejang(?:\\s+mendadak|\\s+hebat|\\s+berulang)?",
+        "tidak\\s+sadarkan\\s+diri|pingsan\\s+lama",
+        "bicara\\s+pelo|wajah\\s+mencong|lumpuh\\s+mendadak|lemas\\s+sebelah"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Kejang, penurunan kesadaran, bicara pelo, wajah mencong, atau kelemahan mendadak pada satu sisi tubuh adalah kondisi darurat medis. Segera bawa pasien ke IGD rumah sakit terdekat."
+    },
+    {
+      "id": "overdose_poisoning",
+      "title": "Dugaan Overdosis Obat",
+      "patterns": [
+        "overdosis|keracunan\\s+obat",
+        "minum\\s+(?:kebanyakan|terlalu\\s+banyak|puluhan\\s+tablet|\\d{2,}\\s*tablet)",
+        "telan\\s+obat\\s+berlebih"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Dugaan kelebihan dosis/overdosis obat tidak boleh ditunggu membaik sendiri. Segera bawa pasien ke IGD sambil membawa kemasan/sisa obat yang diminum agar tim medis dapat memberi antidot atau penanganan tepat."
+    },
+    {
+      "id": "pediatric_danger",
+      "title": "Tanda Bahaya pada Anak / Demam Ekstrem",
+      "patterns": [
+        "(?:anak|bayi|balita).*(?:kejang|lemas\\s+sekali|tidak\\s+mau\\s+minum|sesak)",
+        "demam.*(?:40|41|42)\\s*(?:derajat|c)"
+      ],
+      "guidance_id": "PERINGATAN KEGAWATDARURATAN: Demam sangat tinggi (>=40 C), kejang pada anak, napas cepat/sesak, atau anak tampak sangat lemas dan sulit minum membutuhkan pemeriksaan dokter/IGD segera."
+    }
+  ],
+  "clinical_topics": [
+    {
+      "id": "antibiotic_stewardship",
+      "keywords": ["antibiotik", "habiskan", "dihabiskan", "resistensi", "amoxicillin", "ciprofloxacin", "azithromycin", "bakteri"],
+      "title": "Aturan Penggunaan Antibiotik yang Benar",
+      "summary_id": "Antibiotik hanya membunuh atau menghambat bakteri, bukan virus seperti flu atau pilek biasa. Jika diresepkan dokter, antibiotik harus diminum tepat jadwal dan dihabiskan sesuai durasi resep meskipun gejala sudah membaik pada hari ke-2 atau ke-3. Menghentikan antibiotik terlalu cepat menyisakan bakteri yang lebih kuat dan memicu resistensi antibiotik sehingga infeksi berikutnya jauh lebih sulit diobati."
+    },
+    {
+      "id": "bpom_drug_classes",
+      "keywords": ["golongan obat", "lingkaran hijau", "lingkaran biru", "lingkaran merah", "huruf k", "obat bebas", "obat keras", "wajib resep", "logo obat", "p.no"],
+      "title": "Arti Golongan Obat BPOM di Indonesia",
+      "summary_id": "Di Indonesia, kemasan obat ditandai logo resmi BPOM: (1) Obat Bebas (lingkaran hijau garis tepi hitam) aman untuk swamedikasi keluhan ringan sesuai aturan pakai; (2) Obat Bebas Terbatas (lingkaran biru garis tepi hitam) termasuk obat keras yang dapat dibeli terbatas tanpa resep dengan tanda peringatan P.No.1 sampai P.No.6; (3) Obat Keras (lingkaran merah bertuliskan huruf K hitam) wajib menggunakan resep dokter dan pengawasan apoteker; (4) Narkotika dan Psikotropika diawasi ketat dengan resep dokter asli."
+    },
+    {
+      "id": "generic_vs_branded",
+      "keywords": ["generik", "paten", "merek dagang", "bermerek", "sama atau beda", "efektivitas"],
+      "title": "Perbedaan Obat Generik dan Obat Bermerek/Paten",
+      "summary_id": "Obat generik berlogo (OGB) dan obat bermerek dagang memiliki zat aktif, kekuatan dosis, rute pemberian, dan standar uji mutu/bioekuivalensi BPOM yang setara, sehingga efektivitas klinisnya sama. Perbedaan utamanya terletak pada harga (generik jauh lebih terjangkau karena tanpa biaya riset awal/promosi merek), nama dagang, bentuk kemasan, serta bahan tambahan (eksipien) seperti pewarna atau perisa yang kadang memengaruhi tolerabilitas ringan pada individu tertentu."
+    },
+    {
+      "id": "meal_timing",
+      "keywords": ["sebelum makan", "sesudah makan", "bersama makan", "perut kosong", "antasida", "susu", "kopi", "teh", "jeda waktu"],
+      "title": "Aturan Waktu Minum Obat terhadap Makanan & Suplemen",
+      "summary_id": "Penentuan waktu minum obat bergantung pada mekanisme penyerapan dan perlindungan lambung: (1) Obat lambung tertentu (misalnya omeprazole/lansoprazole) paling efektif diminum 30-60 menit sebelum makan agar pompa asam terblokir sebelum makanan masuk; (2) Obat pereda nyeri OAINS (ibuprofen, asam mefenamat, natrium diklofenak) dianjurkan diminum sesudah makan untuk mengurangi iritasi lambung; (3) Antasida serta suplemen kalsium, zat besi, atau zink dapat mengikat antibiotik tertentu (ciprofloxacin, doxycycline) maupun levothyroxine, sehingga perlu diberi jeda minimal 2-4 jam."
+    },
+    {
+      "id": "missed_dose",
+      "keywords": ["lupa minum", "terlewat", "terlambat minum", "gandakan dosis", "dobel dosis"],
+      "title": "Langkah Aman Jika Lupa Minum Obat",
+      "summary_id": "Jika lupa minum obat, segera minum dosis yang terlewat begitu ingat. Namun apabila waktu sudah mendekati jadwal dosis berikutnya, lewati saja dosis yang terlupa dan kembali ke jadwal normal. Jangan pernah menggandakan atau meminum dua dosis sekaligus untuk mengejar dosis yang terlewat kecuali ada instruksi khusus dari dokter, karena dapat memicu efek toksik."
+    },
+    {
+      "id": "faers_interpretation",
+      "keywords": ["faers", "skor keamanan", "laporan efek samping", "kejadian fatal", "empiris"],
+      "title": "Cara Membaca Data Farmakovigilans OpenFDA FAERS",
+      "summary_id": "Data OpenFDA FAERS merupakan laporan kejadian tidak diinginkan pasca-pemasaran (post-marketing surveillance) secara sukarela maupun wajib di Amerika Serikat. Jumlah laporan yang besar pada suatu obat tidak otomatis berarti obat tersebut lebih berbahaya dibanding obat lain, karena obat yang sangat sering diresepkan secara alami mengumpulkan lebih banyak laporan. Skor keamanan empiris pada MediFinder digunakan sebagai indikator sinyal kewaspadaan relatif bersama profil dosis dan interaksi klinis."
+    },
+    {
+      "id": "drug_storage",
+      "keywords": ["simpan obat", "penyimpanan", "kulkas", "lemari es", "kedaluwarsa", "buang obat"],
+      "title": "Penyimpanan dan Pembuangan Obat yang Aman",
+      "summary_id": "Sebagian besar tablet dan kapsul disimpan di suhu ruang sejuk dan kering (15-25 C), terlindung dari sinar matahari langsung serta kelembapan kamar mandi. Hanya sediaan tertentu (seperti insulin belum dibuka atau beberapa suppositoria/vaksin) yang memerlukan kulkas 2-8 C (tidak boleh dibekukan di freezer). Jangan gunakan obat yang melewati tanggal kedaluwarsa atau mengalami perubahan warna, bau, dan tekstur."
+    }
+  ],
+  "lay_synonyms_and_typos": {
+    "parasetamol": "paracetamol",
+    "paracetmol": "paracetamol",
+    "panadol": "paracetamol",
+    "sanmol": "paracetamol",
+    "biogesic": "paracetamol",
+    "acetaminophen": "paracetamol",
+    "amox": "amoxicillin",
+    "amoksisilin": "amoxicillin",
+    "amoxicilin": "amoxicillin",
+    "amoxilin": "amoxicillin",
+    "ibupropen": "ibuprofen",
+    "proris": "ibuprofen",
+    "ponstan": "asam mefenamat",
+    "mefenamat": "asam mefenamat",
+    "diklofenak": "natrium diklofenak",
+    "voltaren": "natrium diklofenak",
+    "kaptopril": "captopril",
+    "amlodipin": "amlodipine",
+    "metpormin": "metformin",
+    "glimepirid": "glimepiride",
+    "omeprazol": "omeprazole",
+    "lansoprazol": "lansoprazole",
+    "ranitidin": "ranitidine",
+    "simpastatin": "simvastatin",
+    "atorvastin": "atorvastatin",
+    "setirizin": "cetirizine",
+    "cetirizin": "cetirizine",
+    "loratadin": "loratadine",
+    "ctm": "chlorpheniramine",
+    "azitromisin": "azithromycin",
+    "siprofloksasin": "ciprofloxacin",
+    "cipro": "ciprofloxacin",
+    "deksametason": "dexamethasone",
+    "metilprednisolon": "methylprednisolone",
+    "furosemid": "furosemide",
+    "klopidogrel": "clopidogrel",
+    "salbutamol": "salbutamol",
+    "albuterol": "salbutamol",
+    "obat tensi": "hipertensi",
+    "tensi tinggi": "hipertensi",
+    "darah tinggi": "hipertensi",
+    "tekanan darah tinggi": "hipertensi",
+    "asam lambung": "asam lambung",
+    "gerd": "asam lambung",
+    "sakit maag": "sakit maag",
+    "maag": "sakit maag",
+    "perih lambung": "gastritis",
+    "nyeri ulu hati": "nyeri ulu hati",
+    "kencing manis": "diabetes",
+    "gula darah": "diabetes",
+    "gula darah tinggi": "diabetes",
+    "kolesterol": "hiperlipidemia",
+    "kolesterol tinggi": "hiperlipidemia",
+    "biduran": "alergi",
+    "gatal alergi": "alergi",
+    "pilek alergi": "rinitis alergi",
+    "bersin": "rinitis alergi",
+    "panas": "demam",
+    "meriang": "demam",
+    "nyeri haid": "dismenore",
+    "sakit gigi": "nyeri",
+    "nyeri sendi": "nyeri sendi",
+    "radang sendi": "artritis",
+    "asam urat": "gout",
+    "sembelit": "konstipasi",
+    "susah bab": "konstipasi",
+    "mencret": "diare",
+    "bab cair": "diare",
+    "susah tidur": "insomnia",
+    "sesak napas": "asma",
+    "bengek": "asma",
+    "batuk berdahak": "batuk berdahak",
+    "batuk kering": "batuk kering"
+  }
+}

@@ -20,7 +20,7 @@ interface ChatMessageItem {
   isError?: boolean;
 }
 
-const MAX_HISTORY_ITEM_CHARS = 1000;
+const MAX_HISTORY_ITEM_CHARS = 1200;
 
 function toPlainText(raw: string): string {
   return raw
@@ -41,9 +41,9 @@ function toPlainText(raw: string): string {
 }
 
 const QUICK_PROMPTS = [
+  "Bolehkah minum ibuprofen bersamaan dengan captopril?",
+  "Apa bedanya paracetamol dan ibuprofen untuk demam atau nyeri?",
   "Saya demam tapi rutin minum Captopril, obat apa yang aman?",
-  "Obat batuk berdahak tanpa resep untuk dewasa?",
-  "Apa efek samping ibuprofen yang sering terjadi pada lansia?",
   "Daftar obat hipertensi dengan harga HET di bawah Rp 10.000",
 ];
 
@@ -76,7 +76,7 @@ export function ChatDrawer({
 
     const history = messages
       .filter((m) => m.id !== "welcome" && !m.isError)
-      .slice(-4)
+      .slice(-6)
       .map((m) => ({
         role: m.role,
         content: m.content.trim().slice(0, MAX_HISTORY_ITEM_CHARS),
@@ -303,7 +303,8 @@ export function ChatDrawer({
                 </div>
               )}
 
-              {msg.showNote && (
+              {msg.showNote &&
+                !msg.content.includes("tidak menggantikan konsultasi langsung dengan dokter") && (
                 <p className="border-t border-[#E2E8F0] pt-2.5 text-xs leading-[1.5] text-[#475569]">
                   Disusun dari IONI BPOM, OpenFDA SPL, dan FAERS. Bukan
                   pengganti konsultasi dengan dokter atau apoteker.
