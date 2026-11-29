@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { MessageSquare } from "lucide-react";
 import { ChatDrawer } from "./components/ChatDrawer";
+import { AdminIngestPage } from "./pages/AdminIngestPage";
 import { DrugDetailPage } from "./pages/DrugDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { SearchPage } from "./pages/SearchPage";
@@ -219,7 +220,9 @@ export function App() {
       </header>
 
       <div className="flex-1">
-        {route.kind === "home" ? (
+        {route.kind === "admin" ? (
+          <AdminIngestPage />
+        ) : route.kind === "home" ? (
           <HomePage
             onSearchCatalog={handleSearchFromHome}
             onOpenMode={handleOpenMode}

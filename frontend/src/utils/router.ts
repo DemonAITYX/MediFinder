@@ -16,7 +16,8 @@ export interface CatalogRouteParams {
 export type AppRoute =
   | { kind: "home" }
   | { kind: "drug"; drugId: string }
-  | { kind: "search"; params: CatalogRouteParams };
+  | { kind: "search"; params: CatalogRouteParams }
+  | { kind: "admin" };
 
 export const DEFAULT_SEARCH_PARAMS: CatalogRouteParams = {
   mode: "catalog",
@@ -62,6 +63,17 @@ export function parseLocation(pathname: string, search: string): AppRoute {
   const sp = new URLSearchParams(search);
   const hasSearchParam = SEARCH_QUERY_KEYS.some((key) => sp.has(key));
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const isOpsHost =
+    typeof window !== "undefined" &&
+    window.location.hostname.toLowerCase().startsWith("ops.");
+
+  if (
+    normalizedPath === "/admin" ||
+    normalizedPath.startsWith("/admin/") ||
+    (isOpsHost && normalizedPath === "/" && !hasSearchParam)
+  ) {
+    return { kind: "admin" };
+  }
 
   if (normalizedPath === "/" && !hasSearchParam) {
     return { kind: "home" };
@@ -101,6 +113,9 @@ export function parseLocation(pathname: string, search: string): AppRoute {
 }
 
 export function buildRouteUrl(route: AppRoute): string {
+  if (route.kind === "admin") {
+    return "/admin";
+  }
   if (route.kind === "home") {
     return "/";
   }
