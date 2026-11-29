@@ -13,6 +13,8 @@ dependencies = [
     "xmlschema>=3.4.0",
     "pydantic-settings>=2.6.0",
     "openai>=1.54.0",
+    "python-dotenv>=1.0.1",
+    "python-multipart>=0.0.12",
     "pytest>=8.3.0",
 ]
 

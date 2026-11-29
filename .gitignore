@@ -35,6 +35,9 @@ data/fuseki/
 # Staging / API Cache
 data/staging/
 
+# 24/7 VPS Runtime Data (SQLite queue, extracted shards, uploads, cache, logs)
+runtime/
+
 # OS & IDE
 .DS_Store
 Thumbs.db

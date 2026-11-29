@@ -3,6 +3,8 @@ services:
     image: stain/jena-fuseki:latest
     container_name: medifinder-fuseki
     restart: unless-stopped
+    mem_limit: 2400m
+    cpus: 0.65
     environment:
       - ADMIN_PASSWORD=${FUSEKI_PASSWORD:-admin}
       - FUSEKI_DATASET_1=${FUSEKI_DATASET:-obat}
@@ -20,11 +22,15 @@ services:
       - medifinder-net
 
   backend:
+    image: medifinder-backend:local
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: medifinder-backend
     restart: unless-stopped
+    mem_limit: 600m
+    cpus: 0.45
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
     environment:
       - FUSEKI_URL=http://fuseki:3030
       - FUSEKI_DATASET=${FUSEKI_DATASET:-obat}
@@ -36,9 +42,13 @@ services:
       - LLM_MODEL=${LLM_MODEL:-}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-}
       - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1}
+      - LLM_CHAT_TEMPERATURE=${LLM_CHAT_TEMPERATURE:-0.45}
+      - ADMIN_DASHBOARD_TOKEN=${ADMIN_DASHBOARD_TOKEN:-}
+      - RUNTIME_DIR=/app/runtime
     volumes:
       - ./data:/app/data:ro
       - ./ontology:/app/ontology:ro
+      - ./runtime:/app/runtime:rw
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -54,12 +64,49 @@ services:
     networks:
       - medifinder-net
 
+  ingestor:
+    image: medifinder-backend:local
+    container_name: medifinder-ingestor
+    restart: unless-stopped
+    mem_limit: 1200m
+    cpus: 0.50
+    command: ["python", "scripts/vps_ingestor_daemon.py"]
+    environment:
+      - PYTHONPATH=/app:/app/data/scripts
+      - RUNTIME_DIR=/app/runtime
+      - FUSEKI_URL=http://fuseki:3030
+      - FUSEKI_DATASET=${FUSEKI_DATASET:-obat}
+      - FUSEKI_USER=${FUSEKI_USER:-admin}
+      - FUSEKI_PASSWORD=${FUSEKI_PASSWORD:-admin}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1}
+    volumes:
+      - ./data:/app/data:rw
+      - ./ontology:/app/ontology:rw
+      - ./scripts:/app/scripts:ro
+      - ./runtime:/app/runtime:rw
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      fuseki:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - medifinder-net
+
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: medifinder-frontend
     restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.10
     depends_on:
       - backend
     networks:
@@ -69,11 +116,14 @@ services:
     image: caddy:2-alpine
     container_name: medifinder-caddy
     restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
     ports:
       - "80:80"
       - "443:443"
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy/caddy-sites:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -81,6 +131,7 @@ services:
       - frontend
     networks:
       - medifinder-net
+      - vps-edge-net
 
 volumes:
   fuseki_data:
@@ -90,3 +141,6 @@ volumes:
 networks:
   medifinder-net:
     driver: bridge
+  vps-edge-net:
+    external: true
+    name: vps-edge-net

@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     llm_model: str = ""
     ollama_base_url: str = ""
     ollama_model: str = "llama3.1"
+    llm_chat_temperature: float = 0.45
+
+    admin_dashboard_token: str = ""
+    runtime_dir: str = "runtime"
 
     model_config = SettingsConfigDict(
         env_file=(ROOT_DIR / ".env", ".env"),

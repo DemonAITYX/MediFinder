@@ -1,0 +1,21 @@
+# Contoh konfigurasi drop-in Caddy untuk Demo SIAKAD Bintar (subdomain sandbox).
+# Cara pakai nanti saat deploy SIAKAD:
+# 1. Jalankan container demo SIAKAD di Docker network eksternal `vps-edge-net`.
+# 2. Salin file ini menjadi `deploy/caddy-sites/siakad-sandbox.caddy`.
+# 3. Reload Caddy: `docker exec medifinder-caddy caddy reload --config /etc/caddy/Caddyfile`
+
+sandbox.medifinder.cloud {
+    encode gzip zstd
+
+    handle /api/* {
+        reverse_proxy siakad-backend:3000 {
+            transport http {
+                read_timeout 60s
+            }
+        }
+    }
+
+    handle {
+        reverse_proxy siakad-web:80
+    }
+}
