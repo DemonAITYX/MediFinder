@@ -1,7 +1,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.services.graphrag_service import graphrag_service
 
@@ -10,12 +10,28 @@ router = APIRouter(prefix="/api", tags=["chat"])
 
 class ChatHistoryItem(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(..., min_length=1, max_length=1500)
+    content: str = Field(..., min_length=1, max_length=4000)
+
+    @field_validator("content")
+    @classmethod
+    def _strip_content(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Konten riwayat percakapan tidak boleh kosong.")
+        return cleaned
 
 
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=1000)
     history: list[ChatHistoryItem] = Field(default_factory=list)
+
+    @field_validator("message")
+    @classmethod
+    def _strip_message(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Pesan pertanyaan tidak boleh hanya berisi spasi.")
+        return cleaned
 
 
 class ReferencedDrugSchema(BaseModel):

@@ -220,7 +220,7 @@ data:gSchema {
         rdfs:label "memiliki kelas ATC (diturunkan dari zat aktif)"@id ;
         rdfs:domain obat:Obat ;
         rdfs:range obat:KodeATC ;
-        owl:propertyChainAxiom _:n966885bb8b3a4e929cb3f896e3dc9bb7b3 .
+        owl:propertyChainAxiom _:n1cb21098142b4db7b36e16afa85fca2ab3 .
 
     obat:memilikiProfilEfekSamping a owl:ObjectProperty ;
         rdfs:label "memiliki profil efek samping"@id ;
@@ -279,7 +279,7 @@ data:gSchema {
         rdfs:label "tergolong farmakologi (diturunkan dari zat aktif)"@id ;
         rdfs:domain obat:Obat ;
         rdfs:range obat:KelasFarmakologi ;
-        owl:propertyChainAxiom _:n966885bb8b3a4e929cb3f896e3dc9bb7b5 .
+        owl:propertyChainAxiom _:n1cb21098142b4db7b36e16afa85fca2ab5 .
 
     obat:termasukKelasTerapi a owl:ObjectProperty ;
         rdfs:label "termasuk kelas terapi"@id ;
@@ -40998,7 +40998,7 @@ data:gSchema {
         rdfs:label "mengandung zat aktif"@id ;
         rdfs:domain obat:Obat ;
         rdfs:range obat:ZatAktif ;
-        owl:propertyChainAxiom _:n966885bb8b3a4e929cb3f896e3dc9bb7b1 .
+        owl:propertyChainAxiom _:n1cb21098142b4db7b36e16afa85fca2ab1 .
 
     obat:mengobatiPenyakit a owl:ObjectProperty ;
         rdfs:label "mengobati penyakit"@id ;
@@ -43384,23 +43384,36 @@ data:gSchema {
             data:kelas_top_vitamin-nutrisi ;
         skos:prefLabel "Taksonomi MediFinder"@id .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b1 rdf:first obat:memilikiKomposisi ;
-        rdf:rest _:n966885bb8b3a4e929cb3f896e3dc9bb7b2 .
+    _:n1cb21098142b4db7b36e16afa85fca2ab1 rdf:first obat:memilikiKomposisi ;
+        rdf:rest _:n1cb21098142b4db7b36e16afa85fca2ab2 .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b2 rdf:first obat:merujukZatAktif ;
+    _:n1cb21098142b4db7b36e16afa85fca2ab2 rdf:first obat:merujukZatAktif ;
         rdf:rest () .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b3 rdf:first obat:mengandungZatAktif ;
-        rdf:rest _:n966885bb8b3a4e929cb3f896e3dc9bb7b4 .
+    _:n1cb21098142b4db7b36e16afa85fca2ab3 rdf:first obat:mengandungZatAktif ;
+        rdf:rest _:n1cb21098142b4db7b36e16afa85fca2ab4 .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b4 rdf:first obat:memilikiKodeATC ;
+    _:n1cb21098142b4db7b36e16afa85fca2ab4 rdf:first obat:memilikiKodeATC ;
         rdf:rest () .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b5 rdf:first obat:mengandungZatAktif ;
-        rdf:rest _:n966885bb8b3a4e929cb3f896e3dc9bb7b6 .
+    _:n1cb21098142b4db7b36e16afa85fca2ab5 rdf:first obat:mengandungZatAktif ;
+        rdf:rest _:n1cb21098142b4db7b36e16afa85fca2ab6 .
 
-    _:n966885bb8b3a4e929cb3f896e3dc9bb7b6 rdf:first obat:memilikiKelasFarmakologi ;
+    _:n1cb21098142b4db7b36e16afa85fca2ab6 rdf:first obat:memilikiKelasFarmakologi ;
         rdf:rest () .
+}
+
+{
+    data:gInferred dc:description "Materialisasi inferensi mode=owlrl (10652 triple baru)"@id ;
+        dcterms:title "Graf Hasil Inferensi OWL 2 RL (Closure dikurangi Asserted)"@id ;
+        prov:wasDerivedFrom data:gIONI,
+            data:gSchema .
+
+    data:gIONI dcterms:title "Graf Asserted 100 Obat Esensial Indonesia (IONI-ID)"@id ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+    data:gSchema dcterms:creator "Tim MediFinder Semantic Web" ;
+        dcterms:title "Skema Ontologi OWL 2 RL & Taksonomi SKOS MediFinder v3.0"@id .
 }
 
 data:gIONI {
@@ -43788,18 +43801,18 @@ data:gIONI {
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
 
-    data:interaksi_zat_10x0709y6i__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida dapat melarutkan salut enterik tablet bisacodyl terlalu dini di lambung dan memicu kram/iritasi; beri jarak minimal 1 jam." ;
-        obat:melibatkanZat data:zat_10x0709y6i,
-            data:zat_5qb0t2iun0 ;
-        obat:tingkatKeparahan "Sedang" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
     data:interaksi_zat_10x0709y6i__zat_73k4184t59_ioni-bpom a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Penggunaan laksatif berlebihan dapat memicu hipokalemia yang meningkatkan toksisitas digoxin." ;
         obat:melibatkanZat data:zat_10x0709y6i,
             data:zat_73k4184t59 ;
+        obat:tingkatKeparahan "Sedang" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+    data:interaksi_zat_10x0709y6i__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida dapat melarutkan salut enterik tablet bisacodyl terlalu dini di lambung dan memicu kram/iritasi; beri jarak minimal 1 jam." ;
+        obat:melibatkanZat data:zat_10x0709y6i,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
         obat:tingkatKeparahan "Sedang" ;
         dc:source "IONI BPOM" ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> .
@@ -44484,19 +44497,19 @@ data:gIONI {
         dc:source "IONI BPOM" ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
-    data:interaksi_zat_39r4tan1vt__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida menurunkan penyerapan zat besi; beri jarak minimal 2 jam." ;
-        obat:melibatkanZat data:zat_39r4tan1vt,
-            data:zat_5qb0t2iun0 ;
-        obat:tingkatKeparahan "Sedang" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
     data:interaksi_zat_39r4tan1vt__zat_6gnt3y5lmf_ioni-bpom a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Zat besi mengurangi penyerapan levofloxacin; beri jarak minimal 2 jam." ;
         obat:melibatkanZat data:zat_39r4tan1vt,
             data:zat_6gnt3y5lmf ;
         obat:tingkatKeparahan "Berat" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+    data:interaksi_zat_39r4tan1vt__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida menurunkan penyerapan zat besi; beri jarak minimal 2 jam." ;
+        obat:melibatkanZat data:zat_39r4tan1vt,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+        obat:tingkatKeparahan "Sedang" ;
         dc:source "IONI BPOM" ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
@@ -44564,14 +44577,6 @@ data:gIONI {
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
 
-    data:interaksi_zat_413kh5zj73__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida menurunkan kadar rosuvastatin hingga 50%; beri jarak minimal 2 jam." ;
-        obat:melibatkanZat data:zat_413kh5zj73,
-            data:zat_5qb0t2iun0 ;
-        obat:tingkatKeparahan "Sedang" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
     data:interaksi_zat_413kh5zj73__zat_6153cwm0cl_ioni-bpom a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Dapat meningkatkan nilai INR secara bermakna; pantau INR saat memulai atau mengubah dosis." ;
         obat:melibatkanZat data:zat_413kh5zj73,
@@ -44587,6 +44592,14 @@ data:gIONI {
         obat:tingkatKeparahan "Sedang" ;
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
+
+    data:interaksi_zat_413kh5zj73__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida menurunkan kadar rosuvastatin hingga 50%; beri jarak minimal 2 jam." ;
+        obat:melibatkanZat data:zat_413kh5zj73,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+        obat:tingkatKeparahan "Sedang" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
     data:interaksi_zat_413kh5zj73__zat_sml2y3j35t_openfda-drug a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Colchicine Clinical Impact: Cases of myopathy and rhabdomyolysis have been reported with concomitant use of c" ;
@@ -45092,54 +45105,6 @@ data:gIONI {
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
 
-    data:interaksi_zat_5qb0t2iun0__zat_6cw7f3g59x_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida menurunkan penyerapan gabapentin sekitar 20%; beri jarak minimal 2 jam." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_6cw7f3g59x ;
-        obat:tingkatKeparahan "Sedang" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:interaksi_zat_5qb0t2iun0__zat_6gnt3y5lmf_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Kation divalen/trivalen mengkelat levofloxacin dan menurunkan penyerapannya drastis; beri jarak minimal 2 jam." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_6gnt3y5lmf ;
-        obat:tingkatKeparahan "Berat" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:interaksi_zat_5qb0t2iun0__zat_9u7d5qh5ae_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida tidak terserap dapat mengurangi efek pengasaman kolon oleh lactulose." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_9u7d5qh5ae ;
-        obat:tingkatKeparahan "Ringan" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:interaksi_zat_5qb0t2iun0__zat_n12000u13o_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida menghambat penyerapan doxycycline; beri jarak minimal 2-3 jam." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_n12000u13o ;
-        obat:tingkatKeparahan "Berat" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:interaksi_zat_5qb0t2iun0__zat_pq6ck8pd0r_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Dosis tinggi vitamin C dapat meningkatkan penyerapan aluminium pada pasien gagal ginjal." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_pq6ck8pd0r ;
-        obat:tingkatKeparahan "Sedang" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:interaksi_zat_5qb0t2iun0__zat_q51bo43mg4_ioni-bpom a obat:InteraksiObat ;
-        obat:deskripsiInteraksi "Antasida mengurangi absorpsi levothyroxine; beri jarak minimal 4 jam." ;
-        obat:melibatkanZat data:zat_5qb0t2iun0,
-            data:zat_q51bo43mg4 ;
-        obat:tingkatKeparahan "Berat" ;
-        dc:source "IONI BPOM" ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
     data:interaksi_zat_5qzo15j2z8__zat_6153cwm0cl_openfda-drug a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconazole, zafirlukast..." ;
         obat:melibatkanZat data:zat_5qzo15j2z8,
@@ -45532,6 +45497,14 @@ data:gIONI {
         dc:source "IONI BPOM" ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
+    data:interaksi_zat_6cw7f3g59x__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida menurunkan penyerapan gabapentin sekitar 20%; beri jarak minimal 2 jam." ;
+        obat:melibatkanZat data:zat_6cw7f3g59x,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+        obat:tingkatKeparahan "Sedang" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
     data:interaksi_zat_6gnt3y5lmf__zat_7s5i7g3jql_ioni-bpom a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Kombinasi kortikosteroid dan fluorokuinolon meningkatkan risiko ruptur tendon terutama pada lansia." ;
         obat:melibatkanZat data:zat_6gnt3y5lmf,
@@ -45547,6 +45520,14 @@ data:gIONI {
         obat:tingkatKeparahan "Sedang" ;
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
+
+    data:interaksi_zat_6gnt3y5lmf__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Kation divalen/trivalen mengkelat levofloxacin dan menurunkan penyerapannya drastis; beri jarak minimal 2 jam." ;
+        obat:melibatkanZat data:zat_6gnt3y5lmf,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+        obat:tingkatKeparahan "Berat" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
     data:interaksi_zat_6gnt3y5lmf__zat_vb0r961hzt_openfda-drug a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Fluoroquinolones Postmarketing surveillance reports indicate that the risk of tendon rupture may be increased in patients receiving concomitant fluoroquinolones (e.g., ciprofloxacin, levofloxacin ) and corticosteroids, especially in the elderly." ;
@@ -46316,6 +46297,14 @@ data:gIONI {
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
 
+    data:interaksi_zat_9u7d5qh5ae__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida tidak terserap dapat mengurangi efek pengasaman kolon oleh lactulose." ;
+        obat:melibatkanZat data:zat_9u7d5qh5ae,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+        obat:tingkatKeparahan "Ringan" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
     data:interaksi_zat_9y8nxq24vq__zat_kg60484qx9_openfda-drug a obat:InteraksiObat ;
         obat:deskripsiInteraksi "No interaction was observed with omeprazole." ;
         obat:melibatkanZat data:zat_9y8nxq24vq,
@@ -46411,6 +46400,30 @@ data:gIONI {
         obat:tingkatKeparahan "Sedang" ;
         dc:source "OpenFDA Drug Label (SPL)" ;
         prov:wasDerivedFrom <https://open.fda.gov/> .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_n12000u13o_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida menghambat penyerapan doxycycline; beri jarak minimal 2-3 jam." ;
+        obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+            data:zat_n12000u13o ;
+        obat:tingkatKeparahan "Berat" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_pq6ck8pd0r_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Dosis tinggi vitamin C dapat meningkatkan penyerapan aluminium pada pasien gagal ginjal." ;
+        obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+            data:zat_pq6ck8pd0r ;
+        obat:tingkatKeparahan "Sedang" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_q51bo43mg4_ioni-bpom a obat:InteraksiObat ;
+        obat:deskripsiInteraksi "Antasida mengurangi absorpsi levothyroxine; beri jarak minimal 4 jam." ;
+        obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+            data:zat_q51bo43mg4 ;
+        obat:tingkatKeparahan "Berat" ;
+        dc:source "IONI BPOM" ;
+        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
     data:interaksi_zat_cd35pmg570__zat_r9400w927i_openfda-drug a obat:InteraksiObat ;
         obat:deskripsiInteraksi "Alpha Blockers tamsulosin Analgesics methadone alfentanil, buprenorphine IV and sublingual, fentanyl, oxycodone, sufentanil Methadone: The potential increase in plasma concentrations of methadone when coadministered with ketoconazole tablets may increase the risk of serious..." ;
@@ -49558,9 +49571,9 @@ data:gIONI {
         obat:reaksiTerkait "Acute respiratory failure, Alternaria infection, Neutropenia" ;
         dc:source "OpenFDA FAERS Polypharmacy" .
 
-    obat:memilikiKelasATC owl:propertyChainAxiom _:n5775141cd6054293a5c9b6922940af75b3 .
+    obat:memilikiKelasATC owl:propertyChainAxiom _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb3 .
 
-    obat:tergolongFarmakologi owl:propertyChainAxiom _:n5775141cd6054293a5c9b6922940af75b5 .
+    obat:tergolongFarmakologi owl:propertyChainAxiom _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb5 .
 
     data:albendazole-400mg a obat:Obat,
             schema:Drug ;
@@ -49623,11 +49636,11 @@ data:gIONI {
         dc:subject "Antelmintik (Obat Cacing); Infeksi Cacing Usus (Cacing Gelang, Kremi, Tambang)"@id ;
         dc:title "Monograf Obat Albendazole - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/albendazole-400mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/albendazole-400mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Albendazole - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Albendazole - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06b5eefc-0b95-4862-b9b6-770063f2adf0>,
             <https://go.drugbank.com/drugs/DB00518> ;
         owl:sameAs <http://dbpedia.org/resource/Albendazole> ;
@@ -61289,11 +61302,11 @@ data:gIONI {
         dc:subject "Antitusif (Pereda Batuk Kering); Batuk Kering Non-Produktif"@id ;
         dc:title "Monograf Obat Dextromethorphan - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/dextromethorphan-15mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/dextromethorphan-15mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Dextromethorphan - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Dextromethorphan - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce4b477c-430e-40a3-b247-b3914ef17793>,
             <https://go.drugbank.com/drugs/DB00514> ;
         owl:sameAs <http://dbpedia.org/resource/Dextromethorphan> ;
@@ -63485,11 +63498,11 @@ data:gIONI {
         dc:subject "Antidiabetes Tiazolidindion; Diabetes Melitus Tipe 2"@id ;
         dc:title "Monograf Obat Pioglitazone - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/pioglitazone-15mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/pioglitazone-15mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Pioglitazone - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Pioglitazone - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b77dbeb-61d1-4df3-872b-2f4f75a110db>,
             <https://go.drugbank.com/drugs/DB01132> ;
         owl:sameAs <http://dbpedia.org/resource/Pioglitazone> ;
@@ -64891,11 +64904,11 @@ data:gIONI {
         dc:subject "Antidiabetes DPP-4 Inhibitor; Diabetes Melitus Tipe 2"@id ;
         dc:title "Monograf Obat Sitagliptin 100 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/sitagliptin-100mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/sitagliptin-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Sitagliptin 100 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Sitagliptin 100 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39253ddd-0245-43b1-ad28-d5923983afb4>,
             <https://go.drugbank.com/drugs/DB01261> ;
         owl:sameAs <http://dbpedia.org/resource/Sitagliptin> ;
@@ -64985,11 +64998,11 @@ data:gIONI {
         dc:subject "Antimigrain (Agonis Reseptor 5-HT1 / Triptan); Migrain Akut Sedang hingga Berat"@id ;
         dc:title "Monograf Obat Sumatriptan - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/sumatriptan-50mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/sumatriptan-50mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Sumatriptan - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Sumatriptan - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f63e616b-ae0c-432b-badc-8c45023aa725>,
             <https://go.drugbank.com/drugs/DB00669> ;
         owl:sameAs <http://dbpedia.org/resource/Sumatriptan> ;
@@ -65228,11 +65241,11 @@ data:gIONI {
         dc:subject "Antigout (Penghambat Xantin Oksidase); Hiperurisemia dan Pencegahan Gout Kronis, Batu Ginjal Asam Urat"@id ;
         dc:title "Monograf Obat Allopurinol - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/allopurinol-100mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/allopurinol-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Allopurinol - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Allopurinol - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f67d4aa7-6e5f-bba1-e053-2a95a90a1194>,
             <https://go.drugbank.com/drugs/DB00437> ;
         owl:sameAs <http://dbpedia.org/resource/Allopurinol> ;
@@ -65338,11 +65351,11 @@ data:gIONI {
         dc:subject "Vitamin dan Suplemen Imunitas; Defisiensi Vitamin C dan Pemulihan Daya Tahan Tubuh, Membantu Penyerapan Zat Besi"@id ;
         dc:title "Monograf Obat Vitamin C (Asam Askorbat) - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ascorbic-acid-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ascorbic-acid-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Vitamin C (Asam Askorbat) - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Vitamin C (Asam Askorbat) - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0b683f8-189b-4a3f-9ffe-f91df6d798b6>,
             <https://go.drugbank.com/drugs/DB00126> ;
         owl:sameAs <http://dbpedia.org/resource/Vitamin_C> ;
@@ -66545,11 +66558,11 @@ data:gIONI {
         dc:subject "Antivertigo (Analog Histamin); Vertigo dan Penyakit Meniere, Pusing Berputar dan Tinitus"@id ;
         dc:title "Monograf Obat Betahistine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/betahistine-6mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/betahistine-6mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Betahistine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Betahistine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB06698> ;
         owl:sameAs <http://dbpedia.org/resource/Betahistine> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -66645,11 +66658,11 @@ data:gIONI {
         dc:subject "Laksatif (Pencahar); Konstipasi (Sembelit), Persiapan Prosedur Diagnostik Usus"@id ;
         dc:title "Monograf Obat Bisacodyl - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/bisacodyl-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/bisacodyl-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Bisacodyl - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Bisacodyl - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c6a651a-f062-4784-9d82-156f9f745223>,
             <https://go.drugbank.com/drugs/DB09020> ;
         owl:sameAs <http://dbpedia.org/resource/Bisacodyl> ;
@@ -66756,11 +66769,11 @@ data:gIONI {
         dc:subject "Kortikosteroid Inhalasi (Pengontrol Asma); Asma Bronkial, Penyakit Paru Obstruktif Kronis (PPOK)"@id ;
         dc:title "Monograf Obat Budesonide - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/budesonide-inhaler" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/budesonide-inhaler" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Budesonide - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Budesonide - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2>,
             <https://go.drugbank.com/drugs/DB01222> ;
         owl:sameAs <http://dbpedia.org/resource/Budesonide> ;
@@ -66831,11 +66844,11 @@ data:gIONI {
         dc:subject "Vitamin dan Suplemen Imunitas; Defisiensi Vitamin D, Pemeliharaan Kesehatan Tulang dan Imunitas"@id ;
         dc:title "Monograf Obat Vitamin D3 (Cholecalciferol) - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/cholecalciferol-1000iu" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/cholecalciferol-1000iu" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Vitamin D3 (Cholecalciferol) - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Vitamin D3 (Cholecalciferol) - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10307e7e-9a84-4aa1-8c5c-4b209cffe4d1>,
             <https://go.drugbank.com/drugs/DB00169> ;
         owl:sameAs <http://dbpedia.org/resource/Cholecalciferol> ;
@@ -66943,11 +66956,11 @@ data:gIONI {
         dc:subject "Antigout (Antiinflamasi Serangan Gout); Asam Urat Akut, Profilaksis Serangan Gout"@id ;
         dc:title "Monograf Obat Colchicine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/colchicine-0-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/colchicine-0-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Colchicine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Colchicine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b79a786-3f9e-4dad-aa66-bae5f299b966>,
             <https://go.drugbank.com/drugs/DB01394> ;
         owl:sameAs <http://dbpedia.org/resource/Colchicine> ;
@@ -67052,11 +67065,11 @@ data:gIONI {
         dc:subject "Glikosida Jantung (Inotropik & Antiaritmia); Gagal Jantung Kongestif, Fibrilasi Atrium (Kontrol Laju Jantung)"@id ;
         dc:title "Monograf Obat Digoxin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/digoxin-0-25mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/digoxin-0-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Digoxin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Digoxin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dbc0bc24-f250-47e8-8d10-6aef551823d7>,
             <https://go.drugbank.com/drugs/DB00390> ;
         owl:sameAs <http://dbpedia.org/resource/Digoxin> ;
@@ -70327,11 +70340,11 @@ data:gIONI {
         dc:subject "Vitamin dan Suplemen Antianemia; Anemia Defisiensi Besi, Suplementasi Kehamilan (Pencegahan Cacat Tabung Saraf)"@id ;
         dc:title "Monograf Obat Ferrous Sulfate (Zat Besi) - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ferrous-sulfate-300mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ferrous-sulfate-300mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ferrous Sulfate (Zat Besi) - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ferrous Sulfate (Zat Besi) - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38fd4f98-a42a-435b-9643-16df66453951>,
             <https://go.drugbank.com/drugs/DB13257> ;
         owl:sameAs <http://dbpedia.org/resource/Iron(II)_sulfate> ;
@@ -70416,11 +70429,11 @@ data:gIONI {
         dc:subject "Vitamin dan Suplemen Antianemia; Anemia Defisiensi Folat (Megaloblastik), Suplementasi Kehamilan (Pencegahan Cacat Tabung Saraf)"@id ;
         dc:title "Monograf Obat Asam Folat (Folic Acid) - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/folic-acid-1mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/folic-acid-1mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Asam Folat (Folic Acid) - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Asam Folat (Folic Acid) - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b263a1e-260b-4775-a76e-766add336f12>,
             <https://go.drugbank.com/drugs/DB00158> ;
         owl:sameAs <http://dbpedia.org/resource/Folate> ;
@@ -70523,11 +70536,11 @@ data:gIONI {
         dc:subject "Antiepilepsi dan Analgesik Neuropatik; Nyeri Neuropatik (Neuropati Diabetik dan Pasca Herpes), Epilepsi (Kejang Parsial)"@id ;
         dc:title "Monograf Obat Gabapentin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/gabapentin-300mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/gabapentin-300mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Gabapentin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Gabapentin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ad96553-73a4-4a9b-8a89-10a29b794ed3>,
             <https://go.drugbank.com/drugs/DB00996> ;
         owl:sameAs <http://dbpedia.org/resource/Gabapentin> ;
@@ -70614,11 +70627,11 @@ data:gIONI {
         dc:subject "Ekspektoran (Peluruh Dahak); Batuk Berdahak Kental, Infeksi Saluran Pernapasan Atas"@id ;
         dc:title "Monograf Obat Guaifenesin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/guaifenesin-100mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/guaifenesin-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Guaifenesin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Guaifenesin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09957814-61e2-4488-e063-6294a90a2201>,
             <https://go.drugbank.com/drugs/DB00874> ;
         owl:sameAs <http://dbpedia.org/resource/Guaifenesin> ;
@@ -70723,11 +70736,11 @@ data:gIONI {
         dc:subject "Diuretik Tiazid; Hipertensi, Edema Paru atau Perifer"@id ;
         dc:title "Monograf Obat Hydrochlorothiazide - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/hydrochlorothiazide-25mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/hydrochlorothiazide-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Hydrochlorothiazide - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Hydrochlorothiazide - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54f027ea-0a6e-7920-e063-6394a90ab6ae>,
             <https://go.drugbank.com/drugs/DB00999> ;
         owl:sameAs <http://dbpedia.org/resource/Hydrochlorothiazide> ;
@@ -70792,11 +70805,11 @@ data:gIONI {
         dc:subject "Antispasmodik Saluran Cerna; Kram Perut dan Nyeri Kolik, Nyeri Haid"@id ;
         dc:title "Monograf Obat Hyoscine Butylbromide - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/hyoscine-butylbromide-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/hyoscine-butylbromide-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Hyoscine Butylbromide - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Hyoscine Butylbromide - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB09300> ;
         owl:sameAs <http://dbpedia.org/resource/Butylscopolamine> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -70889,11 +70902,11 @@ data:gIONI {
         dc:subject "Vasodilator Nitrat (Antiangina); Angina Pektoris Stabil, Gagal Jantung Kongestif"@id ;
         dc:title "Monograf Obat Isosorbide Dinitrate - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/isosorbide-dinitrate-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/isosorbide-dinitrate-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Isosorbide Dinitrate - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Isosorbide Dinitrate - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6df6a2fa-c56c-4eb6-a485-c16585420eb0>,
             <https://go.drugbank.com/drugs/DB00883> ;
         owl:sameAs <http://dbpedia.org/resource/Isosorbide_dinitrate> ;
@@ -70988,11 +71001,11 @@ data:gIONI {
         dc:subject "Laksatif (Pencahar); Konstipasi (Sembelit), Ensefalopati Hepatik"@id ;
         dc:title "Monograf Obat Lactulose - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/lactulose-syrup" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/lactulose-syrup" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Lactulose - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Lactulose - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8af7389-3699-4873-b05a-509af7e8eaab>,
             <https://go.drugbank.com/drugs/DB00581> ;
         owl:sameAs <http://dbpedia.org/resource/Lactulose> ;
@@ -71100,11 +71113,11 @@ data:gIONI {
         dc:subject "Hormon Tiroid; Hipotiroidisme, Supresi TSH pada Gondok atau Pasca Operasi Tiroid"@id ;
         dc:title "Monograf Obat Levothyroxine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/levothyroxine-50mcg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/levothyroxine-50mcg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Levothyroxine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Levothyroxine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f0c1875-7706-43ec-a9ef-ad82a49e46ec>,
             <https://go.drugbank.com/drugs/DB00451> ;
         owl:sameAs <http://dbpedia.org/resource/Levothyroxine> ;
@@ -71204,11 +71217,11 @@ data:gIONI {
         dc:subject "Antidiare (Antimotilitas); Diare Akut Non-Spesifik, Diare Kronis pada Penyakit Radang Usus"@id ;
         dc:title "Monograf Obat Loperamide 2 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/loperamide-2mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/loperamide-2mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Loperamide 2 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Loperamide 2 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03c907d5-87f8-47a6-9544-5a24f5272739>,
             <https://go.drugbank.com/drugs/DB00836> ;
         owl:sameAs <http://dbpedia.org/resource/Loperamide> ;
@@ -71311,11 +71324,11 @@ data:gIONI {
         dc:subject "Antidiabetes Biguanide; Diabetes Melitus Tipe 2, Sindrom Ovarium Polikistik"@id ;
         dc:title "Monograf Obat Metformin 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/metformin-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/metformin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Metformin 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Metformin 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c248958-6c01-455e-89f5-959facb272ed>,
             <https://go.drugbank.com/drugs/DB00331> ;
         owl:sameAs <http://dbpedia.org/resource/Metformin> ;
@@ -71388,11 +71401,11 @@ data:gIONI {
         dc:subject "Antiemetik dan Prokinetik; Mual dan Muntah, Mual Muntah Pasca Operasi dan Kemoterapi"@id ;
         dc:title "Monograf Obat Ondansetron - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ondansetron-4mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ondansetron-4mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ondansetron - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ondansetron - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18063a64-a4c0-4bad-911b-00df5c7bb65d>,
             <https://go.drugbank.com/drugs/DB00904> ;
         owl:sameAs <http://dbpedia.org/resource/Ondansetron> ;
@@ -71490,11 +71503,11 @@ data:gIONI {
         dc:subject "Antivirus Inhibitor Neuraminidase; Influenza A dan B, Profilaksis Pasca Paparan Influenza"@id ;
         dc:title "Monograf Obat Oseltamivir - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/oseltamivir-75mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/oseltamivir-75mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Oseltamivir - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Oseltamivir - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005b2784-e410-a50c-e063-6394a90a881c>,
             <https://go.drugbank.com/drugs/DB00198> ;
         owl:sameAs <http://dbpedia.org/resource/Oseltamivir> ;
@@ -76614,11 +76627,11 @@ data:gIONI {
         dc:subject "Antitiroid; Hipertiroidisme (Penyakit Graves), Krisis Tiroid (Badai Tiroid)"@id ;
         dc:title "Monograf Obat Propylthiouracil - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/propylthiouracil-100mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/propylthiouracil-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Propylthiouracil - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Propylthiouracil - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=804fa92a-a5ba-4be0-aa44-a40a2e89fde6>,
             <https://go.drugbank.com/drugs/DB00550> ;
         owl:sameAs <http://dbpedia.org/resource/Propylthiouracil> ;
@@ -76949,11 +76962,11 @@ data:gIONI {
         dc:subject "Antivirus Nukleosida; Infeksi Herpes Simpleks (HSV-1 dan HSV-2), Herpes Zoster (Cacar Api), Varisela (Cacar Air)"@id ;
         dc:title "Monograf Obat Acyclovir 400 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/acyclovir-400mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/acyclovir-400mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Acyclovir 400 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Acyclovir 400 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ce26231-bc40-48b0-85e5-2e7622f334d7>,
             <https://go.drugbank.com/drugs/DB00787> ;
         owl:sameAs <http://dbpedia.org/resource/Aciclovir> ;
@@ -77054,11 +77067,11 @@ data:gIONI {
         dc:subject "Antidepresan Trisiklik dan Analgesik Neuropatik; Nyeri Neuropatik (Neuropati Diabetik dan Pasca Herpes), Profilaksis Migrain, Depresi Mayor"@id ;
         dc:title "Monograf Obat Amitriptyline - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/amitriptyline-25mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/amitriptyline-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Amitriptyline - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Amitriptyline - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0067b698-ee1d-4524-b1cc-af1028d13736>,
             <https://go.drugbank.com/drugs/DB00321> ;
         owl:sameAs <http://dbpedia.org/resource/Amitriptyline> ;
@@ -77165,11 +77178,11 @@ data:gIONI {
         dc:subject "Antihipertensi Calcium Channel Blocker; Hipertensi, Angina Pektoris Stabil"@id ;
         dc:title "Monograf Obat Amlodipine 5 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/amlodipine-5mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/amlodipine-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Amlodipine 5 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Amlodipine 5 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=743ae641-14e1-456b-80e6-c6f7d621e969>,
             <https://go.drugbank.com/drugs/DB00381> ;
         owl:sameAs <http://dbpedia.org/resource/Amlodipine> ;
@@ -77267,11 +77280,11 @@ data:gIONI {
         dc:subject "Obat Lambung Antasida; Dispepsia Asam, GERD, Gastritis Akut"@id ;
         dc:title "Monograf Obat Antasida DOEN"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/antasida-doen" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/antasida-doen" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Antasida DOEN"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Antasida DOEN"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03358bc7-8819-4a05-bc13-27fbf486bd26>,
             <https://go.drugbank.com/drugs/DB06723> ;
         owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide> ;
@@ -78628,11 +78641,11 @@ data:gIONI {
         dc:subject "Antihipertensi Beta-Blocker Kardioselektif; Hipertensi, Angina Pektoris Stabil, Gagal Jantung Kronis"@id ;
         dc:title "Monograf Obat Bisoprolol 5 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/bisoprolol-5mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/bisoprolol-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Bisoprolol 5 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Bisoprolol 5 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27d52b23-e3e2-4339-b00e-cd0fec43ffbb>,
             <https://go.drugbank.com/drugs/DB00612> ;
         owl:sameAs <http://dbpedia.org/resource/Bisoprolol> ;
@@ -78723,11 +78736,11 @@ data:gIONI {
         dc:subject "Antibiotik Sefalosporin; Faringitis Bakterial, Infeksi Kulit, Infeksi Saluran Kemih"@id ;
         dc:title "Monograf Obat Cefadroxil 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/cefadroxil-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/cefadroxil-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Cefadroxil 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Cefadroxil 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41bc5f5a-5e1d-4cb6-a795-9f1756a8f074>,
             <https://go.drugbank.com/drugs/DB01140> ;
         owl:sameAs <http://dbpedia.org/resource/Cefadroxil> ;
@@ -78831,11 +78844,11 @@ data:gIONI {
         dc:subject "Antihistamin Generasi Kedua; Rinitis Alergi, Urtikaria (Biduran), Gatal Alergi"@id ;
         dc:title "Monograf Obat Cetirizine 10 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/cetirizine-10mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/cetirizine-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Cetirizine 10 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Cetirizine 10 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d7af88-87b4-370e-e063-6294a90a8af6>,
             <https://go.drugbank.com/drugs/DB00341> ;
         owl:sameAs <http://dbpedia.org/resource/Cetirizine> ;
@@ -78932,11 +78945,11 @@ data:gIONI {
         dc:subject "Antihistamin Generasi Pertama; Rinitis Alergi, Urtikaria (Biduran), Gatal Alergi"@id ;
         dc:title "Monograf Obat Chlorpheniramine Maleate 4 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/chlorpheniramine-4mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/chlorpheniramine-4mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Chlorpheniramine Maleate 4 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Chlorpheniramine Maleate 4 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68bda134-0a6c-431c-be2e-cbcfcfb35bd7>,
             <https://go.drugbank.com/drugs/DB01114> ;
         owl:sameAs <http://dbpedia.org/resource/Chlorphenamine> ;
@@ -79042,11 +79055,11 @@ data:gIONI {
         dc:subject "Antibiotik Linkosamid; Infeksi Gigi, Infeksi Kulit, Infeksi Bakteri Anaerob"@id ;
         dc:title "Monograf Obat Clindamycin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/clindamycin-300mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/clindamycin-300mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Clindamycin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Clindamycin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=231d95a6-5e5f-4a45-a92b-d3d16ef0a7ca>,
             <https://go.drugbank.com/drugs/DB01190> ;
         owl:sameAs <http://dbpedia.org/resource/Clindamycin> ;
@@ -79145,11 +79158,11 @@ data:gIONI {
         dc:subject "Antivertigo dan Antimabuk Perjalanan; Mabuk Perjalanan (Motion Sickness), Mual dan Muntah, Vertigo dan Penyakit Meniere"@id ;
         dc:title "Monograf Obat Dimenhydrinate - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/dimenhydrinate-50mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/dimenhydrinate-50mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Dimenhydrinate - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Dimenhydrinate - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a327c6-6b86-4702-8c04-55c405c1404c>,
             <https://go.drugbank.com/drugs/DB00985> ;
         owl:sameAs <http://dbpedia.org/resource/Dimenhydrinate> ;
@@ -79258,11 +79271,11 @@ data:gIONI {
         dc:subject "Antihistamin Generasi Pertama; Urtikaria (Biduran), Gatal Alergi, Mabuk Perjalanan (Motion Sickness)"@id ;
         dc:title "Monograf Obat Diphenhydramine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/diphenhydramine-25mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/diphenhydramine-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Diphenhydramine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Diphenhydramine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58d78805-3e8c-4859-b2e0-e3089f925280>,
             <https://go.drugbank.com/drugs/DB01075> ;
         owl:sameAs <http://dbpedia.org/resource/Diphenhydramine> ;
@@ -79333,11 +79346,11 @@ data:gIONI {
         dc:subject "Antiemetik dan Prokinetik; Mual dan Muntah, Dispepsia Fungsional dan Kembung"@id ;
         dc:title "Monograf Obat Domperidone - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/domperidone-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/domperidone-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Domperidone - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Domperidone - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB01184> ;
         owl:sameAs <http://dbpedia.org/resource/Domperidone> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -80070,11 +80083,11 @@ data:gIONI {
         dc:subject "Antidiabetes SGLT-2 Inhibitor; Diabetes Melitus Tipe 2, Gagal Jantung Kronis, Nefropati Diabetik"@id ;
         dc:title "Monograf Obat Empagliflozin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/empagliflozin-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/empagliflozin-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Empagliflozin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Empagliflozin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fdd0255-0055-65f3-b2c0-db8fbb87beae>,
             <https://go.drugbank.com/drugs/DB09038> ;
         owl:sameAs <http://dbpedia.org/resource/Empagliflozin> ;
@@ -80233,11 +80246,11 @@ data:gIONI {
         dc:subject "Diuretik Kuat (Loop Diuretic); Edema Paru atau Perifer, Gagal Jantung Kongestif, Hipertensi"@id ;
         dc:title "Monograf Obat Furosemide 40 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/furosemide-40mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/furosemide-40mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Furosemide 40 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Furosemide 40 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01a5f094-b473-4e46-9e61-69d5ec6dd766>,
             <https://go.drugbank.com/drugs/DB00695> ;
         owl:sameAs <http://dbpedia.org/resource/Furosemide> ;
@@ -80332,11 +80345,11 @@ data:gIONI {
         dc:subject "Antidiabetes Sulfonilurea; Diabetes Melitus Tipe 2"@id ;
         dc:title "Monograf Obat Glibenclamide 5 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/glibenclamide-5mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/glibenclamide-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Glibenclamide 5 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Glibenclamide 5 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21786ac0-da3c-16cb-e063-6394a90a4596>,
             <https://go.drugbank.com/drugs/DB01016> ;
         owl:sameAs <http://dbpedia.org/resource/Glibenclamide> ;
@@ -80403,11 +80416,11 @@ data:gIONI {
         dc:subject "Antidiabetes Sulfonilurea; Diabetes Melitus Tipe 2"@id ;
         dc:title "Monograf Obat Gliclazide - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/gliclazide-80mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/gliclazide-80mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Gliclazide - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Gliclazide - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB01120> ;
         owl:sameAs <http://dbpedia.org/resource/Gliclazide> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -80500,11 +80513,11 @@ data:gIONI {
         dc:subject "Antidiabetes Sulfonilurea; Diabetes Melitus Tipe 2"@id ;
         dc:title "Monograf Obat Glimepiride 2 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/glimepiride-2mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/glimepiride-2mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Glimepiride 2 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Glimepiride 2 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58c4261e-e98f-4280-9562-2800956dff14>,
             <https://go.drugbank.com/drugs/DB00222> ;
         owl:sameAs <http://dbpedia.org/resource/Glimepiride> ;
@@ -80613,11 +80626,11 @@ data:gIONI {
         dc:subject "Antijamur Azol (Imidazol); Infeksi Jamur Sistemik Berat (bila terapi lain tidak efektif atau tidak ditoleransi), Kandidiasis Mukokutan Kronis, Dermatomikosis Refrakter"@id ;
         dc:title "Monograf Obat Ketoconazole 200 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ketoconazole-200mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ketoconazole-200mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ketoconazole 200 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ketoconazole 200 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51363e79-8681-4b68-aebf-09323c95809b>,
             <https://go.drugbank.com/drugs/DB01026> ;
         owl:sameAs <http://dbpedia.org/resource/Ketoconazole> ;
@@ -80723,11 +80736,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Nyeri Pasca Operasi, Nyeri Akut Sedang hingga Berat"@id ;
         dc:title "Monograf Obat Ketorolac - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ketorolac-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ketorolac-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ketorolac - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ketorolac - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014ba8d7-7ed3-4d4a-847a-22b65161117e>,
             <https://go.drugbank.com/drugs/DB00465> ;
         owl:sameAs <http://dbpedia.org/resource/Ketorolac> ;
@@ -80824,11 +80837,11 @@ data:gIONI {
         dc:subject "Antihistamin Generasi Kedua; Rinitis Alergi, Urtikaria (Biduran)"@id ;
         dc:title "Monograf Obat Loratadine 10 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/loratadine-10mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/loratadine-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Loratadine 10 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Loratadine 10 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0038bc38-c205-4d8d-ab78-1abbcd76829e>,
             <https://go.drugbank.com/drugs/DB00455> ;
         owl:sameAs <http://dbpedia.org/resource/Loratadine> ;
@@ -80902,11 +80915,11 @@ data:gIONI {
         dc:subject "Antiasma (Antagonis Reseptor Leukotrien); Asma Bronkial, Rinitis Alergi, Pencegahan Bronkospasme Akibat Olahraga"@id ;
         dc:title "Monograf Obat Montelukast - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/montelukast-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/montelukast-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Montelukast - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Montelukast - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ff11e37-9ea5-40b6-96f7-4caf27cab756>,
             <https://go.drugbank.com/drugs/DB00471> ;
         owl:sameAs <http://dbpedia.org/resource/Montelukast> ;
@@ -81011,11 +81024,11 @@ data:gIONI {
         dc:subject "Antihipertensi Calcium Channel Blocker; Hipertensi, Angina Pektoris Stabil"@id ;
         dc:title "Monograf Obat Nifedipine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/nifedipine-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/nifedipine-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Nifedipine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Nifedipine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9dec600-4e11-8292-e053-2a95a90a6842>,
             <https://go.drugbank.com/drugs/DB01115> ;
         owl:sameAs <http://dbpedia.org/resource/Nifedipine> ;
@@ -81251,11 +81264,11 @@ data:gIONI {
         dc:subject "Dekongestan Nasal Sistemik; Hidung Tersumbat (Kongesti Nasal), Rinitis Alergi, Sinusitis Bakterial"@id ;
         dc:title "Monograf Obat Pseudoephedrine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/pseudoephedrine-60mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/pseudoephedrine-60mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Pseudoephedrine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Pseudoephedrine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5229f4b2-a194-46f8-a0bc-4510fbe52075>,
             <https://go.drugbank.com/drugs/DB00852> ;
         owl:sameAs <http://dbpedia.org/resource/Pseudoephedrine> ;
@@ -81364,11 +81377,11 @@ data:gIONI {
         dc:subject "Bronkodilator (Agonis Beta-2 Adrenergik); Asma Bronkial, Penyakit Paru Obstruktif Kronis (PPOK), Bronkospasme Reversibel"@id ;
         dc:title "Monograf Obat Salbutamol 4 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/salbutamol-4mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/salbutamol-4mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Salbutamol 4 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Salbutamol 4 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ecc00500-58b8-491f-80df-dc6c89a08cae>,
             <https://go.drugbank.com/drugs/DB01001> ;
         owl:sameAs <http://dbpedia.org/resource/Salbutamol> ;
@@ -81448,11 +81461,11 @@ data:gIONI {
         dc:subject "Obat Lambung Sitoprotektif; Tukak Lambung dan Tukak Duodenum, Gastritis Akut, Dispepsia Asam"@id ;
         dc:title "Monograf Obat Sucralfate - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/sucralfate-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/sucralfate-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Sucralfate - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Sucralfate - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0909acc5-c746-17fb-e063-6394a90a677f>,
             <https://go.drugbank.com/drugs/DB00364> ;
         owl:sameAs <http://dbpedia.org/resource/Sucralfate> ;
@@ -81522,11 +81535,11 @@ data:gIONI {
         dc:subject "Antibiotik Sulfonamida dan Trimetoprim; Infeksi Saluran Kemih, Diare Bakterial, Bronkitis Akut dan Kronis"@id ;
         dc:title "Monograf Obat Cotrimoxazole (Sulfamethoxazole + Trimethoprim) - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/sulfamethoxazole-trimethoprim-480mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/sulfamethoxazole-trimethoprim-480mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Cotrimoxazole (Sulfamethoxazole + Trimethoprim) - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Cotrimoxazole (Sulfamethoxazole + Trimethoprim) - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB01015> ;
         owl:sameAs <http://dbpedia.org/resource/Trimethoprim/sulfamethoxazole> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -81673,11 +81686,11 @@ data:gIONI {
         dc:subject "Antibiotik Penisilin; Infeksi Saluran Pernapasan Atas, Infeksi Saluran Kemih, Otitis Media"@id ;
         dc:title "Monograf Obat Amoxicillin 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/amoxicillin-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/amoxicillin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Amoxicillin 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Amoxicillin 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1eee459-9021-b26e-e053-2995a90a7291>,
             <https://go.drugbank.com/drugs/DB01060> ;
         owl:sameAs <http://dbpedia.org/resource/Amoxicillin> ;
@@ -81786,11 +81799,11 @@ data:gIONI {
         dc:subject "Antibiotik Penisilin; Sinusitis Bakterial, Pneumonia Komunitas, Infeksi Saluran Kemih"@id ;
         dc:title "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/amoxicillin-clavulanate-625mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/amoxicillin-clavulanate-625mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Amoxicillin + Asam Klavulanat 625 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1eee459-9021-b26e-e053-2995a90a7291>,
             <https://go.drugbank.com/drugs/DB01060> ;
         owl:sameAs <http://dbpedia.org/resource/Amoxicillin/clavulanic_acid> ;
@@ -81885,11 +81898,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Sakit Gigi, Nyeri Haid, Nyeri Ringan hingga Sedang"@id ;
         dc:title "Monograf Obat Asam Mefenamat 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/asam-mefenamat-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/asam-mefenamat-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Asam Mefenamat 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Asam Mefenamat 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b0788cd-bdca-4fa5-9eba-01a270613aab>,
             <https://go.drugbank.com/drugs/DB00784> ;
         owl:sameAs <http://dbpedia.org/resource/Mefenamic_acid> ;
@@ -82004,11 +82017,11 @@ data:gIONI {
         dc:subject "Antiplatelet (Antitrombotik); Pencegahan Sekunder Infark Miokard, Pencegahan Stroke Iskemik, Sindrom Koroner Akut"@id ;
         dc:title "Monograf Obat Aspirin 80 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/aspirin-80mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/aspirin-80mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Aspirin 80 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Aspirin 80 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a4aa3c7-b726-4303-8803-74196fa5637a>,
             <https://go.drugbank.com/drugs/DB00945> ;
         owl:sameAs <http://dbpedia.org/resource/Aspirin> ;
@@ -82207,11 +82220,11 @@ data:gIONI {
         dc:subject "Mukolitik (Pengencer Dahak); Batuk Berdahak Kental, Bronkitis Akut dan Kronis"@id ;
         dc:title "Monograf Obat Bromhexine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/bromhexine-8mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/bromhexine-8mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Bromhexine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Bromhexine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB09019> ;
         owl:sameAs <http://dbpedia.org/resource/Bromhexine> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -82322,11 +82335,11 @@ data:gIONI {
         dc:subject "Antihipertensi Angiotensin II Receptor Blocker; Hipertensi, Gagal Jantung Kronis"@id ;
         dc:title "Monograf Obat Candesartan - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/candesartan-8mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/candesartan-8mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Candesartan - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Candesartan - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=543b9806-ccfa-4144-a2a2-d0e35eaceeee>,
             <https://go.drugbank.com/drugs/DB00796> ;
         owl:sameAs <http://dbpedia.org/resource/Candesartan> ;
@@ -82428,11 +82441,11 @@ data:gIONI {
         dc:subject "Antibiotik Sefalosporin; Infeksi Saluran Kemih, Faringitis Bakterial, Otitis Media"@id ;
         dc:title "Monograf Obat Cefixime - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/cefixime-200mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/cefixime-200mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Cefixime - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Cefixime - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4>,
             <https://go.drugbank.com/drugs/DB00671> ;
         owl:sameAs <http://dbpedia.org/resource/Cefixime> ;
@@ -82544,11 +82557,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Osteoartritis, Artritis Reumatoid, Nyeri Akut Sedang hingga Berat"@id ;
         dc:title "Monograf Obat Celecoxib - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/celecoxib-200mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/celecoxib-200mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Celecoxib - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Celecoxib - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c213e224-c2fb-726e-e053-2a95a90a21c5>,
             <https://go.drugbank.com/drugs/DB00482> ;
         owl:sameAs <http://dbpedia.org/resource/Celecoxib> ;
@@ -82645,11 +82658,11 @@ data:gIONI {
         dc:subject "Antihistamin Generasi Kedua; Rinitis Alergi, Urtikaria (Biduran), Gatal Alergi"@id ;
         dc:title "Monograf Obat Desloratadine - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/desloratadine-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/desloratadine-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Desloratadine - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Desloratadine - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe374d0-c14b-4102-b568-eb79165fc7ef>,
             <https://go.drugbank.com/drugs/DB00967> ;
         owl:sameAs <http://dbpedia.org/resource/Desloratadine> ;
@@ -82726,11 +82739,11 @@ data:gIONI {
         dc:subject "Antibiotik Tetrasiklin; Jerawat Inflamasi Sedang hingga Berat, Infeksi Saluran Pernapasan Atas, Uretritis Non-Gonore"@id ;
         dc:title "Monograf Obat Doxycycline - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/doxycycline-100mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/doxycycline-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Doxycycline - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Doxycycline - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7028b7f9-21cd-4c8e-97aa-a3e7d849939b>,
             <https://go.drugbank.com/drugs/DB00254> ;
         owl:sameAs <http://dbpedia.org/resource/Doxycycline> ;
@@ -83039,11 +83052,11 @@ data:gIONI {
         dc:subject "Antibiotik Makrolida; Faringitis Bakterial, Infeksi Saluran Pernapasan Atas, Infeksi Kulit"@id ;
         dc:title "Monograf Obat Erythromycin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/erythromycin-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/erythromycin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Erythromycin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Erythromycin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c05e1f7-a3d4-8e69-e063-6394a90aecc3>,
             <https://go.drugbank.com/drugs/DB00199> ;
         owl:sameAs <http://dbpedia.org/resource/Erythromycin> ;
@@ -83150,11 +83163,11 @@ data:gIONI {
         dc:subject "Obat Lambung Antagonis Reseptor H2; Tukak Lambung dan Tukak Duodenum, Gastroesophageal Reflux Disease (GERD), Dispepsia Asam Lambung"@id ;
         dc:title "Monograf Obat Famotidine 20 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/famotidine-20mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/famotidine-20mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Famotidine 20 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Famotidine 20 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03503cd5-bd8e-4bff-b90d-1a71c5225b91>,
             <https://go.drugbank.com/drugs/DB00927> ;
         owl:sameAs <http://dbpedia.org/resource/Famotidine> ;
@@ -83500,11 +83513,11 @@ data:gIONI {
         dc:subject "Antijamur Azol (Triazol); Kandidiasis Vaginalis (Keputihan Jamur), Kandidiasis Mulut dan Esofagus, Dermatomikosis Refrakter"@id ;
         dc:title "Monograf Obat Fluconazole - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/fluconazole-150mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/fluconazole-150mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Fluconazole - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Fluconazole - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd24a261-9c15-42b4-8040-89d2dbda174e>,
             <https://go.drugbank.com/drugs/DB00196> ;
         owl:sameAs <http://dbpedia.org/resource/Fluconazole> ;
@@ -83608,11 +83621,11 @@ data:gIONI {
         dc:subject "Antijamur Azol (Triazol); Infeksi Jamur Kuku (Onikomikosis), Dermatomikosis Refrakter, Kandidiasis Mulut dan Esofagus"@id ;
         dc:title "Monograf Obat Itraconazole - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/itraconazole-100mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/itraconazole-100mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Itraconazole - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Itraconazole - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=306352d1-9d5a-49ad-b72d-893b99546861>,
             <https://go.drugbank.com/drugs/DB01167> ;
         owl:sameAs <http://dbpedia.org/resource/Itraconazole> ;
@@ -83725,11 +83738,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Osteoartritis, Artritis Reumatoid, Nyeri Sendi"@id ;
         dc:title "Monograf Obat Meloxicam - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/meloxicam-15mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/meloxicam-15mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Meloxicam - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Meloxicam - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60c954d5-bd5a-33f9-e053-2a91aa0ab597>,
             <https://go.drugbank.com/drugs/DB00814> ;
         owl:sameAs <http://dbpedia.org/resource/Meloxicam> ;
@@ -83838,11 +83851,11 @@ data:gIONI {
         dc:subject "Antiemetik dan Prokinetik; Mual dan Muntah, Gastroparesis Diabetik, GERD"@id ;
         dc:title "Monograf Obat Metoclopramide - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/metoclopramide-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/metoclopramide-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Metoclopramide - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Metoclopramide - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15d616d7-2f4c-4882-a03c-fcc86c18f5f8>,
             <https://go.drugbank.com/drugs/DB01233> ;
         owl:sameAs <http://dbpedia.org/resource/Metoclopramide> ;
@@ -83945,11 +83958,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Osteoartritis, Artritis Reumatoid, Spondilitis Ankilosa"@id ;
         dc:title "Monograf Obat Piroxicam - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/piroxicam-20mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/piroxicam-20mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Piroxicam - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Piroxicam - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ea6042e-0090-df18-e063-6394a90a0a0a>,
             <https://go.drugbank.com/drugs/DB00554> ;
         owl:sameAs <http://dbpedia.org/resource/Piroxicam> ;
@@ -84060,11 +84073,11 @@ data:gIONI {
         dc:subject "Antihipertensi Beta-Blocker Non-Selektif; Hipertensi, Profilaksis Migrain, Tremor Esensial dan Gejala Hipertiroid"@id ;
         dc:title "Monograf Obat Propranolol - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/propranolol-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/propranolol-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Propranolol - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Propranolol - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=015b5e4f-3228-4259-b419-e0e49694a058>,
             <https://go.drugbank.com/drugs/DB00571> ;
         owl:sameAs <http://dbpedia.org/resource/Propranolol> ;
@@ -84174,11 +84187,11 @@ data:gIONI {
         dc:subject "Diuretik Hemat Kalium (Antagonis Aldosteron); Gagal Jantung Kronis, Hipertensi, Edema dan Asites akibat Sirosis Hati"@id ;
         dc:title "Monograf Obat Spironolactone 25 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/spironolactone-25mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/spironolactone-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Spironolactone 25 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Spironolactone 25 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4f70a04-7d89-4b73-8b02-17d43471bf08>,
             <https://go.drugbank.com/drugs/DB00421> ;
         owl:sameAs <http://dbpedia.org/resource/Spironolactone> ;
@@ -84280,11 +84293,11 @@ data:gIONI {
         dc:subject "Antihipertensi Angiotensin II Receptor Blocker; Hipertensi, Gagal Jantung Kongestif"@id ;
         dc:title "Monograf Obat Valsartan 80 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/valsartan-80mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/valsartan-80mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Valsartan 80 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Valsartan 80 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db4801e5-6e0f-2cb3-e053-2995a90a709a>,
             <https://go.drugbank.com/drugs/DB00177> ;
         owl:sameAs <http://dbpedia.org/resource/Valsartan> ;
@@ -84392,11 +84405,11 @@ data:gIONI {
         dc:subject "Antikoagulan Oral (Antagonis Vitamin K); Pencegahan dan Pengobatan Trombosis Vena Dalam (DVT), Emboli Paru, Pencegahan Stroke pada Fibrilasi Atrium"@id ;
         dc:title "Monograf Obat Warfarin 2 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/warfarin-2mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/warfarin-2mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Warfarin 2 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Warfarin 2 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=748ebea5-c65b-4b5a-b237-f4eb880865fa>,
             <https://go.drugbank.com/drugs/DB00682> ;
         owl:sameAs <http://dbpedia.org/resource/Warfarin> ;
@@ -84430,6 +84443,34 @@ data:gIONI {
             schema:Substance ;
         rdfs:label "Pregabalin"@en ;
         obat:kodeUNII "55JG375S6M" .
+
+    data:zat_5qb0t2iun0 a obat:ZatAktif,
+            schema:Substance ;
+        rdfs:label "Aluminium Hidroksida"@id ;
+        obat:berinteraksiDengan data:zat_4ba73m5e37 ;
+        obat:drugbankId "DB06723" ;
+        obat:jumlahKasusFatal 1 ;
+        obat:jumlahKasusMengancamJiwa 1 ;
+        obat:jumlahKasusRawatInap 1 ;
+        obat:jumlahKasusSerius 2 ;
+        obat:jumlahLaporanFAERS 2 ;
+        obat:kodeATC "A02AD01" ;
+        obat:kodeRxCUI "308078" ;
+        obat:kodeUNII "5QB0T2IUN0" ;
+        obat:memilikiKelasFarmakologi data:farm_pe_skin-barrier-activity ;
+        obat:memilikiKodeATC data:atc_A02AD01 ;
+        obat:memilikiProfilEfekSamping data:profil_faers_antasida-doen_congenital-hiatus-hernia,
+            data:profil_faers_antasida-doen_constipation,
+            data:profil_faers_antasida-doen_gastrointestinal-disorder,
+            data:profil_faers_antasida-doen_malignant-melanoma-stage-0,
+            data:profil_faers_antasida-doen_musculoskeletal-stiffness,
+            data:profil_faers_antasida-doen_myasthenia-gravis,
+            data:profil_faers_antasida-doen_pneumonia,
+            data:profil_faers_antasida-doen_pulmonary-embolism ;
+        obat:nomorCAS "21645-51-2" ;
+        obat:skorKeamananEmpiris 50.0 ;
+        rdfs:seeAlso <https://go.drugbank.com/drugs/DB06723> ;
+        owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide> .
 
     data:zat_6804dj8z9u a obat:ZatAktif,
             schema:Substance ;
@@ -84575,7 +84616,7 @@ data:gIONI {
             data:zat_vb0r961hzt ;
         obat:kodeUNII "WI4X0X7BPJ" .
 
-    obat:mengandungZatAktif owl:propertyChainAxiom _:n5775141cd6054293a5c9b6922940af75b1 .
+    obat:mengandungZatAktif owl:propertyChainAxiom _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb1 .
 
     data:acetylcysteine-200mg a obat:Obat,
             schema:Drug ;
@@ -84684,11 +84725,11 @@ data:gIONI {
         dc:subject "Mukolitik (Pengencer Dahak); Batuk Berdahak Kental, Bronkitis Akut dan Kronis, Penyakit Paru Obstruktif Kronis dengan Hipersekresi Mukus"@id ;
         dc:title "Monograf Obat Acetylcysteine 200 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/acetylcysteine-200mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/acetylcysteine-200mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Acetylcysteine 200 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Acetylcysteine 200 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f811ddfc-d7c1-4637-ae81-80c38a77cb80>,
             <https://go.drugbank.com/drugs/DB06151> ;
         owl:sameAs <http://dbpedia.org/resource/Acetylcysteine> ;
@@ -84759,11 +84800,11 @@ data:gIONI {
         dc:subject "Mukolitik (Pengencer Dahak); Batuk Berdahak Kental, Bronkitis Akut dan Kronis, Penyakit Paru Obstruktif Kronis dengan Hipersekresi Mukus"@id ;
         dc:title "Monograf Obat Ambroxol - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ambroxol-30mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ambroxol-30mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ambroxol - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ambroxol - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB06742> ;
         owl:sameAs <http://dbpedia.org/resource/Ambroxol> ;
         prov:wasDerivedFrom <https://pionas.pom.go.id/> ;
@@ -84895,11 +84936,11 @@ data:gIONI {
         dc:subject "Antihiperlipidemia (Statin); Hiperkolesterolemia, Dislipidemia Campuran, Pencegahan Penyakit Kardiovaskular pada Pasien Risiko Tinggi"@id ;
         dc:title "Monograf Obat Atorvastatin 20 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/atorvastatin-20mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/atorvastatin-20mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Atorvastatin 20 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Atorvastatin 20 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bf35034d-27ab-4263-a9ed-c7cee1a4fb0a>,
             <https://go.drugbank.com/drugs/DB01076> ;
         owl:sameAs <http://dbpedia.org/resource/Atorvastatin> ;
@@ -85007,11 +85048,11 @@ data:gIONI {
         dc:subject "Antibiotik Makrolida; Infeksi Saluran Pernapasan Atas, Pneumonia Komunitas, Infeksi Kulit"@id ;
         dc:title "Monograf Obat Azithromycin 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/azithromycin-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/azithromycin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Azithromycin 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Azithromycin 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=11446677-a3dc-40cb-897d-7a9851b8c89c>,
             <https://go.drugbank.com/drugs/DB00207> ;
         owl:sameAs <http://dbpedia.org/resource/Azithromycin> ;
@@ -85113,11 +85154,11 @@ data:gIONI {
         dc:subject "Antihipertensi ACE Inhibitor; Hipertensi, Gagal Jantung Kongestif, Nefropati Diabetik"@id ;
         dc:title "Monograf Obat Captopril 25 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/captopril-25mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/captopril-25mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Captopril 25 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Captopril 25 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccbffd30-4b21-4522-bdb8-abba8d592017>,
             <https://go.drugbank.com/drugs/DB01197> ;
         owl:sameAs <http://dbpedia.org/resource/Captopril> ;
@@ -85224,11 +85265,11 @@ data:gIONI {
         dc:subject "Antibiotik Fluorokuinolon; Infeksi Saluran Kemih, Diare Bakterial, Demam Tifoid"@id ;
         dc:title "Monograf Obat Ciprofloxacin 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ciprofloxacin-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ciprofloxacin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Ciprofloxacin 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Ciprofloxacin 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a935846-3c97-4517-bc4e-2377f673285e>,
             <https://go.drugbank.com/drugs/DB00537> ;
         owl:sameAs <http://dbpedia.org/resource/Ciprofloxacin> ;
@@ -85342,11 +85383,11 @@ data:gIONI {
         dc:subject "Antiplatelet (Antitrombotik); Pencegahan Kejadian Aterotrombotik Pasca Infark Miokard, Pencegahan Stroke Iskemik, Penyakit Arteri Perifer"@id ;
         dc:title "Monograf Obat Clopidogrel 75 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/clopidogrel-75mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/clopidogrel-75mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Clopidogrel 75 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Clopidogrel 75 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5ee3807-5c9d-4b65-b188-4159a0fb1c85>,
             <https://go.drugbank.com/drugs/DB00758> ;
         owl:sameAs <http://dbpedia.org/resource/Clopidogrel> ;
@@ -85617,11 +85658,11 @@ data:gIONI {
         dc:subject "Antibiotik Fluorokuinolon; Pneumonia Komunitas, Sinusitis Bakterial, Infeksi Saluran Kemih"@id ;
         dc:title "Monograf Obat Levofloxacin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/levofloxacin-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/levofloxacin-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Levofloxacin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Levofloxacin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f14cf651-a213-4a4f-adb9-f628562af27c>,
             <https://go.drugbank.com/drugs/DB01137> ;
         owl:sameAs <http://dbpedia.org/resource/Levofloxacin> ;
@@ -85731,11 +85772,11 @@ data:gIONI {
         dc:subject "Antihipertensi ACE Inhibitor; Hipertensi, Gagal Jantung Kongestif, Nefropati Diabetik"@id ;
         dc:title "Monograf Obat Lisinopril - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/lisinopril-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/lisinopril-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Lisinopril - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Lisinopril - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021831ab-dfeb-40fc-aede-4aa1fbb8d918>,
             <https://go.drugbank.com/drugs/DB00722> ;
         owl:sameAs <http://dbpedia.org/resource/Lisinopril> ;
@@ -85844,11 +85885,11 @@ data:gIONI {
         dc:subject "Antihipertensi Angiotensin II Receptor Blocker; Hipertensi, Nefropati Diabetik, Pencegahan Stroke pada Hipertensi dengan Hipertrofi Ventrikel"@id ;
         dc:title "Monograf Obat Losartan - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/losartan-50mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/losartan-50mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Losartan - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Losartan - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021cd76a-b093-4704-8410-5e7d01e20a54>,
             <https://go.drugbank.com/drugs/DB00678> ;
         owl:sameAs <http://dbpedia.org/resource/Losartan> ;
@@ -85961,11 +86002,11 @@ data:gIONI {
         dc:subject "Antibiotik dan Antiprotozoa Nitroimidazol; Infeksi Bakteri Anaerob, Vaginosis Bakterialis, Trikomoniasis"@id ;
         dc:title "Monograf Obat Metronidazole 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/metronidazole-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/metronidazole-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Metronidazole 500 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Metronidazole 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5cf3cc1f-601e-4997-bfb2-a573c31c8189>,
             <https://go.drugbank.com/drugs/DB00916> ;
         owl:sameAs <http://dbpedia.org/resource/Metronidazole> ;
@@ -86046,11 +86087,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Osteoartritis, Asam Urat Akut, Nyeri Haid"@id ;
         dc:title "Monograf Obat Naproxen - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/naproxen-500mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/naproxen-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Naproxen - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Naproxen - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa2fe6fd-c476-dd29-e053-6294a90a9e9e>,
             <https://go.drugbank.com/drugs/DB00788> ;
         owl:sameAs <http://dbpedia.org/resource/Naproxen> ;
@@ -86155,11 +86196,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Nyeri Sendi, Osteoartritis, Asam Urat Akut"@id ;
         dc:title "Monograf Obat Natrium Diklofenak 50 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/natrium-diklofenak-50mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/natrium-diklofenak-50mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Natrium Diklofenak 50 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Natrium Diklofenak 50 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd2e51b-2019-6eb6-e063-6294a90ad7ef>,
             <https://go.drugbank.com/drugs/DB00586> ;
         owl:sameAs <http://dbpedia.org/resource/Diclofenac> ;
@@ -86275,11 +86316,11 @@ data:gIONI {
         dc:subject "Analgesik dan Antipiretik; Demam, Sakit Kepala, Nyeri Ringan hingga Sedang"@id ;
         dc:title "Monograf Obat Paracetamol 500 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/paracetamol-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/paracetamol-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Paracetamol 500 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Paracetamol 500 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b5ca3e0-ce08-4e11-9385-9ec22e5abb5b>,
             <https://go.drugbank.com/drugs/DB00316> ;
         owl:sameAs <http://dbpedia.org/resource/Paracetamol> ;
@@ -86393,11 +86434,11 @@ data:gIONI {
         dc:subject "Analgesik dan Antipiretik; Sakit Kepala, Migrain Ringan, Nyeri Ringan hingga Sedang"@id ;
         dc:title "Monograf Obat Paracetamol + Kafein"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/paracetamol-caffeine-500mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/paracetamol-caffeine-500mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Paracetamol + Kafein"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Paracetamol + Kafein"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b5ca3e0-ce08-4e11-9385-9ec22e5abb5b>,
             <https://go.drugbank.com/drugs/DB00316> ;
         owl:sameAs <http://dbpedia.org/resource/Paracetamol> ;
@@ -86577,11 +86618,11 @@ data:gIONI {
         dc:subject "Kortikosteroid Sistemik (Glukokortikoid); Inflamasi Akut dan Penyakit Autoimun, Eksaserbasi Asma, Reaksi Alergi Berat"@id ;
         dc:title "Monograf Obat Prednisone - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/prednisone-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/prednisone-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Prednisone - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Prednisone - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d898d53f-c7d2-4bdb-bd9e-5f200070d123>,
             <https://go.drugbank.com/drugs/DB00635> ;
         owl:sameAs <http://dbpedia.org/resource/Prednisone> ;
@@ -86693,11 +86734,11 @@ data:gIONI {
         dc:subject "Antihipertensi ACE Inhibitor; Hipertensi, Gagal Jantung Kronis, Pencegahan Penyakit Kardiovaskular pada Pasien Risiko Tinggi"@id ;
         dc:title "Monograf Obat Ramipril - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ramipril-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ramipril-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Ramipril - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Ramipril - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a91b706-c614-4472-92f2-4da5d7bdbf27>,
             <https://go.drugbank.com/drugs/DB00178> ;
         owl:sameAs <http://dbpedia.org/resource/Ramipril> ;
@@ -86775,11 +86816,11 @@ data:gIONI {
         dc:subject "Antihiperlipidemia (Statin); Hiperkolesterolemia, Dislipidemia Campuran, Pencegahan Penyakit Kardiovaskular pada Pasien Risiko Tinggi"@id ;
         dc:title "Monograf Obat Rosuvastatin - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/rosuvastatin-10mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/rosuvastatin-10mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Rosuvastatin - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Rosuvastatin - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cbafae0-c316-4f28-8c95-b831cab9a0eb>,
             <https://go.drugbank.com/drugs/DB01098> ;
         owl:sameAs <http://dbpedia.org/resource/Rosuvastatin> ;
@@ -86888,11 +86929,11 @@ data:gIONI {
         dc:subject "Antihiperlipidemia (Statin); Hiperkolesterolemia Primer, Dislipidemia Campuran, Pencegahan Sekunder Penyakit Jantung Koroner"@id ;
         dc:title "Monograf Obat Simvastatin 20 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/simvastatin-20mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/simvastatin-20mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Simvastatin 20 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Simvastatin 20 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f835af8f-7d84-1978-e053-6294a90a22ae>,
             <https://go.drugbank.com/drugs/DB00641> ;
         owl:sameAs <http://dbpedia.org/resource/Simvastatin> ;
@@ -86944,7 +86985,7 @@ data:gIONI {
     data:zat_9u7d5qh5ae a obat:ZatAktif,
             schema:Substance ;
         rdfs:label "Lactulose"@id ;
-        obat:berinteraksiDengan data:zat_5qb0t2iun0 ;
+        obat:berinteraksiDengan data:zat_aluminium-hidroksida-magnesium-hidroksida ;
         obat:drugbankId "DB00581" ;
         obat:jumlahKasusFatal 0 ;
         obat:jumlahKasusMengancamJiwa 0 ;
@@ -87159,11 +87200,11 @@ data:gIONI {
         dc:subject "Kortikosteroid Sistemik (Glukokortikoid); Reaksi Alergi Berat, Inflamasi Akut dan Penyakit Autoimun, Eksaserbasi Asma Berat"@id ;
         dc:title "Monograf Obat Dexamethasone 0.5 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/dexamethasone-0-5mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/dexamethasone-0-5mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Dexamethasone 0.5 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Dexamethasone 0.5 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe8cf911-84ef-47be-acb8-0501b546299b>,
             <https://go.drugbank.com/drugs/DB01234> ;
         owl:sameAs <http://dbpedia.org/resource/Dexamethasone> ;
@@ -87440,11 +87481,11 @@ data:gIONI {
         dc:subject "Obat Lambung Proton Pump Inhibitor (PPI); GERD, Tukak Lambung dan Tukak Duodenum, Eradikasi Helicobacter pylori"@id ;
         dc:title "Monograf Obat Esomeprazole - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/esomeprazole-40mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/esomeprazole-40mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Esomeprazole - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Esomeprazole - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=87913038-4b90-40a0-bce5-2d368bd5758c>,
             <https://go.drugbank.com/drugs/DB00736> ;
         owl:sameAs <http://dbpedia.org/resource/Esomeprazole> ;
@@ -87656,11 +87697,11 @@ data:gIONI {
         dc:subject "Analgesik Antiinflamasi Nonsteroid (OAINS); Nyeri Sendi, Osteoartritis, Demam"@id ;
         dc:title "Monograf Obat Ibuprofen 400 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/ibuprofen-400mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/ibuprofen-400mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Ibuprofen 400 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Ibuprofen 400 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a266a3c6-932f-476f-ae93-48a785c92286>,
             <https://go.drugbank.com/drugs/DB01050> ;
         owl:sameAs <http://dbpedia.org/resource/Ibuprofen> ;
@@ -87767,11 +87808,11 @@ data:gIONI {
         dc:subject "Obat Lambung Proton Pump Inhibitor (PPI); GERD, Tukak Lambung, Eradikasi Helicobacter pylori"@id ;
         dc:title "Monograf Obat Lansoprazole 30 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/lansoprazole-30mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/lansoprazole-30mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Lansoprazole 30 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Lansoprazole 30 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=854e4235-4815-4461-9b9b-d3d783fb775d>,
             <https://go.drugbank.com/drugs/DB00448> ;
         owl:sameAs <http://dbpedia.org/resource/Lansoprazole> ;
@@ -87883,11 +87924,11 @@ data:gIONI {
         dc:subject "Kortikosteroid Sistemik (Glukokortikoid); Artritis Reumatoid dan Penyakit Autoimun, Reaksi Alergi Berat, Eksaserbasi Asma"@id ;
         dc:title "Monograf Obat Methylprednisolone 4 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/methylprednisolone-4mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/methylprednisolone-4mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Methylprednisolone 4 mg"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Methylprednisolone 4 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c84cf5e6-746d-41fb-b3d8-2c0b8ba989af>,
             <https://go.drugbank.com/drugs/DB00959> ;
         owl:sameAs <http://dbpedia.org/resource/Methylprednisolone> ;
@@ -87988,11 +88029,11 @@ data:gIONI {
         dc:subject "Obat Lambung Proton Pump Inhibitor (PPI); GERD, Tukak Lambung, Dispepsia Asam"@id ;
         dc:title "Monograf Obat Omeprazole 20 mg"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-25"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/omeprazole-20mg" ;
+        dcterms:created "2026-11-25"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/omeprazole-20mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-25"^^xsd:date ;
-        dct:title "Monograf Obat Omeprazole 20 mg"@id ;
+        dcterms:modified "2026-11-25"^^xsd:date ;
+        dcterms:title "Monograf Obat Omeprazole 20 mg"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4720cc17-013e-074e-e063-6294a90ac1f4>,
             <https://go.drugbank.com/drugs/DB00338> ;
         owl:sameAs <http://dbpedia.org/resource/Omeprazole> ;
@@ -88104,11 +88145,11 @@ data:gIONI {
         dc:subject "Obat Lambung Proton Pump Inhibitor (PPI); GERD, Tukak Lambung dan Tukak Duodenum, Sindrom Zollinger-Ellison"@id ;
         dc:title "Monograf Obat Pantoprazole - Katalog MediFinder Indonesia"@id ;
         dc:type "Dataset" ;
-        dct:created "2026-11-26"^^xsd:date ;
-        dct:identifier "http://medifinder.org/resource/obat/pantoprazole-40mg" ;
+        dcterms:created "2026-11-26"^^xsd:date ;
+        dcterms:identifier "http://medifinder.org/resource/obat/pantoprazole-40mg" ;
         dct:license "https://creativecommons.org/licenses/by-sa/4.0/" ;
-        dct:modified "2026-11-26"^^xsd:date ;
-        dct:title "Monograf Obat Pantoprazole - Katalog MediFinder Indonesia"@id ;
+        dcterms:modified "2026-11-26"^^xsd:date ;
+        dcterms:title "Monograf Obat Pantoprazole - Katalog MediFinder Indonesia"@id ;
         rdfs:seeAlso <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=014f9762-6948-46b7-8659-5c89f35ad8bf>,
             <https://go.drugbank.com/drugs/DB00213> ;
         owl:sameAs <http://dbpedia.org/resource/Pantoprazole> ;
@@ -89186,8 +89227,8 @@ data:gIONI {
         rdfs:label "Doxycycline"@en,
             "Doxycycline Hyclate"@id ;
         obat:berinteraksiDengan data:zat_39r4tan1vt,
-            data:zat_5qb0t2iun0,
             data:zat_6153cwm0cl,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_pq6ck8pd0r ;
         obat:drugbankId "DB00254" ;
         obat:kodeATC "J01AA02" ;
@@ -89306,8 +89347,8 @@ data:gIONI {
             schema:Substance ;
         rdfs:label "Ascorbic Acid"@id ;
         obat:berinteraksiDengan data:zat_39r4tan1vt,
-            data:zat_5qb0t2iun0,
             data:zat_63937kv33d,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_n12000u13o ;
         obat:drugbankId "DB00126" ;
         obat:jumlahKasusFatal 25 ;
@@ -89389,7 +89430,7 @@ data:gIONI {
             schema:Substance ;
         rdfs:label "Gabapentin"@id ;
         obat:berinteraksiDengan data:zat_40d3scr4gz,
-            data:zat_5qb0t2iun0 ;
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
         obat:drugbankId "DB00996" ;
         obat:jumlahKasusFatal 16 ;
         obat:jumlahKasusMengancamJiwa 6 ;
@@ -89480,8 +89521,8 @@ data:gIONI {
             schema:Substance ;
         rdfs:label "Bisacodyl"@en,
             "Bisacodyl"@id ;
-        obat:berinteraksiDengan data:zat_5qb0t2iun0,
-            data:zat_73k4184t59 ;
+        obat:berinteraksiDengan data:zat_73k4184t59,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida ;
         obat:drugbankId "DB09020" ;
         obat:jumlahKasusFatal 4 ;
         obat:jumlahKasusMengancamJiwa 4 ;
@@ -89790,9 +89831,9 @@ data:gIONI {
     data:zat_413kh5zj73 a obat:ZatAktif,
             schema:Substance ;
         rdfs:label "Rosuvastatin Calcium"@id ;
-        obat:berinteraksiDengan data:zat_5qb0t2iun0,
-            data:zat_6153cwm0cl,
+        obat:berinteraksiDengan data:zat_6153cwm0cl,
             data:zat_83hn0gtj6d,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_sml2y3j35t,
             data:zat_u202363uos,
             data:zat_x05u0n2rco ;
@@ -90034,8 +90075,8 @@ data:gIONI {
             schema:Substance ;
         rdfs:label "Ferrous Sulfate"@id ;
         obat:berinteraksiDengan data:zat_4ba73m5e37,
-            data:zat_5qb0t2iun0,
             data:zat_6gnt3y5lmf,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_n12000u13o,
             data:zat_pq6ck8pd0r,
             data:zat_q51bo43mg4 ;
@@ -90378,6 +90419,19 @@ data:gIONI {
         obat:skorKeamananEmpiris 28.9 ;
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB00999> ;
         owl:sameAs <http://dbpedia.org/resource/Hydrochlorothiazide> .
+
+    data:zat_aluminium-hidroksida-magnesium-hidroksida a obat:ZatAktif,
+            schema:Substance ;
+        rdfs:label "Aluminium Hidroksida + Magnesium Hidroksida"@id ;
+        obat:berinteraksiDengan data:zat_10x0709y6i,
+            data:zat_39r4tan1vt,
+            data:zat_413kh5zj73,
+            data:zat_6cw7f3g59x,
+            data:zat_6gnt3y5lmf,
+            data:zat_9u7d5qh5ae,
+            data:zat_n12000u13o,
+            data:zat_pq6ck8pd0r,
+            data:zat_q51bo43mg4 .
 
     data:zat_ur59kn573l a obat:ZatAktif,
             schema:Substance ;
@@ -90851,43 +90905,6 @@ data:gIONI {
         skos:inScheme data:SkemaMedDRA ;
         skos:prefLabel "Myasthenia gravis"@en .
 
-    data:zat_5qb0t2iun0 a obat:ZatAktif,
-            schema:Substance ;
-        rdfs:label "Aluminium Hidroksida"@id ;
-        obat:berinteraksiDengan data:zat_10x0709y6i,
-            data:zat_39r4tan1vt,
-            data:zat_413kh5zj73,
-            data:zat_4ba73m5e37,
-            data:zat_6cw7f3g59x,
-            data:zat_6gnt3y5lmf,
-            data:zat_9u7d5qh5ae,
-            data:zat_n12000u13o,
-            data:zat_pq6ck8pd0r,
-            data:zat_q51bo43mg4 ;
-        obat:drugbankId "DB06723" ;
-        obat:jumlahKasusFatal 1 ;
-        obat:jumlahKasusMengancamJiwa 1 ;
-        obat:jumlahKasusRawatInap 1 ;
-        obat:jumlahKasusSerius 2 ;
-        obat:jumlahLaporanFAERS 2 ;
-        obat:kodeATC "A02AD01" ;
-        obat:kodeRxCUI "308078" ;
-        obat:kodeUNII "5QB0T2IUN0" ;
-        obat:memilikiKelasFarmakologi data:farm_pe_skin-barrier-activity ;
-        obat:memilikiKodeATC data:atc_A02AD01 ;
-        obat:memilikiProfilEfekSamping data:profil_faers_antasida-doen_congenital-hiatus-hernia,
-            data:profil_faers_antasida-doen_constipation,
-            data:profil_faers_antasida-doen_gastrointestinal-disorder,
-            data:profil_faers_antasida-doen_malignant-melanoma-stage-0,
-            data:profil_faers_antasida-doen_musculoskeletal-stiffness,
-            data:profil_faers_antasida-doen_myasthenia-gravis,
-            data:profil_faers_antasida-doen_pneumonia,
-            data:profil_faers_antasida-doen_pulmonary-embolism ;
-        obat:nomorCAS "21645-51-2" ;
-        obat:skorKeamananEmpiris 50.0 ;
-        rdfs:seeAlso <https://go.drugbank.com/drugs/DB06723> ;
-        owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide> .
-
     data:zat_63cz7gjn5i a obat:ZatAktif,
             schema:Substance ;
         rdfs:label "Allopurinol"@en,
@@ -91150,10 +91167,10 @@ data:gIONI {
             "Levofloxacin Hemihydrate"@id ;
         obat:berinteraksiDengan data:zat_0i55128jyk,
             data:zat_39r4tan1vt,
-            data:zat_5qb0t2iun0,
             data:zat_6153cwm0cl,
             data:zat_7s5i7g3jql,
             data:zat_83hn0gtj6d,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_vb0r961hzt,
             data:zat_xx73205dh5 ;
         obat:drugbankId "DB01137" ;
@@ -91641,12 +91658,12 @@ data:gIONI {
             "Levothyroxine Sodium"@id ;
         obat:berinteraksiDengan data:zat_33cm23913m,
             data:zat_39r4tan1vt,
-            data:zat_5qb0t2iun0,
             data:zat_6153cwm0cl,
             data:zat_6158tkw0c5,
             data:zat_7lxu5n7zo5,
             data:zat_7s5i7g3jql,
             data:zat_8gts82s83m,
+            data:zat_aluminium-hidroksida-magnesium-hidroksida,
             data:zat_h0g9379fgk,
             data:zat_u3p01618rt,
             data:zat_xx73205dh5 ;
@@ -92512,36 +92529,23 @@ data:gIONI {
         rdfs:seeAlso <https://go.drugbank.com/drugs/DB01026> ;
         owl:sameAs <http://dbpedia.org/resource/Ketoconazole> .
 
-    _:n5775141cd6054293a5c9b6922940af75b1 rdf:first obat:memilikiKomposisi ;
-        rdf:rest _:n5775141cd6054293a5c9b6922940af75b2 .
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb1 rdf:first obat:memilikiKomposisi ;
+        rdf:rest _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb2 .
 
-    _:n5775141cd6054293a5c9b6922940af75b2 rdf:first obat:merujukZatAktif ;
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb2 rdf:first obat:merujukZatAktif ;
         rdf:rest () .
 
-    _:n5775141cd6054293a5c9b6922940af75b3 rdf:first obat:mengandungZatAktif ;
-        rdf:rest _:n5775141cd6054293a5c9b6922940af75b4 .
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb3 rdf:first obat:mengandungZatAktif ;
+        rdf:rest _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb4 .
 
-    _:n5775141cd6054293a5c9b6922940af75b4 rdf:first obat:memilikiKodeATC ;
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb4 rdf:first obat:memilikiKodeATC ;
         rdf:rest () .
 
-    _:n5775141cd6054293a5c9b6922940af75b5 rdf:first obat:mengandungZatAktif ;
-        rdf:rest _:n5775141cd6054293a5c9b6922940af75b6 .
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb5 rdf:first obat:mengandungZatAktif ;
+        rdf:rest _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb6 .
 
-    _:n5775141cd6054293a5c9b6922940af75b6 rdf:first obat:memilikiKelasFarmakologi ;
+    _:nb5dc01af8dd04a0cb7e2226e0e5d5b8bb6 rdf:first obat:memilikiKelasFarmakologi ;
         rdf:rest () .
-}
-
-{
-    data:gInferred dc:description "Materialisasi inferensi mode=owlrl (10651 triple baru)"@id ;
-        dcterms:title "Graf Hasil Inferensi OWL 2 RL (Closure dikurangi Asserted)"@id ;
-        prov:wasDerivedFrom data:gIONI,
-            data:gSchema .
-
-    data:gIONI dcterms:title "Graf Asserted 100 Obat Esensial Indonesia (IONI-ID)"@id ;
-        prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-    data:gSchema dcterms:creator "Tim MediFinder Semantic Web" ;
-        dcterms:title "Skema Ontologi OWL 2 RL & Taksonomi SKOS MediFinder v3.0"@id .
 }
 
 data:gInferred {
@@ -92723,9 +92727,9 @@ data:gInferred {
 
     data:interaksi_zat_0k5c5t2qpg__zat_yl5fz2y5u1_openfda-drug a owl:Thing .
 
-    data:interaksi_zat_10x0709y6i__zat_5qb0t2iun0_ioni-bpom a owl:Thing .
-
     data:interaksi_zat_10x0709y6i__zat_73k4184t59_ioni-bpom a owl:Thing .
+
+    data:interaksi_zat_10x0709y6i__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_13t4o6vmam__zat_6153cwm0cl_ioni-bpom a owl:Thing .
 
@@ -92897,9 +92901,9 @@ data:gInferred {
 
     data:interaksi_zat_39r4tan1vt__zat_4ba73m5e37_ioni-bpom a owl:Thing .
 
-    data:interaksi_zat_39r4tan1vt__zat_5qb0t2iun0_ioni-bpom a owl:Thing .
-
     data:interaksi_zat_39r4tan1vt__zat_6gnt3y5lmf_ioni-bpom a owl:Thing .
+
+    data:interaksi_zat_39r4tan1vt__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_39r4tan1vt__zat_n12000u13o_ioni-bpom a owl:Thing .
 
@@ -92917,11 +92921,11 @@ data:gInferred {
 
     data:interaksi_zat_40d3scr4gz__zat_r9400w927i_openfda-drug a owl:Thing .
 
-    data:interaksi_zat_413kh5zj73__zat_5qb0t2iun0_ioni-bpom a owl:Thing .
-
     data:interaksi_zat_413kh5zj73__zat_6153cwm0cl_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_413kh5zj73__zat_83hn0gtj6d_openfda-drug a owl:Thing .
+
+    data:interaksi_zat_413kh5zj73__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_413kh5zj73__zat_sml2y3j35t_openfda-drug a owl:Thing .
 
@@ -93049,18 +93053,6 @@ data:gInferred {
 
     data:interaksi_zat_5fd1131i7s__zat_sml2y3j35t_openfda-drug a owl:Thing .
 
-    data:interaksi_zat_5qb0t2iun0__zat_6cw7f3g59x_ioni-bpom a owl:Thing .
-
-    data:interaksi_zat_5qb0t2iun0__zat_6gnt3y5lmf_ioni-bpom a owl:Thing .
-
-    data:interaksi_zat_5qb0t2iun0__zat_9u7d5qh5ae_ioni-bpom a owl:Thing .
-
-    data:interaksi_zat_5qb0t2iun0__zat_n12000u13o_ioni-bpom a owl:Thing .
-
-    data:interaksi_zat_5qb0t2iun0__zat_pq6ck8pd0r_ioni-bpom a owl:Thing .
-
-    data:interaksi_zat_5qb0t2iun0__zat_q51bo43mg4_ioni-bpom a owl:Thing .
-
     data:interaksi_zat_5qzo15j2z8__zat_6153cwm0cl_openfda-drug a owl:Thing .
 
     data:interaksi_zat_5qzo15j2z8__zat_r9400w927i_ioni-bpom a owl:Thing .
@@ -93159,9 +93151,13 @@ data:gInferred {
 
     data:interaksi_zat_64o047ktoa__zat_v1q0o9oj9z_ioni-bpom a owl:Thing .
 
+    data:interaksi_zat_6cw7f3g59x__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
+
     data:interaksi_zat_6gnt3y5lmf__zat_7s5i7g3jql_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_6gnt3y5lmf__zat_83hn0gtj6d_openfda-drug a owl:Thing .
+
+    data:interaksi_zat_6gnt3y5lmf__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_6gnt3y5lmf__zat_vb0r961hzt_openfda-drug a owl:Thing .
 
@@ -93355,6 +93351,8 @@ data:gInferred {
 
     data:interaksi_zat_9phq9y1olm__zat_mhm278sd3e_openfda-drug a owl:Thing .
 
+    data:interaksi_zat_9u7d5qh5ae__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a owl:Thing .
+
     data:interaksi_zat_9y8nxq24vq__zat_kg60484qx9_openfda-drug a owl:Thing .
 
     data:interaksi_zat_9y8nxq24vq__zat_o26fzp769l_openfda-drug a owl:Thing .
@@ -93378,6 +93376,12 @@ data:gInferred {
     data:interaksi_zat_agg2fn16ev__zat_sml2y3j35t_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_agg2fn16ev__zat_sml2y3j35t_openfda-drug a owl:Thing .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_n12000u13o_ioni-bpom a owl:Thing .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_pq6ck8pd0r_ioni-bpom a owl:Thing .
+
+    data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_q51bo43mg4_ioni-bpom a owl:Thing .
 
     data:interaksi_zat_cd35pmg570__zat_r9400w927i_openfda-drug a owl:Thing .
 
@@ -112741,6 +112745,8 @@ data:gInferred {
 
     data:zat_55jg375s6m a owl:Thing .
 
+    data:zat_5qb0t2iun0 a owl:Thing .
+
     data:zat_6804dj8z9u a owl:Thing .
 
     data:zat_8r78f6l9vo a owl:Thing .
@@ -113353,6 +113359,8 @@ data:gInferred {
 
     data:zat_0j48lph2th a owl:Thing .
 
+    data:zat_aluminium-hidroksida-magnesium-hidroksida a owl:Thing .
+
     data:zat_ur59kn573l a owl:Thing .
 
     data:efek_infusion-related-reaction a owl:Thing .
@@ -113392,8 +113400,6 @@ data:gInferred {
     data:zat_sml2y3j35t a owl:Thing .
 
     data:efek_myasthenia-gravis a owl:Thing .
-
-    data:zat_5qb0t2iun0 a owl:Thing .
 
     data:zat_63cz7gjn5i a owl:Thing .
 

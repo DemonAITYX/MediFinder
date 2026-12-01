@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, MessageSquare, Send, X } from "lucide-react";
 import { sendChatMessage } from "../services/api";
 import type { ReferencedDrug } from "../types/drug";
@@ -33,6 +33,7 @@ export function ChatDrawer({
 }: ChatDrawerProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const logRef = useRef<HTMLDivElement | null>(null);
   const [messages, setMessages] = useState<ChatMessageItem[]>([
     {
       id: "welcome",
@@ -42,14 +43,35 @@ export function ChatDrawer({
     },
   ]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onToggle();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onToggle]);
+
+  useEffect(() => {
+    if (isOpen && logRef.current) {
+      logRef.current.scrollTop = logRef.current.scrollHeight;
+    }
+  }, [isOpen, messages, loading]);
+
   const submitQuestion = async (rawQuestion: string) => {
-    const trimmed = rawQuestion.trim();
+    const trimmed = rawQuestion.trim().slice(0, 1000);
     if (!trimmed || loading) return;
 
     const history = messages
-      .filter((m) => m.id !== "welcome")
+      .filter((m) => m.id !== "welcome" && !m.id.startsWith("error-"))
       .slice(-4)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => ({
+        role: m.role,
+        content: m.content.trim().slice(0, 1450),
+      }))
+      .filter((m) => m.content.length > 0);
 
     const userMsg: ChatMessageItem = {
       id: `user-${Date.now()}`,
@@ -134,6 +156,7 @@ export function ChatDrawer({
       </div>
 
       <div
+        ref={logRef}
         role="log"
         aria-label="Percakapan"
         className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-[#F2F6F3] p-5"
@@ -289,6 +312,7 @@ export function ChatDrawer({
           <input
             id="asisten-pesan"
             type="text"
+            maxLength={1000}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Saya demam tapi minum Captopril, obat apa yang aman?"

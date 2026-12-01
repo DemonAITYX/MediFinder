@@ -15,18 +15,27 @@ const API_BASE = "/api";
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
+    ...init,
     headers: {
       Accept: "application/json",
       ...(init?.headers ?? {}),
     },
-    ...init,
   });
   if (!response.ok) {
     let message = `HTTP ${response.status}`;
     try {
-      const errBody = (await response.json()) as { detail?: string };
-      if (errBody.detail) {
+      const errBody = (await response.json()) as {
+        detail?: string | Array<{ msg?: string }>;
+      };
+      if (typeof errBody.detail === "string" && errBody.detail.trim()) {
         message = errBody.detail;
+      } else if (Array.isArray(errBody.detail) && errBody.detail.length > 0) {
+        const msgs = errBody.detail
+          .map((item) => (typeof item?.msg === "string" ? item.msg : ""))
+          .filter(Boolean);
+        if (msgs.length > 0) {
+          message = msgs.join("; ");
+        }
       }
     } catch {
       // Gunakan pesan status default jika body bukan JSON

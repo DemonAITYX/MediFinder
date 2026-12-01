@@ -811,7 +811,7 @@ export function HomePage({
 
       {/* FOOTER */}
       <footer className="bg-[#123826] text-[#D5E8DD]">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-6 pb-8 pt-12">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-6 pb-24 pt-12">
           <div className="flex flex-wrap justify-between gap-x-14 gap-y-8">
             <div className="flex max-w-[380px] flex-[1_1_280px] flex-col gap-3.5">
               <img

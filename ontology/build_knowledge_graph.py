@@ -49,6 +49,13 @@ def slugify(text: str) -> str:
     return slug or "item"
 
 
+def _strip_html(text: str) -> str:
+    """Membersihkan tag HTML seperti <br> yang sesekali bocor dari label FDA SPL."""
+    cleaned = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</?(?:p|div|span|li|ul|ol|b|i|strong|em|table|tr|td)\b[^>]*>", " ", cleaned, flags=re.IGNORECASE)
+    return re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+
+
 def _add_atc_hierarchy(g: Graph, atc_code: str, zat_uri: URIRef, drug_uri: URIRef | None = None) -> None:
     """Membuat pohon taksonomi SKOS WHO ATC 5-level (skos:broader / skos:narrower) dan menautkannya ke zat & obat."""
     code = atc_code.strip().upper()
@@ -350,7 +357,9 @@ def _add_fda_label_fields(
         ("drug_interactions_summary", OBAT.ringkasanInteraksiFDA),
     ]:
         if lbl.get(json_k):
-            g.add((drug_uri, pred, Literal(str(lbl[json_k]))))
+            cleaned_val = _strip_html(str(lbl[json_k]))
+            if cleaned_val:
+                g.add((drug_uri, pred, Literal(cleaned_val)))
 
     for li in lbl.get("label_interactions") or []:
         t_unii = (li.get("interacting_unii") or "").strip().upper()
@@ -417,6 +426,34 @@ def build_graph(
     seen_poly_pairs: set[tuple[str, str]] = set()
     curated_uniis: set[str] = set()
 
+    # Pass 0: Pre-registrasi URI ZatAktif kanonis berbasis UNII (prioritas IONI-ID -> sediaan tunggal -> OpenFDA)
+    # agar obat kombinasi / non-UNII tidak pernah menimpa zat_by_name dan memutus relasi interaksi obat.
+    def _register_canonical_name(name_key: str, uri: URIRef) -> None:
+        key = name_key.strip().lower()
+        if key and key not in zat_by_name:
+            zat_by_name[key] = uri
+
+    prioritized_drugs = sorted(
+        drugs,
+        key=lambda d: (
+            0 if str(d.get("catalog_source") or "IONI-ID") == "IONI-ID" else 1,
+            0 if len(d.get("active_ingredients") or []) == 1 else 1,
+        ),
+    )
+    for item in prioritized_drugs:
+        ext = item.get("external_links") or {}
+        primary_unii = (ext.get("unii") or "").strip().upper()
+        if not primary_unii:
+            continue
+        curated_uniis.add(primary_unii)
+        zat_uri = DATA[f"zat_{primary_unii.lower()}"]
+        zat_by_unii.setdefault(primary_unii, zat_uri)
+        ings = item.get("active_ingredients") or []
+        if ings:
+            _register_canonical_name(ings[0]["name"], zat_uri)
+        if len(ings) == 1:
+            _register_canonical_name(item["generic_name"], zat_uri)
+
     # Pass 1: Daftarkan seluruh entitas Obat & ZatAktif katalog terkurasi Indonesia
     primary_zat_by_drug_id: dict[str, URIRef] = {}
     for item in drugs:
@@ -432,7 +469,7 @@ def build_graph(
         g.add((drug_uri, RDF.type, SCHEMA.Drug))
         g.add((drug_uri, OBAT.sumberKatalog, Literal(catalog_src)))
         g.add((drug_uri, RDFS.label, Literal(item["generic_name"], lang="id")))
-        g.add((drug_uri, SCHEMA.description, Literal(item["description"], lang="id")))
+        g.add((drug_uri, SCHEMA.description, Literal(_strip_html(item["description"]), lang="id")))
         if item.get("mechanism_of_action_id"):
             g.add((drug_uri, OBAT.mekanismeKerjaID, Literal(item["mechanism_of_action_id"], lang="id")))
 
@@ -440,22 +477,25 @@ def build_graph(
             g.add((drug_uri, OBAT.namaDagang, Literal(brand)))
 
         # Komposisi Zat Aktif (reifikasi obat:KomposisiZat agar kekuatan dosis tidak bertabrakan)
-        for idx, ing in enumerate(item["active_ingredients"]):
+        ings = item["active_ingredients"]
+        for idx, ing in enumerate(ings):
             ing_name = ing["name"].strip()
+            ing_key = ing_name.lower()
             if idx == 0 and primary_unii:
-                zat_uri = DATA[f"zat_{primary_unii.lower()}"]
+                zat_uri = zat_by_unii.get(primary_unii) or DATA[f"zat_{primary_unii.lower()}"]
                 zat_by_unii[primary_unii] = zat_uri
                 g.add((zat_uri, OBAT.kodeUNII, Literal(primary_unii)))
             else:
-                zat_uri = DATA[f"zat_{slugify(ing_name)}"]
+                zat_uri = zat_by_name.get(ing_key) or DATA[f"zat_{slugify(ing_name)}"]
 
             g.add((zat_uri, RDF.type, OBAT.ZatAktif))
             g.add((zat_uri, RDF.type, SCHEMA.Substance))
             g.add((zat_uri, RDFS.label, Literal(ing_name, lang="id")))
-            zat_by_name[ing_name.lower()] = zat_uri
+            zat_by_name.setdefault(ing_key, zat_uri)
             if idx == 0:
                 primary_zat_by_drug_id[drug_id] = zat_uri
-                zat_by_name[item["generic_name"].lower()] = zat_uri
+                if len(ings) == 1:
+                    zat_by_name.setdefault(item["generic_name"].strip().lower(), zat_uri)
 
             komp_uri = DATA[f"komposisi_{drug_id}_{idx + 1}"]
             g.add((komp_uri, RDF.type, OBAT.KomposisiZat))
@@ -614,8 +654,8 @@ def build_graph(
         drug_id = sub["drug_id"]
         drug_uri = DATA[drug_id]
         zat_uri = DATA[f"zat_{unii.lower()}"]
-        zat_by_unii[unii] = zat_uri
-        zat_by_name[sub["substance_name"].lower()] = zat_uri
+        zat_by_unii.setdefault(unii, zat_uri)
+        zat_by_name.setdefault(sub["substance_name"].strip().lower(), zat_uri)
 
         g.add((zat_uri, RDF.type, OBAT.ZatAktif))
         g.add((zat_uri, RDF.type, SCHEMA.Substance))
