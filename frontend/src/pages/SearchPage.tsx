@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   Plus,
   Search,
+  Sparkles,
   Table2,
   X,
 } from "lucide-react";
@@ -19,9 +20,11 @@ import {
   getTaxonomyGroups,
   searchByReaction,
   searchDrugs,
+  suggestDrugs,
 } from "../services/api";
 import type {
   DrugSearchItem,
+  DrugSuggestItem,
   InteractionAskData,
   InteractionCheckFinding,
   PaginationMeta,
@@ -139,6 +142,8 @@ export function SearchPage({
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [drugs, setDrugs] = useState<DrugSearchItem[]>([]);
+  const [catalogFuzzyMatched, setCatalogFuzzyMatched] = useState(false);
+  const [catalogCorrectedTerms, setCatalogCorrectedTerms] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshNonce, setRefreshNonce] = useState(0);
@@ -151,12 +156,19 @@ export function SearchPage({
   const [reactionAppliedAge, setReactionAppliedAge] = useState("");
   const [reactionAppliedSex, setReactionAppliedSex] = useState("");
   const [reactionHits, setReactionHits] = useState<ReactionDrugHit[]>([]);
+  const [reactionFuzzyMatched, setReactionFuzzyMatched] = useState(false);
+  const [reactionCorrectedTerms, setReactionCorrectedTerms] = useState<string[]>([]);
   const [reactionLoading, setReactionLoading] = useState(false);
   const [reactionError, setReactionError] = useState<string | null>(null);
   const reactionReqIdRef = useRef(0);
 
   // Mode 3: Cek Interaksi & Polifarmasi
   const [checkerInput, setCheckerInput] = useState("");
+  const [checkerSuggestions, setCheckerSuggestions] = useState<DrugSuggestItem[]>([]);
+  const [checkerSuggestFuzzy, setCheckerSuggestFuzzy] = useState(false);
+  const [checkerDropdownOpen, setCheckerDropdownOpen] = useState(false);
+  const [checkerActiveIdx, setCheckerActiveIdx] = useState(-1);
+  const checkerBoxRef = useRef<HTMLDivElement>(null);
   const [checkerDrugs, setCheckerDrugs] = useState<string[]>([
     "ibuprofen-400mg",
     "captopril-25mg",
@@ -196,9 +208,48 @@ export function SearchPage({
     setAtcInput(routeParams.atc);
   }, [routeParams.atc]);
 
+  // Live debounced search untuk Katalog Obat (mengetik langsung memperbarui hasil)
+  useEffect(() => {
+    if (mode !== "catalog") return;
+    const nextQ = queryText.trim();
+    const nextIndication = indicationFilter.trim();
+    const nextAtc = atcInput.trim().toUpperCase();
+    if (
+      nextQ === routeParams.q &&
+      nextIndication === routeParams.indication &&
+      nextAtc === routeParams.atc
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      onRouteParamsChange(
+        {
+          ...routeParams,
+          mode: "catalog",
+          q: nextQ,
+          indication: nextIndication,
+          atc: nextAtc,
+          page: 1,
+        },
+        { replace: true }
+      );
+    }, 280);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    mode,
+    queryText,
+    indicationFilter,
+    atcInput,
+    routeParams,
+    onRouteParamsChange,
+  ]);
+
   useEffect(() => {
     if (mode !== "catalog") return;
 
+    const controller = new AbortController();
     let cancelled = false;
     const loadCatalog = async () => {
       setLoading(true);
@@ -214,12 +265,15 @@ export function SearchPage({
           sortBy,
           limit: pageSize,
           offset: (page - 1) * pageSize,
+          signal: controller.signal,
         });
         if (cancelled) return;
         setDrugs(result.data);
         setPagination(result.pagination ?? null);
+        setCatalogFuzzyMatched(Boolean(result.fuzzy_matched));
+        setCatalogCorrectedTerms(result.corrected_terms ?? []);
       } catch (err) {
-        if (cancelled) return;
+        if (cancelled || (err as Error).name === "AbortError") return;
         setError(
           err instanceof Error
             ? err.message
@@ -227,6 +281,8 @@ export function SearchPage({
         );
         setDrugs([]);
         setPagination(null);
+        setCatalogFuzzyMatched(false);
+        setCatalogCorrectedTerms([]);
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -237,6 +293,7 @@ export function SearchPage({
     void loadCatalog();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [
     mode,
@@ -277,12 +334,16 @@ export function SearchPage({
       });
       if (reqId !== reactionReqIdRef.current) return;
       setReactionHits(res.data);
+      setReactionFuzzyMatched(Boolean(res.fuzzy_matched));
+      setReactionCorrectedTerms(res.corrected_terms ?? []);
     } catch (err) {
       if (reqId !== reactionReqIdRef.current) return;
       setReactionError(
         err instanceof Error ? err.message : "Gagal mencari obat pemicu efek samping."
       );
       setReactionHits([]);
+      setReactionFuzzyMatched(false);
+      setReactionCorrectedTerms([]);
     } finally {
       if (reqId === reactionReqIdRef.current) {
         setReactionLoading(false);
@@ -296,6 +357,65 @@ export function SearchPage({
       void runReactionSearch(activeTerm, reactionAge, reactionSex);
     }
   }, [mode, reactionAge, reactionSex]);
+
+  // Live debounced search untuk Efek Samping saat mengetik
+  useEffect(() => {
+    if (mode !== "reaction") return;
+    const cleaned = reactionQuery.trim();
+    if (cleaned.length < 2 || cleaned === reactionAppliedQuery) return;
+    const timer = window.setTimeout(() => {
+      void runReactionSearch(cleaned, reactionAge, reactionSex);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [mode, reactionQuery, reactionAppliedQuery, reactionAge, reactionSex]);
+
+  // Autocomplete obat untuk input Cek Interaksi
+  useEffect(() => {
+    if (mode !== "checker") return;
+    const trimmed = checkerInput.trim();
+    if (trimmed.length < 2) {
+      setCheckerSuggestions([]);
+      setCheckerSuggestFuzzy(false);
+      setCheckerActiveIdx(-1);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await suggestDrugs({
+          q: trimmed,
+          source: "ALL",
+          limit: 6,
+          signal: controller.signal,
+        });
+        setCheckerSuggestions(res.data);
+        setCheckerSuggestFuzzy(Boolean(res.fuzzy_matched));
+        setCheckerActiveIdx(-1);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setCheckerSuggestions([]);
+          setCheckerSuggestFuzzy(false);
+        }
+      }
+    }, 200);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [mode, checkerInput]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        checkerBoxRef.current &&
+        !checkerBoxRef.current.contains(event.target as Node)
+      ) {
+        setCheckerDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const runInteractionCheck = async (ids: string[]) => {
     if (ids.length < 2) {
@@ -400,9 +520,8 @@ export function SearchPage({
     return pages;
   };
 
-  const addCheckerDrug = (e: React.FormEvent) => {
-    e.preventDefault();
-    const val = checkerInput.trim();
+  const addCheckerDrugValue = (rawVal: string) => {
+    const val = rawVal.trim();
     if (!val) return;
     if (val.length < 2) {
       setCheckerError("Masukkan minimal 2 karakter untuk nama atau ID obat.");
@@ -410,6 +529,7 @@ export function SearchPage({
     }
     if (checkerDrugs.some((d) => d.toLowerCase() === val.toLowerCase())) {
       setCheckerInput("");
+      setCheckerDropdownOpen(false);
       setCheckerError(`Obat '${val}' sudah ada di daftar uji.`);
       return;
     }
@@ -419,10 +539,26 @@ export function SearchPage({
     }
     setCheckerDrugs((prev) => [...prev, val]);
     setCheckerInput("");
+    setCheckerSuggestions([]);
+    setCheckerDropdownOpen(false);
+    setCheckerActiveIdx(-1);
     setCheckerError(null);
     setCheckerHasRun(false);
     setCheckerFindings([]);
     setCheckerAskResult(null);
+  };
+
+  const addCheckerDrug = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      checkerDropdownOpen &&
+      checkerActiveIdx >= 0 &&
+      checkerSuggestions[checkerActiveIdx]
+    ) {
+      addCheckerDrugValue(checkerSuggestions[checkerActiveIdx].id);
+      return;
+    }
+    addCheckerDrugValue(checkerInput);
   };
 
   const reactionStrataParts: string[] = [];
@@ -489,9 +625,19 @@ export function SearchPage({
                       type="text"
                       value={queryText}
                       onChange={(e) => setQueryText(e.target.value)}
-                      placeholder="Nama obat, merek, kode UNII atau ATC, mekanisme kerja"
-                      className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-4 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
+                      placeholder="Nama obat, merek, zat aktif, kode UNII/ATC, atau mekanisme kerja"
+                      className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-11 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
                     />
+                    {queryText && (
+                      <button
+                        type="button"
+                        aria-label="Hapus kata kunci katalog"
+                        onClick={() => setQueryText("")}
+                        className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                   <button
                     type="submit"
@@ -938,6 +1084,28 @@ export function SearchPage({
                   </div>
                 )}
 
+                {!loading && !error && catalogFuzzyMatched && drugs.length > 0 && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] px-4 py-3 text-sm text-[#9A3412]"
+                  >
+                    <Sparkles className="mt-0.5 h-4 w-4 flex-none" />
+                    <div>
+                      <span className="font-semibold">
+                        Pencarian toleran salah ketik aktif.
+                      </span>{" "}
+                      Tidak ditemukan kecocokan persis untuk{" "}
+                      <strong className="font-bold">
+                        &ldquo;{routeParams.q || routeParams.indication}&rdquo;
+                      </strong>
+                      . Menampilkan hasil paling mirip
+                      {catalogCorrectedTerms.length > 0
+                        ? `: ${catalogCorrectedTerms.slice(0, 4).join(", ")}`
+                        : "."}
+                    </div>
+                  </div>
+                )}
+
                 {!loading && drugs.length === 0 && !error && (
                   <div className="flex flex-col items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-10 text-center">
                     <h2 className="text-xl font-bold text-[#1A4B36]">
@@ -1006,6 +1174,11 @@ export function SearchPage({
                                 <h3 className="text-[19px] font-bold leading-[1.25] text-[#123826]">
                                   {drug.name}
                                 </h3>
+                                {drug.brand_names && drug.brand_names.length > 0 && (
+                                  <p className="text-xs font-medium text-[#1A4B36]">
+                                    Merek: {drug.brand_names.slice(0, 3).join(", ")}
+                                  </p>
+                                )}
                                 {activeIngText && (
                                   <p className="text-sm text-[#475569]">
                                     {activeIngText}
@@ -1314,8 +1487,18 @@ export function SearchPage({
                       value={reactionQuery}
                       onChange={(e) => setReactionQuery(e.target.value)}
                       placeholder="Contoh: Mual, Susah Tidur, Pusing, Ruam Kulit, Nausea"
-                      className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] pl-10 pr-3 text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
+                      className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] pl-10 pr-10 text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
                     />
+                    {reactionQuery && (
+                      <button
+                        type="button"
+                        aria-label="Hapus kata kunci efek samping"
+                        onClick={() => setReactionQuery("")}
+                        className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -1420,6 +1603,30 @@ export function SearchPage({
                   {reactionError}
                 </div>
               )}
+
+              {!reactionLoading &&
+                !reactionError &&
+                reactionFuzzyMatched &&
+                reactionHits.length > 0 && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] px-4 py-3 text-sm text-[#9A3412]"
+                  >
+                    <Sparkles className="mt-0.5 h-4 w-4 flex-none" />
+                    <div>
+                      <span className="font-semibold">
+                        Pencarian toleran salah ketik aktif.
+                      </span>{" "}
+                      Menampilkan istilah efek samping paling mirip untuk{" "}
+                      <strong className="font-bold">
+                        &ldquo;{reactionAppliedQuery}&rdquo;
+                      </strong>
+                      {reactionCorrectedTerms.length > 0
+                        ? `: ${reactionCorrectedTerms.slice(0, 3).join(", ")}`
+                        : "."}
+                    </div>
+                  </div>
+                )}
 
               <div className="flex flex-col gap-1">
                 <h2
@@ -1560,7 +1767,7 @@ export function SearchPage({
       {/* ================================================================= */}
       {mode === "checker" && (
         <>
-          <section className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]">
+          <section className="overflow-x-clip border-b-4 border-[#F2784B] bg-[#1A4B36]">
             <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-9 pt-8">
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
@@ -1610,14 +1817,122 @@ export function SearchPage({
                     Nama obat atau ID obat
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    <input
-                      id="checker-input"
-                      type="text"
-                      value={checkerInput}
-                      onChange={(e) => setCheckerInput(e.target.value)}
-                      placeholder="Contoh: furosemide, valsartan, omeprazole"
-                      className="h-[44px] min-w-0 flex-[1_1_280px] rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 font-mono text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
-                    />
+                    <div
+                      ref={checkerBoxRef}
+                      className="relative min-w-0 flex-[1_1_280px]"
+                    >
+                      <input
+                        id="checker-input"
+                        type="text"
+                        role="combobox"
+                        aria-expanded={
+                          checkerDropdownOpen && checkerSuggestions.length > 0
+                        }
+                        aria-controls="checker-suggest-list"
+                        aria-autocomplete="list"
+                        autoComplete="off"
+                        value={checkerInput}
+                        onFocus={() => setCheckerDropdownOpen(true)}
+                        onChange={(e) => {
+                          setCheckerInput(e.target.value);
+                          setCheckerDropdownOpen(true);
+                        }}
+                        onKeyDown={(e) => {
+                          if (
+                            !checkerDropdownOpen ||
+                            checkerSuggestions.length === 0
+                          ) {
+                            return;
+                          }
+                          if (e.key === "ArrowDown") {
+                            e.preventDefault();
+                            setCheckerActiveIdx(
+                              (prev) => (prev + 1) % checkerSuggestions.length
+                            );
+                          } else if (e.key === "ArrowUp") {
+                            e.preventDefault();
+                            setCheckerActiveIdx((prev) =>
+                              prev <= 0 ? checkerSuggestions.length - 1 : prev - 1
+                            );
+                          } else if (e.key === "Escape") {
+                            setCheckerDropdownOpen(false);
+                            setCheckerActiveIdx(-1);
+                          }
+                        }}
+                        placeholder="Ketik nama obat atau merek (contoh: para, furosemide, omeprazole)"
+                        className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] pl-3 pr-9 text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
+                      />
+                      {checkerInput && (
+                        <button
+                          type="button"
+                          aria-label="Hapus input obat uji"
+                          onClick={() => {
+                            setCheckerInput("");
+                            setCheckerSuggestions([]);
+                            setCheckerDropdownOpen(false);
+                          }}
+                          className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      )}
+
+                      {checkerDropdownOpen && checkerSuggestions.length > 0 && (
+                        <div
+                          id="checker-suggest-list"
+                          role="listbox"
+                          aria-label="Saran obat untuk cek interaksi"
+                          className="absolute left-0 right-0 top-[48px] z-40 overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] shadow-lg"
+                        >
+                          {checkerSuggestFuzzy && (
+                            <div className="flex items-center gap-1.5 border-b border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#9A3412]">
+                              <Sparkles className="h-3.5 w-3.5 flex-none" />
+                              <span>Menampilkan obat paling mirip</span>
+                            </div>
+                          )}
+                          <ul className="max-h-[260px] divide-y divide-[#E2E8F0] overflow-y-auto">
+                            {checkerSuggestions.map((item, idx) => {
+                              const active = idx === checkerActiveIdx;
+                              return (
+                                <li
+                                  key={item.id}
+                                  role="option"
+                                  aria-selected={active}
+                                >
+                                  <button
+                                    type="button"
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onClick={() => addCheckerDrugValue(item.id)}
+                                    className={`flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm ${
+                                      active
+                                        ? "bg-[#EDF4F0]"
+                                        : "bg-[#FFFFFF] hover:bg-[#F2F6F3]"
+                                    }`}
+                                  >
+                                    <div className="min-w-0 flex-1">
+                                      <div className="truncate font-semibold text-[#123826]">
+                                        {item.name}
+                                      </div>
+                                      <div className="truncate font-mono text-xs text-[#64748B]">
+                                        {item.id}
+                                        {item.matched_text &&
+                                        item.matched_text.toLowerCase() !==
+                                          item.name.toLowerCase()
+                                          ? ` · ${item.matched_text}`
+                                          : ""}
+                                      </div>
+                                    </div>
+                                    <span className="flex-none rounded bg-[#EDF4F0] px-2 py-0.5 text-[11px] font-semibold text-[#1A4B36]">
+                                      + Tambah
+                                    </span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
                     <button
                       type="submit"
                       className="inline-flex h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-[15px] font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"

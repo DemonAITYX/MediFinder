@@ -13,6 +13,21 @@ export interface SparqlAPIResponse<T> {
   data: T;
   pagination?: PaginationMeta | null;
   sparql_query_used: string;
+  fuzzy_matched?: boolean;
+  corrected_terms?: string[];
+}
+
+export interface DrugSuggestItem {
+  id: string;
+  uri: string;
+  name: string;
+  catalog_source: string | null;
+  drug_category: string | null;
+  het_price_idr: number | null;
+  atc_code: string | null;
+  matched_text: string | null;
+  match_type: string;
+  score: number;
 }
 
 export interface DrugSearchItem {

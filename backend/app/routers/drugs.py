@@ -17,6 +17,7 @@ from app.schemas.drug import (
     DrugDetail,
     DrugReasoningSummary,
     DrugSearchItem,
+    DrugSuggestItem,
     DublinCoreMetadata,
     ExternalLinkedData,
     FaersReactionItem,
@@ -37,9 +38,14 @@ from app.schemas.drug import (
     SparqlAPIResponse,
     TherapeuticGroupItem,
 )
+from app.services.fuzzy_search import (
+    fuzzy_search_index,
+    rank_search_items_by_query,
+)
 from app.services.nl2sparql_guard import resolve_project_file
 from app.services.sparql_client import (
     FusekiConnectionError,
+    FusekiError,
     FusekiQueryError,
     sparql_client,
 )
@@ -191,6 +197,67 @@ async def health_check() -> SparqlAPIResponse:
     )
 
 
+@router.get("/drugs/suggest", response_model=SparqlAPIResponse)
+async def suggest_drugs(
+    q: str = Query(..., min_length=1, max_length=120, description="Awalan nama obat, merek dagang, zat aktif, atau ejaan typo"),
+    source: str | None = Query(default="ID", description="Sumber katalog: ID | IONI-ID | FDA-SPL-ID | OpenFDA | ALL"),
+    limit: int = Query(default=8, ge=1, le=20),
+) -> SparqlAPIResponse:
+    """Autocomplete cepat untuk kolom pencarian: mendukung awalan/prefix ('para') dan toleransi typo ('practamol', 'parstamol')."""
+    cleaned = q.strip()
+    if not cleaned:
+        return SparqlAPIResponse(
+            status="success",
+            data=[],
+            fuzzy_matched=False,
+            corrected_terms=[],
+            sparql_query_used="IN_MEMORY_FUSEKI_LEXICON",
+        )
+
+    loaded = await fuzzy_search_index.ensure_loaded()
+    if not loaded:
+        return SparqlAPIResponse(
+            status="success",
+            data=[],
+            fuzzy_matched=False,
+            corrected_terms=[],
+            sparql_query_used="IN_MEMORY_FUSEKI_LEXICON_UNAVAILABLE",
+        )
+
+    hits = fuzzy_search_index.search_drugs_ranked(
+        cleaned,
+        source=source,
+        limit=limit,
+        allow_fuzzy=True,
+    )
+    items = [
+        DrugSuggestItem(
+            id=h.entry.id,
+            uri=h.entry.uri,
+            name=h.entry.name,
+            catalog_source=h.entry.catalog_source or None,
+            drug_category=h.entry.drug_category,
+            het_price_idr=h.entry.het_price_idr,
+            atc_code=h.entry.atc_code,
+            matched_text=h.matched_text,
+            match_type=h.match_type if h.match_type in ("exact", "prefix", "contains", "token", "fuzzy") else "contains",
+            score=h.score,
+        ).model_dump()
+        for h in hits
+    ]
+    has_direct = any(h.match_type != "fuzzy" for h in hits)
+    is_fuzzy = bool(hits) and not has_direct
+    corrected = list(dict.fromkeys(h.matched_text for h in hits[:3] if h.matched_text)) if is_fuzzy else []
+
+    return SparqlAPIResponse(
+        status="success",
+        data=items,
+        fuzzy_matched=is_fuzzy,
+        corrected_terms=corrected,
+        sparql_query_used="IN_MEMORY_FUSEKI_LEXICON",
+    )
+
+
 @router.get("/drugs/search", response_model=SparqlAPIResponse)
 async def search_drugs(
     q: str | None = Query(default=None, description="Nama generik, nama dagang, UNII, ATC, atau keluhan"),
@@ -238,6 +305,8 @@ async def search_drugs(
         filters.append(
             f'FILTER(CONTAINS(LCASE(STR(?label)), LCASE("{safe_q}")) '
             f'|| (BOUND(?brandName) && CONTAINS(LCASE(STR(?brandName)), LCASE("{safe_q}"))) '
+            f'|| (BOUND(?ingredientLabel) && CONTAINS(LCASE(STR(?ingredientLabel)), LCASE("{safe_q}"))) '
+            f'|| (BOUND(?moaId) && CONTAINS(LCASE(STR(?moaId)), LCASE("{safe_q}"))) '
             f'|| (BOUND(?indicationLabel) && CONTAINS(LCASE(STR(?indicationLabel)), LCASE("{safe_q}"))) '
             f'|| (BOUND(?indicationAltLabel) && CONTAINS(LCASE(STR(?indicationAltLabel)), LCASE("{safe_q}"))) '
             f'|| (BOUND(?atcCode) && CONTAINS(LCASE(STR(?atcCode)), LCASE("{safe_q}"))) '
@@ -296,7 +365,8 @@ async def search_drugs(
         inner_optionals.append("OPTIONAL { ?obat obat:sumberKatalog ?catalogSource . }")
     if q:
         inner_optionals.append("OPTIONAL { ?obat obat:namaDagang ?brandName . }")
-    if active_ingredient:
+        inner_optionals.append("OPTIONAL { ?obat obat:mekanismeKerjaID ?moaId . }")
+    if q or active_ingredient:
         inner_optionals.append(
             "OPTIONAL { ?obat obat:mengandungZatAktif ?ingredient . OPTIONAL { ?ingredient rdfs:label ?ingredientLabel . } }"
         )
@@ -322,6 +392,16 @@ async def search_drugs(
         order_clause = "ORDER BY DESC(COALESCE(?faersReports, 0)) ?label"
     elif sort_by == "name":
         order_clause = "ORDER BY ?label"
+    elif q:
+        safe_q_ord = _escape_sparql_literal(q)
+        # Saat user mengetik q (mis. "para"), prioritaskan exact -> prefix (diawali) -> contains di nama -> katalog ID -> alfabet
+        order_clause = (
+            f'ORDER BY '
+            f'IF(LCASE(STR(?label)) = LCASE("{safe_q_ord}"), 0, '
+            f'IF(STRSTARTS(LCASE(STR(?label)), LCASE("{safe_q_ord}")), 1, '
+            f'IF(CONTAINS(LCASE(STR(?label)), LCASE("{safe_q_ord}")), 2, 3))) '
+            f'IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?catalogSource), "") = "FDA-SPL-ID", 1, 2)) ?label'
+        )
     else:
         # Prioritaskan katalog terkurasi IONI-ID, lalu lokalisasi FDA-SPL-ID, lalu OpenFDA Global
         order_clause = 'ORDER BY IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?catalogSource), "") = "FDA-SPL-ID", 1, 2)) ?label'
@@ -418,74 +498,191 @@ WHERE {{
     except FusekiQueryError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    grouped: dict[str, DrugSearchItem] = {}
-    for row in rows:
-        uri = row.get("obat", "")
-        if not uri:
-            continue
-        if uri not in grouped:
-            grouped[uri] = DrugSearchItem(
-                id=_extract_id(uri),
-                uri=uri,
-                name=row.get("label", _extract_id(uri)),
-                catalog_source=row.get("catalogSource") or None,
-                therapeutic_class=row.get("therapeuticClass") or None,
-                drug_category=row.get("drugCategory") or None,
-                dosage_form=row.get("dosageForm") or None,
-                packaging=row.get("packaging") or None,
-                het_price_idr=_parse_int(row.get("hetPrice")),
-                requires_prescription=_parse_bool(row.get("requiresPrescription")),
-                atc_code=row.get("atcCode") or None,
-                drugbank_id=row.get("drugbankId") or None,
-                unii=row.get("unii") or None,
-                rxcui=row.get("rxcui") or None,
-                empirical_safety_score=_parse_float(row.get("safetyScore")),
-                faers_report_count=_parse_int(row.get("faersReports")),
-                faers_fatal_count=_parse_int(row.get("faersFatal")),
+    def _group_search_rows(raw_rows: list[dict[str, str]]) -> dict[str, DrugSearchItem]:
+        out: dict[str, DrugSearchItem] = {}
+        for row in raw_rows:
+            uri = row.get("obat", "")
+            if not uri:
+                continue
+            if uri not in out:
+                out[uri] = DrugSearchItem(
+                    id=_extract_id(uri),
+                    uri=uri,
+                    name=row.get("label", _extract_id(uri)),
+                    catalog_source=row.get("catalogSource") or None,
+                    therapeutic_class=row.get("therapeuticClass") or None,
+                    drug_category=row.get("drugCategory") or None,
+                    dosage_form=row.get("dosageForm") or None,
+                    packaging=row.get("packaging") or None,
+                    het_price_idr=_parse_int(row.get("hetPrice")),
+                    requires_prescription=_parse_bool(row.get("requiresPrescription")),
+                    atc_code=row.get("atcCode") or None,
+                    drugbank_id=row.get("drugbankId") or None,
+                    unii=row.get("unii") or None,
+                    rxcui=row.get("rxcui") or None,
+                    empirical_safety_score=_parse_float(row.get("safetyScore")),
+                    faers_report_count=_parse_int(row.get("faersReports")),
+                    faers_fatal_count=_parse_int(row.get("faersFatal")),
+                )
+            item = out[uri]
+            for val in (row.get("brandNames") or "").split("||"):
+                _append_unique(item.brand_names, val.strip())
+            _append_unique(item.brand_names, row.get("brandName"))
+
+            for val in (row.get("ingredients") or "").split("||"):
+                _append_unique(item.active_ingredients, val.strip())
+            _append_unique(item.active_ingredients, row.get("ingredientLabel"))
+
+            for val in (row.get("indications") or "").split("||"):
+                _append_unique(item.indications, val.strip())
+            _append_unique(item.indications, row.get("indicationLabel"))
+
+            for val in (row.get("epcClasses") or "").split("||"):
+                _append_unique(item.pharmacologic_epc, val.strip())
+            for val in (row.get("moaClasses") or "").split("||"):
+                _append_unique(item.pharmacologic_moa, val.strip())
+
+            if not item.therapeutic_class and row.get("therapeuticClass"):
+                item.therapeutic_class = row["therapeuticClass"]
+        return out
+
+    grouped = _group_search_rows(rows)
+    fuzzy_matched = False
+    corrected_terms: list[str] = []
+    ordered_items: list[DrugSearchItem] = list(grouped.values())
+
+    # Fuzzy / typo fallback otomatis jika pencarian q atau indication tidak menemukan kecocokan langsung
+    if not ordered_items and offset == 0 and ((q and len(q.strip()) >= 3) or (indication and len(indication.strip()) >= 3)):
+        loaded = await fuzzy_search_index.ensure_loaded()
+        if loaded and q and len(q.strip()) >= 3:
+            fuzzy_hits = fuzzy_search_index.search_drugs_ranked(
+                q.strip(),
+                source=source,
+                category=category,
+                atc_prefix=atc_prefix,
+                limit=min(limit, 50),
+                allow_fuzzy=True,
             )
-        item = grouped[uri]
-        # Dukung baik GROUP_CONCAT maupun baris datar (kompatibilitas unit test)
-        for val in (row.get("brandNames") or "").split("||"):
-            _append_unique(item.brand_names, val.strip())
-        _append_unique(item.brand_names, row.get("brandName"))
+            if fuzzy_hits:
+                uri_order = [h.entry.uri for h in fuzzy_hits]
+                values_block = " ".join(f"<{u}>" for u in uri_order)
+                fuzzy_query = f"""{SPARQL_PREFIXES}
+SELECT
+  ?obat ?label ?catalogSource ?therapeuticClass
+  ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
+  ?atcCode ?drugbankId ?unii ?rxcui ?safetyScore ?faersReports ?faersFatal
+  (GROUP_CONCAT(DISTINCT STR(?brandName); SEPARATOR="||") AS ?brandNames)
+  (GROUP_CONCAT(DISTINCT STR(?ingredientLabel); SEPARATOR="||") AS ?ingredients)
+  (GROUP_CONCAT(DISTINCT STR(?indicationLabel); SEPARATOR="||") AS ?indications)
+  (GROUP_CONCAT(DISTINCT STR(?epcLabel); SEPARATOR="||") AS ?epcClasses)
+  (GROUP_CONCAT(DISTINCT STR(?moaLabel); SEPARATOR="||") AS ?moaClasses)
+WHERE {{
+  VALUES ?obat {{ {values_block} }}
+  ?obat a schema:Drug ;
+        rdfs:label ?label .
+  OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
+  OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
+  OPTIONAL {{
+    ?obat obat:mengandungZatAktif ?ingredient .
+    OPTIONAL {{ ?ingredient rdfs:label ?ingredientLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat (obat:mengobatiPenyakit|obat:memilikiIndikasi) ?indNode .
+    OPTIONAL {{ ?indNode rdfs:label ?indicationLabel . }}
+  }}
+  OPTIONAL {{
+    ?obat obat:termasukKelasTerapi ?classNode .
+    OPTIONAL {{ ?classNode rdfs:label ?therapeuticClass . }}
+  }}
+  OPTIONAL {{ ?obat obat:golonganObat ?drugCategory . }}
+  OPTIONAL {{ ?obat obat:bentukSediaan ?dosageForm . }}
+  OPTIONAL {{ ?obat obat:kemasan ?packaging . }}
+  OPTIONAL {{ ?obat obat:hargaHET ?hetPrice . }}
+  OPTIONAL {{ ?obat obat:wajibResep ?requiresPrescription . }}
+  OPTIONAL {{ ?obat obat:kodeATC ?atcCode . }}
+  OPTIONAL {{ ?obat obat:drugbankId ?drugbankId . }}
+  OPTIONAL {{ ?obat obat:kodeUNII ?unii . }}
+  OPTIONAL {{ ?obat obat:kodeRxCUI ?rxcui . }}
+  OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
+  OPTIONAL {{ ?obat obat:jumlahLaporanFAERS ?faersReports . }}
+  OPTIONAL {{ ?obat obat:jumlahKasusFatal ?faersFatal . }}
+  OPTIONAL {{
+    ?obat obat:tergolongFarmakologi ?epcNode .
+    ?epcNode a obat:KelasEPC ; rdfs:label ?epcLabel .
+  }}
+  OPTIONAL {{
+    ?obat obat:tergolongFarmakologi ?moaNode .
+    ?moaNode a obat:MekanismeKerja ; rdfs:label ?moaLabel .
+  }}
+}}
+GROUP BY
+  ?obat ?label ?catalogSource ?therapeuticClass
+  ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
+  ?atcCode ?drugbankId ?unii ?rxcui ?safetyScore ?faersReports ?faersFatal
+"""
+                try:
+                    fuzzy_rows = await sparql_client.select(fuzzy_query)
+                    fuzzy_grouped = _group_search_rows(fuzzy_rows)
+                    ordered_items = [fuzzy_grouped[u] for u in uri_order if u in fuzzy_grouped]
+                    if ordered_items:
+                        fuzzy_matched = True
+                        corrected_terms = list(
+                            dict.fromkeys(h.matched_text for h in fuzzy_hits[:4] if h.matched_text)
+                        )
+                        query = fuzzy_query
+                except FusekiError:
+                    pass
+        elif loaded and indication and len(indication.strip()) >= 3:
+            resolved_inds = fuzzy_search_index.resolve_fuzzy_indication(indication.strip(), limit=3)
+            if resolved_inds:
+                ind_or = " || ".join(
+                    f'(BOUND(?indicationLabel) && CONTAINS(LCASE(STR(?indicationLabel)), LCASE("{_escape_sparql_literal(term)}"))) '
+                    f'|| (BOUND(?indicationAltLabel) && CONTAINS(LCASE(STR(?indicationAltLabel)), LCASE("{_escape_sparql_literal(term)}")))'
+                    for term in resolved_inds
+                )
+                fuzzy_ind_filter = f"FILTER({ind_or})"
+                fuzzy_ind_query = query.replace(filter_block, fuzzy_ind_filter, 1)
+                try:
+                    fuzzy_rows = await sparql_client.select(fuzzy_ind_query)
+                    fuzzy_grouped = _group_search_rows(fuzzy_rows)
+                    ordered_items = list(fuzzy_grouped.values())
+                    if ordered_items:
+                        fuzzy_matched = True
+                        corrected_terms = resolved_inds
+                        query = fuzzy_ind_query
+                except FusekiError:
+                    pass
 
-        for val in (row.get("ingredients") or "").split("||"):
-            _append_unique(item.active_ingredients, val.strip())
-        _append_unique(item.active_ingredients, row.get("ingredientLabel"))
-
-        for val in (row.get("indications") or "").split("||"):
-            _append_unique(item.indications, val.strip())
-        _append_unique(item.indications, row.get("indicationLabel"))
-
-        for val in (row.get("epcClasses") or "").split("||"):
-            _append_unique(item.pharmacologic_epc, val.strip())
-        for val in (row.get("moaClasses") or "").split("||"):
-            _append_unique(item.pharmacologic_moa, val.strip())
-
-        if not item.therapeutic_class and row.get("therapeuticClass"):
-            item.therapeutic_class = row["therapeuticClass"]
+    # Urutkan ulang hasil langsung berdasarkan relevansi prefix/merek saat sort default dipakai dengan q
+    if q and not fuzzy_matched and sort_by == "source_then_name" and ordered_items:
+        ordered_items = rank_search_items_by_query(ordered_items, q)
 
     parsed_total = (
         _parse_int(count_rows[0].get("total"))
         if count_rows and count_rows[0].get("total")
         else None
     )
-    total_count = parsed_total if parsed_total is not None else (offset + len(grouped))
+    if fuzzy_matched:
+        total_count = len(ordered_items)
+    else:
+        total_count = parsed_total if parsed_total is not None else (offset + len(ordered_items))
     current_page = (offset // limit) + 1
     total_pages = max(1, (total_count + limit - 1) // limit)
 
     return SparqlAPIResponse(
         status="success",
-        data=[item.model_dump() for item in grouped.values()],
+        data=[item.model_dump() for item in ordered_items],
         pagination=PaginationMeta(
             total=total_count,
             limit=limit,
             offset=offset,
             page=current_page,
             total_pages=total_pages,
-            has_next=offset + len(grouped) < total_count,
+            has_next=offset + len(ordered_items) < total_count,
             has_prev=offset > 0,
         ),
+        fuzzy_matched=fuzzy_matched,
+        corrected_terms=corrected_terms,
         sparql_query_used=query,
     )
 
@@ -560,42 +757,76 @@ LIMIT {limit}
     except FusekiQueryError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    seen: set[tuple[str, str, str]] = set()
-    hits: list[ReactionDrugHit] = []
-    for row in rows:
-        uri = row.get("obat", "")
-        eff = row.get("effLabel", "")
-        if not uri or not eff:
-            continue
-        stratum_parts = [p for p in (row.get("ageGroup"), row.get("sexVal")) if p]
-        stratum_str = ", ".join(stratum_parts)
-        dedup_key = (uri, eff.lower(), stratum_str.lower())
-        if dedup_key in seen:
-            continue
-        seen.add(dedup_key)
-        hits.append(
-            ReactionDrugHit(
-                drug_id=_extract_id(uri),
-                drug_uri=uri,
-                drug_name=row.get("label", _extract_id(uri)),
-                catalog_source=row.get("catalogSource") or None,
-                effect=eff,
-                id_label=row.get("effAltLabel") or None,
-                meddra_code=row.get("meddraCode") or None,
-                meddra_uri=row.get("meddraUri") or None,
-                wikidata_uri=row.get("wikidataUri") or None,
-                report_count=_parse_int(row.get("reportCount")) or 0,
-                serious_count=_parse_int(row.get("seriousCount")) or 0,
-                death_count=_parse_int(row.get("deathCount")) or 0,
-                hospitalization_count=_parse_int(row.get("hospCount")) or 0,
-                empirical_safety_score=_parse_float(row.get("safetyScore")),
-                stratum_info=", ".join(stratum_parts) if stratum_parts else None,
+    def _parse_reaction_rows(raw_rows: list[dict[str, str]]) -> list[ReactionDrugHit]:
+        seen: set[tuple[str, str, str]] = set()
+        out_hits: list[ReactionDrugHit] = []
+        for row in raw_rows:
+            uri = row.get("obat", "")
+            eff = row.get("effLabel", "")
+            if not uri or not eff:
+                continue
+            stratum_parts = [p for p in (row.get("ageGroup"), row.get("sexVal")) if p]
+            stratum_str = ", ".join(stratum_parts)
+            dedup_key = (uri, eff.lower(), stratum_str.lower())
+            if dedup_key in seen:
+                continue
+            seen.add(dedup_key)
+            out_hits.append(
+                ReactionDrugHit(
+                    drug_id=_extract_id(uri),
+                    drug_uri=uri,
+                    drug_name=row.get("label", _extract_id(uri)),
+                    catalog_source=row.get("catalogSource") or None,
+                    effect=eff,
+                    id_label=row.get("effAltLabel") or None,
+                    meddra_code=row.get("meddraCode") or None,
+                    meddra_uri=row.get("meddraUri") or None,
+                    wikidata_uri=row.get("wikidataUri") or None,
+                    report_count=_parse_int(row.get("reportCount")) or 0,
+                    serious_count=_parse_int(row.get("seriousCount")) or 0,
+                    death_count=_parse_int(row.get("deathCount")) or 0,
+                    hospitalization_count=_parse_int(row.get("hospCount")) or 0,
+                    empirical_safety_score=_parse_float(row.get("safetyScore")),
+                    stratum_info=stratum_str if stratum_parts else None,
+                )
             )
-        )
+        return out_hits
+
+    hits = _parse_reaction_rows(rows)
+    rxn_fuzzy = False
+    rxn_corrected: list[str] = []
+
+    if not hits and len(q.strip()) >= 3:
+        loaded = await fuzzy_search_index.ensure_loaded()
+        if loaded:
+            resolved_rxns = fuzzy_search_index.resolve_fuzzy_reaction(q.strip(), limit=3)
+            if resolved_rxns:
+                or_clause = " || ".join(
+                    f'CONTAINS(LCASE(STR(?effLabel)), LCASE("{_escape_sparql_literal(term)}")) '
+                    f'|| (BOUND(?effAltLabel) && CONTAINS(LCASE(STR(?effAltLabel)), LCASE("{_escape_sparql_literal(term)}")))'
+                    for term in resolved_rxns
+                )
+                fuzzy_rxn_query = query.replace(
+                    f'CONTAINS(LCASE(STR(?effLabel)), LCASE("{safe_q}"))\n    || (BOUND(?effAltLabel) && CONTAINS(LCASE(STR(?effAltLabel)), LCASE("{safe_q}")))',
+                    or_clause,
+                    1,
+                )
+                try:
+                    fuzzy_rows = await sparql_client.select(fuzzy_rxn_query)
+                    fuzzy_hits = _parse_reaction_rows(fuzzy_rows)
+                    if fuzzy_hits:
+                        hits = fuzzy_hits
+                        rxn_fuzzy = True
+                        rxn_corrected = resolved_rxns
+                        query = fuzzy_rxn_query
+                except FusekiError:
+                    pass
 
     return SparqlAPIResponse(
         status="success",
         data=[h.model_dump() for h in hits],
+        fuzzy_matched=rxn_fuzzy,
+        corrected_terms=rxn_corrected,
         sparql_query_used=query,
     )
 
