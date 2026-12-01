@@ -65,17 +65,28 @@ export function ChatDrawer({
   ]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onToggle();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onToggle]);
+
+  useEffect(() => {
     if (isOpen && logRef.current) {
       logRef.current.scrollTop = logRef.current.scrollHeight;
     }
   }, [isOpen, messages, loading]);
 
   const submitQuestion = async (rawQuestion: string) => {
-    const trimmed = rawQuestion.trim();
+    const trimmed = rawQuestion.trim().slice(0, 1000);
     if (!trimmed || loading) return;
 
     const history = messages
-      .filter((m) => m.id !== "welcome" && !m.isError)
+      .filter((m) => m.id !== "welcome" && !m.isError && !m.id.startsWith("error-"))
       .slice(-4)
       .map((m) => ({
         role: m.role,
@@ -335,8 +346,8 @@ export function ChatDrawer({
           <input
             id="asisten-pesan"
             type="text"
-            value={input}
             maxLength={1000}
+            value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Saya demam tapi minum Captopril, obat apa yang aman?"
             disabled={loading}

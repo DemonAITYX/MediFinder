@@ -62,16 +62,20 @@ export function DrugDetailPage({
     const loadDrug = async () => {
       setLoading(true);
       setError(null);
+      setDetail(null);
+      setJsonLd(null);
       try {
         const [detailRes, jsonLdRes] = await Promise.all([
           getDrugDetail(drugId),
-          getDrugJsonLd(drugId),
+          getDrugJsonLd(drugId).catch(() => null),
         ]);
         if (cancelled) return;
         setDetail(detailRes.data);
         setJsonLd(jsonLdRes);
       } catch (err) {
         if (cancelled) return;
+        setDetail(null);
+        setJsonLd(null);
         setError(
           err instanceof Error
             ? err.message
@@ -381,7 +385,7 @@ export function DrugDetailPage({
       </div>
 
       {/* KONTEN UTAMA 2 KOLOM */}
-      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-16 pt-8">
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-24 pt-8">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* KOLOM KIRI: TAB MONOGRAF */}
           <div className="flex flex-col gap-6 lg:col-span-8">
@@ -660,7 +664,8 @@ export function DrugDetailPage({
                   {!detail.fda_label?.mechanism_of_action &&
                     !detail.fda_label?.clinical_pharmacology &&
                     !detail.fda_label?.contraindications &&
-                    !detail.fda_label?.warnings && (
+                    !detail.fda_label?.warnings &&
+                    !detail.fda_label?.drug_interactions_summary && (
                       <p className="text-sm text-[#475569]">
                         Teks monograf SPL FDA belum tersedia untuk sediaan ini.
                       </p>

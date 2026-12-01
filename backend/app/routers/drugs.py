@@ -1,4 +1,7 @@
 import asyncio
+import copy
+from functools import lru_cache
+import re
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Response
@@ -63,6 +66,10 @@ SEVERITY_RANK = {
 }
 
 
+_SAFE_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+_UNSAFE_IRI_RE = re.compile(r'[<>"\'{}\|^`\\\s]')
+
+
 def _escape_sparql_literal(value: str) -> str:
     """Sanitasi literal string untuk mencegah SPARQL Injection."""
     return (
@@ -71,6 +78,43 @@ def _escape_sparql_literal(value: str) -> str:
         .replace("\n", " ")
         .replace("\r", " ")
         .strip()
+    )
+
+
+def _validate_group_iri(value: str) -> str:
+    """Memvalidasi parameter therapeutic_group agar bebas dari SPARQL IRIREF Injection."""
+    raw = value.strip()
+    if raw.startswith(("http://", "https://")):
+        if _UNSAFE_IRI_RE.search(raw):
+            raise HTTPException(status_code=400, detail="Parameter therapeutic_group berisi IRI tidak valid.")
+        return f"<{raw}>"
+    if not _SAFE_ID_RE.fullmatch(raw):
+        raise HTTPException(status_code=400, detail="Parameter therapeutic_group hanya boleh memuat huruf, angka, titik, strip, atau garis bawah.")
+    return f"<http://medifinder.org/resource/obat/{raw}>"
+
+
+def _sanitize_header_filename(value: str) -> str:
+    """Membersihkan nama file untuk header Content-Disposition agar bebas Header Injection & UnicodeEncodeError."""
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", value.strip()).strip("._")
+    return cleaned[:80] or "drug"
+
+
+def _single_drug_selector(safe_id: str) -> str:
+    """Subquery pemilih tepat 1 obat dengan prioritas exact drug_id match sebelum substring label."""
+    return (
+        "{\n"
+        "    SELECT DISTINCT ?obat ?label\n"
+        "    WHERE {\n"
+        "      ?obat a schema:Drug ;\n"
+        "            rdfs:label ?label .\n"
+        "      FILTER(\n"
+        f'        LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")\n'
+        f'        || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))\n'
+        "      )\n"
+        "    }\n"
+        f'    ORDER BY IF(LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}"), 0, 1) ?label\n'
+        "    LIMIT 1\n"
+        "  }"
     )
 
 
@@ -184,11 +228,7 @@ async def search_drugs(
     extra_patterns: list[str] = []
 
     if therapeutic_group:
-        safe_grp = _escape_sparql_literal(therapeutic_group)
-        if safe_grp.startswith("http://") or safe_grp.startswith("https://"):
-            grp_iri = f"<{safe_grp}>"
-        else:
-            grp_iri = f"<http://medifinder.org/resource/obat/{safe_grp}>"
+        grp_iri = _validate_group_iri(therapeutic_group)
         extra_patterns.append(
             f"?obat obat:termasukKelasTerapi/skos:broader* {grp_iri} ."
         )
@@ -284,7 +324,7 @@ async def search_drugs(
         order_clause = "ORDER BY ?label"
     else:
         # Prioritaskan katalog terkurasi IONI-ID, lalu lokalisasi FDA-SPL-ID, lalu OpenFDA Global
-        order_clause = 'ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, IF(STR(?catalogSource) = "FDA-SPL-ID", 1, 2)) ?label'
+        order_clause = 'ORDER BY IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?catalogSource), "") = "FDA-SPL-ID", 1, 2)) ?label'
 
     query = f"""{SPARQL_PREFIXES}
 SELECT
@@ -430,7 +470,7 @@ WHERE {{
         if count_rows and count_rows[0].get("total")
         else None
     )
-    total_count = parsed_total if parsed_total is not None else len(grouped)
+    total_count = parsed_total if parsed_total is not None else (offset + len(grouped))
     current_page = (offset // limit) + 1
     total_pages = max(1, (total_count + limit - 1) // limit)
 
@@ -460,18 +500,24 @@ async def search_drugs_by_reaction(
     """Pencarian terbalik: mencari daftar obat yang paling sering dilaporkan memicu efek samping tertentu (FAERS + MedDRA)."""
     safe_q = _escape_sparql_literal(q)
 
-    demo_clauses: list[str] = []
+    demo_branches: list[str] = []
     if age_group:
         safe_age = _escape_sparql_literal(age_group.lower())
-        demo_clauses.append(f'?prof a obat:ProfilEfekSampingDemografis ; obat:kelompokUsia ?ageGroup . FILTER(LCASE(STR(?ageGroup)) = "{safe_age}")')
+        demo_branches.append(
+            f'{{ ?prof a obat:ProfilEfekSampingDemografis ; obat:kelompokUsia ?ageGroup . FILTER(LCASE(STR(?ageGroup)) = "{safe_age}") }}'
+        )
     if sex:
         safe_sex = _escape_sparql_literal(sex.lower())
-        demo_clauses.append(f'?prof a obat:ProfilEfekSampingDemografis ; obat:jenisKelamin ?sexVal . FILTER(LCASE(STR(?sexVal)) = "{safe_sex}")')
+        demo_branches.append(
+            f'{{ ?prof a obat:ProfilEfekSampingDemografis ; obat:jenisKelamin ?sexVal . FILTER(LCASE(STR(?sexVal)) = "{safe_sex}") }}'
+        )
 
-    if not demo_clauses:
+    if not demo_branches:
         demo_block = 'FILTER NOT EXISTS { ?prof a obat:ProfilEfekSampingDemografis . }'
+    elif len(demo_branches) == 1:
+        demo_block = demo_branches[0][1:-1].strip()
     else:
-        demo_block = "\n  ".join(demo_clauses)
+        demo_block = " UNION ".join(demo_branches)
 
     query = f"""{SPARQL_PREFIXES}
 SELECT DISTINCT
@@ -514,18 +560,19 @@ LIMIT {limit}
     except FusekiQueryError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    seen: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str, str]] = set()
     hits: list[ReactionDrugHit] = []
     for row in rows:
         uri = row.get("obat", "")
         eff = row.get("effLabel", "")
         if not uri or not eff:
             continue
-        dedup_key = (uri, eff.lower())
+        stratum_parts = [p for p in (row.get("ageGroup"), row.get("sexVal")) if p]
+        stratum_str = ", ".join(stratum_parts)
+        dedup_key = (uri, eff.lower(), stratum_str.lower())
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
-        stratum_parts = [p for p in (row.get("ageGroup"), row.get("sexVal")) if p]
         hits.append(
             ReactionDrugHit(
                 drug_id=_extract_id(uri),
@@ -556,30 +603,47 @@ LIMIT {limit}
 @router.post("/interactions/check", response_model=SparqlAPIResponse)
 async def check_multi_drug_interactions(payload: InteractionCheckRequest) -> SparqlAPIResponse:
     """Multi-Drug Interaction & Polypharmacy Checker (IONI BPOM + OpenFDA Drug Label SPL + FAERS)."""
-    cleaned_terms = [_escape_sparql_literal(d) for d in payload.drug_ids if d.strip()]
-    if len(cleaned_terms) < 2:
-        raise HTTPException(status_code=400, detail="Minimal masukkan 2 obat untuk mengecek interaksi.")
+    deduped_terms: list[str] = []
+    seen_input_lower: set[str] = set()
+    for raw in payload.drug_ids:
+        cleaned = _escape_sparql_literal(raw)
+        if len(cleaned) < 2:
+            continue
+        low = cleaned.lower()
+        if low not in seen_input_lower:
+            seen_input_lower.add(low)
+            deduped_terms.append(cleaned)
 
-    match_a = " || ".join(
-        f'(LCASE(REPLACE(STR(?obatA), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelA)), LCASE("{t}")))'
-        for t in cleaned_terms
+    if len(deduped_terms) < 2:
+        raise HTTPException(
+            status_code=400,
+            detail="Minimal masukkan 2 obat berbeda (minimal 2 karakter per nama/ID) untuk mengecek interaksi.",
+        )
+
+    slot_a_branches = "\n    UNION\n    ".join(
+        f'{{ BIND({idx} AS ?slotA) FILTER(LCASE(REPLACE(STR(?obatA), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelA)), LCASE("{t}"))) }}'
+        for idx, t in enumerate(deduped_terms)
     )
-    match_b = " || ".join(
-        f'(LCASE(REPLACE(STR(?obatB), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelB)), LCASE("{t}")))'
-        for t in cleaned_terms
+    slot_b_branches = "\n    UNION\n    ".join(
+        f'{{ BIND({idx} AS ?slotB) FILTER(LCASE(REPLACE(STR(?obatB), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelB)), LCASE("{t}"))) }}'
+        for idx, t in enumerate(deduped_terms)
     )
 
     query = f"""{SPARQL_PREFIXES}
 SELECT DISTINCT
-  ?obatA ?labelA ?obatB ?labelB
+  ?node ?obatA ?labelA ?obatB ?labelB
   ?kind ?severity ?rolePattern ?desc ?source
   ?coCount ?deathCount ?hospCount ?topReactions
 WHERE {{
   ?obatA a schema:Drug ; rdfs:label ?labelA ; obat:mengandungZatAktif ?zatA .
-  FILTER({match_a})
+  {{
+    {slot_a_branches}
+  }}
   ?obatB a schema:Drug ; rdfs:label ?labelB ; obat:mengandungZatAktif ?zatB .
-  FILTER({match_b})
-  FILTER(STR(?obatA) < STR(?obatB) && ?zatA != ?zatB)
+  {{
+    {slot_b_branches}
+  }}
+  FILTER(?slotA != ?slotB && STR(?obatA) < STR(?obatB) && ?zatA != ?zatB)
   {{
     ?node a obat:InteraksiObat ;
           obat:melibatkanZat ?zatA ;
@@ -615,13 +679,15 @@ WHERE {{
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     findings: list[InteractionCheckFinding] = []
-    seen_keys: set[tuple[str, str, str, str]] = set()
+    seen_keys: set[tuple[str, str, str, str, str, str]] = set()
     for row in rows:
         id_a = _extract_id(row.get("obatA", ""))
         id_b = _extract_id(row.get("obatB", ""))
         kind = row.get("kind", "clinical_interaction")
         source = row.get("source") or "MediFinder KG"
-        key = (id_a, id_b, kind, source)
+        node_uri = row.get("node") or ""
+        role_pat = row.get("rolePattern") or ""
+        key = (id_a, id_b, kind, source, node_uri, role_pat)
         if not id_a or not id_b or key in seen_keys:
             continue
         seen_keys.add(key)
@@ -811,8 +877,8 @@ WHERE {{
   }}
   UNION
   {{
-    ?noInter a schema:Drug ; obat:mengandungZatAktif ?z .
-    FILTER NOT EXISTS {{ ?z obat:berinteraksiDengan ?other . }}
+    ?noInter a schema:Drug .
+    FILTER NOT EXISTS {{ ?noInter obat:mengandungZatAktif ?z . ?z obat:berinteraksiDengan ?other . }}
   }}
 }}
 """
@@ -877,11 +943,22 @@ async def export_drugs_xml(
 ) -> Response:
     """Mengekspor data obat ke XML dan mendukung filter berbasis XPath menggunakan lxml."""
     query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT ?obat ?label ?brandName ?description ?ingredientLabel ?indicationLabel ?route ?adultDose ?sideEffect
+SELECT
+  ?obat ?label ?description ?route ?adultDose
+  (GROUP_CONCAT(DISTINCT STR(?brandName); SEPARATOR="||") AS ?brandNames)
+  (GROUP_CONCAT(DISTINCT STR(?ingredientLabel); SEPARATOR="||") AS ?ingredients)
+  (GROUP_CONCAT(DISTINCT STR(?indicationLabel); SEPARATOR="||") AS ?indications)
+  (GROUP_CONCAT(DISTINCT STR(?sideEffect); SEPARATOR="||") AS ?sideEffects)
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-
+  {{
+    SELECT DISTINCT ?obat ?label
+    WHERE {{
+      ?obat a schema:Drug ;
+            rdfs:label ?label .
+    }}
+    ORDER BY ?label
+    LIMIT 200
+  }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
   OPTIONAL {{ ?obat schema:description ?description . }}
   OPTIONAL {{
@@ -896,8 +973,8 @@ WHERE {{
   OPTIONAL {{ ?obat obat:dosisDewasa ?adultDose . }}
   OPTIONAL {{ ?obat obat:efekSamping ?sideEffect . }}
 }}
+GROUP BY ?obat ?label ?description ?route ?adultDose
 ORDER BY ?label
-LIMIT 200
 """
 
     try:
@@ -926,9 +1003,17 @@ LIMIT 200
                 "side_effects": [],
             }
         entry = drugs_map[uri]
+        for val in (row.get("brandNames") or "").split("||"):
+            _append_unique(entry["brand_names"], val.strip())
         _append_unique(entry["brand_names"], row.get("brandName"))
+        for val in (row.get("ingredients") or "").split("||"):
+            _append_unique(entry["active_ingredients"], val.strip())
         _append_unique(entry["active_ingredients"], row.get("ingredientLabel"))
+        for val in (row.get("indications") or "").split("||"):
+            _append_unique(entry["indications"], val.strip())
         _append_unique(entry["indications"], row.get("indicationLabel"))
+        for val in (row.get("sideEffects") or "").split("||"):
+            _append_unique(entry["side_effects"], val.strip())
         _append_unique(entry["side_effects"], row.get("sideEffect"))
 
     root = etree.Element("drugs")
@@ -961,17 +1046,17 @@ LIMIT 200
     if xpath:
         try:
             matched = root.xpath(xpath)
-        except etree.XPathError as exc:
+            filtered_root = etree.Element("drugs", xpath=xpath)
+        except (etree.XPathError, ValueError) as exc:
             raise HTTPException(
                 status_code=400,
                 detail=f"Ekspresi XPath tidak valid: {exc}",
             ) from exc
 
-        filtered_root = etree.Element("drugs", xpath=xpath)
         if isinstance(matched, list):
             for node in matched:
                 if isinstance(node, etree._Element):
-                    filtered_root.append(node)
+                    filtered_root.append(copy.deepcopy(node))
                 else:
                     etree.SubElement(filtered_root, "result").text = str(node)
         else:
@@ -997,24 +1082,19 @@ async def get_drug_safety_demographics(
 ) -> SparqlAPIResponse:
     """Mengambil profil efek samping FAERS MedDRA berdasarkan kelompok usia dan jenis kelamin pasien."""
     safe_id = _escape_sparql_literal(drug_id)
-    filters: list[str] = []
+    demo_conds: list[str] = []
     if age_group:
-        filters.append(f'FILTER(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = LCASE("{_escape_sparql_literal(age_group)}"))')
+        demo_conds.append(f'(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = LCASE("{_escape_sparql_literal(age_group)}"))')
     if sex:
-        filters.append(f'FILTER(BOUND(?sexVal) && LCASE(STR(?sexVal)) = LCASE("{_escape_sparql_literal(sex)}"))')
-    extra_filter = "\n  ".join(filters)
+        demo_conds.append(f'(BOUND(?sexVal) && LCASE(STR(?sexVal)) = LCASE("{_escape_sparql_literal(sex)}"))')
+    extra_filter = f"FILTER({' || '.join(demo_conds)})" if demo_conds else ""
 
     query = f"""{SPARQL_PREFIXES}
 SELECT DISTINCT
   ?obat ?label ?ageGroup ?sexVal ?strataTotal ?effLabel ?effAltLabel ?reportCount ?seriousCount
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label ;
-        obat:memilikiProfilEfekSamping ?prof .
-  FILTER(
-    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
-    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
-  )
+  {_single_drug_selector(safe_id)}
+  ?obat obat:memilikiProfilEfekSamping ?prof .
   ?prof a obat:ProfilEfekSampingDemografis ;
         obat:merujukEfekSamping ?eff ;
         obat:jumlahLaporanFAERS ?reportCount .
@@ -1135,12 +1215,7 @@ CONSTRUCT {{
   ?classNode a obat:KelasTerapi ; rdfs:label ?classLabel ; skos:broader ?broaderClass .
 }}
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-  FILTER(
-    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
-    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
-  )
+  {_single_drug_selector(safe_id)}
   OPTIONAL {{ ?obat schema:description ?description . }}
   OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
   OPTIONAL {{ ?obat obat:mekanismeKerjaID ?moaId . }}
@@ -1201,66 +1276,96 @@ WHERE {{
     rdflib_fmt, media_type, ext = format_map[fmt_key]
     serialized = graph.serialize(format=rdflib_fmt)
     content = serialized.encode("utf-8") if isinstance(serialized, str) else serialized
+    safe_fname = _sanitize_header_filename(drug_id)
     return Response(
         content=content,
         media_type=media_type,
-        headers={"Content-Disposition": f'inline; filename="{drug_id}.{ext}"'},
+        headers={"Content-Disposition": f'inline; filename="{safe_fname}.{ext}"'},
     )
 
 
-@router.get("/drugs/{drug_id}/xml")
-async def get_single_drug_drugbank_xml(drug_id: str) -> Response:
-    """Mengekspor 1 obat dalam format XML terstandar DrugBank (drugbank.xsd) menggunakan XPath lxml (Pertemuan 2)."""
+@lru_cache(maxsize=1)
+def _load_catalog_xml_lookup(xml_path_str: str) -> dict[str, tuple[str | None, str | None]]:
+    """Indeks ringan drug_id -> (drugbank_id, generic_name_lower) agar drugs.xml (24 MB) tidak diparse ulang tiap request."""
+    lookup: dict[str, tuple[str | None, str | None]] = {}
+    tree = etree.parse(xml_path_str)
+    for node in tree.findall(".//drug"):
+        did = (node.findtext("drug_id") or "").strip().lower()
+        if not did:
+            continue
+        dbid = (node.findtext("external_links/drugbank_id") or "").strip() or None
+        gname = (node.findtext("generic_name") or "").strip().lower() or None
+        lookup[did] = (dbid, gname)
+    return lookup
+
+
+@lru_cache(maxsize=1)
+def _load_drugbank_xml_index(xml_path_str: str) -> tuple[dict[str, bytes], dict[str, bytes]]:
+    """Indeks ringan DrugBank ID & nama -> bytes XML per obat agar drugs_drugbank.xml tidak diparse ulang tiap request."""
+    by_id: dict[str, bytes] = {}
+    by_name: dict[str, bytes] = {}
+    ns = {"db": "http://www.drugbank.ca"}
+    tree = etree.parse(xml_path_str)
+    for drug_el in tree.xpath("//db:drug", namespaces=ns):
+        if not isinstance(drug_el, etree._Element):
+            continue
+        xml_bytes = etree.tostring(
+            drug_el,
+            xml_declaration=True,
+            encoding="UTF-8",
+            pretty_print=True,
+        )
+        for dbid_el in drug_el.xpath("db:drugbank-id", namespaces=ns):
+            if isinstance(dbid_el, etree._Element) and dbid_el.text:
+                by_id.setdefault(dbid_el.text.strip(), xml_bytes)
+        name_el = drug_el.find("{http://www.drugbank.ca}name")
+        if name_el is not None and name_el.text:
+            by_name.setdefault(name_el.text.strip().lower(), xml_bytes)
+    return by_id, by_name
+
+
+def _lookup_cached_drugbank_xml(drug_id: str) -> bytes | None:
     target_dbid = drug_id.strip()
     target_name_low = drug_id.strip().lower()
 
-    # Petakan MediFinder drug_id (mis. paracetamol-500mg) -> drugbank_id & generic_name via XPath pada drugs.xml
     catalog_xml_path = resolve_project_file("data/processed/drugs.xml")
     if catalog_xml_path and catalog_xml_path.exists():
         try:
-            cat_tree = etree.parse(str(catalog_xml_path))
-            cat_nodes = cat_tree.xpath(
-                "//drug[translate(drug_id, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
-                low=target_name_low,
-            )
-            if isinstance(cat_nodes, list) and cat_nodes:
-                node0 = cat_nodes[0]
-                if isinstance(node0, etree._Element):
-                    dbid_txt = node0.findtext("external_links/drugbank_id")
-                    gname_txt = node0.findtext("generic_name")
-                    if dbid_txt:
-                        target_dbid = dbid_txt.strip()
-                    if gname_txt:
-                        target_name_low = gname_txt.strip().lower()
+            cat_lookup = _load_catalog_xml_lookup(str(catalog_xml_path))
+            mapped = cat_lookup.get(target_name_low)
+            if mapped:
+                if mapped[0]:
+                    target_dbid = mapped[0]
+                if mapped[1]:
+                    target_name_low = mapped[1]
         except Exception:
             pass
 
     db_xml_path = resolve_project_file("data/processed/drugs_drugbank.xml")
     if db_xml_path and db_xml_path.exists():
         try:
-            tree = etree.parse(str(db_xml_path))
-            ns = {"db": "http://www.drugbank.ca"}
-            matches = tree.xpath(
-                "//db:drug[db:drugbank-id=$dbid or db:drugbank-id=$raw or translate(db:name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')=$low]",
-                namespaces=ns,
-                dbid=target_dbid,
-                raw=drug_id.strip(),
-                low=target_name_low,
+            by_id, by_name = _load_drugbank_xml_index(str(db_xml_path))
+            return (
+                by_id.get(target_dbid)
+                or by_id.get(drug_id.strip())
+                or by_name.get(target_name_low)
             )
-            if isinstance(matches, list) and matches:
-                xml_bytes = etree.tostring(
-                    matches[0],
-                    xml_declaration=True,
-                    encoding="UTF-8",
-                    pretty_print=True,
-                )
-                return Response(
-                    content=xml_bytes,
-                    media_type="application/xml; charset=utf-8",
-                    headers={"Content-Disposition": f'inline; filename="{drug_id}.xml"'},
-                )
         except Exception:
             pass
+    return None
+
+
+@router.get("/drugs/{drug_id}/xml")
+async def get_single_drug_drugbank_xml(drug_id: str) -> Response:
+    """Mengekspor 1 obat dalam format XML terstandar DrugBank (drugbank.xsd) menggunakan XPath lxml (Pertemuan 2)."""
+    safe_fname = _sanitize_header_filename(drug_id)
+    cached_xml = await asyncio.to_thread(_lookup_cached_drugbank_xml, drug_id)
+    if cached_xml is not None:
+        return Response(
+            content=cached_xml,
+            media_type="application/xml; charset=utf-8",
+            headers={"Content-Disposition": f'inline; filename="{safe_fname}.xml"'},
+        )
 
     # Fallback: bangun XML DrugBank dari SPARQL Fuseki (mis. untuk obat OpenFDA Global)
     detail_resp = await get_drug_detail(drug_id)
@@ -1296,7 +1401,7 @@ async def get_single_drug_drugbank_xml(drug_id: str) -> Response:
     return Response(
         content=xml_bytes,
         media_type="application/xml; charset=utf-8",
-        headers={"Content-Disposition": f'inline; filename="{drug_id}.xml"'},
+        headers={"Content-Disposition": f'inline; filename="{safe_fname}.xml"'},
     )
 
 
@@ -1309,12 +1414,7 @@ SELECT DISTINCT
   ?obat ?label ?tclassLabel ?topGroupLabel
   ?indLabel ?symTargetLabel ?equivDrugLabel ?atcCode ?atcLabel
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-  FILTER(
-    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
-    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
-  )
+  {_single_drug_selector(safe_id)}
   OPTIONAL {{
     ?obat obat:termasukKelasTerapi ?tc .
     OPTIONAL {{ ?tc rdfs:label ?tclassLabel . }}
@@ -1368,6 +1468,8 @@ LIMIT 120
     atc_ancestors: list[str] = []
 
     for r in rows:
+        if uri and r.get("obat") and r.get("obat") != uri:
+            continue
         _append_unique(tclasses, r.get("tclassLabel"))
         _append_unique(top_groups, r.get("topGroupLabel"))
         _append_unique(inverse_indications, r.get("indLabel"))
@@ -1414,27 +1516,24 @@ async def get_drug_detail(drug_id: str) -> SparqlAPIResponse:
     safe_id = _escape_sparql_literal(drug_id)
 
     core_query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT
-  ?obat ?label ?catalogSource ?brandName ?description ?moaId
-  ?ingredientLabel ?therapeuticClass
+SELECT
+  ?obat ?label ?catalogSource ?description ?moaId
+  ?therapeuticClass
   ?adultDose ?childDose ?maxDailyDose ?route
-  ?indicationLabel ?sideEffect ?secondarySideEffect ?foodInteraction
   ?dcTitle ?dcCreator ?dcSubject ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription ?dcType ?dcFormat ?dcIdentifier ?dcRights
   ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
   ?dbpediaUri ?drugbankId ?drugbankUrl ?atcCode ?casNumber ?unii ?rxcui
   ?bioavailability ?halfLife
   ?splSetId ?fdaLabelUrl ?moaText ?clinPharm ?contraind ?warnings ?interSummary
   ?safetyScore ?faersReports ?faersSerious ?faersFatal ?faersHosp ?faersLt
-  ?sameIngDrug ?sameIngLabel
-  ?sameClassDrug ?sameClassLabel
+  (GROUP_CONCAT(DISTINCT STR(?brandName); SEPARATOR="||") AS ?brandNames)
+  (GROUP_CONCAT(DISTINCT STR(?ingredientLabel); SEPARATOR="||") AS ?ingredients)
+  (GROUP_CONCAT(DISTINCT STR(?indicationLabel); SEPARATOR="||") AS ?indications)
+  (GROUP_CONCAT(DISTINCT STR(?sideEffect); SEPARATOR="||") AS ?sideEffects)
+  (GROUP_CONCAT(DISTINCT STR(?secondarySideEffect); SEPARATOR="||") AS ?secondarySideEffects)
+  (GROUP_CONCAT(DISTINCT STR(?foodInteraction); SEPARATOR="||") AS ?foodInteractions)
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-
-  FILTER(
-    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
-    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
-  )
+  {_single_drug_selector(safe_id)}
 
   OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
@@ -1443,22 +1542,10 @@ WHERE {{
   OPTIONAL {{
     ?obat obat:mengandungZatAktif ?ing .
     OPTIONAL {{ ?ing rdfs:label ?ingredientLabel . }}
-    OPTIONAL {{
-      ?sameIngDrug a schema:Drug ;
-                   obat:mengandungZatAktif ?ing ;
-                   rdfs:label ?sameIngLabel .
-      FILTER(?sameIngDrug != ?obat)
-    }}
   }}
   OPTIONAL {{
     ?obat obat:termasukKelasTerapi ?classNode .
     OPTIONAL {{ ?classNode rdfs:label ?therapeuticClass . }}
-    OPTIONAL {{
-      ?sameClassDrug a schema:Drug ;
-                     obat:termasukKelasTerapi ?classNode ;
-                     rdfs:label ?sameClassLabel .
-      FILTER(?sameClassDrug != ?obat)
-    }}
   }}
   OPTIONAL {{ ?obat obat:dosisDewasa ?adultDose . }}
   OPTIONAL {{ ?obat obat:dosisAnak ?childDose . }}
@@ -1523,6 +1610,16 @@ WHERE {{
   OPTIONAL {{ ?obat obat:jumlahKasusRawatInap ?faersHosp . }}
   OPTIONAL {{ ?obat obat:jumlahKasusMengancamJiwa ?faersLt . }}
 }}
+GROUP BY
+  ?obat ?label ?catalogSource ?description ?moaId
+  ?therapeuticClass
+  ?adultDose ?childDose ?maxDailyDose ?route
+  ?dcTitle ?dcCreator ?dcSubject ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcDescription ?dcType ?dcFormat ?dcIdentifier ?dcRights
+  ?drugCategory ?dosageForm ?packaging ?hetPrice ?requiresPrescription
+  ?dbpediaUri ?drugbankId ?drugbankUrl ?atcCode ?casNumber ?unii ?rxcui
+  ?bioavailability ?halfLife
+  ?splSetId ?fdaLabelUrl ?moaText ?clinPharm ?contraind ?warnings ?interSummary
+  ?safetyScore ?faersReports ?faersSerious ?faersFatal ?faersHosp ?faersLt
 """
 
     try:
@@ -1559,7 +1656,33 @@ WHERE {{
     FILTER(?targetDrug != {uri_ref})
   }}
 }}
-LIMIT 60
+ORDER BY ?source ?severity ?targetLabel ?targetDrugLabel
+LIMIT 120
+"""
+
+    related_query = f"""{SPARQL_PREFIXES}
+SELECT DISTINCT ?relKind ?relDrug ?relLabel
+WHERE {{
+  {{
+    {uri_ref} obat:mengandungZatAktif ?ing .
+    ?relDrug a schema:Drug ;
+             obat:mengandungZatAktif ?ing ;
+             rdfs:label ?relLabel .
+    FILTER(?relDrug != {uri_ref})
+    BIND("ing" AS ?relKind)
+  }}
+  UNION
+  {{
+    {uri_ref} obat:termasukKelasTerapi ?classNode .
+    ?relDrug a schema:Drug ;
+             obat:termasukKelasTerapi ?classNode ;
+             rdfs:label ?relLabel .
+    FILTER(?relDrug != {uri_ref})
+    BIND("class" AS ?relKind)
+  }}
+}}
+ORDER BY ?relKind ?relLabel
+LIMIT 80
 """
 
     taxonomy_query = f"""{SPARQL_PREFIXES}
@@ -1657,11 +1780,12 @@ LIMIT 30
         except Exception:
             return []
 
-    inter_rows, tax_rows, faers_rows, poly_rows = await asyncio.gather(
+    inter_rows, tax_rows, faers_rows, poly_rows, rel_rows = await asyncio.gather(
         _safe_select(interactions_query),
         _safe_select(taxonomy_query),
         _safe_select(faers_query),
         _safe_select(poly_query),
+        _safe_select(related_query),
     )
 
     detail = DrugDetail(
@@ -1733,11 +1857,25 @@ LIMIT 30
     )
 
     for row in rows:
+        if uri and row.get("obat") and row.get("obat") != uri:
+            continue
+        for val in (row.get("brandNames") or "").split("||"):
+            _append_unique(detail.brand_names, val.strip())
         _append_unique(detail.brand_names, row.get("brandName"))
+        for val in (row.get("ingredients") or "").split("||"):
+            _append_unique(detail.active_ingredients, val.strip())
         _append_unique(detail.active_ingredients, row.get("ingredientLabel"))
+        for val in (row.get("indications") or "").split("||"):
+            _append_unique(detail.indications, val.strip())
         _append_unique(detail.indications, row.get("indicationLabel"))
+        for val in (row.get("sideEffects") or "").split("||"):
+            _append_unique(detail.side_effects, val.strip())
         _append_unique(detail.side_effects, row.get("sideEffect"))
+        for val in (row.get("secondarySideEffects") or "").split("||"):
+            _append_unique(detail.secondary_side_effects, val.strip())
         _append_unique(detail.secondary_side_effects, row.get("secondarySideEffect"))
+        for val in (row.get("foodInteractions") or "").split("||"):
+            _append_unique(detail.food_interactions, val.strip())
         _append_unique(detail.food_interactions, row.get("foodInteraction"))
         _append_unique_related(
             detail.related_drugs.same_active_ingredient,
@@ -1750,14 +1888,29 @@ LIMIT 30
             row.get("sameClassLabel"),
         )
 
+    for rrow in rel_rows:
+        rkind = rrow.get("relKind")
+        if rkind == "ing":
+            _append_unique_related(
+                detail.related_drugs.same_active_ingredient,
+                rrow.get("relDrug"),
+                rrow.get("relLabel"),
+            )
+        elif rkind == "class":
+            _append_unique_related(
+                detail.related_drugs.same_therapeutic_class,
+                rrow.get("relDrug"),
+                rrow.get("relLabel"),
+            )
+
     # Interaksi Klinis Reified (IONI BPOM + OpenFDA Drug Label SPL)
-    seen_inter_keys: set[tuple[str, str]] = set()
+    seen_inter_keys: set[tuple[str, str, str]] = set()
     for row in inter_rows:
         if not row.get("interNode") or not row.get("targetZat"):
             continue
         t_uri = row["targetZat"]
         src = row.get("source") or "IONI BPOM"
-        ikey = (t_uri, src)
+        ikey = (row["interNode"], t_uri, src)
         if ikey in seen_inter_keys:
             continue
         seen_inter_keys.add(ikey)
@@ -1913,20 +2066,19 @@ async def get_drug_jsonld(drug_id: str) -> JSONResponse:
     safe_id = _escape_sparql_literal(drug_id)
 
     query = f"""{SPARQL_PREFIXES}
-SELECT DISTINCT
-  ?obat ?label ?catalogSource ?brandName ?description ?moaId
-  ?ing ?ingredientLabel ?route ?indNode ?indicationLabel ?sideEffect
-  ?targetZat ?interactionLabel ?dosageForm ?requiresPrescription
+SELECT
+  ?obat ?label ?catalogSource ?description ?moaId
+  ?route ?dosageForm ?requiresPrescription
   ?atcCode ?unii ?dbpediaUri ?drugbankUrl
-  ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcRights ?dcIdentifier ?provSrc
+  ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcRights ?dcIdentifier
+  (GROUP_CONCAT(DISTINCT STR(?brandName); SEPARATOR="||") AS ?brandNames)
+  (GROUP_CONCAT(DISTINCT CONCAT(STR(?ing), "::", COALESCE(STR(?ingredientLabel), "")); SEPARATOR="||") AS ?ingPairs)
+  (GROUP_CONCAT(DISTINCT CONCAT(STR(?indNode), "::", COALESCE(STR(?indicationLabel), "")); SEPARATOR="||") AS ?indPairs)
+  (GROUP_CONCAT(DISTINCT STR(?sideEffect); SEPARATOR="||") AS ?sideEffects)
+  (GROUP_CONCAT(DISTINCT CONCAT(STR(?targetZat), "::", COALESCE(STR(?interactionLabel), "")); SEPARATOR="||") AS ?interPairs)
+  (GROUP_CONCAT(DISTINCT STR(?provSrc); SEPARATOR="||") AS ?provSources)
 WHERE {{
-  ?obat a schema:Drug ;
-        rdfs:label ?label .
-
-  FILTER(
-    LCASE(REPLACE(STR(?obat), "^.*[/#]", "")) = LCASE("{safe_id}")
-    || CONTAINS(LCASE(STR(?label)), LCASE("{safe_id}"))
-  )
+  {_single_drug_selector(safe_id)}
 
   OPTIONAL {{ ?obat obat:sumberKatalog ?catalogSource . }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
@@ -1970,6 +2122,11 @@ WHERE {{
   OPTIONAL {{ ?obat dc:identifier ?dcIdentifier . }}
   OPTIONAL {{ ?obat prov:wasDerivedFrom ?provSrc . }}
 }}
+GROUP BY
+  ?obat ?label ?catalogSource ?description ?moaId
+  ?route ?dosageForm ?requiresPrescription
+  ?atcCode ?unii ?dbpediaUri ?drugbankUrl
+  ?dcCreator ?dcPublisher ?dcSource ?dcDate ?dcLanguage ?dcRights ?dcIdentifier
 """
 
     try:
@@ -1997,28 +2154,70 @@ WHERE {{
     prov_sources: list[str] = []
 
     for row in rows:
+        if uri and row.get("obat") and row.get("obat") != uri:
+            continue
+        for val in (row.get("brandNames") or "").split("||"):
+            _append_unique(brand_names, val.strip())
         _append_unique(brand_names, row.get("brandName"))
+
+        for pair in (row.get("ingPairs") or "").split("||"):
+            if "::" in pair:
+                ing_iri, ing_lbl = pair.split("::", 1)
+                ing_iri, ing_lbl = ing_iri.strip(), ing_lbl.strip()
+                if ing_lbl:
+                    _append_unique(ingredients, ing_lbl)
+                if ing_iri and ing_lbl and ing_iri not in seen_ing_iris:
+                    seen_ing_iris.add(ing_iri)
+                    ingredient_nodes.append({"@id": ing_iri, "@type": "Substance", "name": ing_lbl})
         _append_unique(ingredients, row.get("ingredientLabel"))
         if row.get("ing") and row.get("ingredientLabel") and row["ing"] not in seen_ing_iris:
             seen_ing_iris.add(row["ing"])
             ingredient_nodes.append(
                 {"@id": row["ing"], "@type": "Substance", "name": row["ingredientLabel"]}
             )
+
+        for pair in (row.get("indPairs") or "").split("||"):
+            if "::" in pair:
+                ind_iri, ind_lbl = pair.split("::", 1)
+                ind_iri, ind_lbl = ind_iri.strip(), ind_lbl.strip()
+                if ind_lbl and ind_lbl not in seen_ind_names:
+                    seen_ind_names.add(ind_lbl)
+                    ind_obj: dict[str, str] = {"@type": "MedicalIndication", "name": ind_lbl}
+                    if ind_iri:
+                        ind_obj["@id"] = ind_iri
+                    indications.append(ind_obj)
         ind_lbl = row.get("indicationLabel")
         if ind_lbl and ind_lbl not in seen_ind_names:
             seen_ind_names.add(ind_lbl)
-            ind_obj: dict[str, str] = {"@type": "MedicalIndication", "name": ind_lbl}
+            ind_obj = {"@type": "MedicalIndication", "name": ind_lbl}
             if row.get("indNode"):
                 ind_obj["@id"] = row["indNode"]
             indications.append(ind_obj)
+
+        for val in (row.get("sideEffects") or "").split("||"):
+            _append_unique(warnings, val.strip())
         _append_unique(warnings, row.get("sideEffect"))
+
+        for pair in (row.get("interPairs") or "").split("||"):
+            if "::" in pair:
+                tgt_iri, inter_lbl = pair.split("::", 1)
+                tgt_iri, inter_lbl = tgt_iri.strip(), inter_lbl.strip()
+                if inter_lbl and inter_lbl not in seen_inter_names:
+                    seen_inter_names.add(inter_lbl)
+                    inter_obj: dict[str, str] = {"@type": "Drug", "name": inter_lbl}
+                    if tgt_iri:
+                        inter_obj["@id"] = tgt_iri
+                    interactions.append(inter_obj)
         inter_lbl = row.get("interactionLabel")
         if inter_lbl and inter_lbl not in seen_inter_names:
             seen_inter_names.add(inter_lbl)
-            inter_obj: dict[str, str] = {"@type": "Drug", "name": inter_lbl}
+            inter_obj = {"@type": "Drug", "name": inter_lbl}
             if row.get("targetZat"):
                 inter_obj["@id"] = row["targetZat"]
             interactions.append(inter_obj)
+
+        for val in (row.get("provSources") or "").split("||"):
+            _append_unique(prov_sources, val.strip())
         _append_unique(prov_sources, row.get("provSrc"))
 
     jsonld_payload: dict[str, Any] = {

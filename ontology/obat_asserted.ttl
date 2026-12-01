@@ -674,18 +674,18 @@ data:interaksi_zat_0k5c5t2qpg__zat_yl5fz2y5u1_openfda-drug a obat:InteraksiObat 
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
 
-data:interaksi_zat_10x0709y6i__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida dapat melarutkan salut enterik tablet bisacodyl terlalu dini di lambung dan memicu kram/iritasi; beri jarak minimal 1 jam." ;
-    obat:melibatkanZat data:zat_10x0709y6i,
-        data:zat_5qb0t2iun0 ;
-    obat:tingkatKeparahan "Sedang" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
 data:interaksi_zat_10x0709y6i__zat_73k4184t59_ioni-bpom a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Penggunaan laksatif berlebihan dapat memicu hipokalemia yang meningkatkan toksisitas digoxin." ;
     obat:melibatkanZat data:zat_10x0709y6i,
         data:zat_73k4184t59 ;
+    obat:tingkatKeparahan "Sedang" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+data:interaksi_zat_10x0709y6i__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida dapat melarutkan salut enterik tablet bisacodyl terlalu dini di lambung dan memicu kram/iritasi; beri jarak minimal 1 jam." ;
+    obat:melibatkanZat data:zat_10x0709y6i,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
     obat:tingkatKeparahan "Sedang" ;
     dc:source "IONI BPOM" ;
     prov:wasDerivedFrom <https://pionas.pom.go.id/> .
@@ -1370,19 +1370,19 @@ data:interaksi_zat_39r4tan1vt__zat_4ba73m5e37_ioni-bpom a obat:InteraksiObat ;
     dc:source "IONI BPOM" ;
     prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
-data:interaksi_zat_39r4tan1vt__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida menurunkan penyerapan zat besi; beri jarak minimal 2 jam." ;
-    obat:melibatkanZat data:zat_39r4tan1vt,
-        data:zat_5qb0t2iun0 ;
-    obat:tingkatKeparahan "Sedang" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
 data:interaksi_zat_39r4tan1vt__zat_6gnt3y5lmf_ioni-bpom a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Zat besi mengurangi penyerapan levofloxacin; beri jarak minimal 2 jam." ;
     obat:melibatkanZat data:zat_39r4tan1vt,
         data:zat_6gnt3y5lmf ;
     obat:tingkatKeparahan "Berat" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+data:interaksi_zat_39r4tan1vt__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida menurunkan penyerapan zat besi; beri jarak minimal 2 jam." ;
+    obat:melibatkanZat data:zat_39r4tan1vt,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+    obat:tingkatKeparahan "Sedang" ;
     dc:source "IONI BPOM" ;
     prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
@@ -1450,14 +1450,6 @@ data:interaksi_zat_40d3scr4gz__zat_r9400w927i_openfda-drug a obat:InteraksiObat 
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
 
-data:interaksi_zat_413kh5zj73__zat_5qb0t2iun0_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida menurunkan kadar rosuvastatin hingga 50%; beri jarak minimal 2 jam." ;
-    obat:melibatkanZat data:zat_413kh5zj73,
-        data:zat_5qb0t2iun0 ;
-    obat:tingkatKeparahan "Sedang" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
 data:interaksi_zat_413kh5zj73__zat_6153cwm0cl_ioni-bpom a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Dapat meningkatkan nilai INR secara bermakna; pantau INR saat memulai atau mengubah dosis." ;
     obat:melibatkanZat data:zat_413kh5zj73,
@@ -1473,6 +1465,14 @@ data:interaksi_zat_413kh5zj73__zat_83hn0gtj6d_openfda-drug a obat:InteraksiObat 
     obat:tingkatKeparahan "Sedang" ;
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
+
+data:interaksi_zat_413kh5zj73__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida menurunkan kadar rosuvastatin hingga 50%; beri jarak minimal 2 jam." ;
+    obat:melibatkanZat data:zat_413kh5zj73,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+    obat:tingkatKeparahan "Sedang" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
 data:interaksi_zat_413kh5zj73__zat_sml2y3j35t_openfda-drug a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Colchicine Clinical Impact: Cases of myopathy and rhabdomyolysis have been reported with concomitant use of c" ;
@@ -1978,54 +1978,6 @@ data:interaksi_zat_5fd1131i7s__zat_sml2y3j35t_openfda-drug a obat:InteraksiObat 
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
 
-data:interaksi_zat_5qb0t2iun0__zat_6cw7f3g59x_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida menurunkan penyerapan gabapentin sekitar 20%; beri jarak minimal 2 jam." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_6cw7f3g59x ;
-    obat:tingkatKeparahan "Sedang" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-data:interaksi_zat_5qb0t2iun0__zat_6gnt3y5lmf_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Kation divalen/trivalen mengkelat levofloxacin dan menurunkan penyerapannya drastis; beri jarak minimal 2 jam." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_6gnt3y5lmf ;
-    obat:tingkatKeparahan "Berat" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-data:interaksi_zat_5qb0t2iun0__zat_9u7d5qh5ae_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida tidak terserap dapat mengurangi efek pengasaman kolon oleh lactulose." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_9u7d5qh5ae ;
-    obat:tingkatKeparahan "Ringan" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-data:interaksi_zat_5qb0t2iun0__zat_n12000u13o_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida menghambat penyerapan doxycycline; beri jarak minimal 2-3 jam." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_n12000u13o ;
-    obat:tingkatKeparahan "Berat" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-data:interaksi_zat_5qb0t2iun0__zat_pq6ck8pd0r_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Dosis tinggi vitamin C dapat meningkatkan penyerapan aluminium pada pasien gagal ginjal." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_pq6ck8pd0r ;
-    obat:tingkatKeparahan "Sedang" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
-data:interaksi_zat_5qb0t2iun0__zat_q51bo43mg4_ioni-bpom a obat:InteraksiObat ;
-    obat:deskripsiInteraksi "Antasida mengurangi absorpsi levothyroxine; beri jarak minimal 4 jam." ;
-    obat:melibatkanZat data:zat_5qb0t2iun0,
-        data:zat_q51bo43mg4 ;
-    obat:tingkatKeparahan "Berat" ;
-    dc:source "IONI BPOM" ;
-    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
-
 data:interaksi_zat_5qzo15j2z8__zat_6153cwm0cl_openfda-drug a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconazole, zafirlukast..." ;
     obat:melibatkanZat data:zat_5qzo15j2z8,
@@ -2418,6 +2370,14 @@ data:interaksi_zat_64o047ktoa__zat_v1q0o9oj9z_ioni-bpom a obat:InteraksiObat ;
     dc:source "IONI BPOM" ;
     prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
+data:interaksi_zat_6cw7f3g59x__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida menurunkan penyerapan gabapentin sekitar 20%; beri jarak minimal 2 jam." ;
+    obat:melibatkanZat data:zat_6cw7f3g59x,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+    obat:tingkatKeparahan "Sedang" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
 data:interaksi_zat_6gnt3y5lmf__zat_7s5i7g3jql_ioni-bpom a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Kombinasi kortikosteroid dan fluorokuinolon meningkatkan risiko ruptur tendon terutama pada lansia." ;
     obat:melibatkanZat data:zat_6gnt3y5lmf,
@@ -2433,6 +2393,14 @@ data:interaksi_zat_6gnt3y5lmf__zat_83hn0gtj6d_openfda-drug a obat:InteraksiObat 
     obat:tingkatKeparahan "Sedang" ;
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
+
+data:interaksi_zat_6gnt3y5lmf__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Kation divalen/trivalen mengkelat levofloxacin dan menurunkan penyerapannya drastis; beri jarak minimal 2 jam." ;
+    obat:melibatkanZat data:zat_6gnt3y5lmf,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+    obat:tingkatKeparahan "Berat" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
 data:interaksi_zat_6gnt3y5lmf__zat_vb0r961hzt_openfda-drug a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Fluoroquinolones Postmarketing surveillance reports indicate that the risk of tendon rupture may be increased in patients receiving concomitant fluoroquinolones (e.g., ciprofloxacin, levofloxacin ) and corticosteroids, especially in the elderly." ;
@@ -3202,6 +3170,14 @@ data:interaksi_zat_9phq9y1olm__zat_mhm278sd3e_openfda-drug a obat:InteraksiObat 
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
 
+data:interaksi_zat_9u7d5qh5ae__zat_aluminium-hidroksida-magnesium-hidroksida_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida tidak terserap dapat mengurangi efek pengasaman kolon oleh lactulose." ;
+    obat:melibatkanZat data:zat_9u7d5qh5ae,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
+    obat:tingkatKeparahan "Ringan" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
 data:interaksi_zat_9y8nxq24vq__zat_kg60484qx9_openfda-drug a obat:InteraksiObat ;
     obat:deskripsiInteraksi "No interaction was observed with omeprazole." ;
     obat:melibatkanZat data:zat_9y8nxq24vq,
@@ -3297,6 +3273,30 @@ data:interaksi_zat_agg2fn16ev__zat_sml2y3j35t_openfda-drug a obat:InteraksiObat 
     obat:tingkatKeparahan "Sedang" ;
     dc:source "OpenFDA Drug Label (SPL)" ;
     prov:wasDerivedFrom <https://open.fda.gov/> .
+
+data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_n12000u13o_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida menghambat penyerapan doxycycline; beri jarak minimal 2-3 jam." ;
+    obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+        data:zat_n12000u13o ;
+    obat:tingkatKeparahan "Berat" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_pq6ck8pd0r_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Dosis tinggi vitamin C dapat meningkatkan penyerapan aluminium pada pasien gagal ginjal." ;
+    obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+        data:zat_pq6ck8pd0r ;
+    obat:tingkatKeparahan "Sedang" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
+
+data:interaksi_zat_aluminium-hidroksida-magnesium-hidroksida__zat_q51bo43mg4_ioni-bpom a obat:InteraksiObat ;
+    obat:deskripsiInteraksi "Antasida mengurangi absorpsi levothyroxine; beri jarak minimal 4 jam." ;
+    obat:melibatkanZat data:zat_aluminium-hidroksida-magnesium-hidroksida,
+        data:zat_q51bo43mg4 ;
+    obat:tingkatKeparahan "Berat" ;
+    dc:source "IONI BPOM" ;
+    prov:wasDerivedFrom <https://pionas.pom.go.id/> .
 
 data:interaksi_zat_cd35pmg570__zat_r9400w927i_openfda-drug a obat:InteraksiObat ;
     obat:deskripsiInteraksi "Alpha Blockers tamsulosin Analgesics methadone alfentanil, buprenorphine IV and sublingual, fentanyl, oxycodone, sufentanil Methadone: The potential increase in plasma concentrations of methadone when coadministered with ketoconazole tablets may increase the risk of serious..." ;
@@ -81595,6 +81595,34 @@ data:zat_55jg375s6m a obat:ZatAktif,
     rdfs:label "Pregabalin"@en ;
     obat:kodeUNII "55JG375S6M" .
 
+data:zat_5qb0t2iun0 a obat:ZatAktif,
+        schema:Substance ;
+    rdfs:label "Aluminium Hidroksida"@id ;
+    obat:berinteraksiDengan data:zat_4ba73m5e37 ;
+    obat:drugbankId "DB06723" ;
+    obat:jumlahKasusFatal 1 ;
+    obat:jumlahKasusMengancamJiwa 1 ;
+    obat:jumlahKasusRawatInap 1 ;
+    obat:jumlahKasusSerius 2 ;
+    obat:jumlahLaporanFAERS 2 ;
+    obat:kodeATC "A02AD01" ;
+    obat:kodeRxCUI "308078" ;
+    obat:kodeUNII "5QB0T2IUN0" ;
+    obat:memilikiKelasFarmakologi data:farm_pe_skin-barrier-activity ;
+    obat:memilikiKodeATC data:atc_A02AD01 ;
+    obat:memilikiProfilEfekSamping data:profil_faers_antasida-doen_congenital-hiatus-hernia,
+        data:profil_faers_antasida-doen_constipation,
+        data:profil_faers_antasida-doen_gastrointestinal-disorder,
+        data:profil_faers_antasida-doen_malignant-melanoma-stage-0,
+        data:profil_faers_antasida-doen_musculoskeletal-stiffness,
+        data:profil_faers_antasida-doen_myasthenia-gravis,
+        data:profil_faers_antasida-doen_pneumonia,
+        data:profil_faers_antasida-doen_pulmonary-embolism ;
+    obat:nomorCAS "21645-51-2" ;
+    obat:skorKeamananEmpiris 50.0 ;
+    rdfs:seeAlso <https://go.drugbank.com/drugs/DB06723> ;
+    owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide> .
+
 data:zat_6804dj8z9u a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Capecitabine"@en ;
@@ -84092,7 +84120,7 @@ data:zat_82f2g7bl4e a obat:ZatAktif,
 data:zat_9u7d5qh5ae a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Lactulose"@id ;
-    obat:berinteraksiDengan data:zat_5qb0t2iun0 ;
+    obat:berinteraksiDengan data:zat_aluminium-hidroksida-magnesium-hidroksida ;
     obat:drugbankId "DB00581" ;
     obat:jumlahKasusFatal 0 ;
     obat:jumlahKasusMengancamJiwa 0 ;
@@ -86610,8 +86638,8 @@ data:zat_n12000u13o a obat:ZatAktif,
     rdfs:label "Doxycycline"@en,
         "Doxycycline Hyclate"@id ;
     obat:berinteraksiDengan data:zat_39r4tan1vt,
-        data:zat_5qb0t2iun0,
         data:zat_6153cwm0cl,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_pq6ck8pd0r ;
     obat:drugbankId "DB00254" ;
     obat:kodeATC "J01AA02" ;
@@ -86713,8 +86741,8 @@ data:zat_pq6ck8pd0r a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Ascorbic Acid"@id ;
     obat:berinteraksiDengan data:zat_39r4tan1vt,
-        data:zat_5qb0t2iun0,
         data:zat_63937kv33d,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_n12000u13o ;
     obat:drugbankId "DB00126" ;
     obat:jumlahKasusFatal 25 ;
@@ -86841,7 +86869,7 @@ data:zat_6cw7f3g59x a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Gabapentin"@id ;
     obat:berinteraksiDengan data:zat_40d3scr4gz,
-        data:zat_5qb0t2iun0 ;
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
     obat:drugbankId "DB00996" ;
     obat:jumlahKasusFatal 16 ;
     obat:jumlahKasusMengancamJiwa 6 ;
@@ -86927,8 +86955,8 @@ data:zat_10x0709y6i a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Bisacodyl"@en,
         "Bisacodyl"@id ;
-    obat:berinteraksiDengan data:zat_5qb0t2iun0,
-        data:zat_73k4184t59 ;
+    obat:berinteraksiDengan data:zat_73k4184t59,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida ;
     obat:drugbankId "DB09020" ;
     obat:jumlahKasusFatal 4 ;
     obat:jumlahKasusMengancamJiwa 4 ;
@@ -87247,9 +87275,9 @@ data:zat_367589pj2c a obat:ZatAktif,
 data:zat_413kh5zj73 a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Rosuvastatin Calcium"@id ;
-    obat:berinteraksiDengan data:zat_5qb0t2iun0,
-        data:zat_6153cwm0cl,
+    obat:berinteraksiDengan data:zat_6153cwm0cl,
         data:zat_83hn0gtj6d,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_sml2y3j35t,
         data:zat_u202363uos,
         data:zat_x05u0n2rco ;
@@ -87483,8 +87511,8 @@ data:zat_39r4tan1vt a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Ferrous Sulfate"@id ;
     obat:berinteraksiDengan data:zat_4ba73m5e37,
-        data:zat_5qb0t2iun0,
         data:zat_6gnt3y5lmf,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_n12000u13o,
         data:zat_pq6ck8pd0r,
         data:zat_q51bo43mg4 ;
@@ -87836,6 +87864,19 @@ data:zat_0j48lph2th a obat:ZatAktif,
     obat:skorKeamananEmpiris 28.9 ;
     rdfs:seeAlso <https://go.drugbank.com/drugs/DB00999> ;
     owl:sameAs <http://dbpedia.org/resource/Hydrochlorothiazide> .
+
+data:zat_aluminium-hidroksida-magnesium-hidroksida a obat:ZatAktif,
+        schema:Substance ;
+    rdfs:label "Aluminium Hidroksida + Magnesium Hidroksida"@id ;
+    obat:berinteraksiDengan data:zat_10x0709y6i,
+        data:zat_39r4tan1vt,
+        data:zat_413kh5zj73,
+        data:zat_6cw7f3g59x,
+        data:zat_6gnt3y5lmf,
+        data:zat_9u7d5qh5ae,
+        data:zat_n12000u13o,
+        data:zat_pq6ck8pd0r,
+        data:zat_q51bo43mg4 .
 
 data:zat_ur59kn573l a obat:ZatAktif,
         schema:Substance ;
@@ -88342,43 +88383,6 @@ data:efek_myasthenia-gravis a obat:EfekSamping,
     skos:inScheme data:SkemaMedDRA ;
     skos:prefLabel "Myasthenia gravis"@en .
 
-data:zat_5qb0t2iun0 a obat:ZatAktif,
-        schema:Substance ;
-    rdfs:label "Aluminium Hidroksida"@id ;
-    obat:berinteraksiDengan data:zat_10x0709y6i,
-        data:zat_39r4tan1vt,
-        data:zat_413kh5zj73,
-        data:zat_4ba73m5e37,
-        data:zat_6cw7f3g59x,
-        data:zat_6gnt3y5lmf,
-        data:zat_9u7d5qh5ae,
-        data:zat_n12000u13o,
-        data:zat_pq6ck8pd0r,
-        data:zat_q51bo43mg4 ;
-    obat:drugbankId "DB06723" ;
-    obat:jumlahKasusFatal 1 ;
-    obat:jumlahKasusMengancamJiwa 1 ;
-    obat:jumlahKasusRawatInap 1 ;
-    obat:jumlahKasusSerius 2 ;
-    obat:jumlahLaporanFAERS 2 ;
-    obat:kodeATC "A02AD01" ;
-    obat:kodeRxCUI "308078" ;
-    obat:kodeUNII "5QB0T2IUN0" ;
-    obat:memilikiKelasFarmakologi data:farm_pe_skin-barrier-activity ;
-    obat:memilikiKodeATC data:atc_A02AD01 ;
-    obat:memilikiProfilEfekSamping data:profil_faers_antasida-doen_congenital-hiatus-hernia,
-        data:profil_faers_antasida-doen_constipation,
-        data:profil_faers_antasida-doen_gastrointestinal-disorder,
-        data:profil_faers_antasida-doen_malignant-melanoma-stage-0,
-        data:profil_faers_antasida-doen_musculoskeletal-stiffness,
-        data:profil_faers_antasida-doen_myasthenia-gravis,
-        data:profil_faers_antasida-doen_pneumonia,
-        data:profil_faers_antasida-doen_pulmonary-embolism ;
-    obat:nomorCAS "21645-51-2" ;
-    obat:skorKeamananEmpiris 50.0 ;
-    rdfs:seeAlso <https://go.drugbank.com/drugs/DB06723> ;
-    owl:sameAs <http://dbpedia.org/resource/Aluminium_hydroxide> .
-
 data:zat_63cz7gjn5i a obat:ZatAktif,
         schema:Substance ;
     rdfs:label "Allopurinol"@en,
@@ -88641,10 +88645,10 @@ data:zat_6gnt3y5lmf a obat:ZatAktif,
         "Levofloxacin Hemihydrate"@id ;
     obat:berinteraksiDengan data:zat_0i55128jyk,
         data:zat_39r4tan1vt,
-        data:zat_5qb0t2iun0,
         data:zat_6153cwm0cl,
         data:zat_7s5i7g3jql,
         data:zat_83hn0gtj6d,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_vb0r961hzt,
         data:zat_xx73205dh5 ;
     obat:drugbankId "DB01137" ;
@@ -89178,12 +89182,12 @@ data:zat_q51bo43mg4 a obat:ZatAktif,
         "Levothyroxine Sodium"@id ;
     obat:berinteraksiDengan data:zat_33cm23913m,
         data:zat_39r4tan1vt,
-        data:zat_5qb0t2iun0,
         data:zat_6153cwm0cl,
         data:zat_6158tkw0c5,
         data:zat_7lxu5n7zo5,
         data:zat_7s5i7g3jql,
         data:zat_8gts82s83m,
+        data:zat_aluminium-hidroksida-magnesium-hidroksida,
         data:zat_h0g9379fgk,
         data:zat_u3p01618rt,
         data:zat_xx73205dh5 ;

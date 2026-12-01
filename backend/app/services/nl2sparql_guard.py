@@ -245,21 +245,29 @@ def build_nl2sparql_prompt(question: str, semantic_layer_text: str) -> str:
 
 
 def strip_sparql_fences(raw_text: str) -> str:
-    """Membersihkan <think>, markdown code fence, dan teks pengantar sebelum PREFIX/SELECT."""
+    """Membersihkan <think>, markdown code fence (meski ada prosa pengantar/penutup), dan teks pengantar sebelum PREFIX/SELECT."""
     import re
 
-    text = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL | re.IGNORECASE).strip()
-    if text.startswith("```"):
+    text = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<think>.*$", "", text, flags=re.DOTALL | re.IGNORECASE).strip()
+
+    fenced = re.search(r"```(?:sparql)?\s*\r?\n(.*?)\r?\n?```", text, flags=re.DOTALL | re.IGNORECASE)
+    if fenced:
+        text = fenced.group(1).strip()
+    elif text.startswith("```"):
         lines = text.splitlines()
         if lines and lines[0].startswith("```"):
             lines = lines[1:]
         if lines and lines[-1].strip().startswith("```"):
             lines = lines[:-1]
         text = "\n".join(lines).strip()
-    # Jika ada narasi pengantar sebelum PREFIX/SELECT, potong mulai dari PREFIX/SELECT pertama
+
+    # Jika masih ada narasi pengantar sebelum PREFIX/SELECT, potong mulai dari PREFIX/SELECT pertama
     m = re.search(r"(?im)^\s*(PREFIX|SELECT|ASK|CONSTRUCT|DESCRIBE|DELETE|INSERT)\b", text)
     if m and m.start() > 0:
         text = text[m.start():].strip()
+    # Bersihkan sisa pagar penutup markdown jika ada
+    text = re.sub(r"\s*```+\s*$", "", text).strip()
     return text
 
 
@@ -283,8 +291,9 @@ def _inspect_algebra(
     predicates: set[URIRef],
     vocab_refs: set[URIRef],
     slices: list[int | None],
+    forbidden_nodes: set[str],
 ) -> None:
-    """Menelusuri pohon aljabar rdflib.plugins.sparql untuk mengekstrak Slice (LIMIT) dan semua IRI."""
+    """Menelusuri pohon aljabar rdflib.plugins.sparql untuk mengekstrak Slice (LIMIT), IRI, dan pola terlarang (SERVICE/DatasetClause)."""
     if isinstance(node, URIRef):
         vocab_refs.add(node)
         return
@@ -294,6 +303,8 @@ def _inspect_algebra(
         return
 
     if isinstance(node, CompValue):
+        if node.name in ("ServiceGraphPattern", "DatasetClause"):
+            forbidden_nodes.add(node.name)
         if node.name == "Slice":
             length = node.get("length")
             slices.append(int(length) if length is not None else None)
@@ -321,15 +332,15 @@ def _inspect_algebra(
         for key, val in node.items():
             if key in ("triples",):
                 continue
-            _inspect_algebra(val, predicates, vocab_refs, slices)
+            _inspect_algebra(val, predicates, vocab_refs, slices, forbidden_nodes)
         return
 
     if isinstance(node, (list, tuple, set)):
         for item in node:
-            _inspect_algebra(item, predicates, vocab_refs, slices)
+            _inspect_algebra(item, predicates, vocab_refs, slices, forbidden_nodes)
     elif isinstance(node, dict):
         for val in node.values():
-            _inspect_algebra(val, predicates, vocab_refs, slices)
+            _inspect_algebra(val, predicates, vocab_refs, slices, forbidden_nodes)
 
 
 def validate_sparql_guard(
@@ -339,11 +350,12 @@ def validate_sparql_guard(
 ) -> tuple[bool, str]:
     """Guard SPARQL berbasis rdflib.plugins.sparql.prepareQuery (Pertemuan 13 Slide 25-27).
 
-    Memverifikasi 4 aturan keamanan wajib:
+    Memverifikasi 5 aturan keamanan wajib:
       1. Sintaks SPARQL 1.1 valid (tidak mengandung UPDATE/DELETE/INSERT/DROP).
       2. Hanya SelectQuery (read-only).
-      3. Wajib memiliki LIMIT eksplisit dengan nilai 1 <= LIMIT <= max_limit.
-      4. Seluruh predikat dan IRI skema/kosakata terdapat pada whitelist ontologi (anti halusinasi IRI).
+      3. Melarang federated SERVICE dan FROM/FROM NAMED (anti SSRF / dataset override).
+      4. Wajib memiliki LIMIT eksplisit pada query terluar dengan nilai 1 <= LIMIT <= max_limit.
+      5. Seluruh predikat dan IRI skema/kosakata terdapat pada whitelist ontologi (anti halusinasi IRI).
     """
     cleaned = strip_sparql_fences(query)
     if not cleaned:
@@ -360,23 +372,27 @@ def validate_sparql_guard(
     if getattr(alg, "name", None) != "SelectQuery":
         return False, f"Hanya query SELECT yang diizinkan (ditemukan: {getattr(alg, 'name', 'unknown')})."
 
+    if alg.get("datasetClause"):
+        return False, "Klausa FROM/FROM NAMED tidak diizinkan pada NL2SPARQL."
+
     predicates: set[URIRef] = set()
     vocab_refs: set[URIRef] = set()
     slices: list[int | None] = []
-    _inspect_algebra(alg, predicates, vocab_refs, slices)
+    forbidden_nodes: set[str] = set()
+    _inspect_algebra(alg, predicates, vocab_refs, slices, forbidden_nodes)
 
-    # Pastikan outer query memiliki LIMIT <= max_limit
+    if forbidden_nodes:
+        return False, f"Operasi SPARQL terlarang terdeteksi: {', '.join(sorted(forbidden_nodes))}."
+
+    # Wajib memiliki LIMIT pada query terluar (jangan menerima LIMIT yang hanya berada di dalam subquery)
     outer_p = alg.get("p") if isinstance(alg, CompValue) else None
     outer_limit: int | None = None
     if isinstance(outer_p, CompValue) and outer_p.name == "Slice":
         raw_len = outer_p.get("length")
         outer_limit = int(raw_len) if raw_len is not None else None
-    elif slices:
-        valid_slices = [s for s in slices if s is not None]
-        outer_limit = valid_slices[0] if valid_slices else None
 
     if outer_limit is None or outer_limit <= 0:
-        return False, "Query wajib menyertakan klausa LIMIT positif."
+        return False, "Query terluar wajib menyertakan klausa LIMIT positif."
     if outer_limit > max_limit:
         return False, f"Nilai LIMIT ({outer_limit}) melebihi batas aman maksimal ({max_limit})."
 

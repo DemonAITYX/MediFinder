@@ -370,6 +370,9 @@ def detect_query_signals(question: str) -> dict[str, Any]:
             low,
         )
     )
+    is_interaction_q = bool(
+        re.search(r"(bolehkah|aman.*(dengan|bersama|bareng)|interaksi|kombinasi|dicampur|bersamaan)", low)
+    )
     is_recommendation = bool(
         re.search(r"(sarankan|rekomendasi|obat apa yang|obat untuk|cocok untuk|aman untuk|saya mengalami|saya sedang)", low)
     )
@@ -382,6 +385,8 @@ def detect_query_signals(question: str) -> dict[str, Any]:
         intent = "analytical_nl2sparql"
     elif is_recommendation:
         intent = "recommend_drug"
+    elif is_interaction_q:
+        intent = "interaction_check"
     else:
         intent = "drug_info"
 
@@ -443,7 +448,7 @@ WHERE {{
       OPTIONAL {{ ?obat obat:skorKeamananEmpiris ?safetyScore . }}
       {filter_clause}
     }}
-    ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, IF(STR(?catalogSource) = "FDA-SPL-ID", 1, 2)) DESC(COALESCE(?safetyScore, 0)) ?label
+    ORDER BY IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?catalogSource), "") = "FDA-SPL-ID", 1, 2)) DESC(COALESCE(?safetyScore, 0)) ?label
     LIMIT 12
   }}
   OPTIONAL {{ ?obat obat:namaDagang ?brandName . }}
@@ -486,7 +491,7 @@ WHERE {{
 GROUP BY
   ?obat ?label ?catalogSource ?description ?moaId ?drugCategory ?requiresPrescription ?hetPrice
   ?adultDose ?childDose ?maxDailyDose ?route ?safetyScore ?faersReports ?faersFatal
-ORDER BY IF(STR(?catalogSource) = "IONI-ID", 0, 1) DESC(COALESCE(?safetyScore, 0)) ?label
+ORDER BY IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?catalogSource), "") = "FDA-SPL-ID", 1, 2)) DESC(COALESCE(?safetyScore, 0)) ?label
 """
 
 
@@ -561,11 +566,16 @@ LIMIT 25
 
 
 def build_interaction_safety_query(candidate_uris: list[str], current_med_terms: list[str]) -> str:
-    """Mengecek apakah obat kandidat berinteraksi (IONI/FDA Label atau Polifarmasi FAERS) dengan obat yang sedang diminum."""
+    """Mengecek apakah obat kandidat berinteraksi (IONI/FDA Label atau Polifarmasi FAERS) dengan obat yang sedang diminum (nama generik, zat aktif, atau merek dagang)."""
+    safe_terms = [_escape_sparql_literal(m) for m in current_med_terms[:6] if m.strip()]
+    if not candidate_uris or not safe_terms:
+        return ""
     cand_values = " ".join(f"<{u}>" for u in candidate_uris[:15])
     med_filter = " || ".join(
-        f'CONTAINS(LCASE(STR(?curZatLabel)), LCASE("{_escape_sparql_literal(m)}"))'
-        for m in current_med_terms[:5]
+        f'(CONTAINS(LCASE(STR(?curZatLabel)), LCASE("{t}")) '
+        f'|| (BOUND(?curBrand) && CONTAINS(LCASE(STR(?curBrand)), LCASE("{t}"))) '
+        f'|| (BOUND(?curDrugLabel) && CONTAINS(LCASE(STR(?curDrugLabel)), LCASE("{t}"))))'
+        for t in safe_terms
     )
     return f"""{SPARQL_PREFIXES}
 SELECT DISTINCT ?candObat ?candLabel ?curZatLabel ?kind ?severity ?desc ?source
@@ -575,6 +585,12 @@ WHERE {{
             obat:mengandungZatAktif ?candZat .
   ?curZat a obat:ZatAktif ;
           rdfs:label ?curZatLabel .
+  OPTIONAL {{
+    ?curDrug a schema:Drug ;
+             obat:mengandungZatAktif ?curZat ;
+             rdfs:label ?curDrugLabel .
+    OPTIONAL {{ ?curDrug obat:namaDagang ?curBrand . }}
+  }}
   FILTER(?candZat != ?curZat)
   FILTER({med_filter})
   {{
@@ -840,10 +856,19 @@ class GraphRAGService:
         parts.append(MEDICAL_DISCLAIMER)
         return format_plain_text("\n\n".join(p for p in parts if p))
 
+    @staticmethod
+    def _format_rx_label(requires_prescription: bool | None) -> str:
+        if requires_prescription is True:
+            return "Wajib Resep"
+        if requires_prescription is False:
+            return "Bebas/Bebas Terbatas"
+        return "Status Resep Tidak Diketahui"
+
     def _format_subgraph_context(
         self,
         rows: list[dict[str, str]],
         safety_warnings_by_uri: dict[str, list[dict[str, str]]] | None = None,
+        routine_med_labels: set[str] | None = None,
     ) -> tuple[str, list[ReferencedDrug], list[ReferencedDrug], list[ReferencedDrug]]:
         grouped: dict[str, dict[str, Any]] = {}
         for row in rows:
@@ -923,6 +948,13 @@ class GraphRAGService:
             referenced.append(ref)
 
             item_warnings = warnings_map.get(uri, [])
+            is_routine_med = bool(
+                routine_med_labels
+                and (
+                    item["name"].strip().lower() in routine_med_labels
+                    or any(ing.strip().lower() in routine_med_labels for ing in item["ingredients"])
+                )
+            )
             if item_warnings:
                 reasons = "; ".join(
                     f"[{w['severity']}] dengan {w['curZatLabel']} ({w['source']}): {w['desc']}"
@@ -937,7 +969,7 @@ class GraphRAGService:
                         safety_score=item["safety_score"],
                     )
                 )
-            else:
+            elif not is_routine_med:
                 recommended.append(ref)
 
             safety_line = (
@@ -1010,91 +1042,98 @@ class GraphRAGService:
         last_model = models[-1]
         last_error: Exception | None = None
 
-        for model_name in models:
-            m_low = model_name.lower()
-            is_combo_model = m_low.startswith("combo:") or "sol" in m_low
-            # Untuk model combo/router, coba streaming lalu fallback 1x ke non-streaming jika terputus/kosong/terpotong
-            stream_modes = (True, False) if is_combo_model else (False,)
+        try:
+            for model_name in models:
+                m_low = model_name.lower()
+                is_combo_model = m_low.startswith("combo:") or "sol" in m_low
+                # Untuk model combo/router, coba streaming lalu fallback 1x ke non-streaming jika terputus/kosong/terpotong
+                stream_modes = (True, False) if is_combo_model else (False,)
 
-            for mode_idx, use_stream in enumerate(stream_modes):
-                try:
-                    kwargs: dict[str, Any] = {
-                        "model": model_name,
-                        "messages": messages,
-                        "temperature": 0.2,
-                        "max_tokens": 8192 if is_combo_model else 1500,
-                    }
-                    if "deepseek" in m_low:
-                        kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
-                    elif is_combo_model:
-                        kwargs["extra_body"] = {"reasoning_effort": "low"}
+                for mode_idx, use_stream in enumerate(stream_modes):
+                    try:
+                        kwargs: dict[str, Any] = {
+                            "model": model_name,
+                            "messages": messages,
+                            "temperature": 0.2,
+                            "max_tokens": 8192 if is_combo_model else 1500,
+                        }
+                        if "deepseek" in m_low:
+                            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+                        elif is_combo_model:
+                            kwargs["extra_body"] = {"reasoning_effort": "low"}
+                            if use_stream:
+                                kwargs["stream"] = True
+
+                        finish_reason: str | None = None
                         if use_stream:
-                            kwargs["stream"] = True
-
-                    finish_reason: str | None = None
-                    if use_stream:
-                        stream = await llm.chat.completions.create(**kwargs)
-                        parts: list[str] = []
-                        async for chunk in stream:
-                            choices = getattr(chunk, "choices", None)
+                            stream = await llm.chat.completions.create(**kwargs)
+                            parts: list[str] = []
+                            async for chunk in stream:
+                                choices = getattr(chunk, "choices", None)
+                                if not choices:
+                                    continue
+                                ch = choices[0]
+                                fr = getattr(ch, "finish_reason", None)
+                                if fr:
+                                    finish_reason = fr
+                                delta = getattr(ch, "delta", None)
+                                piece = getattr(delta, "content", None) if delta is not None else None
+                                if piece:
+                                    parts.append(piece)
+                            content = "".join(parts)
+                        else:
+                            completion = await llm.chat.completions.create(**kwargs)
+                            choices = getattr(completion, "choices", None) or []
                             if not choices:
-                                continue
-                            ch = choices[0]
-                            fr = getattr(ch, "finish_reason", None)
-                            if fr:
-                                finish_reason = fr
-                            delta = getattr(ch, "delta", None)
-                            piece = getattr(delta, "content", None) if delta is not None else None
-                            if piece:
-                                parts.append(piece)
-                        content = "".join(parts)
-                    else:
-                        completion = await llm.chat.completions.create(**kwargs)
-                        choices = getattr(completion, "choices", None) or []
-                        if not choices:
-                            raise RuntimeError("Respons LLM tidak memiliki pilihan jawaban.")
-                        finish_reason = getattr(choices[0], "finish_reason", None)
-                        msg_obj = getattr(choices[0], "message", None)
-                        content = (getattr(msg_obj, "content", None) or "") if msg_obj is not None else ""
+                                raise RuntimeError("Respons LLM tidak memiliki pilihan jawaban.")
+                            finish_reason = getattr(choices[0], "finish_reason", None)
+                            msg_obj = getattr(choices[0], "message", None)
+                            content = (getattr(msg_obj, "content", None) or "") if msg_obj is not None else ""
 
-                    cleaned = self._clean_llm_output(content)
-                    if not cleaned:
-                        raise RuntimeError("Respons LLM kosong setelah pembersihan reasoning.")
+                        cleaned = self._clean_llm_output(content)
+                        if not cleaned:
+                            raise RuntimeError("Respons LLM kosong setelah pembersihan reasoning.")
 
-                    if (
-                        use_stream
-                        and mode_idx + 1 < len(stream_modes)
-                        and self._looks_truncated(cleaned, finish_reason)
-                    ):
-                        raise RuntimeError(
-                            f"Respons streaming terpotong (finish_reason={finish_reason})."
-                        )
+                        if (
+                            use_stream
+                            and mode_idx + 1 < len(stream_modes)
+                            and self._looks_truncated(cleaned, finish_reason)
+                        ):
+                            raise RuntimeError(
+                                f"Respons streaming terpotong (finish_reason={finish_reason})."
+                            )
 
-                    return cleaned, model_name
-                except (
-                    RateLimitError,
-                    APITimeoutError,
-                    APIConnectionError,
-                    APIStatusError,
-                    APIError,
-                    httpx.HTTPError,
-                    RuntimeError,
-                    ValueError,
-                    TypeError,
-                    IndexError,
-                ) as exc:
-                    last_error = exc
-                    # Jika error kuota/rate limit, langsung pindah ke model berikutnya tanpa mengulang model yang sama
-                    if self._is_quota_or_rate_limit_error(exc):
-                        break
-                    # Jika masih ada mode cadangan (mis. non-streaming) pada model combo, lanjut coba mode berikutnya
-                    if mode_idx + 1 < len(stream_modes):
-                        continue
+                        return cleaned, model_name
+                    except (
+                        RateLimitError,
+                        APITimeoutError,
+                        APIConnectionError,
+                        APIStatusError,
+                        APIError,
+                        httpx.HTTPError,
+                        RuntimeError,
+                        ValueError,
+                        TypeError,
+                        IndexError,
+                    ) as exc:
+                        last_error = exc
+                        # Jika error kuota/rate limit, langsung pindah ke model berikutnya tanpa mengulang model yang sama
+                        if self._is_quota_or_rate_limit_error(exc):
+                            break
+                        # Jika masih ada mode cadangan (mis. non-streaming) pada model combo, lanjut coba mode berikutnya
+                        if mode_idx + 1 < len(stream_modes):
+                            continue
 
-            if model_name == last_model and last_error is not None:
-                raise RuntimeError(
-                    f"Model utama dan fallback gagal merespons: {last_error}"
-                ) from last_error
+                if model_name == last_model and last_error is not None:
+                    raise RuntimeError(
+                        f"Model utama dan fallback gagal merespons: {last_error}"
+                    ) from last_error
+        finally:
+            close_fn = getattr(llm, "close", None)
+            if callable(close_fn):
+                res = close_fn()
+                if hasattr(res, "__await__"):
+                    await res
 
         raise RuntimeError("Gagal memanggil layanan LLM.")
 
@@ -1323,22 +1362,26 @@ class GraphRAGService:
                 rows = []
             if rows or intent not in ("reaction_lookup", "demographic_safety"):
                 sparql_query = fallback_subgraph_query
-                # Safety Check Interaksi: jika pengguna menyebut obat yang sedang diminum bersama keluhan
+                # Safety Check Interaksi: jalankan untuk rekomendasi dengan obat rutin maupun pertanyaan interaksi eksplisit
                 safety_warnings: dict[str, list[dict[str, str]]] = {}
+                routine_med_labels: set[str] = set()
                 candidate_uris = list(dict.fromkeys(r.get("obat", "") for r in rows if r.get("obat")))
                 source_iris = list(candidate_uris)
-                if intent == "recommend_drug" and len(candidate_uris) >= 1 and len(entities) >= 2:
+                if intent in ("recommend_drug", "interaction_check") and len(candidate_uris) >= 1 and len(entities) >= 2:
                     safety_q = build_interaction_safety_query(candidate_uris, entities)
                     try:
-                        warn_rows = await self.sparql.select(safety_q)
+                        warn_rows = await self.sparql.select(safety_q) if safety_q else []
                     except FusekiError:
                         warn_rows = []
                     for wr in warn_rows:
                         c_uri = wr.get("candObat", "")
+                        cur_zat = (wr.get("curZatLabel") or "").strip()
+                        if cur_zat and intent == "recommend_drug":
+                            routine_med_labels.add(cur_zat.lower())
                         if c_uri and wr.get("desc"):
                             safety_warnings.setdefault(c_uri, []).append(
                                 {
-                                    "curZatLabel": wr.get("curZatLabel", ""),
+                                    "curZatLabel": cur_zat,
                                     "severity": wr.get("severity", "Sedang"),
                                     "desc": wr.get("desc", ""),
                                     "source": wr.get("source", "MediFinder KG"),
@@ -1346,7 +1389,11 @@ class GraphRAGService:
                             )
 
                 context_text, referenced_drugs, recommended_drugs, avoided_drugs = (
-                    self._format_subgraph_context(rows, safety_warnings_by_uri=safety_warnings)
+                    self._format_subgraph_context(
+                        rows,
+                        safety_warnings_by_uri=safety_warnings,
+                        routine_med_labels=routine_med_labels if intent == "recommend_drug" else None,
+                    )
                 )
 
         # Pertemuan 13: jika subgraf kosong, JANGAN kirim ke LLM (anti halusinasi)

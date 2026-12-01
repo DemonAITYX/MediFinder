@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -148,9 +148,12 @@ export function SearchPage({
   const [reactionAppliedQuery, setReactionAppliedQuery] = useState("Nausea");
   const [reactionAge, setReactionAge] = useState("");
   const [reactionSex, setReactionSex] = useState("");
+  const [reactionAppliedAge, setReactionAppliedAge] = useState("");
+  const [reactionAppliedSex, setReactionAppliedSex] = useState("");
   const [reactionHits, setReactionHits] = useState<ReactionDrugHit[]>([]);
   const [reactionLoading, setReactionLoading] = useState(false);
   const [reactionError, setReactionError] = useState<string | null>(null);
+  const reactionReqIdRef = useRef(0);
 
   // Mode 3: Cek Interaksi & Polifarmasi
   const [checkerInput, setCheckerInput] = useState("");
@@ -164,6 +167,7 @@ export function SearchPage({
   const [checkerLoading, setCheckerLoading] = useState(false);
   const [checkerError, setCheckerError] = useState<string | null>(null);
   const [checkerHasRun, setCheckerHasRun] = useState(false);
+  const checkerReqIdRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -250,8 +254,18 @@ export function SearchPage({
 
   const runReactionSearch = async (q: string, age: string, sex: string) => {
     const cleaned = q.trim();
-    if (!cleaned) return;
+    if (!cleaned) {
+      setReactionError("Masukkan keluhan atau istilah efek samping terlebih dahulu.");
+      return;
+    }
+    if (cleaned.length < 2) {
+      setReactionError("Masukkan minimal 2 karakter untuk mencari efek samping.");
+      return;
+    }
+    const reqId = ++reactionReqIdRef.current;
     setReactionAppliedQuery(cleaned);
+    setReactionAppliedAge(age);
+    setReactionAppliedSex(sex);
     setReactionLoading(true);
     setReactionError(null);
     try {
@@ -261,20 +275,25 @@ export function SearchPage({
         sex: sex || undefined,
         limit: 40,
       });
+      if (reqId !== reactionReqIdRef.current) return;
       setReactionHits(res.data);
     } catch (err) {
+      if (reqId !== reactionReqIdRef.current) return;
       setReactionError(
         err instanceof Error ? err.message : "Gagal mencari obat pemicu efek samping."
       );
       setReactionHits([]);
     } finally {
-      setReactionLoading(false);
+      if (reqId === reactionReqIdRef.current) {
+        setReactionLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    if (mode === "reaction" && reactionQuery.trim()) {
-      void runReactionSearch(reactionQuery, reactionAge, reactionSex);
+    const activeTerm = reactionQuery.trim() || reactionAppliedQuery.trim();
+    if (mode === "reaction" && activeTerm.length >= 2) {
+      void runReactionSearch(activeTerm, reactionAge, reactionSex);
     }
   }, [mode, reactionAge, reactionSex]);
 
@@ -285,6 +304,11 @@ export function SearchPage({
       );
       return;
     }
+    if (ids.length > 10) {
+      setCheckerError("Maksimal 10 obat yang dapat diperiksa sekaligus.");
+      return;
+    }
+    const reqId = ++checkerReqIdRef.current;
     setCheckerLoading(true);
     setCheckerError(null);
     setCheckerAskResult(null);
@@ -295,18 +319,22 @@ export function SearchPage({
           ? askDrugInteraction(ids[0], ids[1]).catch(() => null)
           : Promise.resolve(null),
       ]);
+      if (reqId !== checkerReqIdRef.current) return;
       setCheckerFindings(res.data.findings);
       setCheckerAskResult(askRes ? askRes.data : null);
       setCheckerCheckedCount(ids.length);
       setCheckerHasRun(true);
     } catch (err) {
+      if (reqId !== checkerReqIdRef.current) return;
       setCheckerError(
         err instanceof Error ? err.message : "Gagal memeriksa interaksi obat."
       );
       setCheckerFindings([]);
       setCheckerAskResult(null);
     } finally {
-      setCheckerLoading(false);
+      if (reqId === checkerReqIdRef.current) {
+        setCheckerLoading(false);
+      }
     }
   };
 
@@ -376,21 +404,33 @@ export function SearchPage({
     e.preventDefault();
     const val = checkerInput.trim();
     if (!val) return;
-    if (checkerDrugs.includes(val)) {
+    if (val.length < 2) {
+      setCheckerError("Masukkan minimal 2 karakter untuk nama atau ID obat.");
+      return;
+    }
+    if (checkerDrugs.some((d) => d.toLowerCase() === val.toLowerCase())) {
       setCheckerInput("");
+      setCheckerError(`Obat '${val}' sudah ada di daftar uji.`);
+      return;
+    }
+    if (checkerDrugs.length >= 10) {
+      setCheckerError("Maksimal 10 obat yang dapat diperiksa sekaligus.");
       return;
     }
     setCheckerDrugs((prev) => [...prev, val]);
     setCheckerInput("");
     setCheckerError(null);
+    setCheckerHasRun(false);
+    setCheckerFindings([]);
+    setCheckerAskResult(null);
   };
 
   const reactionStrataParts: string[] = [];
-  if (reactionAge === "anak") reactionStrataParts.push("Anak (<18 thn)");
-  if (reactionAge === "dewasa") reactionStrataParts.push("Dewasa (18-59 thn)");
-  if (reactionAge === "lansia") reactionStrataParts.push("Lansia (>=60 thn)");
-  if (reactionSex === "laki-laki") reactionStrataParts.push("Laki-laki");
-  if (reactionSex === "perempuan") reactionStrataParts.push("Perempuan");
+  if (reactionAppliedAge === "anak") reactionStrataParts.push("Anak (<18 thn)");
+  if (reactionAppliedAge === "dewasa") reactionStrataParts.push("Dewasa (18-59 thn)");
+  if (reactionAppliedAge === "lansia") reactionStrataParts.push("Lansia (>=60 thn)");
+  if (reactionAppliedSex === "laki-laki") reactionStrataParts.push("Laki-laki");
+  if (reactionAppliedSex === "perempuan") reactionStrataParts.push("Perempuan");
 
   const pairCount =
     checkerCheckedCount >= 2
@@ -559,7 +599,7 @@ export function SearchPage({
             </div>
           </section>
 
-          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-16 pt-8">
+          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-24 pt-8">
             <div className="flex flex-col items-start gap-6 lg:flex-row">
               {/* SIDEBAR FILTER */}
               <aside
@@ -809,16 +849,18 @@ export function SearchPage({
                     >
                       {loading
                         ? "Memuat katalog obat..."
-                        : pagination && pagination.total > 0
+                        : pagination && pagination.total > 0 && drugs.length > 0
                           ? `Menampilkan ${formatNum(pagination.offset + 1)}-${formatNum(
                               Math.min(
                                 pagination.offset + drugs.length,
                                 pagination.total
                               )
                             )} dari ${formatNum(pagination.total)} obat terindeks`
-                          : drugs.length === 0
-                            ? "Tidak ada hasil"
-                            : `${formatNum(drugs.length)} obat ditemukan`}
+                          : pagination && pagination.total > 0 && drugs.length === 0
+                            ? `Halaman di luar rentang (${formatNum(pagination.total)} obat terindeks)`
+                            : drugs.length === 0
+                              ? "Tidak ada hasil"
+                              : `${formatNum(drugs.length)} obat ditemukan`}
                     </p>
                     <p className="text-sm text-[#475569]">
                       {pagination
@@ -936,7 +978,15 @@ export function SearchPage({
                       return (
                         <article
                           key={drug.id}
+                          role="button"
+                          tabIndex={0}
                           onClick={() => onSelectDrug(drug.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              onSelectDrug(drug.id);
+                            }
+                          }}
                           className="flex cursor-pointer flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#1A4B36]"
                         >
                           <div
@@ -1064,7 +1114,15 @@ export function SearchPage({
                         {drugs.map((drug) => (
                           <tr
                             key={drug.id}
+                            role="button"
+                            tabIndex={0}
                             onClick={() => onSelectDrug(drug.id)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                onSelectDrug(drug.id);
+                              }
+                            }}
                             className="cursor-pointer hover:bg-[#EDF4F0]"
                           >
                             <td className="px-5 py-3.5">
@@ -1352,7 +1410,7 @@ export function SearchPage({
             </div>
           </section>
 
-          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-16 pt-8">
+          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-24 pt-8">
             <section
               aria-label="Obat terlapor"
               className="flex flex-col gap-4"
@@ -1379,7 +1437,11 @@ export function SearchPage({
                 </p>
               </div>
 
-              {!reactionLoading && reactionHits.length === 0 ? (
+              {reactionLoading && reactionHits.length === 0 ? (
+                <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-10 text-center text-[15px] text-[#475569]">
+                  Mencari obat pemicu efek samping dari laporan OpenFDA FAERS...
+                </div>
+              ) : !reactionLoading && !reactionError && reactionHits.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-10 text-center">
                   <h3 className="text-xl font-bold text-[#1A4B36]">
                     Istilah tidak ditemukan
@@ -1389,7 +1451,7 @@ export function SearchPage({
                     satu pintasan keluhan populer di atas.
                   </p>
                 </div>
-              ) : (
+              ) : reactionHits.length > 0 ? (
                 <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#FFFFFF]">
                   <table className="w-full min-w-[860px] border-collapse text-left text-sm">
                     <thead>
@@ -1405,7 +1467,7 @@ export function SearchPage({
                     <tbody className="divide-y divide-[#E2E8F0]">
                       {reactionHits.map((hit) => (
                         <tr
-                          key={`${hit.drug_id}-${hit.effect}`}
+                          key={`${hit.drug_id}-${hit.effect}-${hit.stratum_info ?? "all"}`}
                           className="hover:bg-[#EDF4F0]"
                         >
                           <td className="px-5 py-3.5">
@@ -1480,7 +1542,7 @@ export function SearchPage({
                     </tbody>
                   </table>
                 </div>
-              )}
+              ) : null}
             </section>
 
             <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
@@ -1591,6 +1653,9 @@ export function SearchPage({
                               prev.filter((x) => x !== d)
                             );
                             setCheckerError(null);
+                            setCheckerHasRun(false);
+                            setCheckerFindings([]);
+                            setCheckerAskResult(null);
                           }}
                           className="inline-flex h-9 w-9 items-center justify-center text-[#123826] hover:text-[#991B1B]"
                         >
@@ -1611,7 +1676,7 @@ export function SearchPage({
                     {checkerLoading ? "Memeriksa..." : "Cek Interaksi"}
                   </button>
                   <span className="text-sm text-[#475569]">
-                    Minimal 2 obat untuk diperiksa.
+                    Minimal 2 obat, maksimal 10 obat untuk diperiksa.
                   </span>
                 </div>
 
@@ -1627,7 +1692,7 @@ export function SearchPage({
             </div>
           </section>
 
-          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-16 pt-8">
+          <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-24 pt-8">
             <section
               aria-label="Hasil pemeriksaan"
               className="flex flex-col gap-4"
