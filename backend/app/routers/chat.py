@@ -10,27 +10,48 @@ router = APIRouter(prefix="/api", tags=["chat"])
 
 class ChatHistoryItem(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(..., min_length=1, max_length=4000)
+    content: str = Field(..., min_length=1, max_length=12000)
 
-    @field_validator("content")
+    @field_validator("content", mode="before")
     @classmethod
-    def _strip_content(cls, value: str) -> str:
-        cleaned = value.strip()
-        if not cleaned:
-            raise ValueError("Konten riwayat percakapan tidak boleh kosong.")
-        return cleaned
+    def _normalize_content(cls, value: object) -> object:
+        if isinstance(value, str):
+            trimmed = value.strip()
+            if len(trimmed) > 4000:
+                return trimmed[:4000]
+            return trimmed
+        return value
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., min_length=1, max_length=1000)
+    message: str = Field(..., min_length=1, max_length=2000)
     history: list[ChatHistoryItem] = Field(default_factory=list)
 
-    @field_validator("message")
+    @field_validator("message", mode="before")
     @classmethod
-    def _strip_message(cls, value: str) -> str:
-        cleaned = value.strip()
-        if not cleaned:
-            raise ValueError("Pesan pertanyaan tidak boleh hanya berisi spasi.")
+    def _strip_message(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip()
+        return value
+
+    @field_validator("history", mode="before")
+    @classmethod
+    def _sanitize_history(cls, value: object) -> object:
+        if not isinstance(value, list):
+            return []
+        cleaned: list[dict[str, str]] = []
+        for item in value[-10:]:
+            if isinstance(item, dict):
+                role = item.get("role")
+                raw_content = item.get("content")
+                if role in ("user", "assistant") and isinstance(raw_content, str):
+                    content = raw_content.strip()
+                    if content:
+                        cleaned.append({"role": role, "content": content[:2000]})
+            elif isinstance(item, ChatHistoryItem):
+                content = item.content.strip()
+                if content:
+                    cleaned.append({"role": item.role, "content": content[:2000]})
         return cleaned
 
 

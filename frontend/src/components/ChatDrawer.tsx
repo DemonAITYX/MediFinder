@@ -17,6 +17,27 @@ interface ChatMessageItem {
   recommendedDrugs?: ReferencedDrug[];
   avoidedDrugs?: ReferencedDrug[];
   showNote?: boolean;
+  isError?: boolean;
+}
+
+const MAX_HISTORY_ITEM_CHARS = 1000;
+
+function toPlainText(raw: string): string {
+  return raw
+    .replace(/\r\n/g, "\n")
+    .replace(/^```.*$/gm, "")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*(?:>\s*)+/gm, "")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*\*([^\n*]+?)\*\*\*/g, "$1")
+    .replace(/\*\*([^\n*]+?)\*\*/g, "$1")
+    .replace(/__([^\n_]+?)__/g, "$1")
+    .replace(/~~([^\n~]+?)~~/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 const QUICK_PROMPTS = [
@@ -65,11 +86,11 @@ export function ChatDrawer({
     if (!trimmed || loading) return;
 
     const history = messages
-      .filter((m) => m.id !== "welcome" && !m.id.startsWith("error-"))
+      .filter((m) => m.id !== "welcome" && !m.isError && !m.id.startsWith("error-"))
       .slice(-4)
       .map((m) => ({
         role: m.role,
-        content: m.content.trim().slice(0, 1450),
+        content: m.content.trim().slice(0, MAX_HISTORY_ITEM_CHARS),
       }))
       .filter((m) => m.content.length > 0);
 
@@ -85,10 +106,13 @@ export function ChatDrawer({
 
     try {
       const response = await sendChatMessage(trimmed, history);
+      const plainAnswer = toPlainText(response.data.answer || "");
       const assistantMsg: ChatMessageItem = {
         id: `assistant-${Date.now()}`,
         role: "assistant",
-        content: response.data.answer,
+        content:
+          plainAnswer ||
+          "Maaf, jawaban belum dapat ditampilkan. Silakan ulangi pertanyaan Anda.",
         referencedDrugs: response.data.referenced_drugs,
         recommendedDrugs: response.data.recommended_drugs,
         avoidedDrugs: response.data.avoided_drugs,
@@ -96,13 +120,15 @@ export function ChatDrawer({
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
+      const detail =
+        err instanceof Error && err.message && err.message !== "[object Object]"
+          ? err.message
+          : "Layanan asisten sedang mengalami kendala.";
       const errorMsg: ChatMessageItem = {
         id: `error-${Date.now()}`,
         role: "assistant",
-        content:
-          err instanceof Error
-            ? `Gagal memproses pertanyaan: ${err.message}`
-            : "Terjadi kesalahan saat menghubungi layanan asisten obat.",
+        content: `Gagal memproses pertanyaan: ${detail}. Silakan coba kirim ulang pertanyaan Anda.`,
+        isError: true,
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
@@ -199,9 +225,17 @@ export function ChatDrawer({
           return (
             <div
               key={msg.id}
-              className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4"
+              className={`flex flex-col gap-3 rounded-lg border p-4 ${
+                msg.isError
+                  ? "border-[#FECACA] bg-[#FEF2F2]"
+                  : "border-[#E2E8F0] bg-[#FFFFFF]"
+              }`}
             >
-              <p className="whitespace-pre-line text-[15px] leading-[1.6] text-[#0F172A]">
+              <p
+                className={`whitespace-pre-wrap break-words text-[15px] leading-[1.6] ${
+                  msg.isError ? "text-[#7F1D1D]" : "text-[#0F172A]"
+                }`}
+              >
                 {msg.content}
               </p>
 

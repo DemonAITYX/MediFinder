@@ -5,8 +5,10 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+import httpx
 from openai import (
     APIConnectionError,
+    APIError,
     APIStatusError,
     APITimeoutError,
     AsyncOpenAI,
@@ -30,6 +32,185 @@ MEDICAL_DISCLAIMER = (
     "Catatan: Informasi ini bersifat edukatif berdasarkan basis data semantik obat "
     "dan tidak menggantikan konsultasi langsung dengan dokter atau apoteker."
 )
+
+PLAIN_TEXT_STYLE_RULES = (
+    "ATURAN FORMAT WAJIB: Tulis seluruh jawaban HANYA dalam format teks biasa (plain text). "
+    "DILARANG keras menggunakan sintaks Markdown apa pun: jangan gunakan tanda bintang (** atau *), "
+    "garis bawah ganda (__), tanda pagar heading (#, ##, ###), tabel Markdown (| ... |), "
+    "backtick (` atau ```), garis pemisah (---), blockquote (>), ataupun tautan [teks](url). "
+    "Gunakan paragraf biasa, daftar bernomor (1., 2.), atau daftar sederhana dengan tanda hubung (- ). "
+    "Jangan awali jawaban dengan label nama seperti 'MediFinder:' atau 'Asisten:'. "
+    "DILARANG menggunakan emoji. Sajikan jawaban yang ringkas, rapi, objektif, dan langsung ke inti."
+)
+
+_EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001F5FF"
+    "\U0001F600-\U0001F64F"
+    "\U0001F680-\U0001F6FF"
+    "\U0001F700-\U0001F77F"
+    "\U0001F780-\U0001F7FF"
+    "\U0001F800-\U0001F8FF"
+    "\U0001F900-\U0001F9FF"
+    "\U0001FA00-\U0001FAFF"
+    "\U00002600-\U000026FF"
+    "\U00002700-\U000027BF"
+    "\uFE0F"
+    "]+",
+    flags=re.UNICODE,
+)
+
+_TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$")
+_HR_RE = re.compile(r"^\s*(?:[-*_]\s*){3,}$")
+
+
+def _clean_inline_markdown(text: str) -> str:
+    """Menghapus seluruh penanda Markdown inline menjadi teks biasa."""
+    s = text
+    # Gambar & tautan Markdown: ![alt](url) -> alt, [label](url) -> label
+    s = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    # Inline code
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = s.replace("`", "")
+    # Bold + italic, bold, strikethrough
+    s = re.sub(r"\*\*\*([^\n*]+?)\*\*\*", r"\1", s)
+    s = re.sub(r"___([^\n_]+?)___", r"\1", s)
+    s = re.sub(r"\*\*([^\n*]+?)\*\*", r"\1", s)
+    s = re.sub(r"__([^\n_]+?)__", r"\1", s)
+    s = re.sub(r"~~([^\n~]+?)~~", r"\1", s)
+    # Italic *text* dan _text_ (aman terhadap underscore dalam ID/kata seperti obat_schema)
+    s = re.sub(r"(?<!\*)\*(?!\s)([^\n*]+?)(?<!\s)\*(?!\*)", r"\1", s)
+    s = re.sub(r"(?<!\w)_(?!\s)([^\n_]+?)(?<!\s)_(?!\w)", r"\1", s)
+    # Sisa penanda bold yang tidak berpasangan
+    s = s.replace("**", "").replace("__", "")
+    # Unescape karakter Markdown yang di-escape dengan backslash
+    s = re.sub(r"\\([*_#`~\[\]|>])", r"\1", s)
+    return s
+
+
+def _split_markdown_table_row(line: str) -> list[str]:
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return [cell.strip() for cell in stripped.split("|")]
+
+
+def _convert_markdown_tables(lines: list[str]) -> list[str]:
+    """Mengubah blok tabel Markdown menjadi baris daftar teks biasa yang rapi."""
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        if i + 1 < n and "|" in line and _TABLE_SEP_RE.match(lines[i + 1]):
+            headers = [_clean_inline_markdown(h).strip() for h in _split_markdown_table_row(line)]
+            i += 2
+            while i < n and "|" in lines[i] and lines[i].strip():
+                if _TABLE_SEP_RE.match(lines[i]):
+                    i += 1
+                    continue
+                cells = [_clean_inline_markdown(c).strip() for c in _split_markdown_table_row(lines[i])]
+                if not any(cells):
+                    i += 1
+                    continue
+                row_headers = list(headers)
+                row_cells = list(cells)
+                prefix = "- "
+                if (
+                    len(row_cells) >= 2
+                    and row_headers
+                    and row_headers[0].lower() in ("no", "no.", "#", "nomor")
+                    and row_cells[0].rstrip(".").isdigit()
+                ):
+                    prefix = f"{row_cells[0].rstrip('.')}. "
+                    row_headers = row_headers[1:]
+                    row_cells = row_cells[1:]
+
+                primary = row_cells[0] if row_cells else ""
+                details: list[str] = []
+                for idx in range(1, len(row_cells)):
+                    val = row_cells[idx]
+                    if not val or val == "-":
+                        continue
+                    hdr = row_headers[idx] if idx < len(row_headers) else ""
+                    if hdr:
+                        details.append(f"{hdr}: {val}")
+                    else:
+                        details.append(val)
+
+                if primary and details:
+                    out.append(f"{prefix}{primary}: {'; '.join(details)}")
+                elif primary:
+                    out.append(f"{prefix}{primary}")
+                elif details:
+                    out.append(f"{prefix}{'; '.join(details)}")
+                i += 1
+            continue
+
+        if _TABLE_SEP_RE.match(line):
+            i += 1
+            continue
+
+        out.append(line)
+        i += 1
+    return out
+
+
+def format_plain_text(text: str) -> str:
+    """Membersihkan reasoning tags, seluruh sintaks Markdown, dan emoji menjadi teks biasa."""
+    if not text:
+        return ""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"<think>.*$", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not cleaned:
+        return ""
+
+    # Hapus prefiks nama bot yang kadang ditambahkan router/model
+    cleaned = re.sub(
+        r"^(?:MediFinder|Asisten(?:\s+Obat)?(?:\s+MediFinder)?)\s*:\s*",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+
+    # Buka fenced code blocks (```lang ... ```) agar hanya isi teksnya yang tersisa
+    raw_lines = [ln for ln in cleaned.split("\n") if not re.match(r"^\s*```", ln)]
+    table_converted = _convert_markdown_tables(raw_lines)
+
+    plain_lines: list[str] = []
+    for line in table_converted:
+        if _HR_RE.match(line):
+            plain_lines.append("")
+            continue
+        # Hapus penanda blockquote (> )
+        ln = re.sub(r"^\s*(?:>\s*)+", "", line)
+        # Hapus penanda heading ATX (# .. ######)
+        ln = re.sub(r"^\s{0,3}#{1,6}\s+", "", ln)
+        ln = re.sub(r"\s+#+\s*$", "", ln)
+        # Normalkan penanda daftar tak bernomor (*, +, •) menjadi tanda hubung sederhana (- )
+        bullet_match = re.match(r"^(\s*)[*+•]\s+(.*)$", ln)
+        if bullet_match:
+            indent = "  " if len(bullet_match.group(1)) >= 2 else ""
+            ln = f"{indent}- {bullet_match.group(2)}"
+        else:
+            dash_match = re.match(r"^(\s*)-\s+(.*)$", ln)
+            if dash_match:
+                indent = "  " if len(dash_match.group(1)) >= 2 else ""
+                ln = f"{indent}- {dash_match.group(2)}"
+        ln = _clean_inline_markdown(ln)
+        ln = _EMOJI_RE.sub("", ln)
+        # Bersihkan spasi berlebih di akhir baris
+        ln = ln.rstrip()
+        plain_lines.append(ln)
+
+    result = "\n".join(plain_lines)
+    # Rapikan baris kosong berlebihan
+    result = re.sub(r"\n{3,}", "\n\n", result)
+    return result.strip()
 
 STOPWORDS_ID = {
     "apa", "apakah", "bagaimana", "berapa", "bisa", "boleh", "buat", "cara",
@@ -316,14 +497,14 @@ ORDER BY IF(COALESCE(STR(?catalogSource), "") = "IONI-ID", 0, IF(COALESCE(STR(?c
 
 def build_reaction_lookup_query(entities: list[str]) -> str:
     """Query terbalik FAERS + MedDRA untuk menemukan obat pemicu suatu efek samping."""
-    safe_entities = [_escape_sparql_literal(t) for t in entities if t.strip()]
-    if not safe_entities:
-        return ""
-    filters = " || ".join(
-        f'(CONTAINS(LCASE(STR(?effLabel)), LCASE("{t}")) || '
-        f'(BOUND(?effAltLabel) && CONTAINS(LCASE(STR(?effAltLabel)), LCASE("{t}"))))'
-        for t in safe_entities
-    )
+    if not entities:
+        filters = "false"
+    else:
+        filters = " || ".join(
+            f'(CONTAINS(LCASE(STR(?effLabel)), LCASE("{_escape_sparql_literal(t)}")) || '
+            f'(BOUND(?effAltLabel) && CONTAINS(LCASE(STR(?effAltLabel)), LCASE("{_escape_sparql_literal(t)}"))))'
+            for t in entities
+        )
     return f"""{SPARQL_PREFIXES}
 SELECT DISTINCT ?obat ?label ?effLabel ?effAltLabel ?reportCount ?seriousCount ?deathCount ?safetyScore
 WHERE {{
@@ -347,13 +528,13 @@ LIMIT 15
 
 def build_demographic_query(entities: list[str], age_group: str | None, sex: str | None) -> str:
     """Query profil efek samping FAERS MedDRA berdasarkan kelompok usia / jenis kelamin."""
-    safe_entities = [_escape_sparql_literal(t) for t in entities if t.strip()]
-    if not safe_entities:
-        return ""
-    drug_filter = " || ".join(
-        f'CONTAINS(LCASE(STR(?label)), LCASE("{t}"))'
-        for t in safe_entities
-    )
+    if not entities:
+        drug_filter = "false"
+    else:
+        drug_filter = " || ".join(
+            f'CONTAINS(LCASE(STR(?label)), LCASE("{_escape_sparql_literal(t)}"))'
+            for t in entities
+        )
     demo_conds: list[str] = []
     if age_group:
         demo_conds.append(f'(BOUND(?ageGroup) && LCASE(STR(?ageGroup)) = "{_escape_sparql_literal(age_group)}")')
@@ -470,24 +651,28 @@ class GraphRAGService:
             return AsyncOpenAI(
                 api_key=self.settings.llm_api_key or "local-router",
                 base_url=self.settings.llm_base_url,
-                timeout=60.0,
+                timeout=45.0,
+                max_retries=0,
             )
         if self.settings.gemini_api_key:
             return AsyncOpenAI(
                 api_key=self.settings.gemini_api_key,
                 base_url=GOOGLE_AI_STUDIO_BASE_URL,
                 timeout=25.0,
+                max_retries=0,
             )
         if self.settings.ollama_base_url:
             return AsyncOpenAI(
                 api_key="ollama",
                 base_url=self.settings.ollama_base_url,
-                timeout=60.0,
+                timeout=50.0,
+                max_retries=0,
             )
         return AsyncOpenAI(
             api_key="missing-api-key",
             base_url=GOOGLE_AI_STUDIO_BASE_URL,
             timeout=25.0,
+            max_retries=0,
         )
 
     @staticmethod
@@ -496,6 +681,180 @@ class GraphRAGService:
         cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
         cleaned = re.sub(r"<think>.*$", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
         return cleaned.strip()
+
+    @staticmethod
+    def _format_plain_text(text: str) -> str:
+        """Memastikan output jawaban akhir berupa teks biasa bebas Markdown dan emoji."""
+        return format_plain_text(text)
+
+    @staticmethod
+    def _is_quota_or_rate_limit_error(exc: Exception) -> bool:
+        if isinstance(exc, RateLimitError):
+            return True
+        if isinstance(exc, APIStatusError) and getattr(exc, "status_code", None) == 429:
+            return True
+        msg = str(exc).lower()
+        return any(k in msg for k in ("kuota", "saldo", "429", "rate limit", "insufficient"))
+
+    @staticmethod
+    def _looks_truncated(text: str, finish_reason: str | None) -> bool:
+        if finish_reason in ("length", "error"):
+            return True
+        if finish_reason is None and text:
+            tail = text.rstrip()
+            if tail and tail[-1] not in ".!?)}\"'" and len(tail) > 40:
+                return True
+        return False
+
+    @staticmethod
+    def _build_nl2sparql_fallback_answer(
+        rows: list[dict[str, str]],
+        is_quota: bool = False,
+    ) -> str:
+        """Menyusun jawaban teks biasa langsung dari baris hasil SPARQL saat LLM sintesis gagal."""
+        key_labels = {
+            "label": "Obat",
+            "name": "Obat",
+            "het": "Estimasi HET",
+            "hetprice": "Estimasi HET",
+            "hargahEt": "Estimasi HET",
+            "harga": "Estimasi HET",
+            "safetyscore": "Skor Keamanan FAERS",
+            "skorkeamanan": "Skor Keamanan FAERS",
+            "requiresprescription": "Wajib Resep",
+            "wajibResep": "Wajib Resep",
+            "drugcategory": "Golongan",
+            "golongan": "Golongan",
+            "brandnames": "Merek Dagang",
+            "brandname": "Merek Dagang",
+            "indications": "Indikasi",
+            "indicationlabel": "Indikasi",
+            "adultdose": "Dosis Dewasa",
+            "jumlah": "Jumlah",
+            "count": "Jumlah",
+            "total": "Total",
+        }
+        lines: list[str] = ["Berikut hasil data dari basis data semantik MediFinder:"]
+        for idx, row in enumerate(rows[:15], start=1):
+            primary = row.get("label") or row.get("name") or ""
+            details: list[str] = []
+            for k, raw_val in row.items():
+                val = (raw_val or "").strip()
+                if not val or val.startswith("http://") or val.startswith("https://"):
+                    continue
+                if k in ("label", "name") and primary:
+                    continue
+                kl = k.lower()
+                lbl = key_labels.get(k) or key_labels.get(kl) or k
+                if any(tok in kl for tok in ("het", "harga")) and val.replace(".", "", 1).isdigit():
+                    try:
+                        val = f"Rp {int(float(val)):,}".replace(",", ".")
+                    except ValueError:
+                        pass
+                elif kl in ("requiresprescription", "wajib_resep", "wajibresep"):
+                    val = "Ya (Obat Keras)" if val.lower() in ("true", "1") else "Tidak (Tanpa Resep)"
+                details.append(f"{lbl}: {val}")
+            if primary and details:
+                lines.append(f"{idx}. {primary} - {'; '.join(details)}")
+            elif primary:
+                lines.append(f"{idx}. {primary}")
+            elif details:
+                lines.append(f"{idx}. {'; '.join(details)}")
+
+        note = (
+            "Ringkasan naratif otomatis sementara tidak tersedia karena batas kuota layanan AI; "
+            "data di atas ditampilkan langsung dari hasil query Knowledge Graph."
+            if is_quota
+            else "Ringkasan naratif otomatis sementara terkendala; "
+            "data di atas ditampilkan langsung dari hasil query Knowledge Graph."
+        )
+        lines.append("")
+        lines.append(note)
+        lines.append("")
+        lines.append(MEDICAL_DISCLAIMER)
+        return format_plain_text("\n".join(lines))
+
+    @staticmethod
+    def _build_deterministic_fallback_answer(
+        referenced_drugs: list[ReferencedDrug],
+        recommended_drugs: list[ReferencedDrug],
+        avoided_drugs: list[ReferencedDrug],
+        context_text: str,
+        intent: str,
+        reason_note: str,
+    ) -> str:
+        """Menyusun jawaban teks biasa terstruktur langsung dari subgraf RDF saat LLM tidak tersedia."""
+        parts: list[str] = []
+
+        if intent in ("reaction_lookup", "demographic_safety") and context_text:
+            ctx_lines = [ln.strip() for ln in context_text.splitlines() if ln.strip()]
+            header = ctx_lines[0] if ctx_lines else "Data keamanan obat dari Knowledge Graph MediFinder:"
+            items = ctx_lines[1:11]
+            parts.append(header)
+            if items:
+                parts.append("\n".join(items))
+        else:
+            drug_names = ", ".join(d.name for d in referenced_drugs[:8])
+            if drug_names:
+                parts.append(
+                    f"Ditemukan data relevan pada graf pengetahuan MediFinder untuk: {drug_names}."
+                )
+
+            if recommended_drugs:
+                rec_lines = ["Opsi obat yang tercatat pada basis data:"]
+                for d in recommended_drugs[:5]:
+                    status = (
+                        "Wajib Resep Dokter"
+                        if d.requires_prescription is True
+                        else (
+                            "Tanpa Resep / Obat Bebas"
+                            if d.requires_prescription is False
+                            else "Status resep tidak tercatat"
+                        )
+                    )
+                    score_txt = (
+                        f", skor keamanan FAERS {d.safety_score}/100"
+                        if d.safety_score is not None
+                        else ""
+                    )
+                    rec_lines.append(f"- {d.name} ({status}{score_txt})")
+                parts.append("\n".join(rec_lines))
+
+            if avoided_drugs:
+                avoid_lines = ["Peringatan interaksi (hindari kombinasi):"]
+                for d in avoided_drugs[:5]:
+                    detail = f": {d.reason}" if d.reason else ""
+                    avoid_lines.append(f"- {d.name}{detail}")
+                parts.append("\n".join(avoid_lines))
+
+            # Ambil ringkasan klinis singkat (indikasi, dosis dewasa, HET, efek samping) untuk hingga 3 obat pertama
+            if context_text:
+                blocks = [b.strip() for b in context_text.split("\n\n---\n\n") if b.strip()]
+                detail_lines: list[str] = []
+                wanted_prefixes = (
+                    "Obat:",
+                    "Status Resep & Golongan:",
+                    "Indikasi:",
+                    "Dosis Dewasa:",
+                    "Dosis Maksimal Harian:",
+                    "Estimasi HET (IDR):",
+                    "Efek Samping:",
+                )
+                for block in blocks[:3]:
+                    picked = [
+                        ln.strip()
+                        for ln in block.splitlines()
+                        if ln.strip().startswith(wanted_prefixes) and not ln.strip().endswith(": -")
+                    ]
+                    if picked:
+                        detail_lines.append("\n".join(picked))
+                if detail_lines:
+                    parts.append("Ringkasan fakta obat:\n" + "\n\n".join(detail_lines))
+
+        if reason_note:
+            parts.append(reason_note)
+        parts.append(MEDICAL_DISCLAIMER)
+        return format_plain_text("\n\n".join(p for p in parts if p))
 
     @staticmethod
     def _format_rx_label(requires_prescription: bool | None) -> str:
@@ -669,6 +1028,7 @@ class GraphRAGService:
         user_prompt: str,
         history: list[dict[str, str]] | None = None,
     ) -> tuple[str, str]:
+        llm = self._create_llm_client()
         messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
         if history:
             for h in history[-4:]:
@@ -680,54 +1040,94 @@ class GraphRAGService:
 
         models = self._get_model_sequence()
         last_model = models[-1]
-        llm = self._create_llm_client()
+        last_error: Exception | None = None
+
         try:
             for model_name in models:
-                try:
-                    m_low = model_name.lower()
-                    use_stream = m_low.startswith("combo:") or "sol" in m_low
-                    kwargs: dict[str, Any] = {
-                        "model": model_name,
-                        "messages": messages,
-                        "temperature": 0.2,
-                        "max_tokens": 8192 if use_stream else 1500,
-                    }
-                    if "deepseek" in m_low:
-                        kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
-                    elif use_stream:
-                        kwargs["extra_body"] = {"reasoning_effort": "low"}
-                        kwargs["stream"] = True
-                    if use_stream:
-                        stream = await llm.chat.completions.create(**kwargs)
-                        parts: list[str] = []
-                        async for chunk in stream:
-                            if not getattr(chunk, "choices", None):
-                                continue
-                            piece = getattr(chunk.choices[0].delta, "content", None)
-                            if piece:
-                                parts.append(piece)
-                        content = "".join(parts)
-                    else:
-                        completion = await llm.chat.completions.create(**kwargs)
-                        choices = getattr(completion, "choices", None)
-                        first_msg = getattr(choices[0], "message", None) if choices else None
-                        content = getattr(first_msg, "content", None) or ""
-                    cleaned = self._clean_llm_output(content)
-                    if not cleaned:
-                        if model_name == last_model:
+                m_low = model_name.lower()
+                is_combo_model = m_low.startswith("combo:") or "sol" in m_low
+                # Untuk model combo/router, coba streaming lalu fallback 1x ke non-streaming jika terputus/kosong/terpotong
+                stream_modes = (True, False) if is_combo_model else (False,)
+
+                for mode_idx, use_stream in enumerate(stream_modes):
+                    try:
+                        kwargs: dict[str, Any] = {
+                            "model": model_name,
+                            "messages": messages,
+                            "temperature": 0.2,
+                            "max_tokens": 8192 if is_combo_model else 1500,
+                        }
+                        if "deepseek" in m_low:
+                            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+                        elif is_combo_model:
+                            kwargs["extra_body"] = {"reasoning_effort": "low"}
+                            if use_stream:
+                                kwargs["stream"] = True
+
+                        finish_reason: str | None = None
+                        if use_stream:
+                            stream = await llm.chat.completions.create(**kwargs)
+                            parts: list[str] = []
+                            async for chunk in stream:
+                                choices = getattr(chunk, "choices", None)
+                                if not choices:
+                                    continue
+                                ch = choices[0]
+                                fr = getattr(ch, "finish_reason", None)
+                                if fr:
+                                    finish_reason = fr
+                                delta = getattr(ch, "delta", None)
+                                piece = getattr(delta, "content", None) if delta is not None else None
+                                if piece:
+                                    parts.append(piece)
+                            content = "".join(parts)
+                        else:
+                            completion = await llm.chat.completions.create(**kwargs)
+                            choices = getattr(completion, "choices", None) or []
+                            if not choices:
+                                raise RuntimeError("Respons LLM tidak memiliki pilihan jawaban.")
+                            finish_reason = getattr(choices[0], "finish_reason", None)
+                            msg_obj = getattr(choices[0], "message", None)
+                            content = (getattr(msg_obj, "content", None) or "") if msg_obj is not None else ""
+
+                        cleaned = self._clean_llm_output(content)
+                        if not cleaned:
                             raise RuntimeError("Respons LLM kosong setelah pembersihan reasoning.")
-                        continue
-                    return cleaned, model_name
-                except (
-                    RateLimitError,
-                    APITimeoutError,
-                    APIConnectionError,
-                    APIStatusError,
-                ) as exc:
-                    if model_name == last_model:
-                        raise RuntimeError(
-                            f"Model utama dan fallback gagal merespons: {exc}"
-                        ) from exc
+
+                        if (
+                            use_stream
+                            and mode_idx + 1 < len(stream_modes)
+                            and self._looks_truncated(cleaned, finish_reason)
+                        ):
+                            raise RuntimeError(
+                                f"Respons streaming terpotong (finish_reason={finish_reason})."
+                            )
+
+                        return cleaned, model_name
+                    except (
+                        RateLimitError,
+                        APITimeoutError,
+                        APIConnectionError,
+                        APIStatusError,
+                        APIError,
+                        httpx.HTTPError,
+                        RuntimeError,
+                        ValueError,
+                        TypeError,
+                        IndexError,
+                    ) as exc:
+                        last_error = exc
+                        # Jika error kuota/rate limit, langsung pindah ke model berikutnya tanpa mengulang model yang sama
+                        if self._is_quota_or_rate_limit_error(exc):
+                            break
+                        # Jika masih ada mode cadangan (mis. non-streaming) pada model combo, lanjut coba mode berikutnya
+                        if mode_idx + 1 < len(stream_modes):
+                            continue
+
+                if model_name == last_model and last_error is not None:
+                    raise RuntimeError(
+                        f"Model utama dan fallback gagal merespons: {last_error}"
+                    ) from last_error
         finally:
             close_fn = getattr(llm, "close", None)
             if callable(close_fn):
@@ -810,7 +1210,7 @@ class GraphRAGService:
             "Anda adalah asisten analitik farmasi MediFinder. "
             "Susun jawaban ringkas dalam Bahasa Indonesia HANYA berdasarkan tabel hasil query SPARQL di bawah ini. "
             "DILARANG mengarang angka, harga, atau nama obat yang tidak tercantum pada hasil query. "
-            "DILARANG menggunakan emoji. "
+            f"{PLAIN_TEXT_STYLE_RULES} "
             f"Selalu akhiri jawaban dengan kalimat disclaimer berikut persis: '{MEDICAL_DISCLAIMER}'"
         )
         synth_user = (
@@ -818,21 +1218,31 @@ class GraphRAGService:
             f"Pertanyaan Pengguna: {question}"
         )
         try:
-            answer, model_used = await self._call_gemini_with_fallback(
+            raw_answer, model_used = await self._call_gemini_with_fallback(
                 system_prompt=synth_system,
                 user_prompt=synth_user,
                 history=history,
             )
-        except RuntimeError:
-            preview_lines = [
-                "- " + ", ".join(f"{k}: {v}" for k, v in row.items() if v)
-                for row in rows[:10]
-            ]
-            answer = (
-                f"Ditemukan {len(rows)} baris hasil query SPARQL di Knowledge Graph MediFinder:\n"
-                + "\n".join(preview_lines)
+            answer = self._format_plain_text(raw_answer)
+            if not answer:
+                raise RuntimeError("Jawaban sintesis kosong setelah pembersihan format teks biasa.")
+        except RuntimeError as exc:
+            is_quota = self._is_quota_or_rate_limit_error(exc)
+            fallback_answer = self._build_nl2sparql_fallback_answer(rows, is_quota=is_quota)
+            return (
+                GraphRAGResult(
+                    answer=fallback_answer,
+                    referenced_drugs=referenced_drugs,
+                    sparql_query_used=cleaned_sparql,
+                    model_used="none (quota_fallback)" if is_quota else "none (llm_fallback)",
+                    intent_detected="analytical_nl2sparql",
+                    source_iris=source_iris[:20],
+                    retrieval_mode="nl2sparql_guarded_fallback",
+                    guard_status="passed",
+                ),
+                "passed",
             )
-            model_used = "none (synthesis_fallback)"
+
         if MEDICAL_DISCLAIMER not in answer:
             answer = f"{answer}\n\n{MEDICAL_DISCLAIMER}"
 
@@ -864,21 +1274,6 @@ class GraphRAGService:
 
         retrieval_mode = "hybrid_graphrag"
         guard_status = "deterministic_template"
-
-        if not entities:
-            return GraphRAGResult(
-                answer=(
-                    "Mohon masukkan nama obat, gejala, atau pertanyaan klinis yang lebih spesifik.\n\n"
-                    f"{MEDICAL_DISCLAIMER}"
-                ),
-                referenced_drugs=[],
-                sparql_query_used="",
-                model_used="none",
-                intent_detected=intent,
-                source_iris=[],
-                retrieval_mode=retrieval_mode,
-                guard_status=f"{guard_status}:empty_input",
-            )
 
         # Engine 1: NL2SPARQL dengan Guard (prepareQuery + KOSAKATA) untuk pertanyaan analitik
         if intent == "analytical_nl2sparql" and self._has_llm_configured():
@@ -956,49 +1351,50 @@ class GraphRAGService:
             )
 
         else:
+            context_text = ""
+
+        # Jika intent umum atau query demografis/reaksi tidak menemukan baris khusus, coba retrieval subgraf umum
+        if not context_text and entities:
+            fallback_subgraph_query = build_subgraph_sparql_query(entities)
             try:
-                rows = await self.sparql.select(sparql_query)
+                rows = await self.sparql.select(fallback_subgraph_query)
             except FusekiError:
                 rows = []
+            if rows or intent not in ("reaction_lookup", "demographic_safety"):
+                sparql_query = fallback_subgraph_query
+                # Safety Check Interaksi: jalankan untuk rekomendasi dengan obat rutin maupun pertanyaan interaksi eksplisit
+                safety_warnings: dict[str, list[dict[str, str]]] = {}
+                routine_med_labels: set[str] = set()
+                candidate_uris = list(dict.fromkeys(r.get("obat", "") for r in rows if r.get("obat")))
+                source_iris = list(candidate_uris)
+                if intent in ("recommend_drug", "interaction_check") and len(candidate_uris) >= 1 and len(entities) >= 2:
+                    safety_q = build_interaction_safety_query(candidate_uris, entities)
+                    try:
+                        warn_rows = await self.sparql.select(safety_q) if safety_q else []
+                    except FusekiError:
+                        warn_rows = []
+                    for wr in warn_rows:
+                        c_uri = wr.get("candObat", "")
+                        cur_zat = (wr.get("curZatLabel") or "").strip()
+                        if cur_zat and intent == "recommend_drug":
+                            routine_med_labels.add(cur_zat.lower())
+                        if c_uri and wr.get("desc"):
+                            safety_warnings.setdefault(c_uri, []).append(
+                                {
+                                    "curZatLabel": cur_zat,
+                                    "severity": wr.get("severity", "Sedang"),
+                                    "desc": wr.get("desc", ""),
+                                    "source": wr.get("source", "MediFinder KG"),
+                                }
+                            )
 
-            # Safety Check Interaksi: jalankan untuk rekomendasi dengan obat rutin maupun pertanyaan interaksi eksplisit
-            safety_warnings: dict[str, list[dict[str, str]]] = {}
-            routine_med_labels: set[str] = set()
-            candidate_uris = list(dict.fromkeys(r.get("obat", "") for r in rows if r.get("obat")))
-            source_iris = list(candidate_uris)
-            should_check_safety = (
-                intent in ("recommend_drug", "interaction_check")
-                and len(candidate_uris) >= 1
-                and len(entities) >= 2
-            )
-            if should_check_safety:
-                safety_q = build_interaction_safety_query(candidate_uris, entities)
-                try:
-                    warn_rows = await self.sparql.select(safety_q) if safety_q else []
-                except FusekiError:
-                    warn_rows = []
-                for wr in warn_rows:
-                    c_uri = wr.get("candObat", "")
-                    cur_zat = (wr.get("curZatLabel") or "").strip()
-                    if cur_zat and intent == "recommend_drug":
-                        routine_med_labels.add(cur_zat.lower())
-                    if c_uri and wr.get("desc"):
-                        safety_warnings.setdefault(c_uri, []).append(
-                            {
-                                "curZatLabel": cur_zat,
-                                "severity": wr.get("severity", "Sedang"),
-                                "desc": wr.get("desc", ""),
-                                "source": wr.get("source", "MediFinder KG"),
-                            }
-                        )
-
-            context_text, referenced_drugs, recommended_drugs, avoided_drugs = (
-                self._format_subgraph_context(
-                    rows,
-                    safety_warnings_by_uri=safety_warnings,
-                    routine_med_labels=routine_med_labels if intent == "recommend_drug" else None,
+                context_text, referenced_drugs, recommended_drugs, avoided_drugs = (
+                    self._format_subgraph_context(
+                        rows,
+                        safety_warnings_by_uri=safety_warnings,
+                        routine_med_labels=routine_med_labels if intent == "recommend_drug" else None,
+                    )
                 )
-            )
 
         # Pertemuan 13: jika subgraf kosong, JANGAN kirim ke LLM (anti halusinasi)
         if not context_text:
@@ -1018,28 +1414,19 @@ class GraphRAGService:
             )
 
         if not self._has_llm_configured():
-            drug_names = ", ".join(d.name for d in referenced_drugs[:8])
-            summary_parts = [f"Ditemukan data relevan pada graf pengetahuan MediFinder untuk: {drug_names}."]
-            if recommended_drugs:
-                summary_parts.append(
-                    "Opsi kandidat: "
-                    + ", ".join(
-                        f"{d.name} ({self._format_rx_label(d.requires_prescription)})"
-                        for d in recommended_drugs[:4]
-                    )
-                    + "."
-                )
-            if avoided_drugs:
-                summary_parts.append(
-                    "Peringatan interaksi (hindari kombinasi): "
-                    + "; ".join(f"{d.name} ({d.reason})" for d in avoided_drugs[:4])
-                    + "."
-                )
-            summary_parts.append(
-                "LLM belum dikonfigurasi (atur LLM_BASE_URL + LLM_MODEL untuk router lokal, GEMINI_API_KEY, atau OLLAMA_BASE_URL pada file .env) untuk menyusun ringkasan naratif lengkap."
+            fallback_ans = self._build_deterministic_fallback_answer(
+                referenced_drugs=referenced_drugs,
+                recommended_drugs=recommended_drugs,
+                avoided_drugs=avoided_drugs,
+                context_text=context_text,
+                intent=intent,
+                reason_note=(
+                    "LLM belum dikonfigurasi (atur LLM_BASE_URL + LLM_MODEL untuk router lokal, "
+                    "GEMINI_API_KEY, atau OLLAMA_BASE_URL pada file .env) untuk menyusun ringkasan naratif lengkap."
+                ),
             )
             return GraphRAGResult(
-                answer="\n\n".join(summary_parts) + f"\n\n{MEDICAL_DISCLAIMER}",
+                answer=fallback_ans,
                 referenced_drugs=referenced_drugs,
                 sparql_query_used=sparql_query,
                 model_used="none",
@@ -1059,7 +1446,7 @@ class GraphRAGService:
             "1) Prioritaskan obat berstatus Tanpa Resep (Obat Bebas / Bebas Terbatas) dari katalog Indonesia untuk swamedikasi dan nyatakan tegas jika suatu opsi adalah Obat Keras (Wajib Resep Dokter). "
             "2) Jika ada bagian 'PERINGATAN KESELAMATAN (HINDARI KOMBINASI)', sebutkan secara eksplisit obat tersebut harus dihindari beserta tingkat keparahan dan alasan interaksinya. "
             "3) Sertakan dosis ringkas, estimasi HET, atau skor keamanan empiris FAERS jika relevan dan tersedia pada subgraf. "
-            "DILARANG menggunakan emoji. Gunakan bahasa Indonesia yang ringkas, terstruktur, dan objektif. "
+            f"{PLAIN_TEXT_STYLE_RULES} "
             f"Selalu akhiri jawaban dengan kalimat disclaimer berikut persis: '{MEDICAL_DISCLAIMER}'"
         )
         user_prompt = (
@@ -1075,44 +1462,42 @@ class GraphRAGService:
                 user_prompt=user_prompt,
                 history=history,
             )
+            raw_answer = self._format_plain_text(raw_answer)
+            if not raw_answer:
+                raise RuntimeError("Jawaban LLM kosong setelah pembersihan teks biasa.")
         except RuntimeError as exc:
-            err_msg = str(exc)
-            if any(k in err_msg.lower() for k in ("kuota", "saldo", "429", "rate limit", "insufficient")):
-                drug_names = ", ".join(d.name for d in referenced_drugs[:8])
-                fallback_parts = [
-                    f"Ditemukan data relevan pada graf pengetahuan MediFinder untuk: {drug_names}."
-                ]
-                if recommended_drugs:
-                    fallback_parts.append(
-                        "Opsi kandidat: "
-                        + ", ".join(
-                            f"{d.name} ({self._format_rx_label(d.requires_prescription)})"
-                            for d in recommended_drugs[:4]
-                        )
-                        + "."
-                    )
-                if avoided_drugs:
-                    fallback_parts.append(
-                        "Peringatan interaksi (hindari kombinasi): "
-                        + "; ".join(f"{d.name} ({d.reason})" for d in avoided_drugs[:4])
-                        + "."
-                    )
-                fallback_parts.append(
-                    "Ringkasan naratif LLM tidak dapat dibuat karena kuota API key router sedang habis; data klinis & sumber IRI di atas diambil langsung secara deterministik dari Knowledge Graph."
-                )
-                return GraphRAGResult(
-                    answer="\n\n".join(fallback_parts) + f"\n\n{MEDICAL_DISCLAIMER}",
-                    referenced_drugs=referenced_drugs,
-                    sparql_query_used=sparql_query,
-                    model_used="none (quota_fallback)",
-                    intent_detected=intent,
-                    recommended_drugs=recommended_drugs,
-                    avoided_drugs=avoided_drugs,
-                    source_iris=source_iris,
-                    retrieval_mode="hybrid_graphrag_quota_fallback",
-                    guard_status=guard_status,
-                )
-            raise
+            is_quota = self._is_quota_or_rate_limit_error(exc)
+            reason_note = (
+                "Ringkasan naratif LLM tidak dapat dibuat karena kuota API key router sedang habis; "
+                "data klinis di atas diambil langsung secara deterministik dari Knowledge Graph."
+                if is_quota
+                else "Ringkasan naratif otomatis sementara terkendala; "
+                "data klinis di atas diambil langsung secara deterministik dari Knowledge Graph MediFinder."
+            )
+            fallback_ans = self._build_deterministic_fallback_answer(
+                referenced_drugs=referenced_drugs,
+                recommended_drugs=recommended_drugs,
+                avoided_drugs=avoided_drugs,
+                context_text=context_text,
+                intent=intent,
+                reason_note=reason_note,
+            )
+            return GraphRAGResult(
+                answer=fallback_ans,
+                referenced_drugs=referenced_drugs,
+                sparql_query_used=sparql_query,
+                model_used="none (quota_fallback)" if is_quota else "none (llm_fallback)",
+                intent_detected=intent,
+                recommended_drugs=recommended_drugs,
+                avoided_drugs=avoided_drugs,
+                source_iris=source_iris,
+                retrieval_mode=(
+                    "hybrid_graphrag_quota_fallback"
+                    if is_quota
+                    else "hybrid_graphrag_llm_fallback"
+                ),
+                guard_status=guard_status,
+            )
 
         if MEDICAL_DISCLAIMER not in raw_answer:
             raw_answer = f"{raw_answer}\n\n{MEDICAL_DISCLAIMER}"

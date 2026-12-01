@@ -1,12 +1,14 @@
 import { useState } from "react";
 import {
-  Activity,
-  ArrowLeftRight,
   ChevronRight,
   MessageSquare,
-  Pill,
   Search,
 } from "lucide-react";
+import {
+  CatalogSearchIcon,
+  InteractionIcon,
+  SideEffectIcon,
+} from "../components/MediFinderArtwork";
 import type { SearchMode } from "../utils/router";
 
 interface HomePageProps {
@@ -451,8 +453,8 @@ export function HomePage({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article className="flex flex-col gap-3.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-7">
-            <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#E3EEE8] text-[#1A4B36]">
-              <Pill className="h-6 w-6" />
+            <span className="inline-flex h-14 w-14 flex-none items-center justify-center rounded-[10px] bg-[#E3EEE8] text-[#1A4B36]">
+              <CatalogSearchIcon className="h-9 w-9" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
               Cari Obat &amp; Baca Monograf
@@ -481,8 +483,8 @@ export function HomePage({
           </article>
 
           <article className="flex flex-col gap-3.5 rounded-xl border border-[#F8D3C2] bg-[#FFF1EA] p-7">
-            <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#9A3412]">
-              <Activity className="h-6 w-6" />
+            <span className="inline-flex h-14 w-14 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#9A3412]">
+              <SideEffectIcon className="h-10 w-10" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#7C2D12]">
               Lacak Pemicu Efek Samping
@@ -511,8 +513,8 @@ export function HomePage({
           </article>
 
           <article className="flex flex-col gap-3.5 rounded-xl border border-[#C8DDD1] bg-[#E3EEE8] p-7">
-            <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#1A4B36]">
-              <ArrowLeftRight className="h-6 w-6" />
+            <span className="inline-flex h-14 w-14 flex-none items-center justify-center rounded-[10px] bg-[#FFFFFF] text-[#1A4B36]">
+              <InteractionIcon className="h-10 w-10" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
               Periksa Interaksi Multi-Obat
@@ -541,8 +543,8 @@ export function HomePage({
           </article>
 
           <article className="flex flex-col gap-3.5 rounded-xl border border-[#1A4B36] bg-[#1A4B36] p-7 text-[#FFFFFF]">
-            <span className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-[#F2784B] text-[#FFFFFF]">
-              <MessageSquare className="h-6 w-6" />
+            <span className="inline-flex h-14 w-14 flex-none items-center justify-center rounded-[10px] bg-[#F2784B] text-[#FFFFFF]">
+              <MessageSquare className="h-7 w-7" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#FFFFFF]">
               Tanya Asisten Obat Cerdas

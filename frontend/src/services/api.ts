@@ -25,16 +25,16 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     let message = `HTTP ${response.status}`;
     try {
       const errBody = (await response.json()) as {
-        detail?: string | Array<{ msg?: string }>;
+        detail?: string | Array<{ msg?: string; loc?: unknown[] }>;
       };
       if (typeof errBody.detail === "string" && errBody.detail.trim()) {
-        message = errBody.detail;
+        message = errBody.detail.trim();
       } else if (Array.isArray(errBody.detail) && errBody.detail.length > 0) {
-        const msgs = errBody.detail
-          .map((item) => (typeof item?.msg === "string" ? item.msg : ""))
+        const parts = errBody.detail
+          .map((item) => (typeof item?.msg === "string" ? item.msg.trim() : ""))
           .filter(Boolean);
-        if (msgs.length > 0) {
-          message = msgs.join("; ");
+        if (parts.length > 0) {
+          message = parts.join("; ");
         }
       }
     } catch {
