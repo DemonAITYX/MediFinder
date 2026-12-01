@@ -10,6 +10,10 @@ import {
   X,
 } from "lucide-react";
 import {
+  InteractionIllustration,
+  SideEffectIllustration,
+} from "../components/MediFinderArtwork";
+import {
   askDrugInteraction,
   checkMultiDrugInteractions,
   getTaxonomyGroups,
@@ -1194,35 +1198,36 @@ export function SearchPage({
       {/* ================================================================= */}
       {mode === "reaction" && (
         <>
-          <section className="border-b-4 border-[#F2784B] bg-[#1A4B36]">
-            <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-8 pt-10">
-              <div className="flex flex-col gap-3">
-                <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
-                  Cari Pemicu{" "}
-                  <span className="text-[#F2784B]">Efek Samping</span>
-                </h1>
-                <span
-                  aria-hidden="true"
-                  className="block h-1 w-14 rounded-sm bg-[#F2784B]"
-                />
-                <p className="max-w-[680px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
-                  Telusuri balik dari keluhan ke obat yang dilaporkan memicunya,
-                  berdasarkan laporan{" "}
-                  <strong className="font-bold text-[#FFFFFF]">
-                    OpenFDA FAERS
-                  </strong>{" "}
-                  yang dipetakan ke istilah{" "}
-                  <strong className="font-bold text-[#FFFFFF]">MedDRA</strong>.
-                </p>
-              </div>
+          <section className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]">
+            <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-8 px-6 pb-10 pt-10">
+              <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
+                    Cari Pemicu{" "}
+                    <span className="text-[#F2784B]">Efek Samping</span>
+                  </h1>
+                  <span
+                    aria-hidden="true"
+                    className="block h-1 w-14 rounded-sm bg-[#F2784B]"
+                  />
+                  <p className="max-w-[680px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
+                    Telusuri balik dari keluhan ke obat yang dilaporkan memicunya,
+                    berdasarkan laporan{" "}
+                    <strong className="font-bold text-[#FFFFFF]">
+                      OpenFDA FAERS
+                    </strong>{" "}
+                    yang dipetakan ke istilah{" "}
+                    <strong className="font-bold text-[#FFFFFF]">MedDRA</strong>.
+                  </p>
+                </div>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void runReactionSearch(reactionQuery, reactionAge, reactionSex);
-                }}
-                className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
-              >
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void runReactionSearch(reactionQuery, reactionAge, reactionSex);
+                  }}
+                  className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+                >
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="reaction-q"
@@ -1335,6 +1340,15 @@ export function SearchPage({
                   </button>
                 </div>
               </form>
+              </div>
+
+              {/* Ilustrasi 2D Efek Samping (selaras dengan Katalog Obat) */}
+              <div
+                aria-hidden="true"
+                className="hidden flex-[0_1_340px] justify-center lg:flex"
+              >
+                <SideEffectIllustration />
+              </div>
             </div>
           </section>
 
@@ -1484,35 +1498,36 @@ export function SearchPage({
       {/* ================================================================= */}
       {mode === "checker" && (
         <>
-          <section className="border-b-4 border-[#F2784B] bg-[#1A4B36]">
-            <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-6 pb-8 pt-10">
-              <div className="flex flex-col gap-3">
-                <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
-                  Cek Interaksi{" "}
-                  <span className="text-[#F2784B]">dan Polifarmasi</span>
-                </h1>
-                <span
-                  aria-hidden="true"
-                  className="block h-1 w-14 rounded-sm bg-[#F2784B]"
-                />
-                <p className="max-w-[700px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
-                  Periksa seluruh kombinasi obat terhadap{" "}
-                  <strong className="font-bold text-[#FFFFFF]">
-                    IONI BPOM
-                  </strong>
-                  , label{" "}
-                  <strong className="font-bold text-[#FFFFFF]">
-                    OpenFDA SPL
-                  </strong>
-                  , dan sinyal polifarmasi serius{" "}
-                  <strong className="font-bold text-[#FFFFFF]">FAERS</strong>.
-                </p>
-              </div>
+          <section className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]">
+            <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-8 px-6 pb-10 pt-10">
+              <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
+                    Cek Interaksi{" "}
+                    <span className="text-[#F2784B]">dan Polifarmasi</span>
+                  </h1>
+                  <span
+                    aria-hidden="true"
+                    className="block h-1 w-14 rounded-sm bg-[#F2784B]"
+                  />
+                  <p className="max-w-[700px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
+                    Periksa seluruh kombinasi obat terhadap{" "}
+                    <strong className="font-bold text-[#FFFFFF]">
+                      IONI BPOM
+                    </strong>
+                    , label{" "}
+                    <strong className="font-bold text-[#FFFFFF]">
+                      OpenFDA SPL
+                    </strong>
+                    , dan sinyal polifarmasi serius{" "}
+                    <strong className="font-bold text-[#FFFFFF]">FAERS</strong>.
+                  </p>
+                </div>
 
-              <section
-                aria-label="Daftar obat uji"
-                className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
-              >
+                <section
+                  aria-label="Daftar obat uji"
+                  className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+                >
                 <form
                   onSubmit={addCheckerDrug}
                   className="flex flex-col gap-1.5"
@@ -1600,6 +1615,15 @@ export function SearchPage({
                   </p>
                 )}
               </section>
+              </div>
+
+              {/* Ilustrasi 2D Cek Interaksi Obat (selaras dengan Katalog Obat) */}
+              <div
+                aria-hidden="true"
+                className="hidden flex-[0_1_340px] justify-center lg:flex"
+              >
+                <InteractionIllustration />
+              </div>
             </div>
           </section>
 
