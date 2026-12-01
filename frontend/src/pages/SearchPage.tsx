@@ -65,23 +65,23 @@ const QUICK_INDICATIONS = [
   "Asam Urat",
 ];
 
-const QUICK_REACTIONS = [
-  "Nausea",
-  "Insomnia",
-  "Headache",
-  "Dizziness",
-  "Diarrhoea",
-  "Rash",
-  "Fatigue",
-  "Hypoglycaemia",
+const QUICK_REACTIONS: Array<{ label: string; query: string }> = [
+  { label: "Mual", query: "Nausea" },
+  { label: "Susah Tidur", query: "Insomnia" },
+  { label: "Sakit Kepala", query: "Headache" },
+  { label: "Pusing", query: "Dizziness" },
+  { label: "Diare", query: "Diarrhoea" },
+  { label: "Ruam Kulit", query: "Rash" },
+  { label: "Lelah", query: "Fatigue" },
+  { label: "Gula Darah Rendah", query: "Hypoglycaemia" },
 ];
 
 const SOURCE_TABS = [
-  { value: "ID", label: "Katalog Indonesia (IONI + SPL)" },
-  { value: "IONI-ID", label: "Kurasi IONI + HET" },
-  { value: "FDA-SPL-ID", label: "Lokalisasi OpenFDA SPL" },
-  { value: "OpenFDA", label: "OpenFDA Global" },
-  { value: "ALL", label: "Semua (IONI + OpenFDA)" },
+  { value: "ID", label: "Katalog Indonesia" },
+  { value: "IONI-ID", label: "Obat Indonesia (BPOM & Harga)" },
+  { value: "FDA-SPL-ID", label: "Obat Terjemahan FDA" },
+  { value: "OpenFDA", label: "Katalog Internasional (FDA)" },
+  { value: "ALL", label: "Semua Sumber" },
 ];
 
 function formatIdr(value: number | null): string {
@@ -592,19 +592,14 @@ export function SearchPage({
                     className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                   />
                   <p className="max-w-[600px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
-                    Satu pencarian untuk monograf{" "}
-                    <strong className="font-bold text-[#FFFFFF]">
-                      IONI BPOM
-                    </strong>
-                    ,{" "}
+                    Cari info lengkap obat, aturan pakai, dan kisaran harga dari{" "}
+                    <strong className="font-bold text-[#FFFFFF]">BPOM</strong>,{" "}
                     <strong className="font-bold text-[#FFFFFF]">
                       Farmaplus Kemenkes
                     </strong>
                     , dan{" "}
-                    <strong className="font-bold text-[#FFFFFF]">
-                      OpenFDA
-                    </strong>{" "}
-                    dalam satu Knowledge Graph.
+                    <strong className="font-bold text-[#FFFFFF]">FDA</strong>{" "}
+                    dalam satu tempat.
                   </p>
                 </div>
 
@@ -613,7 +608,7 @@ export function SearchPage({
                   className="flex flex-wrap gap-2.5"
                 >
                   <label htmlFor="catalog-q" className="sr-only">
-                    Nama obat, merek, kode UNII, kode ATC, atau mekanisme kerja
+                    Nama obat, merek dagang, zat aktif, atau keluhan
                   </label>
                   <div className="relative flex min-w-0 flex-[1_1_280px]">
                     <Search
@@ -625,7 +620,7 @@ export function SearchPage({
                       type="text"
                       value={queryText}
                       onChange={(e) => setQueryText(e.target.value)}
-                      placeholder="Nama obat, merek, zat aktif, kode UNII/ATC, atau mekanisme kerja"
+                      placeholder="Ketik nama obat, merek dagang, kandungan, atau keluhan"
                       className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-11 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
                     />
                     {queryText && (
@@ -652,7 +647,7 @@ export function SearchPage({
                     id="catalog-pintasan"
                     className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#D5E8DD]"
                   >
-                    Pintasan indikasi populer
+                    Keluhan yang sering dicari
                   </span>
                   <div
                     role="group"
@@ -761,7 +756,7 @@ export function SearchPage({
                     htmlFor="filter-indication"
                     className="text-sm font-semibold text-[#0F172A]"
                   >
-                    Indikasi atau keluhan
+                    Keluhan atau penyakit
                   </label>
                   <input
                     id="filter-indication"
@@ -774,7 +769,7 @@ export function SearchPage({
                         applyCatalogFilters();
                       }
                     }}
-                    placeholder="Contoh: Demam, GERD"
+                    placeholder="Contoh: Demam, GERD, Batuk"
                     className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
                   />
                 </div>
@@ -784,7 +779,7 @@ export function SearchPage({
                     htmlFor="filter-atc"
                     className="text-sm font-semibold text-[#0F172A]"
                   >
-                    Prefix kode ATC
+                    Kode kelompok obat (ATC)
                   </label>
                   <input
                     id="filter-atc"
@@ -841,7 +836,7 @@ export function SearchPage({
                       htmlFor="filter-group"
                       className="text-sm font-semibold text-[#0F172A]"
                     >
-                      Grup terapi
+                      Kelompok penyakit
                     </label>
                     <select
                       id="filter-group"
@@ -861,7 +856,7 @@ export function SearchPage({
                       }
                       className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-[15px] text-[#0F172A]"
                     >
-                      <option value="">Semua Grup Terapi</option>
+                      <option value="">Semua Kelompok</option>
                       {taxonomyGroups.map((grp) => (
                         <option key={grp.id} value={grp.id}>
                           {grp.label} ({grp.drug_count})
@@ -896,11 +891,11 @@ export function SearchPage({
                     }
                     className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-[15px] text-[#0F172A]"
                   >
-                    <option value="source_then_name">Prioritas Katalog ID</option>
+                    <option value="source_then_name">Utamakan Obat Indonesia</option>
                     <option value="safety_score">
-                      Skor Keamanan Empiris (Tertinggi)
+                      Skor Keamanan Tertinggi
                     </option>
-                    <option value="faers_reports">Laporan FAERS Terbanyak</option>
+                    <option value="faers_reports">Laporan Efek Samping Terbanyak</option>
                     <option value="name">Nama A-Z</option>
                   </select>
                 </div>
@@ -1162,7 +1157,7 @@ export function SearchPage({
                               drug.drug_category
                             )}`}
                           >
-                            <span>{drug.drug_category || "Monograf Obat"}</span>
+                            <span>{drug.drug_category || "Info Obat"}</span>
                             <span className="font-medium">
                               {drug.catalog_source || "MediFinder"}
                             </span>
@@ -1202,7 +1197,7 @@ export function SearchPage({
                                     </span>
                                   </div>
                                   <span className="text-[11px] text-[#475569]">
-                                    Skor FAERS
+                                    Skor Aman
                                   </span>
                                 </div>
                               )}
@@ -1212,17 +1207,9 @@ export function SearchPage({
                               <div className="flex flex-wrap gap-1.5">
                                 {drug.atc_code && (
                                   <span className="inline-flex items-baseline gap-1.5 rounded bg-[#EDF4F0] px-2 py-1 text-xs text-[#475569]">
-                                    ATC{" "}
+                                    Kode ATC{" "}
                                     <span className="font-mono font-medium text-[#0F172A]">
                                       {drug.atc_code}
-                                    </span>
-                                  </span>
-                                )}
-                                {drug.unii && (
-                                  <span className="inline-flex items-baseline gap-1.5 rounded bg-[#EDF4F0] px-2 py-1 text-xs text-[#475569]">
-                                    UNII{" "}
-                                    <span className="font-mono font-medium text-[#0F172A]">
-                                      {drug.unii}
                                     </span>
                                   </span>
                                 )}
@@ -1246,8 +1233,8 @@ export function SearchPage({
                               <div className="flex flex-col gap-0.5">
                                 <span className="text-xs text-[#475569]">
                                   {drug.het_price_idr
-                                    ? "Estimasi HET"
-                                    : "Laporan FAERS"}
+                                    ? "Kisaran Harga"
+                                    : "Laporan Efek Samping"}
                                 </span>
                                 <span className="text-[15px] font-bold text-[#0F172A]">
                                   {drug.het_price_idr
@@ -1256,7 +1243,7 @@ export function SearchPage({
                                 </span>
                               </div>
                               <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-[#1A4B36] px-3.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#123826]">
-                                Buka DrugCard
+                                Lihat Detail
                                 <ChevronRight className="h-4 w-4" />
                               </span>
                             </div>
@@ -1275,12 +1262,11 @@ export function SearchPage({
                         <tr className="border-b border-[#E2E8F0] bg-[#EDF4F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
                           <th className="px-5 py-3">Obat</th>
                           <th className="px-4 py-3">Golongan</th>
-                          <th className="px-4 py-3">Kelas farmakologi</th>
+                          <th className="px-4 py-3">Jenis obat</th>
                           <th className="px-4 py-3">ATC</th>
-                          <th className="px-4 py-3">UNII</th>
-                          <th className="px-4 py-3">Indikasi</th>
+                          <th className="px-4 py-3">Kegunaan</th>
                           <th className="px-4 py-3">Skor</th>
-                          <th className="px-5 py-3">Monograf</th>
+                          <th className="px-5 py-3">Detail</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E2E8F0]">
@@ -1305,7 +1291,7 @@ export function SearchPage({
                               <div className="text-xs text-[#475569]">
                                 {drug.het_price_idr
                                   ? formatIdr(drug.het_price_idr)
-                                  : `${formatNum(drug.faers_report_count ?? 0)} laporan FAERS`}
+                                  : `${formatNum(drug.faers_report_count ?? 0)} laporan efek samping`}
                               </div>
                             </td>
                             <td className="px-4 py-3.5">
@@ -1325,9 +1311,6 @@ export function SearchPage({
                             <td className="px-4 py-3.5 font-mono text-xs text-[#0F172A]">
                               {drug.atc_code || "-"}
                             </td>
-                            <td className="px-4 py-3.5 font-mono text-xs text-[#0F172A]">
-                              {drug.unii || "-"}
-                            </td>
                             <td className="px-4 py-3.5 text-[#334155]">
                               {drug.indications.slice(0, 3).join(", ") || "-"}
                             </td>
@@ -1344,7 +1327,7 @@ export function SearchPage({
                               )}
                             </td>
                             <td className="px-5 py-3.5 font-semibold text-[#1A4B36]">
-                              Buka DrugCard
+                              Lihat Detail
                             </td>
                           </tr>
                         ))}
@@ -1415,10 +1398,9 @@ export function SearchPage({
             </div>
 
             <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
-              Data katalog obat bersumber dari IONI BPOM, Farmaplus Kemenkes,
-              OpenFDA Drug Label (SPL), dan OpenFDA FAERS. Skor Keamanan FAERS
-              bersifat empiris dan tidak menggantikan konsultasi dengan tenaga
-              kesehatan.
+              Data obat bersumber dari BPOM, Farmaplus Kemenkes, dan FDA. Skor
+              keamanan didasarkan pada laporan pengguna dan tidak menggantikan
+              konsultasi dengan dokter atau apoteker.
             </footer>
           </main>
         </>
@@ -1434,7 +1416,7 @@ export function SearchPage({
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
                   <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
-                    Cari Pemicu{" "}
+                    Cari Penyebab{" "}
                     <span className="text-[#F2784B]">Efek Samping</span>
                   </h1>
                   <span
@@ -1442,13 +1424,8 @@ export function SearchPage({
                     className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                   />
                   <p className="max-w-[640px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
-                    Telusuri balik dari keluhan ke obat yang dilaporkan memicunya,
-                    berdasarkan laporan{" "}
-                    <strong className="font-bold text-[#FFFFFF]">
-                      OpenFDA FAERS
-                    </strong>{" "}
-                    yang dipetakan ke istilah{" "}
-                    <strong className="font-bold text-[#FFFFFF]">MedDRA</strong>.
+                    Cari tahu obat apa yang sering dilaporkan menyebabkan
+                    keluhan tertentu berdasarkan laporan pengguna obat.
                   </p>
                 </div>
 
@@ -1473,8 +1450,7 @@ export function SearchPage({
                     htmlFor="reaction-q"
                     className="text-sm font-semibold text-[#0F172A]"
                   >
-                    Keluhan atau efek samping (istilah MedDRA atau Bahasa
-                    Indonesia)
+                    Keluhan atau efek samping yang dirasakan
                   </label>
                   <div className="relative">
                     <Search
@@ -1486,7 +1462,7 @@ export function SearchPage({
                       type="text"
                       value={reactionQuery}
                       onChange={(e) => setReactionQuery(e.target.value)}
-                      placeholder="Contoh: Mual, Susah Tidur, Pusing, Ruam Kulit, Nausea"
+                      placeholder="Contoh: Mual, Susah Tidur, Pusing, Ruam Kulit"
                       className="h-[44px] w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] pl-10 pr-10 text-[15px] text-[#0F172A] placeholder:text-[#64748B]"
                     />
                     {reactionQuery && (
@@ -1556,15 +1532,20 @@ export function SearchPage({
                   >
                     {QUICK_REACTIONS.map((rx) => {
                       const active =
-                        reactionAppliedQuery.toLowerCase() === rx.toLowerCase();
+                        reactionAppliedQuery.toLowerCase() ===
+                        rx.query.toLowerCase();
                       return (
                         <button
-                          key={rx}
+                          key={rx.query}
                           type="button"
                           aria-pressed={active}
                           onClick={() => {
-                            setReactionQuery(rx);
-                            void runReactionSearch(rx, reactionAge, reactionSex);
+                            setReactionQuery(rx.query);
+                            void runReactionSearch(
+                              rx.query,
+                              reactionAge,
+                              reactionSex
+                            );
                           }}
                           className={`min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                             active
@@ -1572,7 +1553,7 @@ export function SearchPage({
                               : "border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F1F5F9]"
                           }`}
                         >
-                          {rx}
+                          {rx.label}
                         </button>
                       );
                     })}
@@ -1586,7 +1567,7 @@ export function SearchPage({
                     className="inline-flex h-[44px] items-center justify-center gap-2 rounded-md border border-[#1A4B36] bg-[#1A4B36] px-5 text-[15px] font-semibold text-[#FFFFFF] hover:bg-[#123826] disabled:opacity-60"
                   >
                     <Search className="h-[18px] w-[18px]" />
-                    {reactionLoading ? "Mencari..." : "Cari Pemicu"}
+                    {reactionLoading ? "Mencari..." : "Cari Penyebab"}
                   </button>
                 </div>
               </form>
@@ -1637,25 +1618,25 @@ export function SearchPage({
                 </h2>
                 <p className="text-sm text-[#475569]">
                   {reactionStrataParts.length > 0
-                    ? `Strata demografi aktif: ${reactionStrataParts.join(
+                    ? `Filter pasien aktif: ${reactionStrataParts.join(
                         ", "
-                      )}. Urutan berdasarkan jumlah laporan.`
-                    : "Seluruh pasien. Urutan berdasarkan jumlah laporan."}
+                      )}. Diurutkan dari jumlah laporan terbanyak.`
+                    : "Seluruh kelompok pasien. Diurutkan dari jumlah laporan terbanyak."}
                 </p>
               </div>
 
               {reactionLoading && reactionHits.length === 0 ? (
                 <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-10 text-center text-[15px] text-[#475569]">
-                  Mencari obat pemicu efek samping dari laporan OpenFDA FAERS...
+                  Mencari obat yang dilaporkan memicu keluhan ini...
                 </div>
               ) : !reactionLoading && !reactionError && reactionHits.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-10 text-center">
                   <h3 className="text-xl font-bold text-[#1A4B36]">
-                    Istilah tidak ditemukan
+                    Keluhan tidak ditemukan
                   </h3>
                   <p className="max-w-[520px] text-[15px] leading-[1.6] text-[#475569]">
-                    Coba istilah MedDRA berbahasa Inggris atau gunakan salah
-                    satu pintasan keluhan populer di atas.
+                    Coba kata kunci keluhan lain atau pilih salah satu tombol
+                    keluhan populer di atas.
                   </p>
                 </div>
               ) : reactionHits.length > 0 ? (
@@ -1663,12 +1644,12 @@ export function SearchPage({
                   <table className="w-full min-w-[860px] border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-[#E2E8F0] bg-[#EDF4F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
-                        <th className="px-5 py-3">Obat terlapor</th>
-                        <th className="px-4 py-3">Istilah MedDRA</th>
-                        <th className="px-4 py-3">Laporan FAERS</th>
+                        <th className="px-5 py-3">Nama Obat</th>
+                        <th className="px-4 py-3">Keluhan / Efek Samping</th>
+                        <th className="px-4 py-3">Jumlah Laporan</th>
                         <th className="px-4 py-3">Serius / Fatal</th>
-                        <th className="px-4 py-3">Skor</th>
-                        <th className="px-5 py-3">Tautan ontologi</th>
+                        <th className="px-4 py-3">Skor Aman</th>
+                        <th className="px-5 py-3">Referensi</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">
@@ -1753,17 +1734,16 @@ export function SearchPage({
             </section>
 
             <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
-              Laporan OpenFDA FAERS menunjukkan kejadian efek samping yang
-              dilaporkan secara sukarela pasca-pemasaran dan bukan merupakan
-              bukti sebab-akibat langsung. Konsultasikan keluhan Anda dengan
-              dokter atau apoteker.
+              Data laporan efek samping berasal dari laporan pengguna setelah
+              obat beredar dan bukan merupakan bukti sebab-akibat langsung.
+              Konsultasikan keluhan Anda dengan dokter atau apoteker.
             </footer>
           </main>
         </>
       )}
 
       {/* ================================================================= */}
-      {/* MODE 3: CEK INTERAKSI DAN POLIFARMASI                             */}
+      {/* MODE 3: CEK INTERAKSI OBAT                                        */}
       {/* ================================================================= */}
       {mode === "checker" && (
         <>
@@ -1772,24 +1752,18 @@ export function SearchPage({
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
                   <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
-                    Cek Interaksi{" "}
-                    <span className="text-[#F2784B]">dan Polifarmasi</span>
+                    Cek <span className="text-[#F2784B]">Interaksi Obat</span>
                   </h1>
                   <span
                     aria-hidden="true"
                     className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                   />
                   <p className="max-w-[660px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
-                    Periksa seluruh kombinasi obat terhadap{" "}
-                    <strong className="font-bold text-[#FFFFFF]">
-                      IONI BPOM
-                    </strong>
-                    , label{" "}
-                    <strong className="font-bold text-[#FFFFFF]">
-                      OpenFDA SPL
-                    </strong>
-                    , dan sinyal polifarmasi serius{" "}
-                    <strong className="font-bold text-[#FFFFFF]">FAERS</strong>.
+                    Periksa apakah beberapa obat aman diminum bersamaan
+                    berdasarkan data resmi{" "}
+                    <strong className="font-bold text-[#FFFFFF]">BPOM</strong>,{" "}
+                    <strong className="font-bold text-[#FFFFFF]">FDA</strong>,
+                    dan laporan efek samping pengguna.
                   </p>
                 </div>
 
@@ -2024,8 +1998,8 @@ export function SearchPage({
                         : "Hasil pemeriksaan"}
                     </h2>
                     <p className="text-sm text-[#475569]">
-                      {pairCount} pasangan obat diperiksa terhadap IONI BPOM,
-                      OpenFDA SPL, dan FAERS.
+                      {pairCount} pasangan obat diperiksa berdasarkan data resmi
+                      BPOM, FDA, dan laporan efek samping.
                     </p>
                   </div>
 
@@ -2033,7 +2007,7 @@ export function SearchPage({
                     <div className="rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-5 py-4 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-[#0F172A]">
-                          Verifikasi pasangan utama ({checkerAskResult.drug_a}{" "}
+                          Ringkasan pasangan utama ({checkerAskResult.drug_a}{" "}
                           &harr; {checkerAskResult.drug_b}):
                         </span>
                         <span
@@ -2044,12 +2018,14 @@ export function SearchPage({
                           }`}
                         >
                           {checkerAskResult.has_recorded_interaction
-                            ? "Tercatat pada Knowledge Graph"
-                            : "Belum Tercatat"}
+                            ? "Ada Catatan Interaksi"
+                            : "Belum Ada Catatan"}
                         </span>
                       </div>
                       <p className="mt-1.5 text-sm leading-[1.6] text-[#475569]">
-                        {checkerAskResult.open_world_note}
+                        {checkerAskResult.has_recorded_interaction
+                          ? "Ditemukan catatan interaksi antara kedua obat ini. Lihat tingkat risiko dan penjelasannya di bawah."
+                          : "Belum ditemukan catatan interaksi untuk pasangan obat ini saat ini. Namun hal ini bukan jaminan 100% aman; tetap tanyakan ke dokter atau apoteker."}
                       </p>
                     </div>
                   )}
@@ -2060,10 +2036,9 @@ export function SearchPage({
                         Tidak ada catatan interaksi
                       </h3>
                       <p className="text-[15px] leading-[1.6] text-[#475569]">
-                        Tidak ditemukan catatan interaksi pada Knowledge Graph
-                        untuk kombinasi obat ini. Ini bukan jaminan bahwa
-                        kombinasi tersebut aman; tetap konsultasikan dengan
-                        dokter atau apoteker.
+                        Belum ditemukan catatan interaksi untuk kombinasi obat
+                        ini. Ini bukan jaminan bahwa kombinasi tersebut pasti
+                        aman; tetap konsultasikan dengan dokter atau apoteker.
                       </p>
                     </div>
                   )}
@@ -2088,12 +2063,12 @@ export function SearchPage({
 
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="mr-1 text-[13px] text-[#475569]">
-                          Sumber bukti
+                          Sumber informasi
                         </span>
                         <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1 text-xs font-medium text-[#334155]">
                           {f.kind === "clinical_interaction"
                             ? f.source
-                            : `Polifarmasi FAERS (${f.role_pattern})`}
+                            : "Laporan Penggunaan Bersamaan"}
                         </span>
                       </div>
 
@@ -2105,7 +2080,7 @@ export function SearchPage({
                         <div className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-4 sm:grid-cols-4">
                           <div className="flex flex-col gap-0.5">
                             <span className="text-xs text-[#475569]">
-                              Co-report FAERS
+                              Laporan bersamaan
                             </span>
                             <strong className="text-xl text-[#0F172A]">
                               {formatNum(f.co_report_count ?? 0)}
@@ -2129,7 +2104,7 @@ export function SearchPage({
                           </div>
                           <div className="flex flex-col gap-0.5">
                             <span className="text-xs text-[#475569]">
-                              Reaksi MedDRA terbanyak
+                              Keluhan terbanyak
                             </span>
                             <span className="text-sm font-semibold leading-[1.5] text-[#0F172A]">
                               {f.top_reactions.length > 0
@@ -2146,10 +2121,9 @@ export function SearchPage({
             </section>
 
             <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
-              Hasil pemeriksaan interaksi dan sinyal polifarmasi bersumber dari
-              IONI BPOM, OpenFDA Drug Label (SPL), dan OpenFDA FAERS. Informasi
-              ini bersifat edukatif dan bukan pengganti penilaian klinis dokter
-              atau apoteker.
+              Hasil pemeriksaan interaksi obat bersumber dari data resmi BPOM
+              dan FDA. Informasi ini bersifat edukatif dan bukan pengganti saran
+              dokter atau apoteker.
             </footer>
           </main>
         </>

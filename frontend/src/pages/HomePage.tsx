@@ -144,7 +144,7 @@ export function HomePage({
             <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
               <div className="flex flex-col gap-3.5">
                 <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#D5E8DD]">
-                  Portal pengetahuan obat semantik dan farmakovigilans
+                  Panduan informasi obat dan keamanan konsumsi
                 </p>
                 <h1 className="text-[clamp(38px,5.6vw,64px)] font-bold leading-[1.04] tracking-[-0.025em] text-[#FFFFFF]">
                   Temukan obat, pahami{" "}
@@ -155,12 +155,10 @@ export function HomePage({
                   className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                 />
                 <p className="max-w-[600px] text-[19px] font-medium leading-[1.55] text-[#D5E8DD]">
-                  Cari monograf klinis, telusuri efek samping dari laporan dunia
-                  nyata, dan periksa interaksi antarobat. Semuanya dari satu{" "}
-                  <strong className="font-bold text-[#FFFFFF]">
-                    Knowledge Graph
-                  </strong>{" "}
-                  yang menyatukan data lokal Indonesia dan internasional.
+                  Cari info lengkap obat, lihat laporan efek samping dari
+                  pengguna, dan cek apakah obat aman diminum bersamaan. Semua
+                  datanya dirangkum dari sumber resmi Indonesia dan
+                  internasional.
                 </p>
               </div>
 
@@ -194,7 +192,7 @@ export function HomePage({
                       setDropdownOpen(true);
                     }}
                     onKeyDown={handleHeroKeyDown}
-                    placeholder="Nama obat, merek, kode ATC, atau keluhan"
+                    placeholder="Ketik nama obat, merek dagang, atau keluhan (mis. demam)"
                     className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-11 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
                   />
                   {heroQuery && (
@@ -660,9 +658,9 @@ export function HomePage({
             Apa saja yang bisa dilakukan di MediFinder
           </h2>
           <p className="max-w-[760px] text-base leading-[1.6] text-[#475569]">
-            Mulai dari mencari obat dan membaca monograf klinis lengkap, melacak
-            pemicu efek samping, memeriksa kombinasi obat, hingga bertanya
-            langsung ke Asisten Obat.
+            Mulai dari mencari info lengkap obat, melacak obat penyebab efek
+            samping, mengecek kombinasi beberapa obat, hingga bertanya langsung
+            ke Asisten Obat.
           </p>
         </div>
 
@@ -672,19 +670,19 @@ export function HomePage({
               <CatalogSearchIcon className="h-9 w-9" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
-              Cari Obat &amp; Baca Monograf
+              Cari Obat &amp; Info Lengkap
             </h3>
             <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
               <li>
-                Telusuri 3.500+ obat lewat nama, merek, keluhan, atau kode
-                ATC/UNII.
+                Cari 3.500+ obat lewat nama, merek dagang, atau keluhan Anda.
               </li>
               <li>
-                Saring menurut golongan obat, grup terapi, dan sumber katalog.
+                Saring menurut golongan obat (bebas/resep), jenis penyakit, dan
+                sumber data.
               </li>
               <li>
-                Lihat dosis, mekanisme kerja, estimasi HET, dan skor keamanan
-                FAERS.
+                Lihat aturan minum, cara kerja, kisaran harga, dan skor keamanan
+                obat.
               </li>
             </ul>
             <button
@@ -702,19 +700,20 @@ export function HomePage({
               <SideEffectIcon className="h-10 w-10" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#7C2D12]">
-              Lacak Pemicu Efek Samping
+              Lacak Penyebab Efek Samping
             </h3>
             <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
               <li>
-                Telusuri balik keluhan seperti mual, pusing, atau insomnia ke
-                obat pemicunya.
+                Cari tahu obat apa yang sering memicu keluhan seperti mual,
+                pusing, atau susah tidur.
               </li>
               <li>
-                Saring laporan berdasarkan kelompok usia (anak, dewasa, lansia)
-                dan jenis kelamin.
+                Saring laporan berdasarkan usia (anak, dewasa, lansia) dan jenis
+                kelamin.
               </li>
               <li>
-                Bandingkan jumlah laporan serius/fatal beserta istilah MedDRA.
+                Bandingkan jumlah laporan efek samping serius agar lebih
+                waspada.
               </li>
             </ul>
             <button
@@ -722,7 +721,7 @@ export function HomePage({
               onClick={() => onOpenMode("reaction")}
               className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 self-start text-[15px] font-semibold text-[#7C2D12] hover:text-[#9A3412]"
             >
-              Cari Pemicu
+              Cari Penyebab
               <ChevronRight className="h-4 w-4" />
             </button>
           </article>
@@ -732,19 +731,20 @@ export function HomePage({
               <InteractionIcon className="h-10 w-10" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#123826]">
-              Periksa Interaksi Multi-Obat
+              Cek Kombinasi Beberapa Obat
             </h3>
             <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#334155]">
               <li>
-                Masukkan dua atau lebih obat sekaligus untuk mengecek seluruh
-                kombinasi silang.
+                Masukkan dua atau lebih obat sekaligus untuk mengecek apakah
+                aman diminum bersamaan.
               </li>
               <li>
-                Ketahui tingkat keparahan interaksi (kontraindikasi hingga
-                ringan) dan sumber buktinya.
+                Ketahui tingkat risikonya (dilarang bersamaan, berat, sedang,
+                hingga ringan).
               </li>
               <li>
-                Pantau sinyal polifarmasi serius dari laporan dunia nyata FAERS.
+                Lihat peringatan dari laporan kejadian nyata saat beberapa obat
+                diminum bersamaan.
               </li>
             </ul>
             <button
@@ -752,7 +752,7 @@ export function HomePage({
               onClick={() => onOpenMode("checker")}
               className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 self-start text-[15px] font-semibold text-[#1A4B36] hover:text-[#123826]"
             >
-              Periksa Interaksi
+              Cek Interaksi
               <ChevronRight className="h-4 w-4" />
             </button>
           </article>
@@ -762,11 +762,11 @@ export function HomePage({
               <MessageSquare className="h-7 w-7" />
             </span>
             <h3 className="text-[21px] font-bold leading-[1.25] text-[#FFFFFF]">
-              Tanya Asisten Obat Cerdas
+              Tanya Asisten Obat
             </h3>
             <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.55] text-[#D5E8DD]">
               <li>
-                Tanyakan rekomendasi obat sesuai gejala sekaligus obat rutin
+                Tanyakan rekomendasi obat sesuai keluhan sekaligus obat rutin
                 yang sedang diminum.
               </li>
               <li>
@@ -774,8 +774,8 @@ export function HomePage({
                 dihindari.
               </li>
               <li>
-                Buka langsung halaman DrugCard terverifikasi dari tiap obat yang
-                dirujuk.
+                Buka langsung halaman info lengkap dari tiap obat yang
+                disarankan.
               </li>
             </ul>
             <button
@@ -805,17 +805,17 @@ export function HomePage({
             {
               num: "01",
               title: "Cari",
-              desc: "Ketik nama obat, kode ATC atau UNII, mekanisme kerja, atau keluhan. Persempit dengan filter golongan dan sumber katalog.",
+              desc: "Ketik nama obat, merek dagang, atau keluhan Anda. Saring sesuai golongan obat (bebas/resep) dan sumber data.",
             },
             {
               num: "02",
-              title: "Telusuri DrugCard",
-              desc: "Buka monograf untuk dosis, klasifikasi ATC, label FDA, interaksi, dan profil keamanan dari laporan FAERS.",
+              title: "Baca Info Obat",
+              desc: "Lihat aturan dosis, kegunaan, peringatan penting, interaksi obat, dan laporan efek samping.",
             },
             {
               num: "03",
-              title: "Periksa kombinasi",
-              desc: "Masukkan beberapa obat untuk melihat interaksi dan polifarmasi berisiko, atau tanyakan langsung ke Asisten Obat.",
+              title: "Cek Kombinasi",
+              desc: "Masukkan beberapa obat sekaligus untuk melihat apakah ada risiko interaksi, atau tanya langsung ke Asisten Obat.",
             },
           ].map((step) => (
             <li
@@ -851,29 +851,29 @@ export function HomePage({
               id="h-dc"
               className="text-[clamp(26px,3.6vw,36px)] font-bold leading-[1.15] tracking-[-0.01em] text-[#1A4B36]"
             >
-              Monograf klinis dalam satu halaman
+              Info lengkap obat dalam satu halaman
             </h2>
             <ul className="flex list-none flex-col gap-3 p-0">
               {[
                 {
                   n: "1",
-                  title: "Ringkasan dan dosis.",
-                  body: "Deskripsi, komposisi, dosis, indikasi, efek samping.",
+                  title: "Ringkasan dan aturan pakai.",
+                  body: "Kegunaan, kandungan zat aktif, dosis, dan efek samping.",
                 },
                 {
                   n: "2",
-                  title: "Farmakologi, ATC, dan FDA Label.",
-                  body: "Hierarki lima tingkat dan monograf SPL.",
+                  title: "Cara kerja dan info resmi.",
+                  body: "Kelompok obat, cara kerja, dan peringatan label resmi.",
                 },
                 {
                   n: "3",
-                  title: "Interaksi dan polifarmasi.",
-                  body: "Obat, makanan, dan pola laporan serius.",
+                  title: "Interaksi obat dan makanan.",
+                  body: "Risiko saat diminum bersama obat atau makanan tertentu.",
                 },
                 {
                   n: "4",
-                  title: "Keamanan FAERS dan demografi.",
-                  body: "Reaksi terbanyak per kelompok pasien.",
+                  title: "Laporan efek samping.",
+                  body: "Keluhan paling sering dilaporkan menurut usia dan jenis kelamin.",
                 },
               ].map((item) => (
                 <li key={item.n} className="flex items-start gap-3">
@@ -895,7 +895,7 @@ export function HomePage({
                 onClick={() => onSelectDrug("ibuprofen-400mg")}
                 className="inline-flex h-12 items-center justify-center rounded-lg border border-[#1A4B36] bg-[#1A4B36] px-6 text-[15px] font-semibold text-[#FFFFFF] hover:bg-[#123826]"
               >
-                Lihat contoh DrugCard
+                Lihat contoh info obat
               </button>
             </div>
           </div>
@@ -911,14 +911,14 @@ export function HomePage({
                   onSelectDrug("ibuprofen-400mg");
                 }
               }}
-              aria-label="Buka contoh DrugCard Ibuprofen 400 mg"
+              aria-label="Buka contoh info obat Ibuprofen 400 mg"
               className="cursor-pointer overflow-hidden rounded-xl border border-[#C8DDD1] bg-[#FFFFFF] hover:border-[#1A4B36]"
             >
               <div className="flex flex-wrap items-start justify-between gap-4 px-[22px] py-5">
                 <div className="flex min-w-0 flex-col gap-2.5">
                   <div className="flex flex-wrap gap-1.5">
                     <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1.5 text-xs font-semibold leading-none text-[#334155]">
-                      OAINS
+                      Pereda Nyeri
                     </span>
                     <span className="inline-block rounded bg-[#FEE2E2] px-2 py-1.5 text-xs font-semibold leading-none text-[#991B1B]">
                       Obat Keras
@@ -933,7 +933,7 @@ export function HomePage({
                 </div>
                 <div className="flex flex-col gap-0.5 rounded-lg border border-[#D5E8DD] bg-[#EDF4F0] px-4 py-3">
                   <span className="text-xs text-[#475569]">
-                    Skor Keamanan FAERS
+                    Skor Keamanan
                   </span>
                   <span className="text-[28px] font-bold leading-none text-[#0F172A]">
                     78
@@ -948,13 +948,13 @@ export function HomePage({
                   Ringkasan
                 </span>
                 <span className="inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-sm text-[#475569]">
-                  Farmakologi
+                  Cara Kerja
                 </span>
                 <span className="inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-sm text-[#475569]">
                   Interaksi
                 </span>
                 <span className="inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-sm text-[#475569]">
-                  FAERS
+                  Efek Samping
                 </span>
               </div>
               <div className="flex flex-col gap-2.5 bg-[#F2F6F3] px-[22px] pb-[22px] pt-[18px]">
@@ -1038,8 +1038,8 @@ export function HomePage({
                 className="block h-auto self-start"
               />
               <p className="text-sm leading-[1.65] text-[#D5E8DD]">
-                Portal pengetahuan obat semantik dan farmakovigilans berbasis
-                Knowledge Graph.
+                Portal pencarian info obat, cek interaksi, dan laporan efek
+                samping yang mudah dipahami.
               </p>
             </div>
 
@@ -1076,7 +1076,7 @@ export function HomePage({
                 onClick={() => onSelectDrug("ibuprofen-400mg")}
                 className="inline-flex min-h-[36px] items-center text-left text-[15px] text-[#FFFFFF] hover:text-[#F2784B]"
               >
-                Contoh DrugCard
+                Contoh Info Obat
               </button>
             </nav>
 
@@ -1085,16 +1085,16 @@ export function HomePage({
                 Sumber data
               </span>
               <span className="text-[15px] leading-[1.8] text-[#FFFFFF]">
-                IONI BPOM, Farmaplus Kemenkes, DrugBank, OpenFDA (SPL dan
-                FAERS), MedDRA, WHO ATC
+                BPOM Indonesia, Farmaplus Kemenkes, DrugBank, FDA Amerika
+                Serikat, dan WHO
               </span>
             </div>
           </div>
 
           <p className="border-t border-[#3C7A5E] pt-5 text-[13px] leading-[1.7] text-[#D5E8DD]">
-            Informasi pada MediFinder disusun dari IONI BPOM, Farmaplus
-            Kemenkes, OpenFDA Drug Label (SPL), dan OpenFDA FAERS. Skor keamanan
-            FAERS bersifat empiris dan bukan bukti sebab-akibat. Informasi ini
+            Informasi pada MediFinder dirangkum dari sumber resmi BPOM,
+            Farmaplus Kemenkes, dan FDA. Skor keamanan didasarkan pada laporan
+            pengguna dan bukan bukti sebab-akibat langsung. Informasi ini
             bersifat edukatif dan tidak menggantikan konsultasi dengan dokter
             atau apoteker.
           </p>

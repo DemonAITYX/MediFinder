@@ -160,7 +160,7 @@ export function DrugDetailPage({
     return (
       <div className="mx-auto max-w-[1200px] px-6 py-12">
         <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center text-[15px] text-[#475569]">
-          Memuat monograf klinis obat...
+          Memuat informasi obat...
         </div>
       </div>
     );
@@ -197,57 +197,56 @@ export function DrugDetailPage({
   const safetyScore = detail.faers_safety?.empirical_safety_score;
 
   const tabs: Array<{ id: DetailTab; label: string }> = [
-    { id: "overview", label: "Ringkasan dan Dosis" },
-    { id: "pharmacology", label: "Farmakologi, ATC, dan FDA Label" },
+    { id: "overview", label: "Ringkasan & Aturan Pakai" },
+    { id: "pharmacology", label: "Cara Kerja & Info Resmi" },
     {
       id: "interactions",
-      label: `Interaksi dan Polifarmasi (${detailedInteractions.length + polyRisks.length})`,
+      label: `Interaksi Obat (${detailedInteractions.length + polyRisks.length})`,
     },
     {
       id: "safety",
-      label: `Keamanan FAERS dan Demografi (${formatNum(
+      label: `Laporan Efek Samping (${formatNum(
         detail.faers_safety?.primary_suspect_reports ?? 0
       )})`,
     },
   ];
 
   const identitasRows = [
-    { label: "Kode ATC", value: detail.external_links?.atc_code || "-", mono: true },
-    { label: "FDA UNII", value: detail.external_links?.unii || "-", mono: true },
-    { label: "RxCUI", value: detail.external_links?.rxcui || "-", mono: true },
+    { label: "Kode Kelompok (ATC)", value: detail.external_links?.atc_code || "-", mono: true },
+    { label: "Kode UNII", value: detail.external_links?.unii || "-", mono: true },
     { label: "Nomor CAS", value: detail.external_links?.cas_number || "-", mono: true },
     {
-      label: "Bioavailabilitas",
+      label: "Tingkat penyerapan",
       value: detail.external_links?.bioavailability || "Tidak tercantum",
       mono: false,
     },
     {
-      label: "Waktu paruh",
+      label: "Lama bertahan di tubuh",
       value: detail.external_links?.elimination_half_life || "Tidak tercantum",
       mono: false,
     },
     {
-      label: "Sumber data",
-      value: detail.dublin_core?.source || "IONI BPOM, OpenFDA SPL, FAERS",
+      label: "Sumber informasi",
+      value: detail.dublin_core?.source || "BPOM, Kemenkes, FDA",
       mono: false,
     },
   ];
 
   const relatedGroups = [
     {
-      title: "Obat dalam cabang ATC sama",
+      title: "Obat sejenis",
       items: detail.related_drugs.same_atc_class,
-      empty: "Belum ada obat lain pada cabang ATC yang sama.",
+      empty: "Belum ada obat lain pada kelompok yang sama.",
     },
     {
-      title: "Obat dengan mekanisme atau kelas FDA sama",
+      title: "Obat dengan cara kerja serupa",
       items: detail.related_drugs.same_pharmacologic_class,
-      empty: "Belum ada obat lain dengan mekanisme atau kelas FDA yang sama.",
+      empty: "Belum ada obat lain dengan cara kerja serupa.",
     },
     {
-      title: "Obat dengan zat aktif sama",
+      title: "Obat dengan kandungan sama",
       items: detail.related_drugs.same_active_ingredient,
-      empty: "Belum ada sediaan lain dengan zat aktif sama.",
+      empty: "Belum ada obat lain dengan kandungan sama.",
     },
   ];
 
@@ -270,14 +269,14 @@ export function DrugDetailPage({
               <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1.5 text-xs font-bold leading-none text-[#334155]">
-                    {detail.therapeutic_class || "Monograf Klinis Obat"}
+                    {detail.therapeutic_class || "Informasi Obat"}
                   </span>
                   {detail.catalog_source && (
                     <span className="inline-block rounded bg-[#F1F5F9] px-2 py-1.5 text-xs font-bold leading-none text-[#334155]">
                       {detail.catalog_source === "IONI-ID"
-                        ? "Katalog Indonesia (IONI-ID)"
+                        ? "Katalog Indonesia (BPOM)"
                         : detail.catalog_source === "FDA-SPL-ID"
-                          ? "Lokalisasi OpenFDA SPL"
+                          ? "Terjemahan FDA"
                           : detail.catalog_source}
                     </span>
                   )}
@@ -326,7 +325,7 @@ export function DrugDetailPage({
                   {safetyScore != null && (
                     <div className="flex flex-col gap-1">
                       <span className="text-xs text-[#475569]">
-                        Skor Keamanan FAERS
+                        Skor Keamanan
                       </span>
                       <span className="text-[34px] font-bold leading-none text-[#0F172A]">
                         {safetyScore}
@@ -339,7 +338,7 @@ export function DrugDetailPage({
                   {detail.farmaplus_profile?.het_price_idr ? (
                     <div className="flex flex-col gap-1">
                       <span className="text-xs text-[#475569]">
-                        Estimasi HET (
+                        Kisaran Harga (
                         {detail.farmaplus_profile.packaging || "Per Kemasan"})
                       </span>
                       <span className="text-2xl font-bold leading-tight text-[#123826]">
@@ -393,16 +392,16 @@ export function DrugDetailPage({
               <>
                 <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Deskripsi klinis
+                    Tentang obat ini
                   </h2>
                   <p className="max-w-[720px] text-[15px] leading-[1.7] text-[#1E293B]">
-                    {detail.description || "Deskripsi klinis belum tersedia."}
+                    {detail.description || "Penjelasan obat belum tersedia."}
                   </p>
 
                   {detail.mechanism_of_action_id && (
                     <div className="mt-1 rounded-md border border-[#D5E8DD] bg-[#EDF4F0] p-4">
                       <p className="text-xs font-bold uppercase tracking-[0.04em] text-[#1A4B36]">
-                        Mekanisme kerja
+                        Cara kerja obat
                       </p>
                       <p className="mt-1 text-[15px] leading-[1.65] text-[#0F172A]">
                         {detail.mechanism_of_action_id}
@@ -412,7 +411,7 @@ export function DrugDetailPage({
 
                   <div className="mt-1 flex flex-col gap-1.5">
                     <span className="text-[13px] font-semibold text-[#475569]">
-                      Komposisi zat aktif
+                      Kandungan utama
                     </span>
                     {detail.active_ingredients.length > 0 ? (
                       <p className="text-[15px] text-[#0F172A]">
@@ -426,26 +425,26 @@ export function DrugDetailPage({
 
                 <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="mb-2 text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Informasi dosis
+                    Aturan pakai &amp; dosis
                   </h2>
                   {[
                     {
                       k: "Dosis dewasa",
                       v:
                         detail.dosage.adult ||
-                        "Tidak tercantum pada label (rujuk monograf klinis)",
+                        "Tidak tercantum pada kemasan (tanyakan ke dokter atau apoteker)",
                     },
                     {
                       k: "Dosis anak",
-                      v: detail.dosage.child || "Tidak tercantum pada label",
+                      v: detail.dosage.child || "Tidak tercantum pada kemasan",
                     },
                     {
                       k: "Dosis maksimal harian",
                       v:
-                        detail.dosage.max_daily || "Tidak tercantum pada label",
+                        detail.dosage.max_daily || "Tidak tercantum pada kemasan",
                     },
                     {
-                      k: "Rute pemberian",
+                      k: "Cara penggunaan",
                       v: detail.dosage.route || "Tidak tercatat",
                     },
                   ].map((row) => (
@@ -465,7 +464,7 @@ export function DrugDetailPage({
 
                 <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Indikasi
+                    Kegunaan
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {detail.indications.length > 0 ? (
@@ -481,20 +480,20 @@ export function DrugDetailPage({
                       ))
                     ) : (
                       <span className="text-sm text-[#475569]">
-                        Belum ada indikasi tercatat.
+                        Belum ada info kegunaan tercatat.
                       </span>
                     )}
                   </div>
                   <p className="text-[13px] text-[#475569]">
-                    Pilih indikasi untuk kembali ke katalog dengan filter
-                    indikasi tersebut.
+                    Klik salah satu kegunaan di atas untuk melihat obat lain
+                    yang serupa.
                   </p>
                 </section>
 
                 <section className="flex flex-wrap gap-6 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <div className="flex min-w-[240px] flex-1 flex-col gap-2.5">
                     <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                      Efek samping primer
+                      Efek samping yang umum
                     </h2>
                     {detail.side_effects.length > 0 ? (
                       <ul className="list-disc space-y-1 pl-5 text-[15px] leading-[1.8] text-[#0F172A]">
@@ -504,15 +503,15 @@ export function DrugDetailPage({
                       </ul>
                     ) : (
                       <p className="text-sm text-[#475569]">
-                        Lihat tab Keamanan FAERS untuk profil reaksi
-                        pasca-pemasaran MedDRA.
+                        Lihat tab Laporan Efek Samping untuk daftar keluhan yang
+                        pernah dilaporkan.
                       </p>
                     )}
                   </div>
                   {detail.secondary_side_effects.length > 0 && (
                     <div className="flex min-w-[240px] flex-1 flex-col gap-2.5">
                       <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                        Efek samping sekunder
+                        Efek samping lainnya
                       </h2>
                       <ul className="list-disc space-y-1 pl-5 text-[15px] leading-[1.8] text-[#0F172A]">
                         {detail.secondary_side_effects.map((eff) => (
@@ -529,11 +528,11 @@ export function DrugDetailPage({
               <>
                 <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Klasifikasi WHO ATC
+                    Kelompok obat (WHO ATC)
                   </h2>
                   <p className="mb-3 text-sm text-[#475569]">
-                    Hierarki lima tingkat. Filter Kelas menelusuri obat lain
-                    pada cabang yang sama.
+                    Urutan kelompok obat dari umum ke khusus. Klik Lihat Obat
+                    Serupa untuk mencari obat di kelompok yang sama.
                   </p>
                   {detail.atc_hierarchy.length > 0 ? (
                     detail.atc_hierarchy.map((lvl) => (
@@ -563,37 +562,37 @@ export function DrugDetailPage({
                             onClick={() => onFilterByAtc(lvl.code)}
                             className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
                           >
-                            Filter Kelas
+                            Lihat Obat Serupa
                           </button>
                         )}
                       </div>
                     ))
                   ) : (
                     <p className="text-sm text-[#475569]">
-                      Hierarki kode ATC belum tersedia untuk entitas ini.
+                      Info kelompok obat belum tersedia.
                     </p>
                   )}
                 </section>
 
                 <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="mb-2 text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Taksonomi farmakologi terstandar FDA
+                    Kategori &amp; cara kerja obat
                   </h2>
                   {[
                     {
-                      k: "Established Pharmacologic Class (EPC)",
+                      k: "Golongan obat",
                       items: detail.pharmacologic_classes.epc,
                     },
                     {
-                      k: "Mechanism of Action (MoA)",
+                      k: "Cara kerja",
                       items: detail.pharmacologic_classes.moa,
                     },
                     {
-                      k: "Physiologic Effect (PE)",
+                      k: "Efek pada tubuh",
                       items: detail.pharmacologic_classes.pe,
                     },
                     {
-                      k: "Chemical Structure (CS)",
+                      k: "Kelompok senyawa",
                       items: detail.pharmacologic_classes.cs,
                     },
                   ].map((row) => (
@@ -614,7 +613,7 @@ export function DrugDetailPage({
                 <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                      Monograf resmi OpenFDA Drug Label (SPL)
+                      Informasi label resmi (FDA)
                     </h2>
                     {detail.fda_label?.fda_label_url && (
                       <a
@@ -623,27 +622,27 @@ export function DrugDetailPage({
                         rel="noreferrer"
                         className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1A4B36] hover:text-[#123826] hover:underline"
                       >
-                        DailyMed SPL
+                        Lihat Label Resmi
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
                   {[
                     {
-                      h: "Mekanisme kerja",
+                      h: "Cara kerja obat",
                       t: detail.fda_label?.mechanism_of_action,
                     },
                     {
-                      h: "Farmakologi klinis",
+                      h: "Info kerja obat di tubuh",
                       t: detail.fda_label?.clinical_pharmacology,
                     },
                     {
-                      h: "Kontraindikasi",
+                      h: "Kapan tidak boleh diminum",
                       t: detail.fda_label?.contraindications,
                     },
-                    { h: "Peringatan klinis", t: detail.fda_label?.warnings },
+                    { h: "Peringatan penting", t: detail.fda_label?.warnings },
                     {
-                      h: "Ringkasan interaksi pada label FDA",
+                      h: "Catatan interaksi obat",
                       t: detail.fda_label?.drug_interactions_summary,
                     },
                   ].map((row) =>
@@ -667,7 +666,7 @@ export function DrugDetailPage({
                     !detail.fda_label?.warnings &&
                     !detail.fda_label?.drug_interactions_summary && (
                       <p className="text-sm text-[#475569]">
-                        Teks monograf SPL FDA belum tersedia untuk sediaan ini.
+                        Informasi label resmi belum tersedia untuk obat ini.
                       </p>
                     )}
                 </section>
@@ -678,10 +677,10 @@ export function DrugDetailPage({
               <>
                 <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Interaksi obat klinis
+                    Interaksi dengan obat lain
                   </h2>
                   <p className="mb-3 text-sm text-[#475569]">
-                    IONI BPOM dan OpenFDA SPL
+                    Berdasarkan data resmi BPOM dan FDA
                   </p>
                   {detailedInteractions.length > 0 ? (
                     detailedInteractions.map((inter) => (
@@ -713,7 +712,7 @@ export function DrugDetailPage({
                             onClick={() => onSelectDrug(inter.target_drug_id!)}
                             className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-semibold text-[#1A4B36] hover:text-[#123826]"
                           >
-                            Buka Monograf
+                            Lihat Detail Obat
                             <ChevronRight className="h-4 w-4" />
                           </button>
                         )}
@@ -721,7 +720,7 @@ export function DrugDetailPage({
                     ))
                   ) : (
                     <p className="text-sm text-[#475569]">
-                      Tidak ada interaksi klinis yang tercatat saat ini.
+                      Belum ada catatan interaksi obat saat ini.
                     </p>
                   )}
                 </section>
@@ -745,10 +744,11 @@ export function DrugDetailPage({
 
                 <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Pola polifarmasi berisiko dunia nyata (FAERS)
+                    Risiko saat diminum bersama obat lain
                   </h2>
                   <p className="mb-3 text-sm text-[#475569]">
-                    Pasangan obat dengan laporan serius bersamaan
+                    Pasangan obat yang sering muncul pada laporan efek samping
+                    serius
                   </p>
                   {polyRisks.length > 0 ? (
                     polyRisks.map((pr) => (
@@ -773,7 +773,7 @@ export function DrugDetailPage({
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                           <div className="flex flex-col gap-0.5">
                             <span className="text-xs text-[#475569]">
-                              Co-report
+                              Laporan bersamaan
                             </span>
                             <strong className="text-lg text-[#0F172A]">
                               {formatNum(pr.co_report_count)}
@@ -797,7 +797,7 @@ export function DrugDetailPage({
                           </div>
                           <div className="flex flex-col gap-0.5">
                             <span className="text-xs text-[#475569]">
-                              Reaksi MedDRA terbanyak
+                              Keluhan terbanyak
                             </span>
                             <span className="text-sm font-semibold leading-[1.5] text-[#0F172A]">
                               {pr.top_reactions.length > 0
@@ -810,8 +810,8 @@ export function DrugDetailPage({
                     ))
                   ) : (
                     <p className="text-sm text-[#475569]">
-                      Belum ada pola polifarmasi serius yang melampaui ambang
-                      laporan pada data FAERS saat ini.
+                      Belum ada laporan risiko serius dari penggunaan bersamaan
+                      dengan obat lain.
                     </p>
                   )}
                 </section>
@@ -821,7 +821,7 @@ export function DrugDetailPage({
             {activeTab === "safety" && (
               <>
                 <section
-                  aria-label="Ringkasan farmakovigilans"
+                  aria-label="Ringkasan keamanan obat"
                   className="grid grid-cols-2 gap-3 sm:grid-cols-5"
                 >
                   {[
@@ -831,7 +831,7 @@ export function DrugDetailPage({
                       unit: safetyScore != null ? "/100" : "",
                     },
                     {
-                      k: "Laporan Suspect",
+                      k: "Total Laporan",
                       v: formatNum(detail.faers_safety.primary_suspect_reports),
                       unit: "",
                     },
@@ -870,17 +870,17 @@ export function DrugDetailPage({
 
                 <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Reaksi efek samping terbanyak
+                    Keluhan efek samping terbanyak
                   </h2>
                   {detail.faers_safety.top_reactions.length > 0 ? (
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                         <thead>
                           <tr className="border-b border-[#E2E8F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
-                            <th className="py-2.5 pr-4">Istilah MedDRA</th>
-                            <th className="px-3 py-2.5">Laporan</th>
+                            <th className="py-2.5 pr-4">Keluhan / Efek Samping</th>
+                            <th className="px-3 py-2.5">Jumlah Laporan</th>
                             <th className="px-3 py-2.5">Serius / Fatal</th>
-                            <th className="py-2.5 pl-3">Tautan ontologi</th>
+                            <th className="py-2.5 pl-3">Referensi</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0]">
@@ -928,19 +928,18 @@ export function DrugDetailPage({
                     </div>
                   ) : (
                     <p className="text-sm text-[#475569]">
-                      Belum ada laporan reaksi klinis MedDRA untuk obat ini pada
-                      data FAERS.
+                      Belum ada laporan efek samping untuk obat ini.
                     </p>
                   )}
                 </section>
 
                 <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6">
                   <h2 className="text-xl font-bold tracking-[-0.01em] text-[#1A4B36]">
-                    Profil demografis pasien
+                    Laporan berdasarkan usia &amp; jenis kelamin
                   </h2>
                   <div
                     role="group"
-                    aria-label="Filter demografi"
+                    aria-label="Filter usia dan jenis kelamin"
                     className="flex flex-wrap gap-2"
                   >
                     {[
@@ -972,11 +971,11 @@ export function DrugDetailPage({
                       <table className="w-full min-w-[580px] border-collapse text-left text-sm">
                         <thead>
                           <tr className="border-b border-[#E2E8F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#475569]">
-                            <th className="py-2.5 pr-4">Strata pasien</th>
+                            <th className="py-2.5 pr-4">Kelompok pasien</th>
                             <th className="px-3 py-2.5">
-                              Efek samping (MedDRA)
+                              Keluhan / Efek Samping
                             </th>
-                            <th className="px-3 py-2.5">Laporan</th>
+                            <th className="px-3 py-2.5">Jumlah Laporan</th>
                             <th className="py-2.5 pl-3">Kasus serius</th>
                           </tr>
                         </thead>
@@ -989,7 +988,7 @@ export function DrugDetailPage({
                               <td className="py-3 pr-4 font-semibold capitalize text-[#0F172A]">
                                 {item.stratum_value}
                                 <span className="ml-1.5 text-xs font-normal text-[#475569]">
-                                  (n={formatNum(item.strata_total_reports)})
+                                  (total {formatNum(item.strata_total_reports)})
                                 </span>
                               </td>
                               <td className="px-3 py-3 text-[#334155]">
@@ -1009,7 +1008,7 @@ export function DrugDetailPage({
                     </div>
                   ) : (
                     <p className="text-sm text-[#475569]">
-                      Tidak ada laporan pada filter demografis yang dipilih.
+                      Belum ada laporan untuk kelompok pasien yang dipilih.
                     </p>
                   )}
                 </section>
@@ -1017,14 +1016,14 @@ export function DrugDetailPage({
             )}
           </div>
 
-          {/* KOLOM KANAN: SIDEBAR IDENTITAS & RELASI */}
+          {/* KOLOM KANAN: SIDEBAR INFO RINGKAS & OBAT TERKAIT */}
           <aside
             aria-label="Panel samping"
             className="flex flex-col gap-6 lg:col-span-4"
           >
             <section className="flex flex-col gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5">
               <h2 className="mb-2 text-lg font-bold tracking-[-0.01em] text-[#1A4B36]">
-                Identitas global dan farmakokinetik
+                Info ringkas &amp; referensi
               </h2>
               {identitasRows.map((row) => (
                 <div
@@ -1072,7 +1071,7 @@ export function DrugDetailPage({
 
             <section className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5">
               <h2 className="text-lg font-bold tracking-[-0.01em] text-[#1A4B36]">
-                Relasi Knowledge Graph
+                Obat terkait
               </h2>
               {relatedGroups.map((group) => (
                 <div
@@ -1105,10 +1104,9 @@ export function DrugDetailPage({
         </div>
 
         <footer className="rounded-lg bg-[#1A4B36] px-6 py-5 text-[13px] leading-[1.6] text-[#D5E8DD]">
-          Ringkasan klinis dan profil keamanan FAERS pada halaman ini bersumber
-          dari IONI BPOM, Farmaplus Kemenkes, OpenFDA Drug Label (SPL), dan
-          OpenFDA FAERS. Rujuk monograf resmi dan konsultasikan dengan tenaga
-          kesehatan sebelum menggunakan obat.
+          Informasi pada halaman ini dirangkum dari sumber resmi BPOM, Farmaplus
+          Kemenkes, dan FDA. Selalu konsultasikan dengan dokter atau apoteker
+          sebelum mengonsumsi obat.
         </footer>
       </main>
     </div>
