@@ -3,6 +3,7 @@ import type {
   DrugDetail,
   DrugReasoningSummary,
   DrugSearchItem,
+  DrugSuggestItem,
   InteractionAskData,
   InteractionCheckResponseData,
   ReactionDrugHit,
@@ -57,6 +58,7 @@ export async function searchDrugs(params: {
   sortBy?: string;
   limit?: number;
   offset?: number;
+  signal?: AbortSignal;
 }): Promise<SparqlAPIResponse<DrugSearchItem[]>> {
   const searchParams = new URLSearchParams();
   if (params.q?.trim()) searchParams.set("q", params.q.trim());
@@ -72,7 +74,25 @@ export async function searchDrugs(params: {
   if (params.offset) searchParams.set("offset", String(params.offset));
   const qs = searchParams.toString();
   const url = `${API_BASE}/drugs/search${qs ? `?${qs}` : ""}`;
-  return requestJson<SparqlAPIResponse<DrugSearchItem[]>>(url);
+  return requestJson<SparqlAPIResponse<DrugSearchItem[]>>(url, {
+    signal: params.signal,
+  });
+}
+
+export async function suggestDrugs(params: {
+  q: string;
+  source?: string;
+  limit?: number;
+  signal?: AbortSignal;
+}): Promise<SparqlAPIResponse<DrugSuggestItem[]>> {
+  const searchParams = new URLSearchParams();
+  searchParams.set("q", params.q.trim());
+  if (params.source?.trim()) searchParams.set("source", params.source.trim());
+  if (params.limit) searchParams.set("limit", String(params.limit));
+  return requestJson<SparqlAPIResponse<DrugSuggestItem[]>>(
+    `${API_BASE}/drugs/suggest?${searchParams.toString()}`,
+    { signal: params.signal }
+  );
 }
 
 export async function getTaxonomyGroups(

@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronRight,
   MessageSquare,
   Search,
+  Sparkles,
+  X,
 } from "lucide-react";
 import {
   CatalogSearchIcon,
   InteractionIcon,
   SideEffectIcon,
 } from "../components/MediFinderArtwork";
+import { suggestDrugs } from "../services/api";
+import type { DrugSuggestItem } from "../types/drug";
 import type { SearchMode } from "../utils/router";
 
 interface HomePageProps {
@@ -26,6 +30,15 @@ const POPULAR_CHIPS = [
   "Nyeri Sendi",
 ];
 
+function formatCompactIdr(value: number | null): string | null {
+  if (value === null || Number.isNaN(value)) return null;
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
 export function HomePage({
   onSearchCatalog,
   onOpenMode,
@@ -33,10 +46,90 @@ export function HomePage({
   onOpenAsisten,
 }: HomePageProps) {
   const [heroQuery, setHeroQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<DrugSuggestItem[]>([]);
+  const [suggestLoading, setSuggestLoading] = useState(false);
+  const [suggestFuzzy, setSuggestFuzzy] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const trimmed = heroQuery.trim();
+    if (trimmed.length < 2) {
+      setSuggestions([]);
+      setSuggestFuzzy(false);
+      setSuggestLoading(false);
+      setActiveIndex(-1);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setSuggestLoading(true);
+      try {
+        const res = await suggestDrugs({
+          q: trimmed,
+          source: "ALL",
+          limit: 8,
+          signal: controller.signal,
+        });
+        setSuggestions(res.data);
+        setSuggestFuzzy(Boolean(res.fuzzy_matched));
+        setActiveIndex(-1);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setSuggestions([]);
+          setSuggestFuzzy(false);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setSuggestLoading(false);
+        }
+      }
+    }, 200);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [heroQuery]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (dropdownOpen && activeIndex >= 0 && suggestions[activeIndex]) {
+      setDropdownOpen(false);
+      onSelectDrug(suggestions[activeIndex].id);
+      return;
+    }
+    setDropdownOpen(false);
     onSearchCatalog({ q: heroQuery.trim() });
+  };
+
+  const handleHeroKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!dropdownOpen || suggestions.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % suggestions.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
+    } else if (e.key === "Escape") {
+      setDropdownOpen(false);
+      setActiveIndex(-1);
+    }
   };
 
   return (
@@ -44,7 +137,7 @@ export function HomePage({
       {/* HERO */}
       <section
         aria-label="Pengantar"
-        className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]"
+        className="overflow-x-clip border-b-4 border-[#F2784B] bg-[#1A4B36]"
       >
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-6 py-16">
           <div className="flex flex-wrap items-center justify-between gap-8">
@@ -75,7 +168,10 @@ export function HomePage({
                 onSubmit={handleHeroSubmit}
                 className="flex flex-wrap gap-2.5"
               >
-                <div className="relative min-w-0 flex-[1_1_280px]">
+                <div
+                  ref={searchBoxRef}
+                  className="relative min-w-0 flex-[1_1_280px]"
+                >
                   <label htmlFor="home-q" className="sr-only">
                     Cari obat
                   </label>
@@ -86,11 +182,130 @@ export function HomePage({
                   <input
                     id="home-q"
                     type="text"
+                    role="combobox"
+                    aria-expanded={dropdownOpen && heroQuery.trim().length >= 2}
+                    aria-controls="home-suggest-list"
+                    aria-autocomplete="list"
+                    autoComplete="off"
                     value={heroQuery}
-                    onChange={(e) => setHeroQuery(e.target.value)}
+                    onFocus={() => setDropdownOpen(true)}
+                    onChange={(e) => {
+                      setHeroQuery(e.target.value);
+                      setDropdownOpen(true);
+                    }}
+                    onKeyDown={handleHeroKeyDown}
                     placeholder="Nama obat, merek, kode ATC, atau keluhan"
-                    className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-4 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
+                    className="h-14 w-full rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] pl-[46px] pr-11 text-base text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
                   />
+                  {heroQuery && (
+                    <button
+                      type="button"
+                      aria-label="Hapus kata kunci"
+                      onClick={() => {
+                        setHeroQuery("");
+                        setSuggestions([]);
+                        setDropdownOpen(false);
+                      }}
+                      className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+
+                  {dropdownOpen && heroQuery.trim().length >= 2 && (
+                    <div
+                      id="home-suggest-list"
+                      role="listbox"
+                      aria-label="Saran obat"
+                      className="absolute left-0 right-0 top-[60px] z-40 overflow-hidden rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] shadow-xl"
+                    >
+                      {suggestFuzzy && suggestions.length > 0 && (
+                        <div className="flex items-center gap-2 border-b border-[#FED7AA] bg-[#FFF7ED] px-4 py-2 text-xs font-semibold text-[#9A3412]">
+                          <Sparkles className="h-3.5 w-3.5 flex-none" />
+                          <span>
+                            Menampilkan obat paling mirip dengan &ldquo;{heroQuery.trim()}&rdquo;
+                          </span>
+                        </div>
+                      )}
+
+                      {suggestLoading && suggestions.length === 0 ? (
+                        <div className="px-4 py-3 text-sm text-[#475569]">
+                          Mencari obat yang cocok...
+                        </div>
+                      ) : suggestions.length === 0 ? (
+                        <div className="px-4 py-3 text-sm text-[#475569]">
+                          Tidak ada saran langsung untuk &ldquo;{heroQuery.trim()}&rdquo;.
+                        </div>
+                      ) : (
+                        <ul className="max-h-[340px] divide-y divide-[#E2E8F0] overflow-y-auto">
+                          {suggestions.map((item, idx) => {
+                            const isActive = idx === activeIndex;
+                            const showMatchedHint =
+                              item.matched_text &&
+                              item.matched_text.toLowerCase() !== item.name.toLowerCase();
+                            const het = formatCompactIdr(item.het_price_idr);
+                            return (
+                              <li key={item.id} role="option" aria-selected={isActive}>
+                                <button
+                                  type="button"
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setDropdownOpen(false);
+                                    onSelectDrug(item.id);
+                                  }}
+                                  className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors ${
+                                    isActive
+                                      ? "bg-[#EDF4F0]"
+                                      : "bg-[#FFFFFF] hover:bg-[#F2F6F3]"
+                                  }`}
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <div className="truncate text-[15px] font-bold text-[#123826]">
+                                      {item.name}
+                                    </div>
+                                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#475569]">
+                                      {showMatchedHint && (
+                                        <span className="font-medium text-[#1A4B36]">
+                                          Cocok: {item.matched_text}
+                                        </span>
+                                      )}
+                                      {item.atc_code && (
+                                        <span className="font-mono text-[#334155]">
+                                          ATC {item.atc_code}
+                                        </span>
+                                      )}
+                                      {het && <span>HET {het}</span>}
+                                    </div>
+                                  </div>
+                                  <div className="flex flex-none items-center gap-2">
+                                    <span className="rounded bg-[#EDF4F0] px-2 py-1 text-[11px] font-semibold text-[#123826]">
+                                      {item.drug_category || item.catalog_source || "Obat"}
+                                    </span>
+                                    <ChevronRight className="h-4 w-4 text-[#64748B]" />
+                                  </div>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setDropdownOpen(false);
+                          onSearchCatalog({ q: heroQuery.trim() });
+                        }}
+                        className="flex w-full items-center justify-between border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-left text-sm font-semibold text-[#1A4B36] hover:bg-[#EDF4F0]"
+                      >
+                        <span>
+                          Lihat semua hasil untuk &ldquo;{heroQuery.trim()}&rdquo; di Katalog
+                        </span>
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <button
                   type="submit"

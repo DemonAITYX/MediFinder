@@ -19,7 +19,22 @@ class SparqlAPIResponse(BaseModel):
     status: Literal["success", "error"]
     data: Any
     pagination: PaginationMeta | None = None
+    fuzzy_matched: bool = False
+    corrected_terms: list[str] = Field(default_factory=list)
     sparql_query_used: str
+
+
+class DrugSuggestItem(BaseModel):
+    id: str
+    uri: str
+    name: str
+    catalog_source: str | None = None
+    drug_category: str | None = None
+    het_price_idr: int | None = None
+    atc_code: str | None = None
+    matched_text: str | None = None
+    match_type: Literal["exact", "prefix", "contains", "token", "fuzzy"] = "contains"
+    score: float = 1.0
 
 
 class HealthData(BaseModel):
