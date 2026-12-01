@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Setengah atas kapsul (oranye khas logo MediFinder) -->
+  <path
+    d="M18 30.5 V17 A14 14 0 0 1 46 17 V30.5 Z"
+    fill="#F77247"
+  />
+  <!-- Kilau putih melengkung kiri atas -->
+  <path
+    d="M23.5 26.8 V17.2 A8.5 8.5 0 0 1 28.4 9.5"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Setengah bawah kapsul (hijau tua khas logo MediFinder) -->
+  <path
+    d="M18 33.5 H46 V47 A14 14 0 0 1 18 47 Z"
+    fill="#184E34"
+  />
+  <!-- Kilau putih melengkung kiri bawah -->
+  <path
+    d="M23.5 37.2 V46.8 A8.5 8.5 0 0 0 28.4 54.5"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+</svg>
