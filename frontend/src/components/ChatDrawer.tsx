@@ -44,7 +44,7 @@ const QUICK_PROMPTS = [
   "Saya demam tapi rutin minum Captopril, obat apa yang aman?",
   "Obat batuk berdahak tanpa resep untuk dewasa?",
   "Apa efek samping ibuprofen yang sering terjadi pada lansia?",
-  "Daftar obat hipertensi dengan harga HET di bawah Rp 10.000",
+  "Daftar obat darah tinggi dengan harga di bawah Rp 10.000",
 ];
 
 export function ChatDrawer({
@@ -60,7 +60,7 @@ export function ChatDrawer({
       id: "welcome",
       role: "assistant",
       content:
-        "Selamat datang di Asisten Obat MediFinder. Tanyakan rekomendasi obat sesuai gejala (sertakan obat rutin Anda untuk cek interaksi otomatis), profil efek samping demografis, atau filter harga HET.",
+        "Halo! Saya Asisten Obat MediFinder. Tanyakan rekomendasi obat sesuai keluhan Anda (sebutkan juga obat rutin yang sedang diminum agar saya bisa cek keamanannya), efek samping obat, atau kisaran harga obat.",
     },
   ]);
 
@@ -167,8 +167,8 @@ export function ChatDrawer({
             Asisten Rekomendasi Obat
           </h2>
           <p className="text-[13px] leading-[1.5] text-[#D5E8DD]">
-            GraphRAG di atas Knowledge Graph, pemeriksa interaksi, dan data
-            FAERS
+            Bantu pilih obat yang aman, cek interaksi obat, dan lihat laporan
+            efek samping
           </p>
         </div>
         <button
@@ -270,7 +270,7 @@ export function ChatDrawer({
               {msg.recommendedDrugs && msg.recommendedDrugs.length > 0 && (
                 <div className="flex flex-col gap-2">
                   <span className="text-[13px] font-semibold text-[#475569]">
-                    Opsi obat terverifikasi graf
+                    Pilihan obat yang disarankan
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {msg.recommendedDrugs.slice(0, 6).map((drug) => (
@@ -284,7 +284,7 @@ export function ChatDrawer({
                         className="inline-flex min-h-[44px] items-center rounded-md border border-[#1A4B36] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#1A4B36] hover:bg-[#EDF4F0]"
                       >
                         {drug.name}
-                        {drug.requires_prescription === false ? " (OTC)" : ""}
+                        {drug.requires_prescription === false ? " (Tanpa Resep)" : ""}
                       </button>
                     ))}
                   </div>
@@ -294,7 +294,7 @@ export function ChatDrawer({
               {msg.referencedDrugs && msg.referencedDrugs.length > 0 && (
                 <div className="flex flex-col gap-2">
                   <span className="text-[13px] font-semibold text-[#475569]">
-                    Obat yang dirujuk
+                    Obat yang dibahas
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {msg.referencedDrugs.map((drug) => (
@@ -316,8 +316,8 @@ export function ChatDrawer({
 
               {msg.showNote && (
                 <p className="border-t border-[#E2E8F0] pt-2.5 text-xs leading-[1.5] text-[#475569]">
-                  Disusun dari IONI BPOM, OpenFDA SPL, dan FAERS. Bukan
-                  pengganti konsultasi dengan dokter atau apoteker.
+                  Informasi dirangkum dari referensi BPOM, Kemenkes, dan FDA.
+                  Bukan pengganti konsultasi dengan dokter atau apoteker.
                 </p>
               )}
             </div>
@@ -326,8 +326,8 @@ export function ChatDrawer({
 
         {loading && (
           <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-4 text-sm text-[#475569]">
-            Menelusuri Knowledge Graph, mengecek interaksi, dan menyusun
-            rekomendasi...
+            Sedang mencari info obat, mengecek interaksi, dan menyiapkan
+            jawaban...
           </div>
         )}
       </div>
