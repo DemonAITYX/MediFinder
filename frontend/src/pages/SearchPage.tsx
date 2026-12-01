@@ -1199,9 +1199,9 @@ export function SearchPage({
       {mode === "reaction" && (
         <>
           <section className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]">
-            <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-8 px-6 pb-10 pt-10">
-              <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-6">
-                <div className="flex flex-col gap-3">
+            <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-9 pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
                   <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
                     Cari Pemicu{" "}
                     <span className="text-[#F2784B]">Efek Samping</span>
@@ -1210,7 +1210,7 @@ export function SearchPage({
                     aria-hidden="true"
                     className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                   />
-                  <p className="max-w-[680px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
+                  <p className="max-w-[640px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
                     Telusuri balik dari keluhan ke obat yang dilaporkan memicunya,
                     berdasarkan laporan{" "}
                     <strong className="font-bold text-[#FFFFFF]">
@@ -1221,13 +1221,22 @@ export function SearchPage({
                   </p>
                 </div>
 
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void runReactionSearch(reactionQuery, reactionAge, reactionSex);
-                  }}
-                  className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+                {/* Ilustrasi 2D Efek Samping sejajar dengan tajuk hero */}
+                <div
+                  aria-hidden="true"
+                  className="hidden flex-none items-center justify-center md:flex lg:pr-4"
                 >
+                  <SideEffectIllustration className="block h-auto w-[210px] lg:w-[244px]" />
+                </div>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void runReactionSearch(reactionQuery, reactionAge, reactionSex);
+                }}
+                className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+              >
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="reaction-q"
@@ -1340,15 +1349,6 @@ export function SearchPage({
                   </button>
                 </div>
               </form>
-              </div>
-
-              {/* Ilustrasi 2D Efek Samping (selaras dengan Katalog Obat) */}
-              <div
-                aria-hidden="true"
-                className="hidden flex-[0_1_340px] justify-center lg:flex"
-              >
-                <SideEffectIllustration />
-              </div>
             </div>
           </section>
 
@@ -1499,9 +1499,9 @@ export function SearchPage({
       {mode === "checker" && (
         <>
           <section className="overflow-hidden border-b-4 border-[#F2784B] bg-[#1A4B36]">
-            <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-8 px-6 pb-10 pt-10">
-              <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-6">
-                <div className="flex flex-col gap-3">
+            <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 pb-9 pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-3">
                   <h1 className="text-[clamp(34px,5vw,48px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
                     Cek Interaksi{" "}
                     <span className="text-[#F2784B]">dan Polifarmasi</span>
@@ -1510,7 +1510,7 @@ export function SearchPage({
                     aria-hidden="true"
                     className="block h-1 w-14 rounded-sm bg-[#F2784B]"
                   />
-                  <p className="max-w-[700px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
+                  <p className="max-w-[660px] text-lg font-medium leading-[1.5] text-[#D5E8DD]">
                     Periksa seluruh kombinasi obat terhadap{" "}
                     <strong className="font-bold text-[#FFFFFF]">
                       IONI BPOM
@@ -1524,10 +1524,19 @@ export function SearchPage({
                   </p>
                 </div>
 
-                <section
-                  aria-label="Daftar obat uji"
-                  className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+                {/* Ilustrasi 2D Cek Interaksi sejajar dengan tajuk hero */}
+                <div
+                  aria-hidden="true"
+                  className="hidden flex-none items-center justify-center md:flex lg:pr-4"
                 >
+                  <InteractionIllustration className="block h-auto w-[210px] lg:w-[244px]" />
+                </div>
+              </div>
+
+              <section
+                aria-label="Daftar obat uji"
+                className="flex flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-6"
+              >
                 <form
                   onSubmit={addCheckerDrug}
                   className="flex flex-col gap-1.5"
@@ -1615,15 +1624,6 @@ export function SearchPage({
                   </p>
                 )}
               </section>
-              </div>
-
-              {/* Ilustrasi 2D Cek Interaksi Obat (selaras dengan Katalog Obat) */}
-              <div
-                aria-hidden="true"
-                className="hidden flex-[0_1_340px] justify-center lg:flex"
-              >
-                <InteractionIllustration />
-              </div>
             </div>
           </section>
 

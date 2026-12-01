@@ -12,12 +12,10 @@ export function SideEffectIllustration({ className }: IconProps) {
 
   return (
     <svg
-      width="320"
-      height="280"
       viewBox="0 0 320 280"
       role="img"
       aria-label="Ilustrasi botol obat efek samping, blister kapsul, dan tanda peringatan"
-      className={className}
+      className={className ?? "block h-auto w-[250px]"}
     >
       {/* Lingkaran konsentris latar (selaras dengan Katalog Obat) */}
       <circle cx="164" cy="142" r="126" fill="#235C43" />
@@ -91,18 +89,18 @@ export function SideEffectIllustration({ className }: IconProps) {
         />
         {/* Pita oranye label "SIDE EFFECT" mengikuti lengkung botol */}
         <defs>
-          <path id="se-bottle-curve" d="M119 147 Q159 156 201 151" />
+          <path id="se-bottle-curve" d="M118 148 Q159 157 202 152" />
         </defs>
         <path
-          d="M118 129 C138 138 176 140 202 135 V161 C176 166 138 164 118 155 Z"
+          d="M117 128 C138 137 177 139 203 134 V162 C177 167 138 165 117 156 Z"
           fill="#F2784B"
         />
         <text
           fill="#0F172A"
-          fontSize="11.2"
+          fontSize="12"
           fontWeight="800"
           fontFamily="Plus Jakarta Sans, system-ui, sans-serif"
-          letterSpacing="0.35"
+          letterSpacing="0.25"
         >
           <textPath href="#se-bottle-curve" startOffset="50%" textAnchor="middle">
             SIDE EFFECT
@@ -169,12 +167,10 @@ export function SideEffectIllustration({ className }: IconProps) {
 export function InteractionIllustration({ className }: IconProps) {
   return (
     <svg
-      width="320"
-      height="280"
       viewBox="0 0 320 280"
       role="img"
       aria-label="Ilustrasi interaksi multi-obat dengan panah siklus dan tanda peringatan"
-      className={className}
+      className={className ?? "block h-auto w-[250px]"}
     >
       {/* Lingkaran konsentris latar */}
       <circle cx="160" cy="140" r="126" fill="#235C43" />
