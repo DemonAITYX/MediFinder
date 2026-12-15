@@ -851,13 +851,8 @@ async def check_multi_drug_interactions(payload: InteractionCheckRequest) -> Spa
             detail="Minimal masukkan 2 obat berbeda (minimal 2 karakter per nama/ID) untuk mengecek interaksi.",
         )
 
-    slot_a_branches = "\n    UNION\n    ".join(
-        f'{{ BIND({idx} AS ?slotA) FILTER(LCASE(REPLACE(STR(?obatA), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelA)), LCASE("{t}"))) }}'
-        for idx, t in enumerate(deduped_terms)
-    )
-    slot_b_branches = "\n    UNION\n    ".join(
-        f'{{ BIND({idx} AS ?slotB) FILTER(LCASE(REPLACE(STR(?obatB), "^.*[/#]", "")) = LCASE("{t}") || CONTAINS(LCASE(STR(?labelB)), LCASE("{t}"))) }}'
-        for idx, t in enumerate(deduped_terms)
+    values_rows = " ".join(
+        f'({idx} "{t}")' for idx, t in enumerate(deduped_terms)
     )
 
     query = f"""{SPARQL_PREFIXES}
@@ -866,15 +861,21 @@ SELECT DISTINCT
   ?kind ?severity ?rolePattern ?desc ?source
   ?coCount ?deathCount ?hospCount ?topReactions
 WHERE {{
+  VALUES (?slotA ?termA) {{ {values_rows} }}
   ?obatA a schema:Drug ; rdfs:label ?labelA ; obat:mengandungZatAktif ?zatA .
-  {{
-    {slot_a_branches}
-  }}
+  FILTER(
+    LCASE(REPLACE(STR(?obatA), "^.*[/#]", "")) = LCASE(?termA)
+    || CONTAINS(LCASE(STR(?labelA)), LCASE(?termA))
+  )
+
+  VALUES (?slotB ?termB) {{ {values_rows} }}
   ?obatB a schema:Drug ; rdfs:label ?labelB ; obat:mengandungZatAktif ?zatB .
-  {{
-    {slot_b_branches}
-  }}
-  FILTER(?slotA != ?slotB && STR(?obatA) < STR(?obatB) && ?zatA != ?zatB)
+  FILTER(
+    LCASE(REPLACE(STR(?obatB), "^.*[/#]", "")) = LCASE(?termB)
+    || CONTAINS(LCASE(STR(?labelB)), LCASE(?termB))
+  )
+
+  FILTER(?slotA < ?slotB && ?obatA != ?obatB && ?zatA != ?zatB)
   {{
     ?node a obat:InteraksiObat ;
           obat:melibatkanZat ?zatA ;
@@ -883,6 +884,20 @@ WHERE {{
           obat:deskripsiInteraksi ?desc .
     OPTIONAL {{ ?node dc:source ?source . }}
     BIND("clinical_interaction" AS ?kind)
+  }}
+  UNION
+  {{
+    ?zatA obat:berinteraksiDengan ?zatB .
+    FILTER NOT EXISTS {{
+      ?existingInter a obat:InteraksiObat ;
+                     obat:melibatkanZat ?zatA ;
+                     obat:melibatkanZat ?zatB .
+    }}
+    BIND(CONCAT("direct:", STR(?zatA), "|", STR(?zatB)) AS ?node)
+    BIND("clinical_interaction" AS ?kind)
+    BIND("Sedang" AS ?severity)
+    BIND("Tercatat adanya potensi interaksi antara zat aktif kedua obat ini pada Knowledge Graph. Konsultasikan dengan dokter atau apoteker sebelum mengonsumsi bersamaan." AS ?desc)
+    BIND("MediFinder KG" AS ?source)
   }}
   UNION
   {{
